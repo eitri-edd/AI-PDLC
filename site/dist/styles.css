@@ -1630,6 +1630,15 @@ table:has(tbody tr:first-child td:nth-child(5):last-child) {
 .tech-radar-article .reference-table thead th:nth-child(5) { width: 12%; }
 .tech-radar-article .reference-table thead th:nth-child(6) { width: 10%; }
 
+/* Fixed layout narrows the status column below the nowrap badge width, so let
+   radar badges wrap inside their pill instead of spilling into Version. */
+.tech-radar-article .reference-table .status,
+.tech-radar-article .reference-table .badge {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
 /* 3. Specialized first column widths for specific table types */
 
 /* Compact numeric step tables (Steps 1-19, Human gates) */
