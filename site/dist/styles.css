@@ -1614,16 +1614,29 @@ table:has(tbody tr:first-child td:nth-child(5):last-child) {
 }
 
 /* Tech Radar product tables: the second column ("What it does") carries the
-   long-form description, so it takes the largest share of the row and the
-   table gets a wider minimum so the Type, Status, Version and Evidence
-   columns stay usable beside it. The width hint sits on the header cell, so
-   the stacked narrow-container layout (hidden thead, block cells) keeps its
-   own width: auto handling unchanged. */
+   long-form description. Automatic table layout was dividing the row after
+   the wide first column and leaving that description narrower than its prose,
+   so use fixed layout to give it a dependable share. The width hints sit on
+   the header cells, so the stacked narrow-container layout (hidden thead,
+   block cells) keeps its own width: auto handling unchanged. */
 .tech-radar-article .reference-table {
-  min-width: 54rem;
+  min-width: 56rem;
+  table-layout: fixed;
 }
-.tech-radar-article .reference-table thead th:nth-child(2) {
-  width: 36%;
+.tech-radar-article .reference-table thead th:nth-child(1) { width: 19%; }
+.tech-radar-article .reference-table thead th:nth-child(2) { width: 36%; }
+.tech-radar-article .reference-table thead th:nth-child(3) { width: 12%; }
+.tech-radar-article .reference-table thead th:nth-child(4) { width: 11%; }
+.tech-radar-article .reference-table thead th:nth-child(5) { width: 12%; }
+.tech-radar-article .reference-table thead th:nth-child(6) { width: 10%; }
+
+/* Fixed layout narrows the status column below the nowrap badge width, so let
+   radar badges wrap inside their pill instead of spilling into Version. */
+.tech-radar-article .reference-table .status,
+.tech-radar-article .reference-table .badge {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
 }
 
 /* 3. Specialized first column widths for specific table types */
