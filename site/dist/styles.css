@@ -1613,6 +1613,19 @@ table:has(tbody tr:first-child td:nth-child(5):last-child) {
   min-width: 58rem;
 }
 
+/* Tech Radar product tables: the second column ("What it does") carries the
+   long-form description, so it takes the largest share of the row and the
+   table gets a wider minimum so the Type, Status, Version and Evidence
+   columns stay usable beside it. The width hint sits on the header cell, so
+   the stacked narrow-container layout (hidden thead, block cells) keeps its
+   own width: auto handling unchanged. */
+.tech-radar-article .reference-table {
+  min-width: 54rem;
+}
+.tech-radar-article .reference-table thead th:nth-child(2) {
+  width: 36%;
+}
+
 /* 3. Specialized first column widths for specific table types */
 
 /* Compact numeric step tables (Steps 1-19, Human gates) */
