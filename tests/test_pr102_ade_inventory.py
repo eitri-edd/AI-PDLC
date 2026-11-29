@@ -163,11 +163,36 @@ class ADEInventoryTests(unittest.TestCase):
         new_urls |= {
             'https://github.com/entireio/cli/releases/tag/v0.13.5',
         }
+        # Issues 188/189: the Concepts action-approval, retry-reconciliation
+        # and protect-the-workflow sources, the two Maturity incident sources
+        # and the four Radar software-factories sources are targeted
+        # additions; inherited records remain pinned.
+        new_urls |= {
+            'https://arxiv.org/abs/2610.21063',
+            'https://microsoft.github.io/agent-governance-toolkit/adr/0030-action-bound-approval-protocol/',
+            'https://docs.temporal.io/activity-definition',
+            'https://arxiv.org/abs/2611.23353',
+            'https://arxiv.org/abs/2611.31554',
+            'https://www.todoist.com/help/todoist/get-started/security-incident-in-november-2026-cG0EIACNU',
+            'https://www.doist.dev/inside-doistbots-review-pipeline',
+            'https://1password.com/blog/update-on-nov-2026-security-incident',
+            'https://therecord.media/sap-Germany-cyberattack-github',
+            'https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions',
+            'https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions',
+            'https://x.com/amix3k/status/2126620966612529395',
+            'https://x.com/amix3k/status/2126944916873822608',
+            'https://x.com/goncalossilva/status/2126689851890176338',
+        }
         baseline = {'page_passes': {k: v for k, v in self.inventory['page_passes'].items() if k not in later_pages},
                     'history': self.inventory['history'],
                     'reviews': {r['url']: [v for v in r['claim_reviews']
                                            if v.get('followup') not in {'pr102', 'issue136'} and v.get('file') not in later_pages]
                                 for r in self.inventory['references'] if r['url'] not in new_urls}}
+        # Issue 188: the Builders' Library retry guidance is newly cited from
+        # concept.html; keep the inherited product-implementation review pinned.
+        baseline['reviews']['https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/'] = [
+            v for v in baseline['reviews']['https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/']
+            if v.get('file') != 'concept.html']
         baseline['reviews']['https://orca.dev/docs/model/worktrees'] = [v for v in baseline['reviews']['https://orca.dev/docs/model/worktrees'] if v.get('followup') != 'ade-tech-scan']
         digest = hashlib.sha256(json.dumps(baseline, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
         # Digests advanced by the daily reference check on 28 November 2026,
@@ -199,7 +224,9 @@ class ADEInventoryTests(unittest.TestCase):
         # Issue 183/185 pass on 28 November 2026: the Continue repository review
         # (pushed date) and the workflows-factories page pass scope advance the
         # reviews digest; all other refreshed records are radar-only URLs.
-        self.assertEqual(digest, 'e299139ceb7c4b95a3572c9224aaac324685c1db5d454107be0b2f3b72c83ac1')
+        # Issues 188/189 pass on 29 November 2026: the concept.html page pass
+        # scope and entry/destination counts advance the reviews digest.
+        self.assertEqual(digest, 'c43aadc8b3cdd0aacb7e78ead348849563cb52dcd3352f04bef4fecbffac724d')
         # Compare inherited retrieval metadata and source mappings to a digest
         # of the PR's original inventory. New page mappings are excluded only
         # from the one inherited URL to which this follow-up adds entries.
@@ -221,6 +248,10 @@ class ADEInventoryTests(unittest.TestCase):
         # remove only that mapping when projecting the historical metadata.
         metadata['https://cloud.google.com/blog/products/ai-machine-learning/introducing-doras-inaugural-ai-capabilities-model']['source_entries'].remove(
             {'file': 'concept-maturity.html', 'id': 'source-5'})
+        # Issue 188 adds one mapping to the inherited Builders' Library
+        # source; remove only that mapping for the projection.
+        metadata['https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/']['source_entries'].remove(
+            {'file': 'concept.html', 'id': 'source-63'})
         actual = hashlib.sha256(json.dumps(metadata, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
         # Advanced by the 24 November 2026 archive and developer harness
         # redesign; see the notes above. Advanced again by the daily
