@@ -3,14 +3,14 @@
   "scope": "Daily maintenance verification on 2026-11-28 found 672 distinct external hrefs and no broken destination",
   "reviewed_base": "d3e9d3d9d48bfd97ab3788cd1adf544d8579fde5",
   "original_unique_urls": 100,
-  "current_unique_urls": 672,
-  "current_unique_hrefs": 678,
+  "current_unique_urls": 686,
+  "current_unique_hrefs": 692,
   "counts": {
     "dynamic_page_no_text": 5,
     "expected_login_redirect": 1,
     "expected_preconnect_root_response": 2,
-    "partial_reader_recovery": 6,
-    "retrieved": 652,
+    "partial_reader_recovery": 9,
+    "retrieved": 663,
     "retrieved_pdf_text": 3,
     "verification_challenge": 3
   },
@@ -33,10 +33,10 @@
     },
     "concept.html": {
       "checked_on": "2026-11-28",
-      "scope": "Daily maintenance verification on 2026-11-28: every cited link re-fetched live and new/changed claims checked; whole-page claim review retained from 12 November 2026 (see maintenance record).",
+      "scope": "Daily maintenance verification on 2026-11-28: every cited link re-fetched live and new/changed claims checked; whole-page claim review retained from 12 November 2026 (see maintenance record). A targeted issues #188/#189 pass on 29 November 2026 added 15 sources for the action-bound approval, retry-reconciliation and protect-the-workflow additions; the whole-page review is unchanged.",
       "status": "completed with explicit limitations",
-      "source_entries": 39,
-      "unique_fetch_destinations": 44,
+      "source_entries": 54,
+      "unique_fetch_destinations": 59,
       "maintenance_record": "reference-review-2026-11-12.md"
     },
     "eds-ai-workflow.html": {
@@ -105,10 +105,10 @@
     },
     "tech-radar.html": {
       "checked_on": "2026-11-28",
-      "scope": "Targeted issue #175 supplement plus issue #177 supplement: 53 new or newly mapped vendor, project, advisory, incident and vulnerability sources, plus one release-citation correction, checked for the Tech Radar updates; all other radar sources retain their existing 25 November 2026 pass. The whole-page source-check date remains 26 November 2026 rather than being advanced by the targeted issue #177 addition. A targeted issue #183/#185 pass on 28 November 2026 refreshed 20 stale version cells and one release-tag citation; the whole-page claim review is unchanged.",
+      "scope": "Targeted issue #175 supplement plus issue #177 supplement: 53 new or newly mapped vendor, project, advisory, incident and vulnerability sources, plus one release-citation correction, checked for the Tech Radar updates; all other radar sources retain their existing 25 November 2026 pass. The whole-page source-check date remains 26 November 2026 rather than being advanced by the targeted issue #177 addition. A targeted issue #183/#185 pass on 28 November 2026 refreshed 20 stale version cells and one release-tag citation; the whole-page claim review is unchanged. A targeted issue #189 pass on 29 November 2026 added 4 sources for the software-factories product note and three condition edits; the whole-page claim review is unchanged.",
       "status": "completed with explicit limitations",
-      "source_entries": 54,
-      "unique_fetch_destinations": 54
+      "source_entries": 58,
+      "unique_fetch_destinations": 58
     },
     "tech-scan.html": {
       "checked_on": "2026-11-28",
@@ -214,10 +214,10 @@
     },
     "concept-maturity.html": {
       "checked_on": "2026-11-28",
-      "scope": "New page for issue 140: whole-page source pass on 20 November 2026. All thirteen cited sources fetched live and compared with the claims that cite them; four cited as limited (vendor self-description, single field guide, company self-report, unverified third axis). After review, seven source URLs were corrected to the canonical locations actually fetched (the earlier strings 404'd or pointed at different articles), and three attributions (Osmani level names, Qodo vs Microsoft/Atlassian, StrongDM Attractor vs Trycycle) were fixed to match the fetched texts. Shared operational links retain their prior disposition. A subsequent targeted DORA capabilities follow-up added the companion model article; the 13 source entries now cover 14 destinations. This targeted follow-up was not a new whole-page review.",
+      "scope": "New page for issue 140: whole-page source pass on 20 November 2026. All thirteen cited sources fetched live and compared with the claims that cite them; four cited as limited (vendor self-description, single field guide, company self-report, unverified third axis). After review, seven source URLs were corrected to the canonical locations actually fetched (the earlier strings 404'd or pointed at different articles), and three attributions (Osmani level names, Qodo vs Microsoft/Atlassian, StrongDM Attractor vs Trycycle) were fixed to match the fetched texts. Shared operational links retain their prior disposition. A subsequent targeted DORA capabilities follow-up added the companion model article; the 13 source entries now cover 14 destinations. This targeted follow-up was not a new whole-page review. A targeted issue #189 pass on 29 November 2026 added 2 sources for the delivery-system security paragraph and the compromised-credential step-down bullet; the whole-page review is unchanged.",
       "status": "completed with explicit limitations",
-      "source_entries": 13,
-      "unique_fetch_destinations": 14
+      "source_entries": 15,
+      "unique_fetch_destinations": 16
     },
     "training-maintenance.html": {
       "checked_on": "2026-11-28",
@@ -1178,6 +1178,7 @@
     {
       "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
       "files": [
+        "concept.html",
         "product-implementation.html"
       ],
       "hrefs": [
@@ -1195,6 +1196,13 @@
           "scope": "Stable request identity and idempotent retry design prevent duplicate side effects.",
           "evidence_summary": "Amazon\u2019s article uses client request identifiers, atomic recording of token and mutations, semantic equivalence, and handling late or conflicting-intent retries.",
           "limitation": "The fictional database uniqueness constraints and run identity need executable tests; reading the pattern does not verify implementation. External email sending is not made exactly-once by these local safeguards."
+        },
+        {
+          "file": "concept.html",
+          "outcome": "supported",
+          "scope": "Amazon Web Services, Making retries safe with idempotent APIs (AWS Builders' Library). Stable request identifiers and idempotency contracts enforced by the receiving service bound retries; cited beside the reconcile-unknown-outcome guidance.",
+          "evidence_summary": "Targeted issue-188 check on 2026-11-29 returned HTTP 200; the fetched page states each claim.",
+          "limitation": "Practitioner guidance for service authors; the contract, scope, retention window and handling of conflicting payloads must be checked on the target system."
         }
       ],
       "evidence_digests": [
@@ -1208,8 +1216,13 @@
         {
           "file": "product-implementation.html",
           "id": "source-6"
+        },
+        {
+          "file": "concept.html",
+          "id": "source-63"
         }
-      ]
+      ],
+      "targeted_checked_on": "2026-11-29"
     },
     {
       "url": "https://aws.amazon.com/security/security-bulletins/2026-065-aws/",
@@ -24863,6 +24876,572 @@
           "source_url": "https://arxiv.org/abs/2611.33519"
         }
       ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.21063",
+      "files": [
+        "concept.html"
+      ],
+      "hrefs": [
+        "https://arxiv.org/abs/2610.21063"
+      ],
+      "checked_on": "2026-11-29",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://arxiv.org/abs/2610.21063",
+      "method": "direct HTTP GET",
+      "claim_reviews": [
+        {
+          "file": "concept.html",
+          "outcome": "limited",
+          "scope": "Kodathala, Pollishetty and Cargill, Approve What, Exactly? Effect Binding and Trusted Rendering for Agent Step-Up Authorization. Audits ten agent runtimes and reports post-approval argument changes in four of the eight runtimes where binding could be measured; cited beside the action-bound approval guidance.",
+          "evidence_summary": "Targeted issue-188 check on 2026-11-29 returned HTTP 200; the fetched page states each claim.",
+          "limitation": "arXiv preprint, not peer reviewed; controlled-setting audit results, not production prevalence; the proposed defence relies on stated trusted-rendering assumptions."
+        }
+      ],
+      "evidence_digests": [
+        {
+          "sha256": "1afef4682189eb88fb6b6c3911a6f639067cc2bbf73db6cdd4dd27dc4c6d305f",
+          "format": "direct HTTP response",
+          "source_url": "https://arxiv.org/abs/2610.21063"
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "concept.html",
+          "id": "source-61"
+        }
+      ],
+      "targeted_checked_on": "2026-11-29"
+    },
+    {
+      "url": "https://microsoft.github.io/agent-governance-toolkit/adr/0030-action-bound-approval-protocol/",
+      "files": [
+        "concept.html"
+      ],
+      "hrefs": [
+        "https://microsoft.github.io/agent-governance-toolkit/adr/0030-action-bound-approval-protocol/"
+      ],
+      "checked_on": "2026-11-29",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://microsoft.github.io/agent-governance-toolkit/adr/0030-action-bound-approval-protocol/",
+      "method": "direct HTTP GET",
+      "claim_reviews": [
+        {
+          "file": "concept.html",
+          "outcome": "limited",
+          "scope": "Microsoft agent-governance-toolkit ADR 0030, Action-bound, fail-closed approval protocol. Binds an approval to the action that executes and stops on a material change, an expired approval or a consumed single-use grant; cited as one implementation design.",
+          "evidence_summary": "Targeted issue-188 check on 2026-11-29 returned HTTP 200; the fetched page states each claim.",
+          "limitation": "An architecture decision record (a design reference), not evidence from a deployed system."
+        }
+      ],
+      "evidence_digests": [
+        {
+          "sha256": "60f75f6970cddc6489d9c1b692da0e8891f2fb265cefbf5b2d37b6da30e2184f",
+          "format": "direct HTTP response",
+          "source_url": "https://microsoft.github.io/agent-governance-toolkit/adr/0030-action-bound-approval-protocol/"
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "concept.html",
+          "id": "source-62"
+        }
+      ],
+      "targeted_checked_on": "2026-11-29"
+    },
+    {
+      "url": "https://docs.temporal.io/activity-definition",
+      "files": [
+        "concept.html"
+      ],
+      "hrefs": [
+        "https://docs.temporal.io/activity-definition"
+      ],
+      "checked_on": "2026-11-29",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://docs.temporal.io/activity-definition",
+      "method": "direct HTTP GET",
+      "claim_reviews": [
+        {
+          "file": "concept.html",
+          "outcome": "supported",
+          "scope": "Temporal Activity Definition documentation. States that an activity should be idempotent where a retry could repeat its effect; cited beside the reconcile-unknown-outcome retry guidance.",
+          "evidence_summary": "Targeted issue-188 check on 2026-11-29 returned HTTP 200; the fetched page states each claim.",
+          "limitation": "Vendor documentation for one orchestration product; the idempotency guidance is general, the product framing is not."
+        }
+      ],
+      "evidence_digests": [
+        {
+          "sha256": "3e6297356540a3a8f454da88b5a27a1b8f59112e886c6b41f09d435ee2f1535c",
+          "format": "direct HTTP response",
+          "source_url": "https://docs.temporal.io/activity-definition"
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "concept.html",
+          "id": "source-64"
+        }
+      ],
+      "targeted_checked_on": "2026-11-29"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.23353",
+      "files": [
+        "concept.html"
+      ],
+      "hrefs": [
+        "https://arxiv.org/abs/2611.23353"
+      ],
+      "checked_on": "2026-11-29",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://arxiv.org/abs/2611.23353",
+      "method": "direct HTTP GET",
+      "claim_reviews": [
+        {
+          "file": "concept.html",
+          "outcome": "limited",
+          "scope": "Song Xu, Idempotency Is Not Recovery: A Fault-Injection Study of Language-Model Agent Tool Actions. Controlled fault-injection study of agent retries with unknown outcomes; cited as evidence that deduplication alone does not resolve recovery.",
+          "evidence_summary": "Targeted issue-188 check on 2026-11-29 returned HTTP 200; the fetched page states each claim.",
+          "limitation": "arXiv preprint, not peer reviewed; controlled fault-injection results, not production prevalence."
+        }
+      ],
+      "evidence_digests": [
+        {
+          "sha256": "7ec516a5c587f24ad8971fbc05826df811990b43838e35e5a58518a967a440b6",
+          "format": "direct HTTP response",
+          "source_url": "https://arxiv.org/abs/2611.23353"
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "concept.html",
+          "id": "source-65"
+        }
+      ],
+      "targeted_checked_on": "2026-11-29"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.31554",
+      "files": [
+        "concept.html"
+      ],
+      "hrefs": [
+        "https://arxiv.org/abs/2611.31554"
+      ],
+      "checked_on": "2026-11-29",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://arxiv.org/abs/2611.31554",
+      "method": "direct HTTP GET",
+      "claim_reviews": [
+        {
+          "file": "concept.html",
+          "outcome": "limited",
+          "scope": "Trofimov and Novikov, Agent Recovery Gone Wrong: Measuring Harm Beyond Duplicate Calls. Recorded-trajectory benchmark warning that deduplication can miss other harm or suppress legitimate operations.",
+          "evidence_summary": "Targeted issue-188 check on 2026-11-29 returned HTTP 200; the fetched page states each claim.",
+          "limitation": "arXiv preprint, not peer reviewed; benchmark over recorded trajectories, not production prevalence."
+        }
+      ],
+      "evidence_digests": [
+        {
+          "sha256": "74a1a51309a69677d2c12e00e8b7afe417620b63f56c71920cace3d6938ef471",
+          "format": "direct HTTP response",
+          "source_url": "https://arxiv.org/abs/2611.31554"
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "concept.html",
+          "id": "source-66"
+        }
+      ],
+      "targeted_checked_on": "2026-11-29"
+    },
+    {
+      "url": "https://www.todoist.com/help/todoist/get-started/security-incident-in-november-2026-cG0EIACNU",
+      "files": [
+        "concept.html",
+        "concept-maturity.html",
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://www.todoist.com/help/todoist/get-started/security-incident-in-november-2026-cG0EIACNU"
+      ],
+      "checked_on": "2026-11-29",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://www.todoist.com/help/todoist/get-started/security-incident-in-november-2026-cG0EIACNU",
+      "method": "direct HTTP GET",
+      "claim_reviews": [
+        {
+          "file": "concept.html",
+          "outcome": "supported",
+          "scope": "Doist, Security incident in November 2026 (Todoist Help Centre, last updated 26 November 2026). First-party report: a stolen version-control credential was used to modify automated workflows in three repositories and obtain further credentials; customer records were downloaded from cloud infrastructure and no application-code changes were found.",
+          "evidence_summary": "Targeted issue-189 check on 2026-11-29 returned HTTP 200; the fetched page states each claim.",
+          "limitation": "First-party incident report; the company's leading theory for how the credential was stolen (a compromised employee device) is unconfirmed, and figures may change as the investigation continues."
+        },
+        {
+          "file": "concept-maturity.html",
+          "outcome": "supported",
+          "scope": "Doist, Security incident in November 2026 (Todoist Help Centre, last updated 26 November 2026). First-party report: a stolen version-control credential was used to modify automated workflows in three repositories and obtain further credentials; customer records were downloaded from cloud infrastructure and no application-code changes were found.",
+          "evidence_summary": "Targeted issue-189 check on 2026-11-29 returned HTTP 200; the fetched page states each claim.",
+          "limitation": "First-party incident report; the company's leading theory for how the credential was stolen (a compromised employee device) is unconfirmed, and figures may change as the investigation continues."
+        },
+        {
+          "file": "tech-radar.html",
+          "outcome": "supported",
+          "scope": "Doist, Security incident in November 2026 (Todoist Help Centre, last updated 26 November 2026). First-party report: a stolen version-control credential was used to modify automated workflows in three repositories and obtain further credentials; customer records were downloaded from cloud infrastructure and no application-code changes were found.",
+          "evidence_summary": "Targeted issue-189 check on 2026-11-29 returned HTTP 200; the fetched page states each claim.",
+          "limitation": "First-party incident report; the company's leading theory for how the credential was stolen (a compromised employee device) is unconfirmed, and figures may change as the investigation continues."
+        }
+      ],
+      "evidence_digests": [
+        {
+          "sha256": "1d99ffff7af2a6eea9e1bd579ae8647903d6f972c7ea407bad8e068025ae6151",
+          "format": "direct HTTP response",
+          "source_url": "https://www.todoist.com/help/todoist/get-started/security-incident-in-november-2026-cG0EIACNU"
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "concept.html",
+          "id": "source-67"
+        },
+        {
+          "file": "concept-maturity.html",
+          "id": "source-14"
+        },
+        {
+          "file": "tech-radar.html",
+          "id": "source-269"
+        }
+      ],
+      "targeted_checked_on": "2026-11-29"
+    },
+    {
+      "url": "https://www.doist.dev/inside-doistbots-review-pipeline",
+      "files": [
+        "concept.html"
+      ],
+      "hrefs": [
+        "https://www.doist.dev/inside-doistbots-review-pipeline"
+      ],
+      "checked_on": "2026-11-29",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://www.doist.dev/inside-doistbots-review-pipeline",
+      "method": "direct HTTP GET",
+      "claim_reviews": [
+        {
+          "file": "concept.html",
+          "outcome": "supported",
+          "scope": "Prateek Prasad, Inside Doistbot's review pipeline (Doist engineering blog, 17 November 2026). Vendor account of the company's AI code reviewer: thousands of pull requests a month, a council of frontier models in separate harnesses and evaluation sets for review quality.",
+          "evidence_summary": "Targeted issue-189 check on 2026-11-29 returned HTTP 200; the fetched page states each claim.",
+          "limitation": "Vendor engineering account of its own reviewer; not an independent evaluation."
+        }
+      ],
+      "evidence_digests": [
+        {
+          "sha256": "4c64289698943001b1f79d94f0f173242b0aec8664c8448ee53d7186689787a5",
+          "format": "direct HTTP response",
+          "source_url": "https://www.doist.dev/inside-doistbots-review-pipeline"
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "concept.html",
+          "id": "source-68"
+        }
+      ],
+      "targeted_checked_on": "2026-11-29"
+    },
+    {
+      "url": "https://1password.com/blog/update-on-nov-2026-security-incident",
+      "files": [
+        "concept.html",
+        "concept-maturity.html",
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://1password.com/blog/update-on-nov-2026-security-incident"
+      ],
+      "checked_on": "2026-11-29",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://1password.com/blog/update-on-nov-2026-security-incident",
+      "method": "direct HTTP GET",
+      "claim_reviews": [
+        {
+          "file": "concept.html",
+          "outcome": "supported",
+          "scope": "1Password, Update on a security incident involving 1Password's backend systems (25 November 2026). First-party report: an employee's corporate GitHub account was used to access source code and push malicious code to backend services, and the attacker reached the CI/CD system holding infrastructure secrets; vault contents were not accessed.",
+          "evidence_summary": "Targeted issue-189 check on 2026-11-29 returned HTTP 200; the fetched page states each claim.",
+          "limitation": "First-party incident report; a root-cause analysis is pending, so how the account was compromised is unconfirmed."
+        },
+        {
+          "file": "concept-maturity.html",
+          "outcome": "supported",
+          "scope": "1Password, Update on a security incident involving 1Password's backend systems (25 November 2026). First-party report: an employee's corporate GitHub account was used to access source code and push malicious code to backend services, and the attacker reached the CI/CD system holding infrastructure secrets; vault contents were not accessed.",
+          "evidence_summary": "Targeted issue-189 check on 2026-11-29 returned HTTP 200; the fetched page states each claim.",
+          "limitation": "First-party incident report; a root-cause analysis is pending, so how the account was compromised is unconfirmed."
+        },
+        {
+          "file": "tech-radar.html",
+          "outcome": "supported",
+          "scope": "1Password, Update on a security incident involving 1Password's backend systems (25 November 2026). First-party report: an employee's corporate GitHub account was used to access source code and push malicious code to backend services, and the attacker reached the CI/CD system holding infrastructure secrets; vault contents were not accessed.",
+          "evidence_summary": "Targeted issue-189 check on 2026-11-29 returned HTTP 200; the fetched page states each claim.",
+          "limitation": "First-party incident report; a root-cause analysis is pending, so how the account was compromised is unconfirmed."
+        }
+      ],
+      "evidence_digests": [
+        {
+          "sha256": "74e2db9605d5a043438641f17353859a5e5af9adc5904db4edba999037a1966a",
+          "format": "direct HTTP response",
+          "source_url": "https://1password.com/blog/update-on-nov-2026-security-incident"
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "concept.html",
+          "id": "source-69"
+        },
+        {
+          "file": "concept-maturity.html",
+          "id": "source-15"
+        },
+        {
+          "file": "tech-radar.html",
+          "id": "source-270"
+        }
+      ],
+      "targeted_checked_on": "2026-11-29"
+    },
+    {
+      "url": "https://therecord.media/sap-Germany-cyberattack-github",
+      "files": [
+        "concept.html"
+      ],
+      "hrefs": [
+        "https://therecord.media/sap-Germany-cyberattack-github"
+      ],
+      "checked_on": "2026-11-29",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://therecord.media/sap-Germany-cyberattack-github",
+      "method": "direct HTTP GET",
+      "claim_reviews": [
+        {
+          "file": "concept.html",
+          "outcome": "limited",
+          "scope": "Daryna Antoniuk, The Record, Software giant SAP confirms cyber incident amid reports of source code breach (27 November 2026). SAP confirmed suspicious activity; the reported details \u2014 stolen employee GitHub tokens used to copy and modify source code \u2014 come from Der Spiegel citing an insider.",
+          "evidence_summary": "Targeted issue-189 check on 2026-11-29 returned HTTP 200; the fetched page states each claim.",
+          "limitation": "News report; SAP has confirmed suspicious activity but not the reported GitHub-token details, which rest on a paywalled Der Spiegel account not read directly."
+        }
+      ],
+      "evidence_digests": [
+        {
+          "sha256": "c213a122e32c7b1f500d8fcb4104a7f98d8c36e7ef4d9d753e082908c8e76ee7",
+          "format": "direct HTTP response",
+          "source_url": "https://therecord.media/sap-Germany-cyberattack-github"
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "concept.html",
+          "id": "source-70"
+        }
+      ],
+      "targeted_checked_on": "2026-11-29"
+    },
+    {
+      "url": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions",
+      "files": [
+        "concept.html",
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions"
+      ],
+      "checked_on": "2026-11-29",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions",
+      "method": "direct HTTP GET",
+      "claim_reviews": [
+        {
+          "file": "concept.html",
+          "outcome": "supported",
+          "scope": "GitHub Docs, Using secrets in GitHub Actions. States that secrets, apart from the built-in GITHUB_TOKEN, are not passed to workflows triggered from a forked repository; a pull request from a branch in the same repository is not covered by that exception.",
+          "evidence_summary": "Targeted issue-189 check on 2026-11-29 returned HTTP 200; the fetched page states each claim."
+        },
+        {
+          "file": "tech-radar.html",
+          "outcome": "supported",
+          "scope": "GitHub Docs, Using secrets in GitHub Actions. States that secrets, apart from the built-in GITHUB_TOKEN, are not passed to workflows triggered from a forked repository; a pull request from a branch in the same repository is not covered by that exception.",
+          "evidence_summary": "Targeted issue-189 check on 2026-11-29 returned HTTP 200; the fetched page states each claim."
+        }
+      ],
+      "evidence_digests": [
+        {
+          "sha256": "f634a14b3f094de70b4bdd200eb413275294ea393b1064996a653f2c96cb2934",
+          "format": "direct HTTP response",
+          "source_url": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions"
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "concept.html",
+          "id": "source-71"
+        },
+        {
+          "file": "tech-radar.html",
+          "id": "source-271"
+        }
+      ],
+      "targeted_checked_on": "2026-11-29"
+    },
+    {
+      "url": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions",
+      "files": [
+        "concept.html"
+      ],
+      "hrefs": [
+        "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions"
+      ],
+      "checked_on": "2026-11-29",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions",
+      "method": "direct HTTP GET",
+      "claim_reviews": [
+        {
+          "file": "concept.html",
+          "outcome": "supported",
+          "scope": "GitHub Docs, Security hardening for GitHub Actions. Vendor guidance on keeping secrets and permissions out of untrusted workflow runs.",
+          "evidence_summary": "Targeted issue-189 check on 2026-11-29 returned HTTP 200; the fetched page states each claim."
+        }
+      ],
+      "evidence_digests": [
+        {
+          "sha256": "89aacd2f1089e5b7030a61807f159471b0366d7bc8fb2c200ba397c8f55e0455",
+          "format": "direct HTTP response",
+          "source_url": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions"
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "concept.html",
+          "id": "source-72"
+        }
+      ],
+      "targeted_checked_on": "2026-11-29"
+    },
+    {
+      "url": "https://x.com/amix3k/status/2126620966612529395",
+      "files": [
+        "concept.html",
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://x.com/amix3k/status/2126620966612529395"
+      ],
+      "checked_on": "2026-11-29",
+      "result": "partial_reader_recovery",
+      "http_status": 200,
+      "final_url": "https://x.com/amix3k/status/2126620966612529395",
+      "method": "reader extraction / indexed partial where available; original X access limited",
+      "claim_reviews": [
+        {
+          "file": "concept.html",
+          "outcome": "limited",
+          "scope": "Amir Salihefendi\u0107 (@amix3k), 28 November 2026. The Doist chief executive reports that the attacker's pull requests contained data-exfiltration code and that the company's internal AI reviewer treated them like normal pull requests.",
+          "evidence_summary": "Readable extracted post; vendor chief executive's account of his own company's incident on X, not an independent report.",
+          "limitation": "Readable extracted post; vendor chief executive's account of his own company's incident on X, not an independent report."
+        },
+        {
+          "file": "tech-radar.html",
+          "outcome": "limited",
+          "scope": "Amir Salihefendi\u0107 (@amix3k), 28 November 2026. The Doist chief executive reports that the attacker's pull requests contained data-exfiltration code and that the company's internal AI reviewer treated them like normal pull requests.",
+          "evidence_summary": "Readable extracted post; vendor chief executive's account of his own company's incident on X, not an independent report.",
+          "limitation": "Readable extracted post; vendor chief executive's account of his own company's incident on X, not an independent report."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "concept.html",
+          "id": "source-73"
+        },
+        {
+          "file": "tech-radar.html",
+          "id": "source-272"
+        }
+      ],
+      "targeted_checked_on": "2026-11-29"
+    },
+    {
+      "url": "https://x.com/amix3k/status/2126944916873822608",
+      "files": [
+        "concept.html"
+      ],
+      "hrefs": [
+        "https://x.com/amix3k/status/2126944916873822608"
+      ],
+      "checked_on": "2026-11-29",
+      "result": "partial_reader_recovery",
+      "http_status": 200,
+      "final_url": "https://x.com/amix3k/status/2126944916873822608",
+      "method": "reader extraction / indexed partial where available; original X access limited",
+      "claim_reviews": [
+        {
+          "file": "concept.html",
+          "outcome": "limited",
+          "scope": "Amir Salihefendi\u0107 (@amix3k), 29 November 2026. Clarifies that the core issue was a compromised developer account used to escalate the attack, not the AI review process, which he says was not the root flaw.",
+          "evidence_summary": "Readable extracted post; the author's own clarification of his earlier post on X.",
+          "limitation": "Readable extracted post; the author's own clarification of his earlier post on X."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "concept.html",
+          "id": "source-74"
+        }
+      ],
+      "targeted_checked_on": "2026-11-29"
+    },
+    {
+      "url": "https://x.com/goncalossilva/status/2126689851890176338",
+      "files": [
+        "concept.html"
+      ],
+      "hrefs": [
+        "https://x.com/goncalossilva/status/2126689851890176338"
+      ],
+      "checked_on": "2026-11-29",
+      "result": "partial_reader_recovery",
+      "http_status": 200,
+      "final_url": "https://x.com/goncalossilva/status/2126689851890176338",
+      "method": "reader extraction / indexed partial where available; original X access limited",
+      "claim_reviews": [
+        {
+          "file": "concept.html",
+          "outcome": "limited",
+          "scope": "Gon\u00e7alo Silva (@goncalossilva), 28 November 2026. The Doist chief technology officer states that the attacker's pull requests were never merged and that the exfiltration happened when workflows ran on the pull request itself.",
+          "evidence_summary": "Readable extracted reply; a reply-level detail consistent with the incident report but stated only on X, not in the report itself.",
+          "limitation": "Readable extracted reply; a reply-level detail consistent with the incident report but stated only on X, not in the report itself."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "concept.html",
+          "id": "source-75"
+        }
+      ],
+      "targeted_checked_on": "2026-11-29"
     }
   ],
   "evidence_policy": "Portable source URLs, page-specific scope, limitations, supporting paraphrases and evidence hashes are retained here. Copyrighted full-source captures remain outside the published repository. Historical records are preserved without relabelling their dates.",
@@ -36152,5 +36731,25 @@
         ]
       }
     }
+  },
+  "issue188_targeted_followup": {
+    "checked_on": "2026-11-29",
+    "pages": [
+      "concept.html"
+    ],
+    "scope": "Approved issue #188 additions: action-bound approval guidance under 'Approve actions separately from reviewing the result' (arXiv 2610.21063 preprint and Microsoft agent-governance-toolkit ADR 0030), reconcile-unknown-outcome retry guidance under 'Coordinate tasks and checks' (AWS Builders' Library \u2014 already inventoried for product-implementation.html \u2014 Temporal activity-definition documentation and the arXiv 2611.23353 and 2611.31554 preprints), a materially-changed-action paragraph in the action-approval worked example and a fictional retry-reconciliation bullet in the persistent-agents worked example. Page-wide pass date remains 28 November 2026.",
+    "new_external_sources": 5,
+    "limits": "arXiv 2610.21063 reports post-approval argument changes in four of eight measurable runtimes in a controlled audit, not production prevalence; its proposed defence relies on stated trusted-rendering assumptions. The Microsoft ADR is a design reference, not deployed-system evidence. arXiv 2611.23353 and 2611.31554 are preprints over fault injection and recorded trajectories respectively, not production prevalence. No representative-reader session."
+  },
+  "issue189_targeted_followup": {
+    "checked_on": "2026-11-29",
+    "pages": [
+      "concept.html",
+      "concept-maturity.html",
+      "tech-radar.html"
+    ],
+    "scope": "Approved issue #189 Critical item C1: new 'Protect the workflow itself' subsection plus the workflow-files sensitive-path sentence on concept.html; a delivery-system security paragraph after the DORA paragraph and a compromised-credential step-down bullet on concept-maturity.html; condition edits to Claude Code GitHub Action, GitHub Agentic Workflows and Claude Ship plus a software-factories product-note sentence on tech-radar.html. Evidence: Doist and 1Password first-party disclosures, the Doist engineering blog, The Record's SAP report, GitHub Actions documentation and three X posts from the Doist CEO and CTO. Page-wide pass dates are unchanged.",
+    "new_external_sources": 9,
+    "limits": "SAP confirmed suspicious activity but not the reported GitHub-token details, which come from Der Spiegel via The Record. The 'workflows run on the PR itself' exfiltration detail is a CTO reply on X, consistent with the incident report. The AI-reviewer miss is one company's account and its CEO states it was not the root flaw. The three X posts were recovered through reader extraction, not direct X access. No representative-reader session."
   }
 }

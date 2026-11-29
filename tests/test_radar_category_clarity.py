@@ -42,7 +42,9 @@ TABLE_DIGESTS = {
     'agentic-development-environments': 'f4c7b41679027ce2189033c5aafc5f97901093b30e615b1ce326163573c2f60f',
     'verification': 'bbb5a3775c7e29c1a3d6f8a3c8fd4e5a7967d6ebfb9d2b401a782b756cdf7fa7',
     'sandbox': 'effcb2d7d6212f3c3b77c111dd3f82488ac98db717cd84f162291608d1eb6d63',
-    'software-factories': '551c87eb1a65bd5cbe1533fd33f89c73449d604e98c021a389f7bffeb3968bc7',
+    # Moved when the issue #189 conditions were added to Claude Code GitHub
+    # Action, GitHub Agentic Workflows and Claude Ship (29 November 2026).
+    'software-factories': '0fd2b48b8c0f2052d92031da0aab3dc0ecf658159a2bfb171486e25c97c1aeda',
     'delivery': 'a0585eccb9798bd8fe4103961bbcba447b6ac5034543ce2a678fc17205e74174',
     'skill-packs': '73a33ab97c207b634e75c8fb4cae61c9958de29f3f4e6b3d0599ffd8d167efc1',
 }
