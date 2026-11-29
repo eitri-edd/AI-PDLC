@@ -32,7 +32,7 @@ TABLE_DIGESTS = {
     # Moved again when the Antigravity Carbon tier was corrected from
     # Ultra-only to paid Pro, Ultra and Enterprise (issue #179,
     # 27 November 2026).
-    'models-access': '64e6211c7aed997f7c5262c3fe76dd5a88f77feb0da32089288a7312994140a7',
+    'models-access': '3df13c00407170c65cee73605e553210b34b61ea7bf62da4bf61acf6cb7ea84f',
     'gateways': 'ada82e0e83caa993edfaf411e1aa04d3f6a2a63bdbd9a13ae2d0ac494412e6f5',
     'context-memory': '72be025cfe577a6d4255a81010118a2baa623092de10d0e725de36587d2151b0',
     # Moved when the Microsoft Agent Framework row gained its pin condition (issue #133).
