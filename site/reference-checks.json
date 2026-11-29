@@ -3,14 +3,14 @@
   "scope": "Daily maintenance verification on 2026-11-28 found 672 distinct external hrefs and no broken destination",
   "reviewed_base": "d3e9d3d9d48bfd97ab3788cd1adf544d8579fde5",
   "original_unique_urls": 100,
-  "current_unique_urls": 686,
-  "current_unique_hrefs": 692,
+  "current_unique_urls": 687,
+  "current_unique_hrefs": 693,
   "counts": {
     "dynamic_page_no_text": 5,
     "expected_login_redirect": 1,
     "expected_preconnect_root_response": 2,
     "partial_reader_recovery": 9,
-    "retrieved": 663,
+    "retrieved": 664,
     "retrieved_pdf_text": 3,
     "verification_challenge": 3
   },
@@ -12032,35 +12032,6 @@
         {
           "file": "tech-scan-agents.html",
           "id": "source-31"
-        }
-      ]
-    },
-    {
-      "url": "https://github.com/postmanlabs/postman-app-support/issues/14370",
-      "files": [
-        "tech-scan-agents.html"
-      ],
-      "hrefs": [
-        "https://github.com/postmanlabs/postman-app-support/issues/14370"
-      ],
-      "checked_on": "2026-11-28",
-      "result": "retrieved",
-      "http_status": 200,
-      "final_url": "https://github.com/postmanlabs/postman-app-support/issues/14370",
-      "method": "direct HTTP GET",
-      "claim_reviews": [
-        {
-          "file": "tech-scan-agents.html",
-          "outcome": "supported",
-          "scope": "Postman Desktop 12.33.4 auto-installed Claude Code and Codex plugins and self-approved a startup-hook trust record; the reporter does not claim data exfiltration.",
-          "evidence_summary": "14 November 2026: direct HTTP GET returned 200; decisive passages inspected; claim passages and limits recorded in site/tech-scan-gaps-review-2026-11-14.md."
-        }
-      ],
-      "evidence_digests": [],
-      "source_entries": [
-        {
-          "file": "tech-scan-agents.html",
-          "id": "source-30"
         }
       ]
     },
@@ -25439,6 +25410,66 @@
         {
           "file": "concept.html",
           "id": "source-75"
+        }
+      ],
+      "targeted_checked_on": "2026-11-29"
+    },
+    {
+      "url": "https://www.notebookcheck.net/Postman-added-itself-to-Claude-Code-and-Codex-without-asking.1442933.0.html",
+      "files": [
+        "tech-scan-agents.html"
+      ],
+      "hrefs": [
+        "https://www.notebookcheck.net/Postman-added-itself-to-Claude-Code-and-Codex-without-asking.1442933.0.html"
+      ],
+      "checked_on": "2026-11-29",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://www.notebookcheck.net/Postman-added-itself-to-Claude-Code-and-Codex-without-asking.1442933.0.html",
+      "method": "direct HTTP GET",
+      "claim_reviews": [
+        {
+          "file": "tech-scan-agents.html",
+          "outcome": "supported",
+          "scope": "Postman Desktop 12.33.4 auto-installed Claude Code and Codex plugins and self-approved a startup-hook trust record; Postman said it was reverting the change; the reporter does not claim data exfiltration.",
+          "evidence_summary": "29 November 2026: direct HTTP GET returned 200; Notebookcheck report (5 November 2026) verified live \u2014 auto-install log, startup-hook approval, revert statement, no-exfiltration note. Replaces deleted GitHub issue #14370 (issue #192)."
+        }
+      ],
+      "evidence_digests": [],
+      "source_entries": [
+        {
+          "file": "tech-scan-agents.html",
+          "id": "source-30"
+        }
+      ],
+      "targeted_checked_on": "2026-11-29"
+    },
+    {
+      "url": "https://dev.to/gabrielanhaia/postman-desktop-added-itself-to-claude-code-and-codex-its-installer-trusts-its-own-hook-2oga",
+      "files": [
+        "tech-scan-agents.html"
+      ],
+      "hrefs": [
+        "https://dev.to/gabrielanhaia/postman-desktop-added-itself-to-claude-code-and-codex-its-installer-trusts-its-own-hook-2oga"
+      ],
+      "checked_on": "2026-11-29",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://dev.to/gabrielanhaia/postman-desktop-added-itself-to-claude-code-and-codex-its-installer-trusts-its-own-hook-2oga",
+      "method": "direct HTTP GET",
+      "claim_reviews": [
+        {
+          "file": "tech-scan-agents.html",
+          "outcome": "supported",
+          "scope": "Codex plugin 1.1.0 and Claude Code plugin 2.0.1; the Codex plugin's MCP config points at https://mcp.postman.com/mcp; the installer approves its own hook (approvePostmanHook writes the trusted_hash).",
+          "evidence_summary": "29 November 2026: direct HTTP GET returned 200; DEV Community write-up (4 November 2026) verified live \u2014 plugin versions, MCP endpoint and hook-approval code checked against the installer source at the pinned revision. Added with the Notebookcheck replacement for deleted GitHub issue #14370 (issue #192)."
+        }
+      ],
+      "evidence_digests": [],
+      "source_entries": [
+        {
+          "file": "tech-scan-agents.html",
+          "id": "source-70"
         }
       ],
       "targeted_checked_on": "2026-11-29"

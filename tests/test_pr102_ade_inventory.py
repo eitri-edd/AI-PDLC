@@ -200,7 +200,9 @@ class ADEInventoryTests(unittest.TestCase):
         # checked_on/http_status/final_url/method. (Previously advanced
         # on 26 November 2026 for the same reason.) The reviews digest also
         # moved on 22 November 2026 when the Lambda MicroVMs x86 date and the
-        # CodeGuru Reviewer wording were corrected on the cited pages.
+        # CodeGuru Reviewer wording were corrected on the cited pages, and
+        # again on 29 November 2026 with the issue #192 fix (deleted Postman
+        # issue replaced by Notebookcheck + DEV Community sources).
         # Issue 133 review: targeted market-research additions advance the
         # inherited digests for gateway, harness, agents, workflows and sandbox sources.
         # Issue 131 review: targeted discovery-evidence additions advance the
@@ -226,7 +228,7 @@ class ADEInventoryTests(unittest.TestCase):
         # reviews digest; all other refreshed records are radar-only URLs.
         # Issues 188/189 pass on 29 November 2026: the concept.html page pass
         # scope and entry/destination counts advance the reviews digest.
-        self.assertEqual(digest, 'c43aadc8b3cdd0aacb7e78ead348849563cb52dcd3352f04bef4fecbffac724d')
+        self.assertEqual(digest, '21218443cffd70986895d10b65245a423dc4678517114111753165b8bc3dafd6')
         # Compare inherited retrieval metadata and source mappings to a digest
         # of the PR's original inventory. New page mappings are excluded only
         # from the one inherited URL to which this follow-up adds entries.
@@ -257,8 +259,11 @@ class ADEInventoryTests(unittest.TestCase):
         # redesign; see the notes above. Advanced again by the daily
         # reference check on 25 November 2026 (page_passes dates and
         # per-entry checked_on/method), and again on 26 November 2026
-        # for the same reason, and again on 28 November 2026.
-        self.assertEqual(actual, '97b5e8a2d3ea690aadb83f93bacdc966203419c9dbf7e17680b356c4e586b9c3')
+        # for the same reason, and again on 28 November 2026. Both
+        # digests moved again on 29 November 2026 with the issue #192
+        # fix: the deleted Postman GitHub issue left the inventory and
+        # the Notebookcheck + DEV Community replacements joined it.
+        self.assertEqual(actual, 'cf4e9a81e2d8ad2a4b185f8bd1fa015ed99f21a699300c0d4cfa1cd531301d4c')
 
     def test_misidentified_issue101_review_scopes_match_source_entries(self):
         for url, source_id in [('https://x.com/aparnadhinak/status/2109040646627721384', 'source-41'), ('https://claude.com/resources/articles/auto-mode-default-in-claude-code', 'source-42')]:
