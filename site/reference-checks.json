@@ -3,15 +3,15 @@
   "scope": "Daily maintenance verification on 2026-11-28 found 672 distinct external hrefs and no broken destination",
   "reviewed_base": "3dc94891030fbbe2e7c18b89ea6e05b6b212cc5c",
   "original_unique_urls": 100,
-  "current_unique_urls": 687,
-  "current_unique_hrefs": 693,
+  "current_unique_urls": 695,
+  "current_unique_hrefs": 701,
   "counts": {
+    "retrieved": 672,
+    "retrieved_pdf_text": 3,
     "dynamic_page_no_text": 5,
-    "expected_login_redirect": 1,
     "expected_preconnect_root_response": 2,
     "partial_reader_recovery": 9,
-    "retrieved": 664,
-    "retrieved_pdf_text": 3,
+    "expected_login_redirect": 1,
     "verification_challenge": 3
   },
   "page_passes": {
@@ -226,6 +226,14 @@
       "source_entries": 0,
       "unique_fetch_destinations": 3,
       "maintenance_record": "reference-review-2026-11-12.md"
+    },
+    "agentic-development.html": {
+      "checked_on": "2026-11-30",
+      "scope": "New-page pass for issue #197 on 30 November 2026: every cited link fetched live and claims checked against it; Omnigent claims also checked against server route code at revision eb9f6578. The shared-session runtime was not exercised and the handover fixture is synthetic with scripted roles.",
+      "status": "completed with explicit limitations",
+      "source_entries": 10,
+      "unique_fetch_destinations": 13,
+      "maintenance_record": "agentic-development-review-2026-11-30.md"
     }
   },
   "references": [
@@ -4794,7 +4802,8 @@
         "training.html",
         "transformation.html",
         "concept-maturity.html",
-        "training-maintenance.html"
+        "training-maintenance.html",
+        "agentic-development.html"
       ],
       "hrefs": [
         "https://fonts.googleapis.com"
@@ -4984,6 +4993,13 @@
           "scope": "Operational preconnect origin, not a bibliography citation or a standalone resource.",
           "evidence_summary": "A GET of the origin root returns 404; the actual Google Fonts CSS endpoint returns a font stylesheet.",
           "limitation": "A preconnect origin need not serve a document. Root 404 is not a broken article citation or evidence that font loading failed. No font binary/rendering audit."
+        },
+        {
+          "file": "agentic-development.html",
+          "outcome": "operational",
+          "scope": "Operational preconnect origin, not a bibliography citation or a standalone resource.",
+          "evidence_summary": "A GET of the origin root returns 404; the actual Google Fonts CSS endpoint returns a font stylesheet.",
+          "limitation": "A preconnect origin need not serve a document. Root 404 is not a broken article citation or evidence that font loading failed. No font binary/rendering audit."
         }
       ],
       "evidence_digests": [
@@ -5023,7 +5039,8 @@
         "training.html",
         "transformation.html",
         "concept-maturity.html",
-        "training-maintenance.html"
+        "training-maintenance.html",
+        "agentic-development.html"
       ],
       "hrefs": [
         "https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400..600&family=Space+Grotesk:wght@300..700&display=swap"
@@ -5213,6 +5230,13 @@
           "scope": "Operational stylesheet requests Inter, JetBrains Mono and Space Grotesk with display=swap.",
           "evidence_summary": "The current stylesheet returns 200 and declares the requested font families with Google-hosted font URLs.",
           "limitation": "CSS retrieval does not establish all binary font fetches, privacy approval or rendered font availability."
+        },
+        {
+          "file": "agentic-development.html",
+          "outcome": "supported",
+          "scope": "Operational stylesheet requests Inter, JetBrains Mono and Space Grotesk with display=swap.",
+          "evidence_summary": "The current stylesheet returns 200 and declares the requested font families with Google-hosted font URLs.",
+          "limitation": "CSS retrieval does not establish all binary font fetches, privacy approval or rendered font availability."
         }
       ],
       "evidence_digests": [
@@ -5252,7 +5276,8 @@
         "training.html",
         "transformation.html",
         "concept-maturity.html",
-        "training-maintenance.html"
+        "training-maintenance.html",
+        "agentic-development.html"
       ],
       "hrefs": [
         "https://fonts.gstatic.com"
@@ -5438,6 +5463,13 @@
         },
         {
           "file": "training-maintenance.html",
+          "outcome": "operational",
+          "scope": "Operational preconnect origin, not a bibliography citation or a standalone resource.",
+          "evidence_summary": "A GET of the origin root returns 404; the actual Google Fonts CSS endpoint returns a font stylesheet.",
+          "limitation": "A preconnect origin need not serve a document. Root 404 is not a broken article citation or evidence that font loading failed. No font binary/rendering audit."
+        },
+        {
+          "file": "agentic-development.html",
           "outcome": "operational",
           "scope": "Operational preconnect origin, not a bibliography citation or a standalone resource.",
           "evidence_summary": "A GET of the origin root returns 404; the actual Google Fonts CSS endpoint returns a font stylesheet.",
@@ -10000,7 +10032,8 @@
     {
       "url": "https://www.harness.io/blog/why-ai-coding-agents-lose-context-after-pr",
       "files": [
-        "concept.html"
+        "concept.html",
+        "agentic-development.html"
       ],
       "hrefs": [
         "https://www.harness.io/blog/why-ai-coding-agents-lose-context-after-pr"
@@ -10017,6 +10050,14 @@
           "scope": "Repository context, delivery evidence and long-term memory have different roles; two-way Harness integration is still planned. The local model/harness comparison matrix is a recommendation, not its published experimental design.",
           "evidence_summary": "Harness distinguishes repository context from delivery evidence and memory, explicitly labels deeper two-way integration planned, and reports a context/retrieval experiment from Augment.",
           "limitation": "It is vendor explanation plus a reported retrieval experiment, not the four-configuration independent harness trial. Do not call all cited sources equivalent experiments.; The article supports the delivery-context passage more directly than the canonical entry\u2019s model-comparison-only mapping."
+        },
+        {
+          "file": "agentic-development.html",
+          "followup": "issue197",
+          "outcome": "limited",
+          "scope": "Repository context, delivery evidence and long-term memory have different roles; supports the point that session context does not travel with the code, not a market-wide conclusion.",
+          "evidence_summary": "Harness distinguishes repository context from delivery evidence and memory and reports one context-retrieval experiment.",
+          "limitation": "Vendor explanation plus a reported experiment; reused under its existing concept.html review. The agentic-development citation applies only the delivery-context distinction."
         }
       ],
       "evidence_digests": [
@@ -10030,6 +10071,10 @@
         {
           "file": "concept.html",
           "id": "source-27"
+        },
+        {
+          "file": "agentic-development.html",
+          "id": "source-1"
         }
       ]
     },
@@ -13234,7 +13279,8 @@
     {
       "url": "https://git-scm.com/docs/git-worktree",
       "files": [
-        "concept.html"
+        "concept.html",
+        "agentic-development.html"
       ],
       "hrefs": [
         "https://git-scm.com/docs/git-worktree"
@@ -13252,6 +13298,14 @@
           "scope": "Linked worktrees are separate working copies attached to one repository; the security-boundary warning is an inference about ordinary process access, not a Git sandbox feature.",
           "evidence_summary": "Targeted 15 November 2026 publisher review; exact excerpts and capture provenance in pr102_targeted_followup.",
           "limitation": "Documentation only; no local security isolation test."
+        },
+        {
+          "file": "agentic-development.html",
+          "followup": "issue197",
+          "outcome": "supported",
+          "scope": "Linked worktrees provide a separate checkout per task; the security-boundary warning is an inference about ordinary process access, not a Git sandbox feature.",
+          "evidence_summary": "Git documents multiple working trees attached to one repository; the fixture used ordinary clones and a local path remote.",
+          "limitation": "Documentation plus fixture use; no security isolation test."
         }
       ],
       "evidence_digests": [
@@ -13265,6 +13319,10 @@
         {
           "file": "concept.html",
           "id": "source-46"
+        },
+        {
+          "file": "agentic-development.html",
+          "id": "source-9"
         }
       ]
     },
@@ -25477,6 +25535,302 @@
         }
       ],
       "targeted_checked_on": "2026-11-29"
+    },
+    {
+      "url": "https://omnigent.ai/docs/collaborate",
+      "files": [
+        "agentic-development.html"
+      ],
+      "hrefs": [
+        "https://omnigent.ai/docs/collaborate"
+      ],
+      "checked_on": "2026-11-30",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://omnigent.ai/docs/collaborate",
+      "method": "direct HTTP GET",
+      "claim_reviews": [
+        {
+          "file": "agentic-development.html",
+          "followup": "issue197",
+          "outcome": "supported",
+          "scope": "Read and edit share levels, the workspace-files opt-in, owner-only controls, the redacted agent bundle, message attribution and fork semantics inform the sharing-pattern and mechanism descriptions.",
+          "evidence_summary": "The page documents two share levels, workspace files off by default for view access, owner-only agent/permission changes, redacted bundles for read collaborators and transcript-copy forks.",
+          "limitation": "Vendor documentation for its own product; session runtime behaviour was not exercised."
+        }
+      ],
+      "evidence_digests": [
+        {
+          "sha256": "a15da3797d50f0e7ff4af7de0e0a743b02caef34c745adb116f848692a046ef4",
+          "format": "direct HTTP response",
+          "source_url": "https://omnigent.ai/docs/collaborate"
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "agentic-development.html",
+          "id": "source-2"
+        }
+      ]
+    },
+    {
+      "url": "https://omnigent.ai/docs/collaborate/auth",
+      "files": [
+        "agentic-development.html"
+      ],
+      "hrefs": [
+        "https://omnigent.ai/docs/collaborate/auth"
+      ],
+      "checked_on": "2026-11-30",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://omnigent.ai/docs/collaborate/auth",
+      "method": "direct HTTP GET",
+      "claim_reviews": [
+        {
+          "file": "agentic-development.html",
+          "followup": "issue197",
+          "outcome": "supported",
+          "scope": "Named accounts, administrator session-sharing modes and member-removal revocation inform the enforceable control-boundary description.",
+          "evidence_summary": "The page documents account types, OMNIGENT_SHARING_MODE tiers including read-only caps, public-sharing control and per-request state re-checks after member removal.",
+          "limitation": "Vendor documentation; the revocation and queueing behaviour was not run against a live server."
+        }
+      ],
+      "evidence_digests": [
+        {
+          "sha256": "d5aaa257f0edf6b0f76238b7dd7fddc60eb2fe27d3d5cf07fd030a94f27d38af",
+          "format": "direct HTTP response",
+          "source_url": "https://omnigent.ai/docs/collaborate/auth"
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "agentic-development.html",
+          "id": "source-3"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/omnigent-ai/omnigent",
+      "files": [
+        "agentic-development.html"
+      ],
+      "hrefs": [
+        "https://github.com/omnigent-ai/omnigent"
+      ],
+      "checked_on": "2026-11-30",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://github.com/omnigent-ai/omnigent",
+      "method": "direct HTTP GET",
+      "claim_reviews": [
+        {
+          "file": "agentic-development.html",
+          "followup": "issue197",
+          "outcome": "supported",
+          "scope": "Server route code at revision eb9f6578f2efc943c1070c816b1fd4b13706aec6 confirms the documented permission gates exist: owner-only environment shell and agent changes, workspace-file opt-in, read-level fork.",
+          "evidence_summary": "routes_core.py, routes_resources.py and routes_agent.py show level checks for PATCH fields, the environments shell proxy, workspace browsing and the redacted bundle download.",
+          "limitation": "Confirms the gates exist in code at that revision, not their runtime behaviour; no server was run."
+        }
+      ],
+      "evidence_digests": [
+        {
+          "sha256": "abc9d485e9013cc67c35594f15d22899bd8c4e041e6e237334abbc4830743a7b",
+          "format": "direct HTTP response",
+          "source_url": "https://github.com/omnigent-ai/omnigent"
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "agentic-development.html",
+          "id": "source-4"
+        }
+      ]
+    },
+    {
+      "url": "https://docs.factory.com/factory-app/multiplayer-sessions",
+      "files": [
+        "agentic-development.html"
+      ],
+      "hrefs": [
+        "https://docs.factory.com/factory-app/multiplayer-sessions"
+      ],
+      "checked_on": "2026-11-30",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://docs.factory.com/factory-app/multiplayer-sessions",
+      "method": "direct HTTP GET",
+      "claim_reviews": [
+        {
+          "file": "agentic-development.html",
+          "followup": "issue197",
+          "outcome": "supported",
+          "scope": "Shared sessions run as an Agent Profile rather than any member, with equal member access, fixed high autonomy and an administrator control for shared-session creation \u2014 the contrasting shared-session model.",
+          "evidence_summary": "The page states the session runs as the Agent Profile on that profile's computer and Git credentials, that every member can act, and that enterprise controls gate shared sessions.",
+          "limitation": "Documentation only; the product was not installed or exercised."
+        }
+      ],
+      "evidence_digests": [
+        {
+          "sha256": "8687767b1535c89833327a5bdec29da336864e06200112c5a05bcfca79c9e96e",
+          "format": "direct HTTP response",
+          "source_url": "https://docs.factory.com/factory-app/multiplayer-sessions"
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "agentic-development.html",
+          "id": "source-5"
+        }
+      ]
+    },
+    {
+      "url": "https://code.claude.com/docs/en/cli-reference",
+      "files": [
+        "agentic-development.html"
+      ],
+      "hrefs": [
+        "https://code.claude.com/docs/en/cli-reference"
+      ],
+      "checked_on": "2026-11-30",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://code.claude.com/docs/en/cli-reference",
+      "method": "direct HTTP GET",
+      "claim_reviews": [
+        {
+          "file": "agentic-development.html",
+          "followup": "issue197",
+          "outcome": "supported",
+          "scope": "--resume, --continue and --fork-session operate on local session transcripts in the project directory and worktrees; sessions do not travel with a branch.",
+          "evidence_summary": "The reference lists session-resume flags and local transcript storage; fork-session creates a new session ID on resume.",
+          "limitation": "Read for baseline mechanics; the flags were not exercised."
+        }
+      ],
+      "evidence_digests": [
+        {
+          "sha256": "298b19885c82d6e6e57727abc6ca5b7f3d9a5d2755dd190b34b54486c2d521ad",
+          "format": "direct HTTP response",
+          "source_url": "https://code.claude.com/docs/en/cli-reference"
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "agentic-development.html",
+          "id": "source-6"
+        }
+      ]
+    },
+    {
+      "url": "https://git-scm.com/docs/git-diff",
+      "files": [
+        "agentic-development.html"
+      ],
+      "hrefs": [
+        "https://git-scm.com/docs/git-diff"
+      ],
+      "checked_on": "2026-11-30",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://git-scm.com/docs/git-diff",
+      "method": "direct HTTP GET",
+      "claim_reviews": [
+        {
+          "file": "agentic-development.html",
+          "followup": "issue197",
+          "outcome": "supported",
+          "scope": "The working-diff output behind the fixture checkpoint patch, including --binary for binary-safe application.",
+          "evidence_summary": "The documentation describes generating diffs between the working tree and the index or a commit.",
+          "limitation": "Reference documentation only; the fixture used a local path remote."
+        }
+      ],
+      "evidence_digests": [
+        {
+          "sha256": "2c66b54d20ce8a17fb28a63789f074c8000ce684df6586a689ef77e1c14e1601",
+          "format": "direct HTTP response",
+          "source_url": "https://git-scm.com/docs/git-diff"
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "agentic-development.html",
+          "id": "source-7"
+        }
+      ]
+    },
+    {
+      "url": "https://git-scm.com/docs/git-apply",
+      "files": [
+        "agentic-development.html"
+      ],
+      "hrefs": [
+        "https://git-scm.com/docs/git-apply"
+      ],
+      "checked_on": "2026-11-30",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://git-scm.com/docs/git-apply",
+      "method": "direct HTTP GET",
+      "claim_reviews": [
+        {
+          "file": "agentic-development.html",
+          "followup": "issue197",
+          "outcome": "supported",
+          "scope": "The patch application and --check verification commands the fixture receiver ran.",
+          "evidence_summary": "The documentation describes reading a diff output and applying or checking it against the working tree or index.",
+          "limitation": "Reference documentation only."
+        }
+      ],
+      "evidence_digests": [
+        {
+          "sha256": "7b5f6980818e54e49618b66a98c283f92d01a93359ffad6e4c36374b7e93be78",
+          "format": "direct HTTP response",
+          "source_url": "https://git-scm.com/docs/git-apply"
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "agentic-development.html",
+          "id": "source-8"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/eitri-edd/AI-PDLC/issues/197",
+      "files": [
+        "agentic-development.html"
+      ],
+      "hrefs": [
+        "https://github.com/eitri-edd/AI-PDLC/issues/197"
+      ],
+      "checked_on": "2026-11-30",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://github.com/eitri-edd/AI-PDLC/issues/197",
+      "method": "direct HTTP GET",
+      "claim_reviews": [
+        {
+          "file": "agentic-development.html",
+          "followup": "issue197",
+          "outcome": "supported",
+          "scope": "The investigation brief and acceptance criteria for this page, including the three-dimension framing and the work-item-session hypothesis.",
+          "evidence_summary": "The issue records the research question, evidence-first methodology, required page structure and scope limits.",
+          "limitation": "The issue frames a hypothesis to test; the page does not treat its proposed direction as established."
+        }
+      ],
+      "evidence_digests": [
+        {
+          "sha256": "edf6ec6ee213f536ec0c96d69338e8fcf4b0d01f96bf6eacfb9354f8a3b50e1f",
+          "format": "direct HTTP response",
+          "source_url": "https://github.com/eitri-edd/AI-PDLC/issues/197"
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "agentic-development.html",
+          "id": "source-10"
+        }
+      ]
     }
   ],
   "evidence_policy": "Portable source URLs, page-specific scope, limitations, supporting paraphrases and evidence hashes are retained here. Copyrighted full-source captures remain outside the published repository. Historical records are preserved without relabelling their dates.",
@@ -36841,5 +37195,109 @@
     "uncited_replacements": 1,
     "version_refreshes": 9,
     "limits": "Version values come from release APIs and PyPI checked on 29 November 2026; fast-moving cells will drift again and should be reconfirmed before adoption. The gVisor release-20261123.1 record moved to uncited_replacements when the citation advanced to release-20261123.2; the security-fixed baseline remains release-20260824.0. The LiteLLM pin guidance '1.111.0 or later' remains valid. No representative-reader session."
+  },
+  "issue197_targeted_followup": {
+    "checked_on": "2026-11-30",
+    "pages": [
+      "agentic-development.html"
+    ],
+    "scope": "Issue #197 collaboration investigation: shared-session claims verified against Omnigent documentation and its server route code at revision eb9f6578, contrasted with Factory multiplayer documentation; baseline Git/CLI mechanics verified against vendor and Git documentation. The Omnigent runtime, a second participant and representative readers were not available.",
+    "record": "agentic-development-review-2026-11-30.md",
+    "reviews": [
+      {
+        "file": "agentic-development.html",
+        "url": "https://omnigent.ai/docs/collaborate",
+        "checked_on": "2026-11-30",
+        "outcome": "supported",
+        "scope": "Share levels, workspace-files default, owner-only controls, redacted bundle, attribution and fork semantics.",
+        "evidence_excerpts": [
+          "Share grants one of two permission levels: Read (read-only, teammates watch the session stream) or Edit (teammates can co-drive and send messages).",
+          "Workspace files \u2014 lets people with view access browse the session's files",
+          "Changing the session's agent \u2014 its MCP servers or the agent bundle itself \u2014 stays with the owner",
+          "Read collaborators get a redacted copy of the agent"
+        ],
+        "limitation": "Vendor documentation for its own product; not exercised.",
+        "retrieval": "Direct HTTP GET 200",
+        "final_url": "https://omnigent.ai/docs/collaborate",
+        "capture_sha256": "a15da3797d50f0e7ff4af7de0e0a743b02caef34c745adb116f848692a046ef4",
+        "capture_url": "https://omnigent.ai/docs/collaborate"
+      },
+      {
+        "file": "agentic-development.html",
+        "url": "https://omnigent.ai/docs/collaborate/auth",
+        "checked_on": "2026-11-30",
+        "outcome": "supported",
+        "scope": "Named accounts, administrator sharing tiers and revocation on member removal.",
+        "evidence_excerpts": [
+          "sessions on PUT /v1/sharing . The default is applied when a session is created, forked, or fired by a scheduled task"
+        ],
+        "limitation": "Vendor documentation; revocation behaviour not run against a live server.",
+        "retrieval": "Direct HTTP GET 200",
+        "final_url": "https://omnigent.ai/docs/collaborate/auth",
+        "capture_sha256": "d5aaa257f0edf6b0f76238b7dd7fddc60eb2fe27d3d5cf07fd030a94f27d38af",
+        "capture_url": "https://omnigent.ai/docs/collaborate/auth"
+      },
+      {
+        "file": "agentic-development.html",
+        "url": "https://github.com/omnigent-ai/omnigent",
+        "checked_on": "2026-11-30",
+        "outcome": "supported",
+        "scope": "Server route code at eb9f6578 confirms owner-level gates for environment shell, agent changes and permission modes; read-level fork; workspace-file opt-in.",
+        "evidence_excerpts": [
+          "routes_resources.py: environments/{id}/shell proxies with required_level=LEVEL_OWNER",
+          "routes_agent.py: non-EDIT callers receive redacted_agent_bundle with X-Agent-Bundle-Redacted",
+          "routes_core.py: _fork_session requires LEVEL_READ on the source session"
+        ],
+        "limitation": "Confirms gates exist in code at that revision, not runtime behaviour; no server was run.",
+        "retrieval": "Direct HTTP GET 200 plus git clone at eb9f6578f2efc943c1070c816b1fd4b13706aec6",
+        "final_url": "https://github.com/omnigent-ai/omnigent",
+        "capture_sha256": "abc9d485e9013cc67c35594f15d22899bd8c4e041e6e237334abbc4830743a7b",
+        "capture_url": "https://github.com/omnigent-ai/omnigent"
+      },
+      {
+        "file": "agentic-development.html",
+        "url": "https://docs.factory.com/factory-app/multiplayer-sessions",
+        "checked_on": "2026-11-30",
+        "outcome": "supported",
+        "scope": "Agent-profile identity model, equal member access, fixed autonomy and administrator control \u2014 the contrasting shared-session mechanism.",
+        "evidence_excerpts": [
+          "A multiplayer session doesn't run as any one person. It runs as an Agent Profile , on that profile's computer, with that profile's Git credentials and connectors.",
+          "Edits and terminal commands run on the Agent Profile's computer, as the Agent Profile."
+        ],
+        "limitation": "Documentation only; the product was not installed.",
+        "retrieval": "Direct HTTP GET 200",
+        "final_url": "https://docs.factory.com/factory-app/multiplayer-sessions",
+        "capture_sha256": "8687767b1535c89833327a5bdec29da336864e06200112c5a05bcfca79c9e96e",
+        "capture_url": "https://docs.factory.com/factory-app/multiplayer-sessions"
+      },
+      {
+        "file": "agentic-development.html",
+        "url": "https://code.claude.com/docs/en/cli-reference",
+        "checked_on": "2026-11-30",
+        "outcome": "supported",
+        "scope": "Local session transcripts and --resume/--fork-session semantics form the conventional-handover baseline.",
+        "evidence_excerpts": [
+          "--fork-session When resuming, create a new session ID instead of reusing the original (use with --resume or --continue )"
+        ],
+        "limitation": "Read for mechanics; the flags were not exercised.",
+        "retrieval": "Direct HTTP GET 200",
+        "final_url": "https://code.claude.com/docs/en/cli-reference",
+        "capture_sha256": "298b19885c82d6e6e57727abc6ca5b7f3d9a5d2755dd190b34b54486c2d521ad",
+        "capture_url": "https://code.claude.com/docs/en/cli-reference"
+      },
+      {
+        "file": "agentic-development.html",
+        "url": "https://github.com/eitri-edd/AI-PDLC/issues/197",
+        "checked_on": "2026-11-30",
+        "outcome": "supported",
+        "scope": "The investigation brief, three-dimension framing, acceptance criteria and scope limits this page answers.",
+        "evidence_excerpts": [],
+        "limitation": "The issue frames a hypothesis; the page does not adopt it as established.",
+        "retrieval": "Direct HTTP GET 200 and gh issue view 197",
+        "final_url": "https://github.com/eitri-edd/AI-PDLC/issues/197",
+        "capture_sha256": "edf6ec6ee213f536ec0c96d69338e8fcf4b0d01f96bf6eacfb9354f8a3b50e1f",
+        "capture_url": "https://github.com/eitri-edd/AI-PDLC/issues/197"
+      }
+    ]
   }
 }
