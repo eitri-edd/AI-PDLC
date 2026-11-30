@@ -32,6 +32,7 @@
           <div class="nav-children">
             <a href="concept-maturity.html">Maturity</a>
           </div>
+          <a href="agentic-development.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="6.5" cy="7.5" r="2.5" stroke="currentColor" stroke-width="1.4"/><circle cx="13.5" cy="7.5" r="2.5" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 16.5c.6-2.6 2.2-4.2 4-4.2s3.4 1.6 4 4.2M9.5 16.5c.6-2.6 2.2-4.2 4-4.2s3.4 1.6 4 4.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Agentic development</a>
           <a href="tech-radar.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.4"/><path d="M10 10 14.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="14.5" cy="5.5" r="1.2" stroke="currentColor" stroke-width="1.4"/></svg>Tech Radar (experimental)</a>
           <a href="ai-pdlc.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h11l-3-3m6 11H6l3 3M14 6l-3 3M6 14l3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>AI-SDLC</a>
           <div class="nav-children">
@@ -173,7 +174,7 @@
         <p>OpenSearch Serverless NextGen collections are not recommended here: AWS's own material disagrees on Retrieve-API compatibility, so check the current OpenSearch Serverless documentation before choosing a collection type.</p>
         <p>Managed GraphRAG on Neptune Analytics stays an experiment in this guidance: it is not adopted as a dependency, and its limits — S3-only source, file caps, regions — were not verified against primary documentation for this page.</p>
         <p>One secondary guide says <code>RetrieveAndGenerate</code> is not supported on managed knowledge bases; AWS's own Kendra migration guide shows it working there.<a href="#source-9" aria-label="Source 9: AWS, Amazon Kendra availability change">[9]</a> This page follows the primary documentation; re-check the API reference at publication.</p></section>
-        <section id="sources"><h2>Sources</h2><p class="source-check-date">References last checked: <time datetime="2026-11-28">28 November 2026</time>.</p><ol class="source-list">
+        <section id="sources"><h2>Sources</h2><p class="source-check-date">References last checked: <time datetime="2026-11-30">30 November 2026</time>.</p><ol class="source-list">
         <li id="source-1"><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-build-managed.html">AWS, Build a managed knowledge base</a>. Managed versus customer-managed responsibilities; check current region and connector availability. Used in <a href="#choices">Choose the source</a>.</li>
         <li id="source-2"><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html">AWS, Knowledge Bases overview</a>. Connector and access-control scope; provider documentation, not local evidence. Used in <a href="#choices">Choose the source</a>.</li>
         <li id="source-3"><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html">AWS, Sync your data</a>. Sync and indexing behaviour; check the applicable data-source configuration. Used in <a href="#choices">Choose the source</a>.</li>

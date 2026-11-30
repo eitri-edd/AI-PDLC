@@ -77,7 +77,7 @@ class ADEInventoryTests(unittest.TestCase):
         # Later pages add their own pass, source and shared-link reviews; exclude
         # only those additions so inherited records stay pinned.
         later_pages = {'tech-scan-ai-workflows.html', 'tech-radar.html', 'concept-maturity.html',
-                       'training-maintenance.html'}
+                       'training-maintenance.html', 'agentic-development.html'}
         # URLs that exist only for the AI workflows page are part of that page's
         # source pass, not the inherited inventory this digest pins.
         new_urls |= {r['url'] for r in self.inventory['references'] if set(r['files']) <= later_pages}
@@ -208,7 +208,8 @@ class ADEInventoryTests(unittest.TestCase):
         # moved on 22 November 2026 when the Lambda MicroVMs x86 date and the
         # CodeGuru Reviewer wording were corrected on the cited pages, and
         # again on 29 November 2026 with the issue #192 fix (deleted Postman
-        # issue replaced by Notebookcheck + DEV Community sources).
+        # issue replaced by Notebookcheck + DEV Community sources), and again
+        # on 30 November 2026 with the daily reference check.
         # Issue 133 review: targeted market-research additions advance the
         # inherited digests for gateway, harness, agents, workflows and sandbox sources.
         # Issue 131 review: targeted discovery-evidence additions advance the
@@ -234,7 +235,7 @@ class ADEInventoryTests(unittest.TestCase):
         # reviews digest; all other refreshed records are radar-only URLs.
         # Issues 188/189 pass on 29 November 2026: the concept.html page pass
         # scope and entry/destination counts advance the reviews digest.
-        self.assertEqual(digest, '21218443cffd70986895d10b65245a423dc4678517114111753165b8bc3dafd6')
+        self.assertEqual(digest, 'ffae8f36bc406715d059477cb642a60056eb0d4fdcadc579d9c708dd96990e58')
         # Compare inherited retrieval metadata and source mappings to a digest
         # of the PR's original inventory. New page mappings are excluded only
         # from the one inherited URL to which this follow-up adds entries.
@@ -260,6 +261,11 @@ class ADEInventoryTests(unittest.TestCase):
         # source; remove only that mapping for the projection.
         metadata['https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/']['source_entries'].remove(
             {'file': 'concept.html', 'id': 'source-63'})
+        # Issue 197 adds one mapping to the inherited Harness context source;
+        # remove only that mapping for the projection. git-worktree is already
+        # excluded through new_urls.
+        metadata['https://www.harness.io/blog/why-ai-coding-agents-lose-context-after-pr']['source_entries'].remove(
+            {'file': 'agentic-development.html', 'id': 'source-1'})
         actual = hashlib.sha256(json.dumps(metadata, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
         # Advanced by the 24 November 2026 archive and developer harness
         # redesign; see the notes above. Advanced again by the daily
@@ -268,8 +274,9 @@ class ADEInventoryTests(unittest.TestCase):
         # for the same reason, and again on 28 November 2026. Both
         # digests moved again on 29 November 2026 with the issue #192
         # fix: the deleted Postman GitHub issue left the inventory and
-        # the Notebookcheck + DEV Community replacements joined it.
-        self.assertEqual(actual, 'cf4e9a81e2d8ad2a4b185f8bd1fa015ed99f21a699300c0d4cfa1cd531301d4c')
+        # the Notebookcheck + DEV Community replacements joined it, and
+        # again on 30 November 2026 with the daily reference check.
+        self.assertEqual(actual, '872072212e143dd020bf028d865393a9df45f21822016aac151d2513e8b9b4b2')
 
     def test_misidentified_issue101_review_scopes_match_source_entries(self):
         for url, source_id in [('https://x.com/aparnadhinak/status/2109040646627721384', 'source-41'), ('https://claude.com/resources/articles/auto-mode-default-in-claude-code', 'source-42')]:
