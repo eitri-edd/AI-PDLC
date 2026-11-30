@@ -80,3 +80,23 @@ Contrasting model (Factory multiplayer, documented only): a shared session runs 
 - Factory multiplayer was not installed; its description is documentation-only.
 - Claude Code `--resume`/`--fork-session` behaviour was read from the CLI reference, not exercised.
 - The fixture remote is a local path remote; network/credential behaviour of real forge hosts was not exercised.
+
+
+## Follow-up editorial expansion — 30 November 2026
+
+User requested a comprehensive collaboration page based on the Devin, Claude Code and OpenAI Codex research. The original synthetic fixture and Omnigent source inspection remain unchanged. The expanded page adds documentation-based mechanisms rather than further observed conditions. No multi-user runtime tests, cloud continuation tests or productivity measurements were performed in this follow-up.
+
+Reader task: choose between read-only sharing, co-steering, checkpoint-based cloud delegation and issue-driven parallel work; identify what transfers, who executes and what evidence must be retained. The previous text emphasised the developer-to-developer handover. The new sections cover runtime independence, agent coordination, shared instructions and the work-item record. Product references include Devin, Claude Code, Codex, Omnigent and Factory without attempting a market-wide ranking. Four figures use the existing semantic diagram classes and provide text equivalents. Existing anchors and fixture results are retained. The prior absolute language around local session persistence and enforceability has been qualified.
+
+Suggested uncoached reader task: a specialist needs to inspect a failed cloud task but must not execute commands; another engineer will continue the fix tomorrow. Expected: give the specialist only authorised read access, record checkpoint and evidence in the issue, then transfer the bounded task to the next named owner under scoped credentials. Do not infer ownership transfer from a shared link. A representative reader has not performed this task; comprehension is unverified.
+
+Validation: static ID uniqueness and internal fragment-target presence passed in the page-edit script. No browser rendering, mobile/print, external-link sweep or repository regression execution has been performed in this editing environment. Request these checks in the pull request before merging. Additional primary-source links are listed in the page's single Sources section; the earlier source-review record applies to its original scope only. The follow-up relies on vendor documentation and does not establish plan entitlements, GitLab integration suitability or private execution qualification.
+
+
+## PR #203 validation repair — 30 November 2026
+
+The dev push validation run 46448728860 ran 248 tests and failed three inventory census assertions: the 11 new source URLs (entries 11–21) were not registered in `reference-checks.json`. The repair adds only the missing current reference records, updates the page pass and recalculates the URL, href and retrieval-outcome counts. Existing records, claim reviews and historical evidence remain intact. No tests were relaxed.
+
+The additional publisher documents were rechecked through a web research reader. The Codex Cloud Help Center article was recovered via indexed publisher text. The exact Claude session-sharing URL returned a reader cache miss; the publisher's cloud guide cross-references it, and an indexed documentation capture corroborates read-only sharing. Its record is explicitly limited; neither a cache miss nor indexed text establishes direct HTTP status. The other new references are documentation-based and do not establish runtime behaviour. No HTTP status or capture hash has been invented.
+
+The validation workflow now includes the inventory file in both existing path filters so a future inventory-only correction triggers the same test suite. The previous failed run remains historical evidence; the result of a new workflow run must be checked separately.
