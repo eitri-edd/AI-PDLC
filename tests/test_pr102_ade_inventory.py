@@ -189,6 +189,20 @@ class ADEInventoryTests(unittest.TestCase):
             'https://x.com/amix3k/status/2126944916873822608',
             'https://x.com/goncalossilva/status/2126689851890176338',
         }
+        # Issue 199: the nine product-example sources cited from the radar and
+        # the verification, gateway, sandbox and workflows-factories pages are
+        # targeted additions; inherited records remain pinned.
+        new_urls |= {
+            'https://docs.sonarsource.com/sonarqube-server/quality-standards-administration/ai-code-assurance',
+            'https://docs.sonarsource.com/sonarqube-server/instance-administration/ai-features/autodetect-ai-code',
+            'https://goteleport.com/docs/machine-workload-identity/workload-identity/introduction/',
+            'https://goteleport.com/docs/agentic-identity-framework/',
+            'https://docs.cloud.google.com/security-command-center/docs/model-armor',
+            'https://docs.cloud.google.com/model-armor/feature-availability-by-region',
+            'https://learn.microsoft.com/en-us/azure/container-apps/sandboxes-overview',
+            'https://learn.microsoft.com/en-us/azure/container-apps/sessions',
+            'https://support.atlassian.com/jira-software-cloud/docs/generate-code-from-a-work-item-in-jira/',
+        }
         baseline = {'page_passes': {k: v for k, v in self.inventory['page_passes'].items() if k not in later_pages},
                     'history': self.inventory['history'],
                     'reviews': {r['url']: [v for v in r['claim_reviews']
@@ -234,7 +248,10 @@ class ADEInventoryTests(unittest.TestCase):
         # reviews digest; all other refreshed records are radar-only URLs.
         # Issues 188/189 pass on 29 November 2026: the concept.html page pass
         # scope and entry/destination counts advance the reviews digest.
-        self.assertEqual(digest, '21218443cffd70986895d10b65245a423dc4678517114111753165b8bc3dafd6')
+        # Issue 199 pass on 30 November 2026: the verification, gateway,
+        # sandbox and workflows-factories page pass scopes and
+        # entry/destination counts advance the reviews digest.
+        self.assertEqual(digest, '953162fab3c3a007781ba73dfeae076212e7f6d4be479bdd8b0ad8456ec522d0')
         # Compare inherited retrieval metadata and source mappings to a digest
         # of the PR's original inventory. New page mappings are excluded only
         # from the one inherited URL to which this follow-up adds entries.
