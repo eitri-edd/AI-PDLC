@@ -8,14 +8,14 @@ import unittest
 PAGE = Path(__file__).resolve().parents[1] / 'site/dist/tech-radar.html'
 CATEGORIES = {
     'models-access': ('Models and model access', 46),
-    'gateways': ('AI gateways and routing', 12),
+    'gateways': ('AI gateways and routing', 14),
     'context-memory': ('Context and memory', 9),
     'harness-frameworks': ('Harness and agent frameworks', 15),
     'agentic-development-environments': ('Agentic development environments', 9),
     'persistent-agents': ('Persistent agents', 10),
-    'verification': ('Verification', 11),
-    'sandbox': ('Sandbox and execution', 11),
-    'software-factories': ('Software factories', 15),
+    'verification': ('Verification', 12),
+    'sandbox': ('Sandbox and execution', 12),
+    'software-factories': ('Software factories', 16),
     'delivery': ('Delivery', 6),
     'skill-packs': ('AI workflow skill packs', 12),
 }
@@ -36,18 +36,25 @@ TABLE_DIGESTS = {
     # Ultra-only to paid Pro, Ultra and Enterprise (issue #179,
     # 27 November 2026).
     'models-access': 'ac2efe827dcd1ec083ecae638f4a4af3ff1c219877b6758ade0cc5c02906c955',
-    'gateways': '3d7db50a5d955217153982768e44f748e44ee6b61d6577fcf776db5d6373fd75',
+    # Moved when Teleport Machine & Workload Identity and Google Cloud Model
+    # Armor rows were added (issue #199, 30 November 2026).
+    'gateways': '85a9d7abff0291be70330751801f20e6ca034ea36353c2f3b7f34e526d4cc1a4',
     'context-memory': '72be025cfe577a6d4255a81010118a2baa623092de10d0e725de36587d2151b0',
     # Moved when the Microsoft Agent Framework row gained its pin condition (issue #133).
     'harness-frameworks': 'a584b2bb4a31942ace4e74295f3cb5a50147e22338477965e88c9ebba258cf6a',
     # Moved when eight ADE products were added (Orca, T3 Code, Paradev, Paseo,
     # Orchestrator, Traycer, OpenChamber, Kepler) on 25 November 2026.
     'agentic-development-environments': '2fdaa3c9e84eec699cc38b84d06cb45e6bdf173072ce15db8a18921bf1e73f67',
-    'verification': 'bbb5a3775c7e29c1a3d6f8a3c8fd4e5a7967d6ebfb9d2b401a782b756cdf7fa7',
-    'sandbox': '54e17a77e834feb7c050213fe68887f9918d7aa09561052f5be73e0c5cc8bb6a',
+    # Moved when the SonarQube Server row was added (issue #199, 30 November 2026).
+    'verification': '4e7eb3a5e1f59fc50a829dd8b48596b98299eb4301328a09a6288e02522471b5',
+    # Moved when the Azure Container Apps Sandboxes and Dynamic Sessions row
+    # was added (issue #199, 30 November 2026).
+    'sandbox': 'b083ff75a83c139e786c6c3974988d2cf4256b5e6215803c34a1a5f6a21449b3',
     # Moved when the issue #189 conditions were added to Claude Code GitHub
     # Action, GitHub Agentic Workflows and Claude Ship (29 November 2026).
-    'software-factories': '0fd2b48b8c0f2052d92031da0aab3dc0ecf658159a2bfb171486e25c97c1aeda',
+    # Moved again when the Atlassian Jira Coding Agent row was added
+    # (issue #199, 30 November 2026).
+    'software-factories': 'bd792eeace4f9575a30e56ef343219dab518546b0dd31ee72787c8ca7fcfff31',
     'delivery': 'a0585eccb9798bd8fe4103961bbcba447b6ac5034543ce2a678fc17205e74174',
     'skill-packs': '07a7c17fbcf3697a30eb19902ed7df5a2c22eae2c641fa832561024f24f8bc71',
 }
