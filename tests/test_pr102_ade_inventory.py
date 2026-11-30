@@ -163,6 +163,12 @@ class ADEInventoryTests(unittest.TestCase):
         new_urls |= {
             'https://github.com/entireio/cli/releases/tag/v0.13.5',
         }
+        # Issue 192: the gVisor release-tag citation moved to
+        # release-20261123.2; the release-20261123.1 record moved to
+        # uncited_replacements.
+        new_urls |= {
+            'https://github.com/gvisor/gvisor/releases/tag/release-20261123.2',
+        }
         # Issues 188/189: the Concepts action-approval, retry-reconciliation
         # and protect-the-workflow sources, the two Maturity incident sources
         # and the four Radar software-factories sources are targeted

@@ -22,31 +22,34 @@ CATEGORIES = {
 
 # Snapshot parsed tables separately from the changing introductory prose.
 # All nine product tables below moved when the issue #183/#185 targeted pass
-# refreshed 20 stale version cells on 28 November 2026.
+# refreshed 20 stale version cells on 28 November 2026. Seven categories
+# moved again when the issue #192 pass refreshed 9 stale version cells and
+# one release-tag citation on 29 November 2026.
 TABLE_DIGESTS = {
     # Moved when the Hermes Agent release date was corrected 23 Nov to
-    # 24 Nov 2026 (issue #179, 27 November 2026).
-    'persistent-agents': 'd113d36f6220f78c975086243c9a44d0af38a075e93688602f431dd6a3f6c499',
+    # 24 Nov 2026 (issue #179, 27 November 2026). Moved again when the
+    # OpenClaw version cell was refreshed (issue #192, 29 November 2026).
+    'persistent-agents': 'fc666bc494e1ee3ce1d86e3d8f2eae336cb1076507b7fe0721411bfedd67aa3a',
     # Moved when Models and model access split into LLM model, coding tool,
     # provider and decision-model tables (20 November 2026).
     # Moved again when the Antigravity Carbon tier was corrected from
     # Ultra-only to paid Pro, Ultra and Enterprise (issue #179,
     # 27 November 2026).
-    'models-access': '3df13c00407170c65cee73605e553210b34b61ea7bf62da4bf61acf6cb7ea84f',
-    'gateways': 'ada82e0e83caa993edfaf411e1aa04d3f6a2a63bdbd9a13ae2d0ac494412e6f5',
+    'models-access': 'ac2efe827dcd1ec083ecae638f4a4af3ff1c219877b6758ade0cc5c02906c955',
+    'gateways': '3d7db50a5d955217153982768e44f748e44ee6b61d6577fcf776db5d6373fd75',
     'context-memory': '72be025cfe577a6d4255a81010118a2baa623092de10d0e725de36587d2151b0',
     # Moved when the Microsoft Agent Framework row gained its pin condition (issue #133).
-    'harness-frameworks': '01a7db52b97a90399dde98fcee0200cf84fa5ce7d04886eb3003aa3e9fd7b2ac',
+    'harness-frameworks': 'a584b2bb4a31942ace4e74295f3cb5a50147e22338477965e88c9ebba258cf6a',
     # Moved when eight ADE products were added (Orca, T3 Code, Paradev, Paseo,
     # Orchestrator, Traycer, OpenChamber, Kepler) on 25 November 2026.
-    'agentic-development-environments': 'f4c7b41679027ce2189033c5aafc5f97901093b30e615b1ce326163573c2f60f',
+    'agentic-development-environments': '2fdaa3c9e84eec699cc38b84d06cb45e6bdf173072ce15db8a18921bf1e73f67',
     'verification': 'bbb5a3775c7e29c1a3d6f8a3c8fd4e5a7967d6ebfb9d2b401a782b756cdf7fa7',
-    'sandbox': 'effcb2d7d6212f3c3b77c111dd3f82488ac98db717cd84f162291608d1eb6d63',
+    'sandbox': '54e17a77e834feb7c050213fe68887f9918d7aa09561052f5be73e0c5cc8bb6a',
     # Moved when the issue #189 conditions were added to Claude Code GitHub
     # Action, GitHub Agentic Workflows and Claude Ship (29 November 2026).
     'software-factories': '0fd2b48b8c0f2052d92031da0aab3dc0ecf658159a2bfb171486e25c97c1aeda',
     'delivery': 'a0585eccb9798bd8fe4103961bbcba447b6ac5034543ce2a678fc17205e74174',
-    'skill-packs': '73a33ab97c207b634e75c8fb4cae61c9958de29f3f4e6b3d0599ffd8d167efc1',
+    'skill-packs': '07a7c17fbcf3697a30eb19902ed7df5a2c22eae2c641fa832561024f24f8bc71',
 }
 
 
