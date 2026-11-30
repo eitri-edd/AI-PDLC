@@ -179,6 +179,7 @@ class HarnessSandboxTests(unittest.TestCase):
                     self.assertEqual(next(entry.elements('a')).attrs['href'], url)
                 nav = next(n for n in doc.root.elements('nav') if n.attrs.get('aria-label') == 'Guide')
                 expected = (before['nav'][:3] + [('concept-maturity.html', 'Maturity')]
+                            + [('agentic-development.html', 'Agentic development')]
                             + [('tech-radar.html', 'Tech Radar (experimental)')] + before['nav'][8:])
                 self.assertEqual([(a.attrs.get('href'), text(a)) for a in nav.elements('a')], expected)
                 self.assertEqual([(n.attrs.get('datetime'), text(n)) for n in doc.root.elements('time')], before['dates'])
@@ -259,7 +260,7 @@ BASELINE = {'harness': {'ids': ['aws-first-default',
                      ('eds-developer-harness.html', 'Developer harness'),
                      ('training-maintenance.html', 'Training'),
                      ('about.html', 'About')],
-             'dates': [('2026-11-28', '28 November 2026'), ('2026-11-12', '12 November 2026')]},
+             'dates': [('2026-11-30', '30 November 2026'), ('2026-11-12', '12 November 2026')]},
  'sandbox': {'ids': ['aws-first-default',
                      'conditional-alternatives',
                      'do-not-use',
@@ -317,7 +318,7 @@ BASELINE = {'harness': {'ids': ['aws-first-default',
                      ('eds-developer-harness.html', 'Developer harness'),
                      ('training-maintenance.html', 'Training'),
                      ('about.html', 'About')],
-             'dates': [('2026-11-28', '28 November 2026'), ('2026-11-12', '12 November 2026')]}}
+             'dates': [('2026-11-30', '30 November 2026'), ('2026-11-12', '12 November 2026')]}}
 
 
 if __name__ == "__main__":

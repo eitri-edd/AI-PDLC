@@ -47,12 +47,12 @@ LEGACY_URLS = {
     ],
 }
 # "References last checked" / "Last editorial review" per page.
-# Check dates moved to 28 November 2026 with the daily reference check;
+# Check dates moved to 30 November 2026 with the daily reference check;
 # gateway was 13 November 2026 after the issue #81 source replacement.
 # Editorial review dates stay where the last edit left them.
 CHECK_DATES = {
-    "models": ("28 November 2026", "2026-11-28"),
-    "gateway": ("28 November 2026", "2026-11-28"),
+    "models": ("30 November 2026", "2026-11-30"),
+    "gateway": ("30 November 2026", "2026-11-30"),
 }
 EDITORIAL_DATES = {
     "models": "2026-11-12",
@@ -228,6 +228,7 @@ class ModelsGatewayTests(unittest.TestCase):
         assert guide is not None
         nav = next(n for n in doc.root.elements("nav") if n.attrs.get("aria-label") == "Guide")
         expected = (BASELINE["harness"]["nav"][:3] + [("concept-maturity.html", "Maturity")]
+                    + [("agentic-development.html", "Agentic development")]
                     + [("tech-radar.html", "Tech Radar (experimental)")] + BASELINE["harness"]["nav"][8:])
         self.assertEqual([(a.attrs.get("href"), normalise(a.text())) for a in nav.elements("a")], expected)
         check_text, check_datetime = CHECK_DATES[page]

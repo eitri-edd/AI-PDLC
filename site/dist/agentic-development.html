@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Agentic development collaboration: what an agent session leaves behind at a handover, the three things a session can share (knowledge, execution state, control), five sharing patterns, a worked Git handover and what the evidence supports.">
+  <title>Agentic development · AI-SDLC</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400..600&family=Space+Grotesk:wght@300..700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="identity" href="index.html" aria-label="AI Software Development Lifecycle (AI-SDLC) introduction"><svg class="identity-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4.5h6a3 3 0 0 1 3 3V21a4 4 0 0 0-4-3H4V4.5Zm16 0h-4a3 3 0 0 0-3 3V21a4 4 0 0 1 4-3h3V4.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span class="identity-full">AI Software Development Lifecycle (AI-SDLC)</span><span class="identity-short">AI-SDLC</span></a>
+      <span class="organisation"><span class="organisation-full">Enterprise Digital Services (EDS)</span><span class="organisation-short">EDS</span></span>
+    </div>
+  </header>
+  <div class="page-layout">
+    <aside class="sidebar">
+      <details class="site-navigation" open>
+        <summary>Guide navigation</summary>
+        <nav aria-label="Guide">
+          <p class="nav-label">Development guide</p>
+          <a href="index.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5v-15Z M11.5 2.5V6H15 M7.5 9h5 M7.5 12h5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Introduction</a>
+          <a href="transformation.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 3h5.5v5.5H3V3Zm8.5 0H17v5.5h-5.5V3ZM3 11.5h5.5V17H3v-5.5Zm8.5 0H17V17h-5.5v-5.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Organisation transformation</a>
+          <a href="concept.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m10 2 7 4-7 4-7-4 7-4Zm-7 8 7 4 7-4M3 14l7 4 7-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Concepts</a>
+          <div class="nav-children">
+            <a href="concept-maturity.html">Maturity</a>
+          </div>
+          <a href="agentic-development.html" aria-current="page"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="6.5" cy="7.5" r="2.5" stroke="currentColor" stroke-width="1.4"/><circle cx="13.5" cy="7.5" r="2.5" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 16.5c.6-2.6 2.2-4.2 4-4.2s3.4 1.6 4 4.2M9.5 16.5c.6-2.6 2.2-4.2 4-4.2s3.4 1.6 4 4.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Agentic development</a>
+          <a href="tech-radar.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.4"/><path d="M10 10 14.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="14.5" cy="5.5" r="1.2" stroke="currentColor" stroke-width="1.4"/></svg>Tech Radar (experimental)</a>
+          <a href="ai-pdlc.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h11l-3-3m6 11H6l3 3M14 6l-3 3M6 14l3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>AI-SDLC</a>
+          <div class="nav-children">
+            <a href="product-discovery.html">Project Discovery</a>
+            <a href="product-implementation.html">Product implementation</a>
+          </div>
+          <a href="eds-ai-workflow.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 4h5v4H3V4Zm9 8h5v4h-5v-4ZM8 6h6v6M6 8v6h6" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>EDS AI Workflow (Forge)</a>
+          <div class="nav-children">
+            <a href="eds-po-ba-harness.html">PO/BA harness</a>
+            <a href="eds-developer-harness.html">Developer harness</a>
+          </div>
+          <a href="training-maintenance.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3.5 1.5 7.5 10 11.5l8.5-4-8.5-4ZM5 9.2v4.3c1.4 1.3 3.1 2 5 2s3.6-.7 5-2V9.2M18.5 7.5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Training</a>
+          <a href="about.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.4"/><path d="M10 9v5M10 6v.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>About</a>
+        </nav>
+      </details>
+    </aside>
+    <main id="main" tabindex="-1">
+      <article class="concept-article">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Introduction</a><span aria-hidden="true">/</span><span aria-current="page">Agentic development</span></nav>
+        <header class="article-header">
+          <p class="eyebrow">Development guide</p>
+          <h1>Agentic development</h1>
+          <p class="lead">An agent session gathers more than code: the intent it was given, the decisions already made, uncommitted files and the authority to run tools. When work moves between people, each of those travels differently — or not at all. This page explains what a handover can carry, what sharing a session adds, and what one controlled comparison found.</p>
+          <p>This is the first Agentic development topic: <strong>collaboration and shared agent sessions</strong>. It assumes familiarity with an agent working a bounded task, Git branches and code review. <a href="concept.html#supervise-agent-work">Supervising several tasks</a> covers one person steering several sessions; this page covers a task moving between people.</p>
+          <p>One investigation informs the guidance: a conventional Git handover compared with a shared-session mechanism in one multiplayer environment. Where the shared condition could not be run, the page says so and relies on documentation checked against the product’s source. The finding is conditional, not a superiority claim. <a href="#source-10" aria-label="Source 10: GitHub, issue 197">[10]</a></p>
+        </header>
+        <!-- PAGE MAP START -->
+        <figure class="page-map page-map--route" aria-labelledby="page-map-caption" aria-describedby="page-map-note">
+          <figcaption id="page-map-caption">This page at a glance</figcaption>
+          <p id="page-map-note" class="page-map-note">Reading route: what a handover loses → the three things a session can share → choosing a sharing pattern → the worked example and evidence. These are topic sections, not lifecycle stages.</p>
+          <ol class="page-map-nodes" role="list">
+            <li class="page-map-node"><strong>The handover problem</strong><div class="page-map-links"><a href="#handover-problem">What a handover leaves behind</a></div></li>
+            <li class="page-map-node"><strong>Three dimensions</strong><div class="page-map-links"><a href="#three-dimensions">Knowledge, state and control</a><a href="#fig-handover">What crosses the boundary</a></div></li>
+            <li class="page-map-node"><strong>Sharing patterns</strong><div class="page-map-links"><a href="#choose-a-pattern">Choose how much to share</a></div></li>
+            <li class="page-map-node"><strong>Evidence</strong><div class="page-map-links"><a href="#worked-example">Worked example</a><a href="#what-the-evidence-supports">What the evidence supports</a></div></li>
+          </ol>
+        </figure>
+        <!-- PAGE MAP END -->
+        <details class="mobile-contents">
+          <summary>On this page</summary>
+          <nav aria-label="On this page"><a href="#handover-problem">What a handover leaves behind</a>
+<a href="#three-dimensions">Three things a session can share</a>
+<a href="#choose-a-pattern">Choose how much of the session to share</a>
+<a href="#worked-example">Hand over a work item</a>
+<a href="#what-the-evidence-supports">What the evidence supports</a>
+<a href="#sources">Sources</a></nav>
+        </details>
+        <svg class="diagram-defs" width="0" height="0" aria-hidden="true" focusable="false">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#64748b"/></marker>
+            <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#1d4ed8"/></marker>
+          </defs>
+        </svg>
+        <section id="handover-problem">
+          <h2>What a handover leaves behind</h2>
+          <p>A conventional handover gives the receiver the issue or specification, a branch or patch, test evidence and a note. What normally stays behind is the session itself: the conversation in which alternatives were weighed, the investigation already run, uncommitted files and process state, and the agent’s answers to “why”. Some of that loss matters. A receiver who must reconstruct evidence the sender already produced repeats work the record could have carried. <a href="#source-1" aria-label="Source 1: Harness, Why AI Coding Agents Lose Context After the PR">[1]</a></p>
+          <p>Separate avoidable reconstruction from legitimate revalidation. Rerunning the recorded checks and rereading the acceptance criteria are the receiver’s job: independent verification should happen even when every artefact arrives intact. Rederiving a decision the team already recorded, or repeating an investigation whose result exists, is the waste a better handover removes.</p>
+          <p>Before choosing a tool, establish which missing item causes the problem: knowledge the receiver cannot see, state the machine no longer holds, or authority they do not have. Each has a different remedy, and sharing more than the gap requires adds coordination and security cost. A transcript does not travel with the branch by itself — Claude Code, for example, stores sessions as local files that resume or fork only on the machine and worktrees where they were written. <a href="#source-6" aria-label="Source 6: Anthropic, Claude Code CLI reference">[6]</a></p>
+        </section>
+        <section id="three-dimensions">
+          <h2>Three things a session can share</h2>
+          <p><strong>Shared knowledge</strong> is what the people and the agent knew: intent, prior decisions, the transcript and its evidence. It survives as durable records and copies, so it outlives the session. <strong>Shared execution state</strong> is what the machine holds: the workspace, uncommitted files, running processes and tool results. It dies with the session unless an artefact captures it — a checkpoint revision plus a patch and an untracked-file manifest captures the code. <strong>Shared control</strong> is who may prompt, interrupt, execute or approve. It does not travel as an artefact; it exists only as a grant inside a live session.</p>
+          <p>Keep the three separate: a transcript is not the workspace, and watching a session is not steering it. Products expose them independently — a read-only share shows knowledge alone, a fork copies knowledge into a session the receiver owns, and edit-level sharing adds control through the owner’s machine. More sharing is not a maturity level: each step trades continuity against coordination and a wider security surface. <a href="#source-2" aria-label="Source 2: Omnigent, Pair Programming documentation">[2]</a></p>
+          <p>Check the mechanism behind the interface before relying on it. Does the second person attach a named identity to the same session, fork its transcript, or open a new session over shared files? Whose credentials and permissions apply when the agent acts? In Omnigent, a collaborator’s edit-level messages execute on the owner’s machine through the agent under the owner’s session policies, and the raw environment shell stays owner-only in the server code. <a href="#source-2" aria-label="Source 2: Omnigent, Pair Programming documentation">[2]</a> <a href="#source-4" aria-label="Source 4: Omnigent repository, server route code">[4]</a> In Factory’s multiplayer sessions, the session instead runs as a shared <em>agent profile</em>: one identity, computer and set of Git credentials that is not any member’s. <a href="#source-5" aria-label="Source 5: Factory, Multiplayer sessions documentation">[5]</a> These are different answers to “who is acting”.</p>
+          <figure class="concept-figure" id="fig-handover">
+            <figcaption id="fig-handover-caption">Figure 1. What moves when an agent task changes hands: knowledge crosses as durable records, execution state only as explicit artefacts, and control only as a grant inside a shared session. The Git, CI and release boundary is unchanged.</figcaption>
+            <details class="figure-reading"><summary>Read as text: What crosses the handover boundary</summary><ol><li>Developer A’s session holds three separable things: knowledge (intent, decisions, transcript), execution state (files, tools, processes) and control (prompt, interrupt, approve).</li><li>Knowledge crosses the boundary as durable records: the handover note, decision records and specification, plus a transcript copy if the session is forked.</li><li>Execution state crosses only as explicit artefacts: the checkpoint revision, a patch of uncommitted changes and a manifest of untracked files.</li><li>Control does not cross: developer B starts a new session under B’s own authority. The dashed arrow shows the alternative — a shared-session grant that lets B co-drive inside A’s session under A’s ownership.</li><li>The bottom band marks the boundary that does not move: Git remains the accepted-code record, and verification, approval and release authority stay where they were. A dashed arrow from each session carries accepted code only down to that band.</li></ol></details>
+            <details class="diagram-detail" open><summary>Diagram <span class="diagram-hint">— expand for the detailed view</span></summary>
+              <div class="figure-scroll" tabindex="0" role="region" aria-label="Handover boundary between two sessions; scroll horizontally if needed"><svg viewBox="0 0 720 372" role="img" aria-labelledby="fig-handover-title" aria-describedby="fig-handover-desc"><title id="fig-handover-title">What crosses a session handover</title><desc id="fig-handover-desc">Developer A’s session holds knowledge, execution state and control. Knowledge crosses the handover as durable records; execution state crosses only as checkpoint artefacts; control crosses only as a shared-session grant — otherwise developer B starts a new session under B’s own authority. Git, CI and release authority form an unchanged boundary below both sessions.</desc><rect class="d-group" x="12" y="14" width="296" height="250" rx="8"/><text class="d-title" x="160" y="40" text-anchor="middle">Developer A — decides and steers</text><text class="d-sub" x="160" y="58" text-anchor="middle">session owner; agent runs on A’s host</text><rect class="d-node d-node-accent" x="28" y="70" width="264" height="34" rx="7"/><text class="d-title" x="160" y="92" text-anchor="middle">Agent session</text><rect class="d-node" x="28" y="118" width="264" height="42" rx="7"/><text class="d-title" x="160" y="136" text-anchor="middle">Knowledge</text><text class="d-sub" x="160" y="152" text-anchor="middle">intent · decisions · transcript</text><rect class="d-node" x="28" y="166" width="264" height="42" rx="7"/><text class="d-title" x="160" y="184" text-anchor="middle">Execution state</text><text class="d-sub" x="160" y="200" text-anchor="middle">files · tools · processes</text><rect class="d-node" x="28" y="214" width="264" height="42" rx="7"/><text class="d-title" x="160" y="232" text-anchor="middle">Control</text><text class="d-sub" x="160" y="248" text-anchor="middle">prompt · interrupt · approve</text><rect class="d-group" x="412" y="14" width="296" height="250" rx="8"/><text class="d-title" x="560" y="40" text-anchor="middle">Developer B — own authority</text><text class="d-sub" x="560" y="58" text-anchor="middle">new session; B verifies independently</text><rect class="d-node d-node-accent" x="428" y="70" width="264" height="34" rx="7"/><text class="d-title" x="560" y="92" text-anchor="middle">Agent session</text><rect class="d-node" x="428" y="118" width="264" height="42" rx="7"/><text class="d-title" x="560" y="136" text-anchor="middle">Knowledge</text><text class="d-sub" x="560" y="152" text-anchor="middle">rebuilt from records</text><rect class="d-node" x="428" y="166" width="264" height="42" rx="7"/><text class="d-title" x="560" y="184" text-anchor="middle">Execution state</text><text class="d-sub" x="560" y="200" text-anchor="middle">from checkpoint artefacts</text><rect class="d-node" x="428" y="214" width="264" height="42" rx="7"/><text class="d-title" x="560" y="232" text-anchor="middle">Control</text><text class="d-sub" x="560" y="248" text-anchor="middle">starts with B</text><path class="d-line" d="M308 139H406" marker-end="url(#arrow)"/><text class="d-label" x="357" y="128" text-anchor="middle">records</text><path class="d-line" d="M308 187H406" marker-end="url(#arrow)"/><text class="d-label" x="357" y="176" text-anchor="middle">checkpoint</text><path class="d-line d-dash" d="M308 235H406" marker-end="url(#arrow)"/><text class="d-label" x="357" y="224" text-anchor="middle">grant only</text><rect class="d-group" x="12" y="296" width="696" height="60" rx="8"/><text class="d-title" x="360" y="321" text-anchor="middle">Git · CI · release — the accepted-code record and release authority</text><text class="d-sub" x="360" y="340" text-anchor="middle">verification and approval stay here; sharing a session does not move them</text><path class="d-line d-dash" d="M160 264V292" marker-end="url(#arrow)"/><path class="d-line d-dash" d="M560 264V292" marker-end="url(#arrow)"/><text class="d-label" x="250" y="282" text-anchor="middle">accepted code only</text></svg></div>
+              <p class="diagram-key">Solid arrows show artefacts that cross the handover. Dashed arrows show flows that do not cross the handover as artefacts: control crosses only as a shared-session grant, and accepted code goes to the unchanged Git, CI and release boundary rather than to B.</p>
+            </details>
+          </figure>
+        </section>
+        <section id="choose-a-pattern">
+          <h2>Choose how much of the session to share</h2>
+          <p>The patterns below cover most needs. They are alternatives for different situations, not a progression — start from the smallest share that serves the need.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Session sharing patterns; scroll horizontally if needed"><table class="wide-table"><thead><tr><th scope="col">Pattern</th><th scope="col">What the receiver gets</th><th scope="col">Who acts, and under whose permissions</th><th scope="col">Use it when</th></tr></thead><tbody>
+            <tr><th scope="row">Conventional handover</th><td>Durable artefacts: issue or specification, decision records, checkpoint revision, patch, untracked-file manifest, test evidence.</td><td>The receiver starts a new session under their own authority and credentials.</td><td>An asynchronous handover, or a reviewer who needs evidence rather than execution.</td></tr>
+            <tr><th scope="row">Read-only visibility</th><td>The live conversation stream. Workspace files, pending prompts and approval prompts stay hidden by default. <a href="#source-2" aria-label="Source 2: Omnigent, Pair Programming documentation">[2]</a></td><td>The viewer cannot act; the owner keeps all control.</td><td>A specialist inspects evidence without touching the run.</td></tr>
+            <tr><th scope="row">Context fork or resume</th><td>A copy of the transcript inside a session the receiver owns. <a href="#source-2" aria-label="Source 2: Omnigent, Pair Programming documentation">[2]</a> <a href="#source-6" aria-label="Source 6: Anthropic, Claude Code CLI reference">[6]</a></td><td>The receiver’s session and credentials run everything that follows.</td><td>Continuing independently where prior reasoning helps. A fork is not a security boundary: the copy includes whatever the session saw.</td></tr>
+            <tr><th scope="row">Same-session co-steering</th><td>A named second identity sends messages and answers prompts in the same session. <a href="#source-2" aria-label="Source 2: Omnigent, Pair Programming documentation">[2]</a> <a href="#source-5" aria-label="Source 5: Factory, Multiplayer sessions documentation">[5]</a></td><td>Shared control: turns run through the agent under the owner’s or profile’s permissions and the same policy gates; the owner keeps agent and permission changes.</td><td>Synchronous pairing, or an expert steering mid-investigation.</td></tr>
+            <tr><th scope="row">Shared workspace</th><td>Session files, diffs or a terminal reachable by collaborators.</td><td>Commands execute on the owning host or profile; secrets and credentials in the workspace become reachable too.</td><td>Joint debugging that genuinely needs the same files — prefer a sandboxed host.</td></tr>
+          </tbody></table></div>
+          <p>Separate workspaces are preferable for independent parallel work, conflicting directions or limited trust: give each task its own branch and session. Git worktrees provide the separate checkout; a worktree is not a security boundary. <a href="#source-9" aria-label="Source 9: Git, git-worktree documentation">[9]</a> Whatever the sharing choice, Git remains the accepted-code record: verification, integration and release authority do not move with a session.</p>
+          <p>The boundary is enforceable in the two products examined. Omnigent keeps the environment shell, absolute-path browsing, agent changes and permission-mode changes owner-only in its server route code, and its sharing modes let an administrator cap sharing at <code>on</code>, <code>read_only</code>, <code>restricted_read_only</code> or <code>off</code>. <a href="#source-3" aria-label="Source 3: Omnigent, authentication and account documentation">[3]</a> <a href="#source-4" aria-label="Source 4: Omnigent repository, server route code">[4]</a> Factory fixes shared sessions at high autonomy under one agent-profile identity and gives administrators a control over who may create them. <a href="#source-5" aria-label="Source 5: Factory, Multiplayer sessions documentation">[5]</a></p>
+          <aside class="callout" aria-label="Note on how much of the session to share"><p><strong>Note.</strong> Decision rule: knowledge only — use artefacts and a handover note, or read-only visibility; the prior reasoning itself — fork or resume; steer together now — co-steering; touch the same files — a shared workspace on a sandboxed host.</p></aside>
+        </section>
+        <section id="worked-example">
+          <h2>Hand over a work item</h2>
+          <p>A handover record makes the transfer checkable. It states the intent and acceptance criteria, the checkpoint revision, the artefacts carrying the remaining state, the checks already run with their results, any prior decision the receiver must not reopen, the open question that belongs to someone else, the next permitted action and the named next owner. Judge the record by whether the receiver can reproduce the state and explain the next action without asking the sender.</p>
+          <aside class="example learning-example" aria-label="Fictional example: hand over the asset handover form">
+            <div class="learning-example-header"><svg class="learning-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M4 4.5h6a3 3 0 0 1 3 3V21a4 4 0 0 0-4-3H4V4.5Zm16 0h-4a3 3 0 0 0-3 3V21a4 4 0 0 1 4-3h3V4.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span class="learning-header-copy"><span class="learning-header-meta"><span class="learning-kind">Worked example</span><span class="learning-step">Fictional scenario</span></span><span class="learning-title">Hand over the asset handover form</span><span class="learning-benefit">See a compact handover record carry a half-finished change between developers.</span></span></div>
+            <p>The fictional asset-management application needs a form that records equipment handovers. A developer leaves the task mid-flight: the acceptance criteria are recorded, one decision is made, the form sketch is untracked, one edit is uncommitted, and the duplicate-acknowledgement test fails. The values below come from a reproducible fixture that ran the real commands — the developers are scripted roles, not observed people.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Handover record; scroll horizontally if needed"><table><caption>The handover record the sender left</caption><thead><tr><th scope="col">Field</th><th scope="col">Record</th></tr></thead><tbody>
+              <tr><th scope="row">Intent</th><td>A handover completes only when the receiving member acknowledges it; a second acknowledgement records <code>duplicate</code>; a decline keeps the current holder.</td></tr>
+              <tr><th scope="row">Checkpoint</th><td>Branch <code>handover-ack-form</code>, revision <code>8504568</code>.</td></tr>
+              <tr><th scope="row">Working state</th><td><code>checkpoint.patch</code>: the <code>git diff --binary HEAD</code> output for one modified file. <a href="#source-7" aria-label="Source 7: Git, git-diff documentation">[7]</a></td></tr>
+              <tr><th scope="row">Untracked files</th><td><code>untracked-manifest.txt</code>: <code>handover_form.py</code>, SHA-256 <code>67602c3e…</code>.</td></tr>
+              <tr><th scope="row">Prior decision</th><td>Decline is a <code>Handover</code> state, not a separate table.</td></tr>
+              <tr><th scope="row">Checks run</th><td>4 tests, 1 failing — <code>test_second_acknowledgement_records_a_duplicate</code> expects <code>["acknowledged", "duplicate"]</code>.</td></tr>
+              <tr><th scope="row">Open question</th><td>May a member decline after the due date? The product owner decides — do not implement.</td></tr>
+              <tr><th scope="row">Next permitted action</th><td>Record <code>duplicate</code> when the handover is not pending.</td></tr>
+              <tr><th scope="row">Next owner</th><td>The receiving developer.</td></tr>
+            </tbody></table></div>
+            <p>The receiver cloned the shared repository, checked out the branch, applied the patch <a href="#source-8" aria-label="Source 8: Git, git-apply documentation">[8]</a> and copied the untracked file, then verified the transfer before touching the code: identical revision, identical status, a byte-identical working diff (SHA-256 <code>8c88bd89…</code>), a matching manifest hash, and the recorded test failing exactly as recorded — confirmed, not rediscovered. The receiver then applied the next permitted action and all four checks passed.</p>
+            <p>The same transfer fails differently in each condition. Conventionally, an untracked file the sender forgets to list simply never arrives — the manifest exists to catch that gap. In a shared session the risk is authority rather than state: edit-level co-driving is code execution on the owner’s machine through the agent, so granting it to someone who only needs to watch widens the security surface without helping them. <a href="#source-2" aria-label="Source 2: Omnigent, Pair Programming documentation">[2]</a> <a href="#source-4" aria-label="Source 4: Omnigent repository, server route code">[4]</a></p>
+            <p>Observed: the artefacts, hashes and test results above. Illustrative: the developers, the application and the record format — the fixture says nothing about how people comprehend a handover, and nothing was timed or costed.</p>
+          </aside>
+        </section>
+        <section id="what-the-evidence-supports">
+          <h2>What the evidence supports</h2>
+          <p>The comparison below reports what was observed, what is documented only and what could not be checked. It is a mechanism investigation, not a benchmark: nothing was timed, costed or measured for effort. The full method, command outputs and limits are in the repository record <code>site/agentic-development-review-2026-11-30.md</code>; the investigation brief is the GitHub issue. <a href="#source-10" aria-label="Source 10: GitHub, issue 197">[10]</a></p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Comparison of conventional and shared-session handover; scroll horizontally if needed"><table class="wide-table"><thead><tr><th scope="col">Claim</th><th scope="col">Conventional Git handover</th><th scope="col">Shared-session handover</th></tr></thead><tbody>
+            <tr><th scope="row">Genuine shared session</th><td>Not applicable — each developer owns their session.</td><td>Documented and source-verified: per-person read and edit grants are enforced in server routes. Not observed running. <a href="#source-4" aria-label="Source 4: Omnigent repository, server route code">[4]</a></td></tr>
+            <tr><th scope="row">Execution state survives handover</th><td>Observed — the revision, working-diff hash and untracked-file manifest matched after transfer.</td><td>Documented — the session workspace persists under the owner’s grant.</td></tr>
+            <tr><th scope="row">Prior intent reaches the receiver</th><td>Partially observed in the fixture — the receiver’s next step matched the pre-recorded reference action.</td><td>Unverified — same mechanism, with the transcript also present.</td></tr>
+            <tr><th scope="row">Practical benefit</th><td>Observed mechanism; the preparation effort (patch, manifest, note) is real but unmeasured.</td><td>Unverified — no authorised runtime with a second participant.</td></tr>
+            <tr><th scope="row">Control boundary is understandable</th><td>Not applicable — the receiver holds their own authority.</td><td>Documented and source-verified — read, edit and owner tiers; owner-only shell and agent changes. Concurrent prompts, disconnects and mid-session revocation untested.</td></tr>
+            <tr><th scope="row">Delivery correctness preserved</th><td>Observed — all four checks passed on the resulting state.</td><td>Unverified.</td></tr>
+          </tbody></table></div>
+          <p>For the asynchronous handover studied, the conventional condition carried everything the next step needed — the receiver reproduced the state byte-for-byte and continued from the note. Shared sessions remain a hypothesis: their documented advantages are transcript continuity and live co-steering, and their documented costs are coordination, a wider credential surface and shared authority inside someone else’s session. One small synthetic task cannot rank the approaches, so this page recommends the record, not the tool.</p>
+          <p>Apply that result as follows:</p>
+          <ul>
+            <li>Default to a competent handover: the durable artefacts plus a record like the one above.</li>
+            <li>Use read-only visibility when a specialist must inspect but must not act — keep workspace files off unless the run needs them.</li>
+            <li>Fork or resume when the receiver continues independently and the transcript materially helps; the copy is not a security boundary.</li>
+            <li>Co-drive only for synchronous work on a host the owner controls and trusts — an edit share is code execution on that machine, so prefer a sandboxed host.</li>
+            <li>Keep verification, approval and release authority where they are; sharing a session changes none of them. The <a href="product-implementation.html#gates-and-assurance">independent-review gates</a> still apply to whatever the session produced.</li>
+          </ul>
+          <p>For the current product landscape see the <a href="tech-radar.html#agentic-development-environments">agentic development environments</a> radar entry; for steering several sessions yourself see <a href="concept.html#supervise-agent-work">supervising several tasks</a>; for session permissions see <a href="concept.html#harness-engineering">harness engineering</a>.</p>
+          <p class="next-step"><strong>Next step:</strong> Write the handover record for one in-flight agent task — intent, checkpoint, state artefacts, checks, open question, next owner. If a receiver could not continue from it, close that gap before considering a shared session.</p>
+        </section>
+        <section id="sources">
+          <h2>Sources</h2>
+          <p class="source-check-date">References last checked: <time datetime="2026-11-30">30 November 2026</time>.</p>
+          <ol class="source-list">
+            <li id="source-1"><a href="https://www.harness.io/blog/why-ai-coding-agents-lose-context-after-pr">Harness, Why AI Coding Agents Lose Context After the PR</a>. Vendor article distinguishing repository context from delivery evidence and long-term memory, and reporting one context-retrieval experiment. Used in <a href="#handover-problem">What a handover leaves behind</a>; it supports the delivery-context point, not a market-wide conclusion.</li>
+            <li id="source-2"><a href="https://omnigent.ai/docs/collaborate">Omnigent, Pair Programming and shared sessions</a>. Vendor documentation for the vendor’s own product: read and edit share levels, workspace-files opt-in, owner-only controls, redacted agent bundle, message attribution and fork semantics. Used in <a href="#three-dimensions">Three things a session can share</a>, <a href="#choose-a-pattern">Choose how much of the session to share</a> and <a href="#worked-example">Hand over a work item</a>.</li>
+            <li id="source-3"><a href="https://omnigent.ai/docs/collaborate/auth">Omnigent, Authentication and account management</a>. Vendor documentation: named accounts, session-sharing modes an administrator can set, and revocation behaviour on member removal. Used in <a href="#choose-a-pattern">Choose how much of the session to share</a>.</li>
+            <li id="source-4"><a href="https://github.com/omnigent-ai/omnigent">Omnigent repository</a>, server route code at revision <code>eb9f6578f2efc943c1070c816b1fd4b13706aec6</code> (Apache-2.0). Confirms the documented permission gates exist in code — owner-only environment shell and agent changes, workspace-file opt-in, read-level fork. Confirms the gates exist, not their runtime behaviour. Used in <a href="#three-dimensions">Three things a session can share</a>, <a href="#choose-a-pattern">Choose how much of the session to share</a>, <a href="#worked-example">Hand over a work item</a> and <a href="#what-the-evidence-supports">What the evidence supports</a>.</li>
+            <li id="source-5"><a href="https://docs.factory.com/factory-app/multiplayer-sessions">Factory, Multiplayer sessions</a>. Vendor documentation: shared sessions run as an agent profile rather than any member, all members hold equal access, autonomy fixed at high, and an administrator controls session sharing. Read as a contrasting model only — the product was not installed. Used in <a href="#three-dimensions">Three things a session can share</a> and <a href="#choose-a-pattern">Choose how much of the session to share</a>.</li>
+            <li id="source-6"><a href="https://code.claude.com/docs/en/cli-reference">Anthropic, Claude Code CLI reference</a>. Vendor documentation: sessions are local transcript files; <code>--resume</code>, <code>--continue</code> and <code>--fork-session</code> operate on the machine and worktrees where they were written. Read for the baseline mechanics, not exercised here. Used in <a href="#handover-problem">What a handover leaves behind</a> and <a href="#choose-a-pattern">Choose how much of the session to share</a>.</li>
+            <li id="source-7"><a href="https://git-scm.com/docs/git-diff">Git, git-diff documentation</a>. The working-diff output behind the checkpoint patch in the fixture. Used in <a href="#worked-example">Hand over a work item</a>.</li>
+            <li id="source-8"><a href="https://git-scm.com/docs/git-apply">Git, git-apply documentation</a>. The patch-application and verification commands the receiver ran. Used in <a href="#worked-example">Hand over a work item</a>.</li>
+            <li id="source-9"><a href="https://git-scm.com/docs/git-worktree">Git, git-worktree documentation</a>. Linked worktrees as separate working copies of one repository; the note that a worktree is not a security boundary is this guide’s qualification, not a Git feature. Used in <a href="#choose-a-pattern">Choose how much of the session to share</a>.</li>
+            <li id="source-10"><a href="https://github.com/eitri-edd/AI-PDLC/issues/197">GitHub, eitri-edd/AI-PDLC issue 197</a>. The investigation brief and acceptance criteria this page answers, including the work-item-session hypothesis it leaves unresolved. Used in <a href="#what-the-evidence-supports">What the evidence supports</a>.</li>
+          </ol>
+        </section>
+        <p class="source-ref">Last editorial review: <time datetime="2026-11-30">30 November 2026</time>.</p>
+        <footer class="article-footer"><span><a href="index.html#about-guidance">About this guidance</a></span><span>AI-Software Development Lifecycle</span><span>EDS</span></footer>
+      </article>
+    </main>
+    <aside class="page-contents">
+      <nav aria-label="On this page"><p>On this page</p><a href="#handover-problem">What a handover leaves behind</a>
+<a href="#three-dimensions">Three things a session can share</a>
+<a href="#choose-a-pattern">Choose how much of the session to share</a>
+<a href="#worked-example">Hand over a work item</a>
+<a href="#what-the-evidence-supports">What the evidence supports</a>
+<a href="#sources">Sources</a></nav>
+    </aside>
+  </div>
+</body>
+</html>
