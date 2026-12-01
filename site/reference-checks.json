@@ -3,14 +3,14 @@
   "scope": "Daily maintenance verification on 2026-11-30 found 695 distinct external hrefs and no broken destination",
   "reviewed_base": "4a3ffacbefddda7b0149f29864094181e44abafa",
   "original_unique_urls": 100,
-  "current_unique_urls": 719,
-  "current_unique_hrefs": 725,
+  "current_unique_urls": 722,
+  "current_unique_hrefs": 728,
   "counts": {
     "dynamic_page_no_text": 5,
     "expected_login_redirect": 1,
     "expected_preconnect_root_response": 2,
     "partial_reader_recovery": 10,
-    "retrieved": 695,
+    "retrieved": 698,
     "retrieved_pdf_text": 3,
     "verification_challenge": 3
   },
@@ -241,6 +241,13 @@
       "status": "completed with explicit limitations",
       "source_entries": 1,
       "unique_fetch_destinations": 4
+    },
+    "knowledge-factory.html": {
+      "checked_on": "2026-12-01",
+      "scope": "Issue #210 new-page source pass: all nine primary citations and their page-specific claims inspected on 1 December 2026 using publisher pages, the research reader and direct full HTML where needed. Three operational font links inherit prior checks and were not re-fetched; no rendering audit or independent replication.",
+      "status": "completed with explicit limitations",
+      "source_entries": 9,
+      "unique_fetch_destinations": 12
     }
   },
   "references": [
@@ -1499,7 +1506,8 @@
     {
       "url": "https://code.claude.com/docs/en/memory",
       "files": [
-        "concept.html"
+        "concept.html",
+        "knowledge-factory.html"
       ],
       "hrefs": [
         "https://code.claude.com/docs/en/memory"
@@ -1513,12 +1521,25 @@
           "outcome": "supported",
           "scope": "Anthropic documents Claude Code instruction discovery, settings and version-dependent AGENTS.md support; instruction text is not enforced configuration.",
           "evidence_summary": "Anthropic documents Claude Code instruction discovery, settings and version-dependent AGENTS.md support; instruction text is not enforced configuration."
+        },
+        {
+          "file": "knowledge-factory.html",
+          "followup": "issue210",
+          "checked_on": "2026-12-01",
+          "outcome": "supported",
+          "scope": "source-6: Instruction files and auto memory.",
+          "evidence_summary": "The documentation distinguishes user instructions and Claude-authored memory, local per repository and shared across worktrees; both are context rather than enforced configuration.",
+          "limitation": "Product documentation may change; memory is not automatic machine-to-machine sharing."
         }
       ],
       "source_entries": [
         {
           "file": "concept.html",
           "id": "source-33"
+        },
+        {
+          "file": "knowledge-factory.html",
+          "id": "source-6"
         }
       ],
       "http_status": 200,
@@ -4811,7 +4832,8 @@
         "concept-maturity.html",
         "training-maintenance.html",
         "agentic-development.html",
-        "agentic-development-overview.html"
+        "agentic-development-overview.html",
+        "knowledge-factory.html"
       ],
       "hrefs": [
         "https://fonts.googleapis.com"
@@ -5015,6 +5037,13 @@
           "scope": "Font preconnect or stylesheet link mapped from the new page; not a source citation.",
           "evidence_summary": "The link is present in the new page HTML; this URL has an earlier shared-resource retrieval record.",
           "limitation": "Not re-fetched for this page; no font binary, rendering or performance verification."
+        },
+        {
+          "file": "knowledge-factory.html",
+          "outcome": "operational",
+          "scope": "Font preconnect or stylesheet link mapped from the new page; not a source citation.",
+          "evidence_summary": "Inherited prior operational check; not separately fetched for this page.",
+          "limitation": "Not re-fetched for this page; no font binary, rendering or performance verification."
         }
       ],
       "evidence_digests": [
@@ -5056,7 +5085,8 @@
         "concept-maturity.html",
         "training-maintenance.html",
         "agentic-development.html",
-        "agentic-development-overview.html"
+        "agentic-development-overview.html",
+        "knowledge-factory.html"
       ],
       "hrefs": [
         "https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400..600&family=Space+Grotesk:wght@300..700&display=swap"
@@ -5260,6 +5290,13 @@
           "scope": "Font preconnect or stylesheet link mapped from the new page; not a source citation.",
           "evidence_summary": "The link is present in the new page HTML; this URL has an earlier shared-resource retrieval record.",
           "limitation": "Not re-fetched for this page; no font binary, rendering or performance verification."
+        },
+        {
+          "file": "knowledge-factory.html",
+          "outcome": "operational",
+          "scope": "Font preconnect or stylesheet link mapped from the new page; not a source citation.",
+          "evidence_summary": "Inherited prior operational check; not separately fetched for this page.",
+          "limitation": "Not re-fetched for this page; no font binary, rendering or performance verification."
         }
       ],
       "evidence_digests": [
@@ -5301,7 +5338,8 @@
         "concept-maturity.html",
         "training-maintenance.html",
         "agentic-development.html",
-        "agentic-development-overview.html"
+        "agentic-development-overview.html",
+        "knowledge-factory.html"
       ],
       "hrefs": [
         "https://fonts.gstatic.com"
@@ -5504,6 +5542,13 @@
           "outcome": "operational",
           "scope": "Font preconnect or stylesheet link mapped from the new page; not a source citation.",
           "evidence_summary": "The link is present in the new page HTML; this URL has an earlier shared-resource retrieval record.",
+          "limitation": "Not re-fetched for this page; no font binary, rendering or performance verification."
+        },
+        {
+          "file": "knowledge-factory.html",
+          "outcome": "operational",
+          "scope": "Font preconnect or stylesheet link mapped from the new page; not a source citation.",
+          "evidence_summary": "Inherited prior operational check; not separately fetched for this page.",
           "limitation": "Not re-fetched for this page; no font binary, rendering or performance verification."
         }
       ],
@@ -20596,7 +20641,8 @@
     {
       "url": "https://www.langchain.com/blog/knowledge-factory",
       "files": [
-        "concept.html"
+        "concept.html",
+        "knowledge-factory.html"
       ],
       "hrefs": [
         "https://www.langchain.com/blog/knowledge-factory"
@@ -20612,12 +20658,25 @@
           "outcome": "supported",
           "scope": "Harrison Chase, LangChain, How to build a knowledge factory for AI agents. Agents flag missing or wrong company knowledge; a curator agent reviews the flags against sources and traces and proposes changes; shared knowledge is stored in three kinds. Cited for the mechanism, not for results.",
           "evidence_summary": "Targeted issue-161 check on 2026-11-24 returned HTTP 200; the page states each claim. Vendor announcement; no independent results are cited."
+        },
+        {
+          "file": "knowledge-factory.html",
+          "followup": "issue210",
+          "checked_on": "2026-12-01",
+          "outcome": "supported",
+          "scope": "source-5: Context versus maintained knowledge.",
+          "evidence_summary": "The vendor distinguishes task context from reusable knowledge and describes curating scattered information for future agents.",
+          "limitation": "Vendor practitioner account; no independent effectiveness evaluation."
         }
       ],
       "source_entries": [
         {
           "file": "concept.html",
           "id": "source-54"
+        },
+        {
+          "file": "knowledge-factory.html",
+          "id": "source-5"
         }
       ]
     },
@@ -26553,7 +26612,8 @@
     {
       "url": "https://www.thoughtworks.com/en-gb/radar/techniques/feedback-flywheel",
       "files": [
-        "agentic-development.html"
+        "agentic-development.html",
+        "knowledge-factory.html"
       ],
       "hrefs": [
         "https://www.thoughtworks.com/en-gb/radar/techniques/feedback-flywheel"
@@ -26573,19 +26633,33 @@
           "scope": "Team-operated feedback flywheel as a practitioner practice.",
           "evidence_summary": "Thoughtworks describes using feedback from agent-assisted work to improve subsequent practice.",
           "limitation": "Practitioner guidance, not a measured productivity guarantee or proof of an autonomous self-improving harness."
+        },
+        {
+          "file": "knowledge-factory.html",
+          "followup": "issue210",
+          "checked_on": "2026-12-01",
+          "outcome": "supported",
+          "scope": "source-1: Team-driven feedback flywheel and shared artefacts.",
+          "evidence_summary": "Thoughtworks describes session-end questions and team retrospective decisions about shared artefacts.",
+          "limitation": "Practitioner guidance, not a measured benefit."
         }
       ],
       "source_entries": [
         {
           "file": "agentic-development.html",
           "id": "source-22"
+        },
+        {
+          "file": "knowledge-factory.html",
+          "id": "source-1"
         }
       ]
     },
     {
       "url": "https://arxiv.org/html/2604.25850v5",
       "files": [
-        "agentic-development.html"
+        "agentic-development.html",
+        "knowledge-factory.html"
       ],
       "hrefs": [
         "https://arxiv.org/html/2604.25850v5"
@@ -26605,19 +26679,33 @@
           "scope": "Lin and colleagues’ version 5 benchmark of automatic harness evolution.",
           "evidence_summary": "The paper reports 69.7% to 77.0% pass@1 on 89 optimized benchmark tasks.",
           "limitation": "A reported benchmark on selected tasks, not our own benchmark or evidence of production generalization."
+        },
+        {
+          "file": "knowledge-factory.html",
+          "followup": "issue210",
+          "checked_on": "2026-12-01",
+          "outcome": "supported",
+          "scope": "source-2: Version 5 AHE benchmark and transfer.",
+          "evidence_summary": "The paper reports 69.7% to 77.0% pass@1 on the 89 Terminal-Bench 2 tasks used for evolution, plus separate SWE-bench-verified transfer.",
+          "limitation": "Not held-out evolution tasks or a production trial; no replication performed."
         }
       ],
       "source_entries": [
         {
           "file": "agentic-development.html",
           "id": "source-23"
+        },
+        {
+          "file": "knowledge-factory.html",
+          "id": "source-2"
         }
       ]
     },
     {
       "url": "https://arxiv.org/html/2610.34938v1",
       "files": [
-        "agentic-development.html"
+        "agentic-development.html",
+        "knowledge-factory.html"
       ],
       "hrefs": [
         "https://arxiv.org/html/2610.34938v1"
@@ -26637,19 +26725,33 @@
           "scope": "Treude and Baltes’ retrospective adaptation study.",
           "evidence_summary": "The study reports 30 initial issues and 125 suggestions, 12 tested adaptations and 13 transfer events; among seven where baseline encountered the target, two eliminated, one reduced and four did not reduce it.",
           "limitation": "Selected tasks and targeted actions do not establish correctness or broad production effectiveness; preprint findings are authors’ reports."
+        },
+        {
+          "file": "knowledge-factory.html",
+          "followup": "issue210",
+          "checked_on": "2026-12-01",
+          "outcome": "supported",
+          "scope": "source-3: Retrospective adaptation study and transfer events.",
+          "evidence_summary": "The paper reports 30 issues, 125 proposals, 12 adaptations in 13 transfer events, and seven informative events: two eliminated, one reduced and four did not reduce the targeted action; some added work.",
+          "limitation": "Selected same-repository issues; targeted action is not task success; one of 12 adaptations was author-written."
         }
       ],
       "source_entries": [
         {
           "file": "agentic-development.html",
           "id": "source-24"
+        },
+        {
+          "file": "knowledge-factory.html",
+          "id": "source-3"
         }
       ]
     },
     {
       "url": "https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop",
       "files": [
-        "agentic-development.html"
+        "agentic-development.html",
+        "knowledge-factory.html"
       ],
       "hrefs": [
         "https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop"
@@ -26669,12 +26771,25 @@
           "scope": "OpenAI cookbook improvement loop with traces and generated evals.",
           "evidence_summary": "The example uses real execution traces from a synthetic financial analyst scenario to generate and evaluate improvements.",
           "limitation": "Vendor cookbook demonstration, not evidence of an actual enterprise outcome or our own agent run."
+        },
+        {
+          "file": "knowledge-factory.html",
+          "followup": "issue210",
+          "checked_on": "2026-12-01",
+          "outcome": "supported",
+          "scope": "source-4: Synthetic financial-analyst improvement loop.",
+          "evidence_summary": "The notebook uses synthetic financial data, real traces, example human feedback simulated for the notebook, and model-generated feedback to produce evals and proposed changes.",
+          "limitation": "Demonstration, not a coding-team trial; generated evaluations need independent review."
         }
       ],
       "source_entries": [
         {
           "file": "agentic-development.html",
           "id": "source-25"
+        },
+        {
+          "file": "knowledge-factory.html",
+          "id": "source-4"
         }
       ]
     },
@@ -26823,6 +26938,99 @@
           "sha256": "5484df2c3cfcf8935daf420c77e067b200ae8f5e18070cb57970c4ae543e78c3",
           "format": "direct HTTP response",
           "source_url": "https://github.com/cisco-ai-defense/mcp-scanner/releases/tag/4.8.8"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md",
+      "files": [
+        "knowledge-factory.html"
+      ],
+      "hrefs": [
+        "https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md"
+      ],
+      "checked_on": "2026-12-01",
+      "result": "retrieved",
+      "http_status": null,
+      "final_url": "https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md",
+      "method": "primary publisher content via web research reader; status not exposed",
+      "claim_reviews": [
+        {
+          "file": "knowledge-factory.html",
+          "followup": "issue210",
+          "checked_on": "2026-12-01",
+          "outcome": "supported",
+          "scope": "source-7: Verification freshness and trust tiers.",
+          "evidence_summary": "Version 0.3 describes earlier verification becoming stale after subsequent changes and says trust tiers are advisory, not access control.",
+          "limitation": "Illustrative evolving format, not a required standard or enforcement mechanism."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "knowledge-factory.html",
+          "id": "source-7"
+        }
+      ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2606.04329",
+      "files": [
+        "knowledge-factory.html"
+      ],
+      "hrefs": [
+        "https://arxiv.org/abs/2606.04329"
+      ],
+      "checked_on": "2026-12-01",
+      "result": "retrieved",
+      "http_status": null,
+      "final_url": "https://arxiv.org/abs/2606.04329",
+      "method": "primary publisher content via web research reader; status not exposed",
+      "claim_reviews": [
+        {
+          "file": "knowledge-factory.html",
+          "followup": "issue210",
+          "checked_on": "2026-12-01",
+          "outcome": "supported",
+          "scope": "source-8: Memory poisoning and multiple write channels.",
+          "evidence_summary": "The paper identifies four memory-write channels and persistent poisoning from untrusted input.",
+          "limitation": "Research threat model and benchmark; proposed controls on the page are editorial guidance, not guarantees."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "knowledge-factory.html",
+          "id": "source-8"
+        }
+      ]
+    },
+    {
+      "url": "https://aclanthology.org/2025.realm-1.30/",
+      "files": [
+        "knowledge-factory.html"
+      ],
+      "hrefs": [
+        "https://aclanthology.org/2025.realm-1.30/"
+      ],
+      "checked_on": "2026-12-01",
+      "result": "retrieved",
+      "http_status": null,
+      "final_url": "https://aclanthology.org/2025.realm-1.30/",
+      "method": "primary publisher content via web research reader; status not exposed",
+      "claim_reviews": [
+        {
+          "file": "knowledge-factory.html",
+          "followup": "issue210",
+          "checked_on": "2026-12-01",
+          "outcome": "supported",
+          "scope": "source-9: CTIM-Rover compared with AutoCodeRover.",
+          "evidence_summary": "The ACL abstract reports CTIM-Rover did not outperform the baseline in any tested configuration and identifies distracting stored items or exemplars as a likely cause.",
+          "limitation": "One study and configurations; proposed cause is not proven and this is not a universal conclusion about memory."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "knowledge-factory.html",
+          "id": "source-9"
         }
       ]
     }

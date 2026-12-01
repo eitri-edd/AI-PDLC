@@ -179,7 +179,7 @@ class HarnessSandboxTests(unittest.TestCase):
                     self.assertEqual(next(entry.elements('a')).attrs['href'], url)
                 nav = next(n for n in doc.root.elements('nav') if n.attrs.get('aria-label') == 'Guide')
                 expected = (before['nav'][:3] + [('agentic-development-overview.html', 'Agentic development')]
-                            + [('concept-maturity.html', 'AI maturity'), ('agentic-development.html', 'Collaboration')]
+                            + [('concept-maturity.html', 'AI maturity'), ('agentic-development.html', 'Collaboration'), ('knowledge-factory.html', 'Knowledge Factory')]
                             + [('tech-radar.html', 'Tech Radar (experimental)')] + before['nav'][8:])
                 self.assertEqual([(a.attrs.get('href'), text(a)) for a in nav.elements('a')], expected)
                 self.assertEqual([(n.attrs.get('datetime'), text(n)) for n in doc.root.elements('time')], before['dates'])

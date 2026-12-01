@@ -78,7 +78,7 @@ class ADEInventoryTests(unittest.TestCase):
         # only those additions so inherited records stay pinned.
         later_pages = {'tech-scan-ai-workflows.html', 'tech-radar.html', 'concept-maturity.html',
                        'training-maintenance.html', 'agentic-development.html',
-                       'agentic-development-overview.html'}
+                       'agentic-development-overview.html', 'knowledge-factory.html'}
         # URLs that exist only for the AI workflows page are part of that page's
         # source pass, not the inherited inventory this digest pins.
         new_urls |= {r['url'] for r in self.inventory['references'] if set(r['files']) <= later_pages}
@@ -265,7 +265,7 @@ class ADEInventoryTests(unittest.TestCase):
                     for r in self.inventory['references'] if r['url'] not in new_urls}
         for entry in metadata.values():
             if 'source_entries' in entry:
-                entry['source_entries'] = [e for e in entry['source_entries'] if e.get('file') != 'tech-radar.html']
+                entry['source_entries'] = [e for e in entry['source_entries'] if e.get('file') not in {'tech-radar.html', 'knowledge-factory.html'}]
         sandbox = metadata['https://code.claude.com/docs/en/sandboxing']
         for entry in ({'file': 'concept.html', 'id': 'source-47'},
                       {'file': 'tech-scan-agents.html', 'id': 'source-36'}):

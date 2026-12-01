@@ -23,7 +23,7 @@ class Wave3NavigationTests(unittest.TestCase):
                 self.assertFalse([h for h in hrefs if h and h.startswith('tech-scan.html')], name)
                 self.assertEqual(hrefs.count('tech-radar.html'), 1, name)
                 radar_index = hrefs.index('tech-radar.html')
-                self.assertEqual(hrefs[radar_index - 1], 'agentic-development.html', name)
+                self.assertEqual(hrefs[radar_index - 1], 'knowledge-factory.html', name)
                 self.assertEqual(hrefs[radar_index + 1], 'ai-pdlc.html', name)
                 radar = next(a for a in nav.elements('a') if a.attrs.get('href') == 'tech-radar.html')
                 self.assertEqual(normalise(radar.text()), 'Tech Radar (experimental)', name)
@@ -42,8 +42,8 @@ class Wave3NavigationTests(unittest.TestCase):
                 hrefs = [a.attrs.get('href') for a in nav.elements('a')]
                 self.assertEqual(hrefs.count('concept.html'), 1, name)
                 concept_index = hrefs.index('concept.html')
-                self.assertEqual(hrefs[concept_index + 1:concept_index + 4],
-                                 ['agentic-development-overview.html', 'concept-maturity.html', 'agentic-development.html'], name)
+                self.assertEqual(hrefs[concept_index + 1:concept_index + 5],
+                                 ['agentic-development-overview.html', 'concept-maturity.html', 'agentic-development.html', 'knowledge-factory.html'], name)
 
     def test_agentic_child_page_keeps_parent_active(self):
         doc = Document((DIST / 'concept-maturity.html').read_text())

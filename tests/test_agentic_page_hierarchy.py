@@ -10,7 +10,8 @@ DIST = Path(__file__).resolve().parents[1] / 'site/dist'
 PARENT = 'agentic-development-overview.html'
 MATURITY = 'concept-maturity.html'
 COLLABORATION = 'agentic-development.html'
-PAGES = (PARENT, MATURITY, COLLABORATION)
+KNOWLEDGE = 'knowledge-factory.html'
+PAGES = (PARENT, MATURITY, COLLABORATION, KNOWLEDGE)
 
 # Public section/figure anchors in the two existing pages, before the split.
 LEGACY_ANCHORS = {
@@ -81,7 +82,7 @@ LEGACY_SOURCES = {'agentic-development.html': {'https://code.claude.com/docs/en/
                            'https://www.todoist.com/help/todoist/get-started/security-incident-in-november-2026-cG0EIACNU'}}
 
 class AgenticPageHierarchyTests(unittest.TestCase):
-    def test_three_routes_exist(self):
+    def test_four_routes_exist(self):
         for name in PAGES:
             with self.subTest(page=name):
                 self.assertTrue((DIST / name).is_file(), f'missing published route: {name}')
@@ -97,16 +98,18 @@ class AgenticPageHierarchyTests(unittest.TestCase):
                 for name in PAGES:
                     self.assertEqual(hrefs.count(name), 1, (path.name, name))
                 index = hrefs.index(PARENT)
-                self.assertEqual(hrefs[index:index + 3], list(PAGES))
-                parent, maturity, collaboration = links[index:index + 3]
+                self.assertEqual(hrefs[index:index + 4], list(PAGES))
+                parent, maturity, collaboration, knowledge = links[index:index + 4]
                 self.assertIs(maturity.parent, collaboration.parent)
+                self.assertIs(maturity.parent, knowledge.parent)
                 self.assertIsNot(maturity.parent, parent.parent, 'children must be grouped beneath the overview')
                 self.assertIs(maturity.parent.parent, parent.parent)
                 self.assertLess(parent.parent.children.index(parent), parent.parent.children.index(maturity.parent))
                 self.assertRegex(normalise(parent.text()).lower(), r'agentic.*development')
                 self.assertRegex(normalise(maturity.text()).lower(), r'maturity')
                 self.assertRegex(normalise(collaboration.text()).lower(), r'collaborat')
-                for link in (parent, maturity, collaboration):
+                self.assertRegex(normalise(knowledge.text()).lower(), r'knowledge.*factory')
+                for link in (parent, maturity, collaboration, knowledge):
                     self.assertTrue(normalise(link.text()))
                     self.assertFalse(statically_hidden(link))
 
@@ -124,13 +127,13 @@ class AgenticPageHierarchyTests(unittest.TestCase):
                 else:
                     self.assertEqual(current, [])
 
-    def test_overview_links_to_both_children_with_existing_local_targets(self):
+    def test_overview_links_to_all_children_with_existing_local_targets(self):
         self.assertTrue((DIST / PARENT).is_file(), 'overview route missing')
         doc = document(PARENT)
         mains = list(doc.root.elements('main'))
         self.assertEqual(len(mains), 1)
         links = [a.attrs.get('href', '') for a in mains[0].elements('a')]
-        for child in (MATURITY, COLLABORATION):
+        for child in (MATURITY, COLLABORATION, KNOWLEDGE):
             with self.subTest(child=child):
                 self.assertTrue(any(urlsplit(href).path == child for href in links))
         for href in links:
