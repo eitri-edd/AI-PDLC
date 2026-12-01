@@ -98,15 +98,22 @@ class MaturityIssue140Tests(unittest.TestCase):
         self.assertRegex(text(rows[0]), r'defect|bug|vulnerabilit|security|harm|incorrect|mistake|error')
         self.assertNotRegex(text(rows[0]), r'not (?:shipped )?(?:defects|bugs|security)')
 
-    def test_fictional_comparison_makes_the_task_and_authority_visible(self):
-        section = by_id(self.doc, 'start-here')
-        self.assertIsNotNone(section)
-        if section is None:
-            return
-        case = next(text(p) for p in section.elements('p') if 'fictional example' in text(p))
-        for concept in ('handover', 'report', 'permission', 'check', 'decision'):
-            with self.subTest(concept=concept):
-                self.assertIn(concept, case)
+    def test_no_fictional_worked_scenario_or_example_panels(self):
+        article = next(self.doc.root.elements('article'))
+        self.assertNotRegex(text(article), r'\b(?:maya|handover|fictional example|learning example|worked example)\b')
+        for node in article.elements():
+            self.assertFalse(node.has_class('concept-figure--example'))
+            self.assertFalse(node.has_class('example-label'))
+
+    def test_maturity_figures_contain_no_case_specific_svg_labels_or_descriptions(self):
+        article = next(self.doc.root.elements('article'))
+        for svg in article.elements('svg'):
+            with self.subTest(figure=svg.attrs.get('aria-labelledby', '')):
+                for node in svg.elements():
+                    if node.tag in ('text', 'title', 'desc'):
+                        self.assertNotRegex(text(node), r'\b(?:maya|handovers?|declarations?|acknowledgements?|asset[- ]management)\b')
+                    for value in node.attrs.values():
+                        self.assertNotRegex(value.lower(), r'\b(?:maya|handovers?|declarations?|acknowledgements?|asset[- ]management)\b')
 
     def test_l0_attribution_is_not_a_page_invention(self):
         paragraphs = [text(p) for p in self.ladder.elements('p')]

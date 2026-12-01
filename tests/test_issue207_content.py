@@ -11,6 +11,17 @@ class TeamLearningContentTests(unittest.TestCase):
     def setUpClass(cls):
         cls.html = PAGE.read_text(encoding='utf-8')
 
+    def test_description_does_not_promise_a_worked_handover(self):
+        head = self.html.split('</head>', 1)[0].lower()
+        self.assertNotRegex(head, r'worked\s+(?:git\s+)?(?:handover|example)')
+
+    def test_page_has_general_guidance_without_worked_scenarios(self):
+        for obsolete in ('learning-example', 'Worked example', 'Maya', 'asset-management application', 'tests/fixtures/agentic-learning/compare.py'):
+            self.assertNotIn(obsolete, self.html)
+        self.assertIn('href="#worked-example">Handover record</a>', self.html)
+        self.assertIn('<section id="worked-example">', self.html)
+        self.assertIn('<h2>Hand over a work item</h2>', self.html)
+
     def test_topic_has_navigation_and_correct_placement(self):
         self.assertIn('id="learn-from-completed-work"', self.html)
         self.assertLess(self.html.index('id="worked-example"'), self.html.index('id="learn-from-completed-work"'))
@@ -33,11 +44,10 @@ class TeamLearningContentTests(unittest.TestCase):
         section = self.html.split('id="learn-from-completed-work"', 1)[1].split('id="what-the-evidence-supports"', 1)[0].lower()
         for phrase in ('inconclusive', 'baseline', 'candidate', 'unrelated', 'oracle', 'prompt injection', 'worktree', 'rollback', 'recipient', 'hypothesis'):
             self.assertIn(phrase, section)
-        self.assertIn('learning-example', section)
 
-    def test_reproducible_fixture_distinguishes_simulation_from_agent_trial(self):
-        section = self.html.split('id="learn-from-completed-work"', 1)[1].split('id="what-the-evidence-supports"', 1)[0].lower()
-        for detail in ('tests/fixtures/agentic-learning/compare.py', 'three synthetic cases', 'unrelated read-only', 'not an agent trial'):
+    def test_handover_evidence_remains_clearly_synthetic_and_limited(self):
+        section = self.html.split('id="what-the-evidence-supports"', 1)[1].split('id="sources"', 1)[0].lower()
+        for detail in ('synthetic', 'scripted', 'human understanding was not studied', 'not a benchmark', 'not observed running'):
             self.assertIn(detail, section)
 
     def test_openai_feedback_is_qualified_as_examples(self):

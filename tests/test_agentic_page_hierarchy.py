@@ -152,7 +152,7 @@ class AgenticPageHierarchyTests(unittest.TestCase):
                 self.assertFalse(LEGACY_SOURCES[name] - source_urls(doc),
                                  LEGACY_SOURCES[name] - source_urls(doc))
 
-    def test_children_keep_their_distinct_subjects_and_worked_example(self):
+    def test_children_keep_their_distinct_subjects_and_handover_anchor(self):
         maturity = document(MATURITY)
         collab = document(COLLABORATION)
         for level in range(6):
@@ -175,6 +175,18 @@ class AgenticPageHierarchyTests(unittest.TestCase):
         content = normalise(main.text()).lower()
         self.assertRegex(content, r'authori[sz]ed\s+(?:person|people).*\bpolicy\b|\bpolicy\b.*authori[sz]ed\s+(?:person|people)')
         self.assertRegex(content, r'person|people|human')
+
+    def test_no_worked_examples_in_any_agentic_development_page(self):
+        for name in PAGES:
+            with self.subTest(page=name):
+                main = next(document(name).root.elements('main'))
+                for node in main.elements():
+                    classes = set(node.attrs.get('class', '').split())
+                    self.assertFalse(classes & {'learning-example', 'worked-example', 'concept-figure--example'}, (name, classes))
+                    label = ' '.join((node.attrs.get('aria-label', ''), node.attrs.get('title', '')))
+                    self.assertNotRegex(label.lower(), r'fictional example|worked example|learning example')
+                text = normalise(main.text()).lower()
+                self.assertNotRegex(text, r'\bmaya\b|fictional example|worked example|learning example')
 
     def test_overview_contains_no_worked_example(self):
         self.assertTrue((DIST / PARENT).is_file(), 'overview route missing')
