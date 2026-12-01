@@ -3,14 +3,14 @@
   "scope": "Daily maintenance verification on 2026-11-30 found 695 distinct external hrefs and no broken destination",
   "reviewed_base": "4a3ffacbefddda7b0149f29864094181e44abafa",
   "original_unique_urls": 100,
-  "current_unique_urls": 715,
-  "current_unique_hrefs": 721,
+  "current_unique_urls": 717,
+  "current_unique_hrefs": 723,
   "counts": {
     "dynamic_page_no_text": 5,
     "expected_login_redirect": 1,
     "expected_preconnect_root_response": 2,
     "partial_reader_recovery": 10,
-    "retrieved": 691,
+    "retrieved": 693,
     "retrieved_pdf_text": 3,
     "verification_challenge": 3
   },
@@ -237,6 +237,20 @@
     }
   },
   "references": [
+    {
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold",
+      "files": ["concept.html"], "hrefs": ["https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold"],
+      "checked_on": "2026-12-01", "targeted_checked_on": "2026-12-01", "result": "retrieved", "http_status": 200,
+      "method": "primary-source text", "claim_reviews": [{"file": "concept.html", "outcome": "supported", "scope": "Attackers changed agent settings to trigger a backdoor download after initial compromise."}],
+      "source_entries": [{"file": "concept.html", "id": "source-76"}]
+    },
+    {
+      "url": "https://code.claude.com/docs/en/hooks",
+      "files": ["concept.html"], "hrefs": ["https://code.claude.com/docs/en/hooks"],
+      "checked_on": "2026-12-01", "targeted_checked_on": "2026-12-01", "result": "retrieved", "http_status": 200,
+      "method": "vendor documentation", "claim_reviews": [{"file": "concept.html", "outcome": "supported", "scope": "Command hooks, workspace trust, and scripted and SDK session behaviour."}],
+      "source_entries": [{"file": "concept.html", "id": "source-77"}]
+    },
     {
       "url": "https://aclanthology.org/2020.acl-main.740/",
       "files": [
