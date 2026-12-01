@@ -48,8 +48,8 @@ class Issue210InventoryTests(unittest.TestCase):
         refs = {r['url']: r for r in self.inventory['references']}
         section = next(n for n in self.doc.root.elements('section') if n.attrs.get('id') == 'sources')
         entries = list(section.elements('li'))
-        self.assertEqual(len(entries), len(URLS))
-        for number, (entry, url) in enumerate(zip(entries, URLS), 1):
+        self.assertEqual(len(entries), len(URLS) + 6)
+        for number, (entry, url) in enumerate(zip(entries[:len(URLS)], URLS), 1):
             anchor = f'source-{number}'
             with self.subTest(anchor=anchor):
                 self.assertEqual(entry.attrs.get('id'), anchor)
@@ -70,11 +70,11 @@ class Issue210InventoryTests(unittest.TestCase):
     def test_pass_date_and_exact_external_census(self):
         p = self.inventory['page_passes'][PAGE]
         self.assertEqual(p['checked_on'], '2026-12-01')
-        self.assertEqual(p['source_entries'], 9)
+        self.assertEqual(p['source_entries'], len(URLS) + 6)
         external = {urldefrag(node.attrs[attr])[0]
                     for node in self.doc.root.elements() for attr in ('href', 'src')
                     if urlsplit(node.attrs.get(attr, '')).scheme in ('http', 'https')}
-        self.assertEqual(len(external), 12)
+        self.assertEqual(len(external), 18)
         self.assertEqual(p['unique_fetch_destinations'], len(external))
         self.assertIn('not re-fetched', p['scope'])
         checked = next(n for n in self.doc.root.elements('p') if n.has_class('source-check-date'))

@@ -1,0 +1,84 @@
+"""Targeted follow-up and inherited source-inventory regression contracts."""
+import hashlib
+import json
+from pathlib import Path
+import unittest
+
+from test_sources import Document
+
+ROOT = Path(__file__).resolve().parents[1]
+PAGE = 'knowledge-factory.html'
+NEW_URLS = [
+    'https://arxiv.org/abs/2303.11366v4',
+    'https://arxiv.org/abs/2308.10144v3',
+    'https://arxiv.org/abs/2507.19457v2',
+    'https://arxiv.org/abs/2511.21654v2',
+    'https://docs.letta.com/configuration/memory',
+    'https://arxiv.org/abs/2406.12045v1',
+]
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
+class FollowupInventoryTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.inventory = json.loads((ROOT / 'site/reference-checks.json').read_text())
+
+    def test_followup_sources_and_claims(self):
+        refs = {r['url']: r for r in self.inventory['references']}
+        claims = [
+            ('reflection', 'episodic', 'weight'),
+            ('cross-task', 'natural-language', 'parameter'),
+            ('reflection', 'prompt', 'weight'),
+            ('permissive', 'reward hacking', 'holdout'),
+            ('background', 'optional', 'user approval'),
+            ('all', 'independently', 'at least one'),
+        ]
+        for number, (url, terms) in enumerate(zip(NEW_URLS, claims), 10):
+            with self.subTest(url=url):
+                r = refs[url]
+                self.assertEqual(r['checked_on'], '2026-12-02')
+                self.assertEqual(r['targeted_checked_on'], '2026-12-02')
+                self.assertEqual(r['http_status'], 200)
+                self.assertEqual(r['result'], 'retrieved')
+                self.assertEqual(r['hrefs'], [url])
+                self.assertEqual(r['files'], [PAGE])
+                self.assertEqual(r['source_entries'], [{'file': PAGE, 'id': f'source-{number}'}])
+                self.assertEqual(len(r['claim_reviews']), 1)
+                review = r['claim_reviews'][0]
+                self.assertEqual(review['file'], PAGE)
+                self.assertEqual(review['checked_on'], '2026-12-02')
+                self.assertEqual(review['followup'], 'issue213-214')
+                self.assertEqual(review['outcome'], 'supported')
+                self.assertIn(f'source-{number}:', review['scope'])
+                self.assertTrue(review['limitation'])
+                for term in terms:
+                    self.assertIn(term, review['evidence_summary'].lower())
+
+    def test_new_citation_links(self):
+        doc = Document((ROOT / 'site/dist' / PAGE).read_text())
+        section = next(n for n in doc.root.elements('section') if n.attrs.get('id') == 'sources')
+        entries = list(section.elements('li'))
+        self.assertEqual(len(entries), 15)
+        for number, url in enumerate(NEW_URLS, 10):
+            entry = entries[number - 1]
+            self.assertEqual(entry.attrs.get('id'), f'source-{number}')
+            self.assertIn(url, [a.attrs.get('href') for a in entry.elements('a')])
+
+    def test_historical_records_and_dates_preserved(self):
+        inv = self.inventory
+        prior = [r for r in inv['references'] if r['url'] not in NEW_URLS]
+        self.assertEqual(digest(prior), 'daefe2b1adf836459a5e49b26dcac21da0e94840480ff401ba4f0895f0b44208')
+        self.assertEqual(digest(inv['history']), '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab')
+        p = inv['page_passes'][PAGE]
+        self.assertEqual(p['checked_on'], '2026-12-01')
+        self.assertIn('targeted', p['scope'].lower())
+        self.assertIn('2 December 2026', p['scope'])
+        self.assertIn('whole-page', p['scope'])
+
+
+if __name__ == '__main__':
+    unittest.main()

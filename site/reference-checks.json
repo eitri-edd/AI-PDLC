@@ -3,14 +3,14 @@
   "scope": "Daily maintenance verification on 2026-11-30 found 695 distinct external hrefs and no broken destination",
   "reviewed_base": "4a3ffacbefddda7b0149f29864094181e44abafa",
   "original_unique_urls": 100,
-  "current_unique_urls": 722,
-  "current_unique_hrefs": 728,
+  "current_unique_urls": 728,
+  "current_unique_hrefs": 734,
   "counts": {
     "dynamic_page_no_text": 5,
     "expected_login_redirect": 1,
     "expected_preconnect_root_response": 2,
     "partial_reader_recovery": 10,
-    "retrieved": 698,
+    "retrieved": 704,
     "retrieved_pdf_text": 3,
     "verification_challenge": 3
   },
@@ -244,10 +244,10 @@
     },
     "knowledge-factory.html": {
       "checked_on": "2026-12-01",
-      "scope": "Issue #210 new-page source pass: all nine primary citations and their page-specific claims inspected on 1 December 2026 using publisher pages, the research reader and direct full HTML where needed. Three operational font links inherit prior checks and were not re-fetched; no rendering audit or independent replication.",
+      "scope": "Issue #210 new-page source pass: all nine primary citations and their page-specific claims inspected on 1 December 2026 using publisher pages, the research reader and direct full HTML where needed. Three operational font links inherit prior checks and were not re-fetched; no rendering audit or independent replication. A targeted issues #213/#214 follow-up on 2 December 2026 checked six new citations and their scoped claims only; the whole-page review date is unchanged. The source and destination counts reflect the current page, not the 1 December pass.",
       "status": "completed with explicit limitations",
-      "source_entries": 9,
-      "unique_fetch_destinations": 12
+      "source_entries": 15,
+      "unique_fetch_destinations": 18
     }
   },
   "references": [
@@ -27033,6 +27033,198 @@
           "id": "source-9"
         }
       ]
+    },
+    {
+      "url": "https://arxiv.org/abs/2303.11366v4",
+      "files": [
+        "knowledge-factory.html"
+      ],
+      "hrefs": [
+        "https://arxiv.org/abs/2303.11366v4"
+      ],
+      "checked_on": "2026-12-02",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://arxiv.org/abs/2303.11366v4",
+      "method": "direct HTTP GET; targeted source review",
+      "claim_reviews": [
+        {
+          "file": "knowledge-factory.html",
+          "followup": "issue213-214",
+          "checked_on": "2026-12-02",
+          "outcome": "supported",
+          "scope": "source-10: Reflexion verbal reflection and episodic memory.",
+          "evidence_summary": "Reflexion uses verbal reflection stored in episodic memory to inform later attempts without updating model weights.",
+          "limitation": "Reported research results; no independent replication."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "knowledge-factory.html",
+          "id": "source-10"
+        }
+      ],
+      "targeted_checked_on": "2026-12-02"
+    },
+    {
+      "url": "https://arxiv.org/abs/2308.10144v3",
+      "files": [
+        "knowledge-factory.html"
+      ],
+      "hrefs": [
+        "https://arxiv.org/abs/2308.10144v3"
+      ],
+      "checked_on": "2026-12-02",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://arxiv.org/abs/2308.10144v3",
+      "method": "direct HTTP GET; targeted source review",
+      "claim_reviews": [
+        {
+          "file": "knowledge-factory.html",
+          "followup": "issue213-214",
+          "checked_on": "2026-12-02",
+          "outcome": "supported",
+          "scope": "source-11: ExpeL cross-task learning from experience.",
+          "evidence_summary": "ExpeL extracts cross-task natural-language insights and recalls relevant experiences without parameter updates.",
+          "limitation": "Research method and reported experiments; not a production effectiveness guarantee."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "knowledge-factory.html",
+          "id": "source-11"
+        }
+      ],
+      "targeted_checked_on": "2026-12-02"
+    },
+    {
+      "url": "https://arxiv.org/abs/2507.19457v2",
+      "files": [
+        "knowledge-factory.html"
+      ],
+      "hrefs": [
+        "https://arxiv.org/abs/2507.19457v2"
+      ],
+      "checked_on": "2026-12-02",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://arxiv.org/abs/2507.19457v2",
+      "method": "direct HTTP GET; targeted source review",
+      "claim_reviews": [
+        {
+          "file": "knowledge-factory.html",
+          "followup": "issue213-214",
+          "checked_on": "2026-12-02",
+          "outcome": "supported",
+          "scope": "source-12: GEPA reflective prompt evolution.",
+          "evidence_summary": "GEPA uses reflection and feedback to propose prompt updates rather than changing model weights.",
+          "limitation": "Research results do not establish universal performance or operational safety."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "knowledge-factory.html",
+          "id": "source-12"
+        }
+      ],
+      "targeted_checked_on": "2026-12-02"
+    },
+    {
+      "url": "https://arxiv.org/abs/2511.21654v2",
+      "files": [
+        "knowledge-factory.html"
+      ],
+      "hrefs": [
+        "https://arxiv.org/abs/2511.21654v2"
+      ],
+      "checked_on": "2026-12-02",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://arxiv.org/abs/2511.21654v2",
+      "method": "direct HTTP GET; targeted source review",
+      "claim_reviews": [
+        {
+          "file": "knowledge-factory.html",
+          "followup": "issue213-214",
+          "checked_on": "2026-12-02",
+          "outcome": "supported",
+          "scope": "source-13: EvilGenie reward-hacking benchmark.",
+          "evidence_summary": "EvilGenie studies reward hacking using deliberately permissive benchmark conditions; holdout results are limited to the tested setup.",
+          "limitation": "The deliberately permissive setup limits generalization; holdouts do not guarantee resistance to reward hacking."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "knowledge-factory.html",
+          "id": "source-13"
+        }
+      ],
+      "targeted_checked_on": "2026-12-02"
+    },
+    {
+      "url": "https://docs.letta.com/configuration/memory",
+      "files": [
+        "knowledge-factory.html"
+      ],
+      "hrefs": [
+        "https://docs.letta.com/configuration/memory"
+      ],
+      "checked_on": "2026-12-02",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://docs.letta.com/configuration/memory",
+      "method": "direct HTTP GET; targeted source review",
+      "claim_reviews": [
+        {
+          "file": "knowledge-factory.html",
+          "followup": "issue213-214",
+          "checked_on": "2026-12-02",
+          "outcome": "supported",
+          "scope": "source-14: Letta background memory consolidation.",
+          "evidence_summary": "The vendor describes background agent memory consolidation with optional agent review, not user approval.",
+          "limitation": "Vendor documentation describes a configurable mechanism; it is not evidence that user approval is required or that all deployments use it."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "knowledge-factory.html",
+          "id": "source-14"
+        }
+      ],
+      "targeted_checked_on": "2026-12-02"
+    },
+    {
+      "url": "https://arxiv.org/abs/2406.12045v1",
+      "files": [
+        "knowledge-factory.html"
+      ],
+      "hrefs": [
+        "https://arxiv.org/abs/2406.12045v1"
+      ],
+      "checked_on": "2026-12-02",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://arxiv.org/abs/2406.12045v1",
+      "method": "direct HTTP GET; targeted source review",
+      "claim_reviews": [
+        {
+          "file": "knowledge-factory.html",
+          "followup": "issue213-214",
+          "checked_on": "2026-12-02",
+          "outcome": "supported",
+          "scope": "source-15: τ-bench reliability metric for repeated trials.",
+          "evidence_summary": "τ-bench defines pass^k as the probability that all k independently sampled trials succeed, rather than pass@k, where at least one succeeds; it evaluates simulated user interactions.",
+          "limitation": "Benchmark findings do not establish learning-factory benefits; no independent replication."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "knowledge-factory.html",
+          "id": "source-15"
+        }
+      ],
+      "targeted_checked_on": "2026-12-02"
     }
   ],
   "evidence_policy": "Portable source URLs, page-specific scope, limitations, supporting paraphrases and evidence hashes are retained here. Copyrighted full-source captures remain outside the published repository. Historical records are preserved without relabelling their dates.",
