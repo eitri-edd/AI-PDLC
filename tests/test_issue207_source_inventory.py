@@ -21,9 +21,13 @@ def digest(value):
 
 def inherited_records_valid(inventory):
     old = [r for r in inventory['references'] if r['url'] not in SOURCES.values()]
-    return (digest(old) == 'f42e8a84fbd317b05c6987e7e703a0bc69039a9b0db0b737da6584737127c1fa'
+    # Re-pinned for the 1 December 2026 full Tech Radar product refresh:
+    # twenty references records were refreshed in place, four superseded
+    # release-tag or pinned-release records moved to uncited_replacements
+    # and four replacement records were added; history is unchanged.
+    return (digest(old) == 'a10fa6efc08ccf41361fd436d670970865ac834418c75cf4206af7d140d31304'
             and digest(inventory['history']) == '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab'
-            and digest(inventory['uncited_replacements']) == '20f4b04170a90fa64b3fe11fa43640d64224907469ce1d162a36847a8c4b1100')
+            and digest(inventory['uncited_replacements']) == 'c13a44673b10caea00c0ec01f3c55eb6b640a18ad472f27ce85d3b4ede594ab9')
 
 
 class Issue207InventoryTests(unittest.TestCase):
