@@ -57,6 +57,9 @@ class ADEInventoryTests(unittest.TestCase):
             ('https://code.claude.com/docs/en/sandboxing', 'concept.html', 'source-47'),
             ('https://code.claude.com/docs/en/worktrees', 'tech-scan-agents.html', 'source-35'),
             ('https://code.claude.com/docs/en/sandboxing', 'tech-scan-agents.html', 'source-36'),
+            ('https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold',
+             'concept.html', 'source-76'),
+            ('https://code.claude.com/docs/en/hooks', 'concept.html', 'source-77'),
         ]:
             self.assertIn({'file': page, 'id': source}, self.by_url[url]['source_entries'])
             doc = Document((ROOT / 'site/dist' / page).read_text())
@@ -203,6 +206,11 @@ class ADEInventoryTests(unittest.TestCase):
             'https://learn.microsoft.com/en-us/azure/container-apps/sessions',
             'https://support.atlassian.com/jira-software-cloud/docs/generate-code-from-a-work-item-in-jira/',
         }
+        # Issue 202 adds two Concepts sources; leave the inherited fingerprints intact.
+        new_urls |= {
+            'https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold',
+            'https://code.claude.com/docs/en/hooks',
+        }
         baseline = {'page_passes': {k: v for k, v in self.inventory['page_passes'].items() if k not in later_pages},
                     'history': self.inventory['history'],
                     'reviews': {r['url']: [v for v in r['claim_reviews']
@@ -325,7 +333,8 @@ class ADEInventoryMutationTests(ADEInventoryTests):
 
     def test_rejects_removed_inherited_source_entries(self):
         case = self.mutated_validator('test_inherited_reviews_history_and_page_passes_preserved')
-        record = next(r for r in case.inventory['references'] if r.get('source_entries'))
+        # Use an inherited source, even if new records are prepended.
+        record = case.by_url['https://intent-driven.dev/knowledge/intent-driven-development/']
         del record['source_entries']
         with self.assertRaises(AssertionError):
             case.test_inherited_reviews_history_and_page_passes_preserved()
