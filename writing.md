@@ -18,7 +18,7 @@ Editorial requirements govern how authors prepare guidance. Organisational requi
 
 Before drafting, identify the intended reader, what they already know and what the page will help them understand or do. A role name alone does not establish someone’s AI experience. State prerequisites where they affect the reader’s ability to follow the page. Distinguish work the reader performs from work they commission or review with a specialist; explain what to ask for and how to use the result. Where “you” addresses one role on a page for several audiences, name that role. Distinguish the reader’s role from a fictional character’s job in the example.
 
-Start with a familiar problem and explain the mechanism before introducing specialist labels. Build from the reader’s existing knowledge, with a short example where an unfamiliar relationship needs explanation. Link to optional detail without making the reader leave the page to understand its main point.
+Start with a familiar problem and explain the mechanism before introducing specialist labels. Build from the reader’s existing knowledge, with a short example where an unfamiliar relationship needs explanation, subject to the Agentic development worked-example exception below. Link to optional detail without making the reader leave the page to understand its main point.
 
 Keep general principles, operating guidance and the current Forge implementation distinguishable. Explain whether a statement describes a concept, an agreed organisational practice or a tool-specific implementation. Give readers a clear route from understanding the concept to trying or applying it.
 
@@ -112,9 +112,9 @@ A role label alone is not an action: “Engineering owns feasibility” leaves t
 
 For research and AI-generated summaries, explain how to compare claims with original records. Include relevant checks for duplicate counts, missing or contradictory evidence, and the difference between an observation and a proposed explanation. State what the reviewer retains and how unresolved claims affect the next decision.
 
-Use one short, labelled example when readers could still confuse two ideas or misapply the instruction. Show the original statement, what the evidence supports and what still needs checking. Explain unfamiliar terms in everyday language before relying on them in the steps.
+Use one short, labelled example when readers could still confuse two ideas or misapply the instruction, subject to the Agentic development worked-example exception below. Show the original statement, what the evidence supports and what still needs checking. Explain unfamiliar terms in everyday language before relying on them in the steps.
 
-When teaching an evidence-based decision, show a completed example of the report or record, including the result, unresolved findings, decision maker and next permitted action. A list of fields alone does not teach how to interpret the evidence. Identify the version or scope assessed; a passing aggregate score cannot override a failed required criterion.
+When teaching an evidence-based decision, show a completed example of the report or record, including the result, unresolved findings, decision maker and next permitted action, subject to the Agentic development worked-example exception below. A list of fields alone does not teach how to interpret the evidence. Identify the version or scope assessed; a passing aggregate score cannot override a failed required criterion.
 
 Distinguish accepting a change from authorising its release, and requesting an exception from granting one, wherever those decisions arise. Use the applicable authority rather than assigning approval to the reader by implication.
 
@@ -295,9 +295,11 @@ Choose the main purpose before drafting. Explanation helps readers understand; a
 1. **Title:** Name the concept in familiar terms.
 2. **Opening:** Explain what it means and where it applies in two or three sentences.
 3. **Problem:** Describe a concrete situation the reader recognises.
-4. **Explanation:** Explain the general mechanism, using a topic diagram where useful. Put a small worked application in a separate labelled learning-example panel.
+4. **Explanation:** Explain the general mechanism, using a topic diagram where useful. Put a small worked application in a separate labelled learning-example panel, subject to the Agentic development worked-example exception below.
 5. **Limits:** Explain prerequisites, costs or cases where it may not help.
 6. **Next step:** Link to a relevant procedure or template.
+
+**Agentic development worked-example exception:** The Agentic development overview and its subpages, currently AI maturity and Collaboration, may omit worked examples. Explain the mechanism, relationships, limits and decision authority in the content; use an accessible topic diagram where it helps. Existing examples need not be removed, and any example retained or added still follows the example-labelling and design rules. This exception does not waive sources, accessibility, safety or decision authority requirements, and does not apply to other pages.
 
 ### Tutorial
 
@@ -427,7 +429,7 @@ Display dates as “27 September 2026”. Store machine-readable dates as `2026-
 - [ ] Instructions identify actions, outputs and ownership, including what the intended reader asks of specialists or does with their findings.
 - [ ] Each procedure or review explains its inputs, actual checks, basis for judging the result, recorded output and next action.
 - [ ] “Check”, “review”, “validate” and “ensure” are followed by enough detail for the reader to perform the work.
-- [ ] Difficult distinctions have a short example where needed; observations, interpretations and untested explanations remain separate.
+- [ ] Difficult distinctions have a short example where needed, subject to the Agentic development worked-example exception; observations, interpretations and untested explanations remain separate.
 - [ ] Terms are explained in context and used consistently; different source definitions are mapped without changing meanings mid-procedure.
 - [ ] References use descriptive names rather than invented pointer codes; traceability is retained through links and technical records.
 - [ ] Topic diagrams explain general content in the blue theme; fictional application diagrams and related panels use the shared lavender Method first treatment specified in `design.md`.

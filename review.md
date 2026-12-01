@@ -145,8 +145,8 @@ authoring rules. A review checks them on every page it touches.
     loop, graph and software-factory engineering), explain the
     mechanism, state this guide's usage, give the date or
     attribution where relevant, and cite the source.
-11. **Worked examples are fictional and labelled.** Use the shared
-    Method first treatment from `design.md` on every page: visible
+11. **Worked examples are fictional and labelled.** Where examples
+    are present, use the shared Method first treatment from `design.md`: visible
     `Worked example` label, descriptive method or topic title, and
     a concrete learning benefit for standalone examples and main
     journey chapters. Keep the continuous example coherent across
@@ -161,6 +161,8 @@ authoring rules. A review checks them on every page it touches.
     invent a historical baseline for a new service. Distinguish
     zero from an unobserved or undefined measure. Keep observed
     findings, targets and hypothetical future results distinguishable.
+
+**Agentic development worked-example exception:** The Agentic development overview and its subpages, currently AI maturity and Collaboration, may omit worked examples. Review their explanatory content and applicable topic diagrams instead; existing examples need not be removed and remain subject to the example-labelling and design rules. This exception does not waive sources, accessibility, safety or decision authority requirements, and does not apply to other pages.
 
 ## Evaluation — the eight assessments
 
@@ -529,7 +531,8 @@ for the pages it touches. Mark an item only after verification.
    `check / review / validate / ensure` followed by enough detail
    to perform the work; observations, interpretations and untested
    explanations kept separate; decision examples show a completed
-   record and its consequence; reorganised content retains usable
+   record and its consequence; apply the Agentic development
+   worked-example exception above where relevant; reorganised content retains usable
    anchors and correct attribution; requirements cite a confirmed
    authority; examples contain no invented organisational facts.
    Do not mark a procedure or review activity complete while
