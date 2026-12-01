@@ -77,7 +77,8 @@ class ADEInventoryTests(unittest.TestCase):
         # Later pages add their own pass, source and shared-link reviews; exclude
         # only those additions so inherited records stay pinned.
         later_pages = {'tech-scan-ai-workflows.html', 'tech-radar.html', 'concept-maturity.html',
-                       'training-maintenance.html', 'agentic-development.html'}
+                       'training-maintenance.html', 'agentic-development.html',
+                       'agentic-development-overview.html'}
         # URLs that exist only for the AI workflows page are part of that page's
         # source pass, not the inherited inventory this digest pins.
         new_urls |= {r['url'] for r in self.inventory['references'] if set(r['files']) <= later_pages}
@@ -286,6 +287,9 @@ class ADEInventoryTests(unittest.TestCase):
         # excluded through new_urls.
         metadata['https://www.harness.io/blog/why-ai-coding-agents-lose-context-after-pr']['source_entries'].remove(
             {'file': 'agentic-development.html', 'id': 'source-1'})
+        # The new overview adds one mapping to this inherited source only.
+        metadata['https://www.anthropic.com/research/building-effective-agents']['source_entries'].remove(
+            {'file': 'agentic-development-overview.html', 'id': 'source-1'})
         actual = hashlib.sha256(json.dumps(metadata, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
         # Advanced by the 24 November 2026 archive and developer harness
         # redesign; see the notes above. Advanced again by the daily

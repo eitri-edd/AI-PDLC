@@ -227,8 +227,8 @@ class ModelsGatewayTests(unittest.TestCase):
         self.assertIsNotNone(guide)
         assert guide is not None
         nav = next(n for n in doc.root.elements("nav") if n.attrs.get("aria-label") == "Guide")
-        expected = (BASELINE["harness"]["nav"][:3] + [("concept-maturity.html", "Maturity")]
-                    + [("agentic-development.html", "Agentic development")]
+        expected = (BASELINE["harness"]["nav"][:3] + [("agentic-development-overview.html", "Agentic development")]
+                    + [("concept-maturity.html", "AI maturity"), ("agentic-development.html", "Collaboration")]
                     + [("tech-radar.html", "Tech Radar (experimental)")] + BASELINE["harness"]["nav"][8:])
         self.assertEqual([(a.attrs.get("href"), normalise(a.text())) for a in nav.elements("a")], expected)
         check_text, check_datetime = CHECK_DATES[page]

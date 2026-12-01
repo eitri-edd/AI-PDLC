@@ -234,6 +234,13 @@
       "source_entries": 21,
       "unique_fetch_destinations": 24,
       "maintenance_record": "agentic-development-review-2026-11-30.md"
+    },
+    "agentic-development-overview.html": {
+      "checked_on": "2026-12-01",
+      "scope": "New overview: the sole canonical source was read for the workflow/agent distinction and feedback, stopping and safeguard concepts. Font URLs are operational links mapped from the HTML, not newly fetched; no other page was rechecked.",
+      "status": "completed with explicit limitations",
+      "source_entries": 1,
+      "unique_fetch_destinations": 4
     }
   },
   "references": [
@@ -4803,7 +4810,8 @@
         "transformation.html",
         "concept-maturity.html",
         "training-maintenance.html",
-        "agentic-development.html"
+        "agentic-development.html",
+        "agentic-development-overview.html"
       ],
       "hrefs": [
         "https://fonts.googleapis.com"
@@ -5000,6 +5008,13 @@
           "scope": "Operational preconnect origin, not a bibliography citation or a standalone resource.",
           "evidence_summary": "A GET of the origin root returns 404; the actual Google Fonts CSS endpoint returns a font stylesheet.",
           "limitation": "A preconnect origin need not serve a document. Root 404 is not a broken article citation or evidence that font loading failed. No font binary/rendering audit."
+        },
+        {
+          "file": "agentic-development-overview.html",
+          "outcome": "operational",
+          "scope": "Font preconnect or stylesheet link mapped from the new page; not a source citation.",
+          "evidence_summary": "The link is present in the new page HTML; this URL has an earlier shared-resource retrieval record.",
+          "limitation": "Not re-fetched for this page; no font binary, rendering or performance verification."
         }
       ],
       "evidence_digests": [
@@ -5040,7 +5055,8 @@
         "transformation.html",
         "concept-maturity.html",
         "training-maintenance.html",
-        "agentic-development.html"
+        "agentic-development.html",
+        "agentic-development-overview.html"
       ],
       "hrefs": [
         "https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400..600&family=Space+Grotesk:wght@300..700&display=swap"
@@ -5237,6 +5253,13 @@
           "scope": "Operational stylesheet requests Inter, JetBrains Mono and Space Grotesk with display=swap.",
           "evidence_summary": "The current stylesheet returns 200 and declares the requested font families with Google-hosted font URLs.",
           "limitation": "CSS retrieval does not establish all binary font fetches, privacy approval or rendered font availability."
+        },
+        {
+          "file": "agentic-development-overview.html",
+          "outcome": "operational",
+          "scope": "Font preconnect or stylesheet link mapped from the new page; not a source citation.",
+          "evidence_summary": "The link is present in the new page HTML; this URL has an earlier shared-resource retrieval record.",
+          "limitation": "Not re-fetched for this page; no font binary, rendering or performance verification."
         }
       ],
       "evidence_digests": [
@@ -5277,7 +5300,8 @@
         "transformation.html",
         "concept-maturity.html",
         "training-maintenance.html",
-        "agentic-development.html"
+        "agentic-development.html",
+        "agentic-development-overview.html"
       ],
       "hrefs": [
         "https://fonts.gstatic.com"
@@ -5474,6 +5498,13 @@
           "scope": "Operational preconnect origin, not a bibliography citation or a standalone resource.",
           "evidence_summary": "A GET of the origin root returns 404; the actual Google Fonts CSS endpoint returns a font stylesheet.",
           "limitation": "A preconnect origin need not serve a document. Root 404 is not a broken article citation or evidence that font loading failed. No font binary/rendering audit."
+        },
+        {
+          "file": "agentic-development-overview.html",
+          "outcome": "operational",
+          "scope": "Font preconnect or stylesheet link mapped from the new page; not a source citation.",
+          "evidence_summary": "The link is present in the new page HTML; this URL has an earlier shared-resource retrieval record.",
+          "limitation": "Not re-fetched for this page; no font binary, rendering or performance verification."
         }
       ],
       "evidence_digests": [
@@ -9552,7 +9583,8 @@
       "url": "https://www.anthropic.com/research/building-effective-agents",
       "files": [
         "concept.html",
-        "training.html"
+        "training.html",
+        "agentic-development-overview.html"
       ],
       "hrefs": [
         "https://www.anthropic.com/research/building-effective-agents"
@@ -9577,6 +9609,14 @@
           "scope": "Orchestrator-workers decompose, delegate and synthesise; parallel agents and evaluator feedback are useful patterns.",
           "evidence_summary": "Anthropic documents orchestration, independent parallel sections and evaluator-optimizer loops. It recommends ground-truth tool results, maximum-iteration stop conditions, sandbox evaluation and human review.",
           "limitation": "Article originally published in 2024 now flags changes in tooling; pattern guidance is not certification of a current SDK.; It does not prohibit orchestrator file access or guarantee context/shared-resource isolation."
+        },
+        {
+          "file": "agentic-development-overview.html",
+          "checked_on": "2026-12-01",
+          "outcome": "supported",
+          "scope": "source-1: Anthropic distinguishes predefined workflows from model-directed agents, and discusses environmental feedback, human checkpoints, stopping conditions, sandbox testing and guardrails.",
+          "evidence_summary": "Read the publisher article, including What are agents?, Agents and When (and when not) to use agents; the former engineering URL redirects to this research URL.",
+          "limitation": "The article is dated 19 December 2024 and notes that much tooling has changed; it describes patterns and tradeoffs, not a guarantee of safe or correct outputs or validation of a specific implementation."
         }
       ],
       "evidence_digests": [
@@ -9594,6 +9634,10 @@
         {
           "file": "training.html",
           "id": "source-6"
+        },
+        {
+          "file": "agentic-development-overview.html",
+          "id": "source-1"
         }
       ]
     },

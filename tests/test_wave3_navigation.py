@@ -33,8 +33,8 @@ class Wave3NavigationTests(unittest.TestCase):
                 if current:
                     self.assertEqual(current, [name], name)
 
-    def test_guide_navigation_has_concepts_subnav(self):
-        # Maturity is the single child under the Concepts guide entry.
+    def test_guide_navigation_has_agentic_subnav(self):
+        # Agentic development follows Concepts and contains both children.
         for name in sorted(p.name for p in DIST.glob('*.html')):
             with self.subTest(page=name):
                 doc = Document((DIST / name).read_text())
@@ -42,13 +42,13 @@ class Wave3NavigationTests(unittest.TestCase):
                 hrefs = [a.attrs.get('href') for a in nav.elements('a')]
                 self.assertEqual(hrefs.count('concept.html'), 1, name)
                 concept_index = hrefs.index('concept.html')
-                self.assertEqual(hrefs[concept_index + 1], 'concept-maturity.html', name)
-                self.assertEqual(hrefs[concept_index + 2], 'agentic-development.html', name)
+                self.assertEqual(hrefs[concept_index + 1:concept_index + 4],
+                                 ['agentic-development-overview.html', 'concept-maturity.html', 'agentic-development.html'], name)
 
-    def test_concepts_child_page_keeps_parent_active(self):
+    def test_agentic_child_page_keeps_parent_active(self):
         doc = Document((DIST / 'concept-maturity.html').read_text())
         nav = next(n for n in doc.root.elements('nav') if n.attrs.get('aria-label') == 'Guide')
-        parent = next(a for a in nav.elements('a') if a.attrs.get('href') == 'concept.html')
+        parent = next(a for a in nav.elements('a') if a.attrs.get('href') == 'agentic-development-overview.html')
         self.assertIn('nav-parent-active', parent.attrs.get('class', '').split())
         current = [a.attrs.get('href') for a in nav.elements('a') if a.attrs.get('aria-current') == 'page']
         self.assertEqual(current, ['concept-maturity.html'])
