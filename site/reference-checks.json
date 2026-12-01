@@ -3,14 +3,14 @@
   "scope": "Daily maintenance verification on 2026-11-30 found 695 distinct external hrefs and no broken destination",
   "reviewed_base": "4a3ffacbefddda7b0149f29864094181e44abafa",
   "original_unique_urls": 100,
-  "current_unique_urls": 715,
-  "current_unique_hrefs": 721,
+  "current_unique_urls": 719,
+  "current_unique_hrefs": 725,
   "counts": {
     "dynamic_page_no_text": 5,
     "expected_login_redirect": 1,
     "expected_preconnect_root_response": 2,
     "partial_reader_recovery": 10,
-    "retrieved": 691,
+    "retrieved": 695,
     "retrieved_pdf_text": 3,
     "verification_challenge": 3
   },
@@ -229,10 +229,10 @@
     },
     "agentic-development.html": {
       "checked_on": "2026-11-30",
-      "scope": "New-page pass for issue #197 on 30 November 2026: every cited link fetched live and claims checked against it; Omnigent claims also checked against server route code at revision eb9f6578. The shared-session runtime was not exercised and the handover fixture is synthetic with scripted roles. PR #203 follow-up: 11 additional publisher citations inventoried and reviewed through a web research reader; one exact URL could not be retrieved and is marked limited. Original fixture evidence is unchanged.",
+      "scope": "New-page pass for issue #197 on 30 November 2026: every cited link fetched live and claims checked against it; Omnigent claims also checked against server route code at revision eb9f6578. The shared-session runtime was not exercised and the handover fixture is synthetic with scripted roles. PR #203 follow-up: 11 additional publisher citations inventoried and reviewed through a web research reader; one exact URL could not be retrieved and is marked limited. Original fixture evidence is unchanged. Targeted issue #207 review on 1 December 2026 added four source checks; it was not a whole-page review.",
       "status": "completed with explicit limitations",
-      "source_entries": 21,
-      "unique_fetch_destinations": 24,
+      "source_entries": 25,
+      "unique_fetch_destinations": 28,
       "maintenance_record": "agentic-development-review-2026-11-30.md"
     },
     "agentic-development-overview.html": {
@@ -26646,6 +26646,134 @@
           "id": "source-21"
         }
       ]
+    },
+    {
+      "url": "https://www.thoughtworks.com/en-gb/radar/techniques/feedback-flywheel",
+      "files": [
+        "agentic-development.html"
+      ],
+      "hrefs": [
+        "https://www.thoughtworks.com/en-gb/radar/techniques/feedback-flywheel"
+      ],
+      "checked_on": "2026-12-01",
+      "targeted_checked_on": "2026-12-01",
+      "result": "retrieved",
+      "http_status": null,
+      "final_url": "https://www.thoughtworks.com/en-gb/radar/techniques/feedback-flywheel",
+      "method": "Web research reader: publisher content; HTTP status not exposed",
+      "claim_reviews": [
+        {
+          "file": "agentic-development.html",
+          "followup": "issue207",
+          "checked_on": "2026-12-01",
+          "outcome": "supported",
+          "scope": "Team-operated feedback flywheel as a practitioner practice.",
+          "evidence_summary": "Thoughtworks describes using feedback from agent-assisted work to improve subsequent practice.",
+          "limitation": "Practitioner guidance, not a measured productivity guarantee or proof of an autonomous self-improving harness."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "agentic-development.html",
+          "id": "source-22"
+        }
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2604.25850v5",
+      "files": [
+        "agentic-development.html"
+      ],
+      "hrefs": [
+        "https://arxiv.org/html/2604.25850v5"
+      ],
+      "checked_on": "2026-12-01",
+      "targeted_checked_on": "2026-12-01",
+      "result": "retrieved",
+      "http_status": null,
+      "final_url": "https://arxiv.org/html/2604.25850v5",
+      "method": "Web research reader: publisher content; HTTP status not exposed",
+      "claim_reviews": [
+        {
+          "file": "agentic-development.html",
+          "followup": "issue207",
+          "checked_on": "2026-12-01",
+          "outcome": "supported",
+          "scope": "Lin and colleagues’ version 5 benchmark of automatic harness evolution.",
+          "evidence_summary": "The paper reports 69.7% to 77.0% pass@1 on 89 optimized benchmark tasks.",
+          "limitation": "A reported benchmark on selected tasks, not our own benchmark or evidence of production generalization."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "agentic-development.html",
+          "id": "source-23"
+        }
+      ]
+    },
+    {
+      "url": "https://arxiv.org/html/2610.34938v1",
+      "files": [
+        "agentic-development.html"
+      ],
+      "hrefs": [
+        "https://arxiv.org/html/2610.34938v1"
+      ],
+      "checked_on": "2026-12-01",
+      "targeted_checked_on": "2026-12-01",
+      "result": "retrieved",
+      "http_status": null,
+      "final_url": "https://arxiv.org/html/2610.34938v1",
+      "method": "Web research reader: publisher content; HTTP status not exposed",
+      "claim_reviews": [
+        {
+          "file": "agentic-development.html",
+          "followup": "issue207",
+          "checked_on": "2026-12-01",
+          "outcome": "supported",
+          "scope": "Treude and Baltes’ retrospective adaptation study.",
+          "evidence_summary": "The study reports 30 initial issues and 125 suggestions, 12 tested adaptations and 13 transfer events; among seven where baseline encountered the target, two eliminated, one reduced and four did not reduce it.",
+          "limitation": "Selected tasks and targeted actions do not establish correctness or broad production effectiveness; preprint findings are authors’ reports."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "agentic-development.html",
+          "id": "source-24"
+        }
+      ]
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop",
+      "files": [
+        "agentic-development.html"
+      ],
+      "hrefs": [
+        "https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop"
+      ],
+      "checked_on": "2026-12-01",
+      "targeted_checked_on": "2026-12-01",
+      "result": "retrieved",
+      "http_status": null,
+      "final_url": "https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop",
+      "method": "Web research reader: publisher content; HTTP status not exposed",
+      "claim_reviews": [
+        {
+          "file": "agentic-development.html",
+          "followup": "issue207",
+          "checked_on": "2026-12-01",
+          "outcome": "supported",
+          "scope": "OpenAI cookbook improvement loop with traces and generated evals.",
+          "evidence_summary": "The example uses real execution traces from a synthetic financial analyst scenario to generate and evaluate improvements.",
+          "limitation": "Vendor cookbook demonstration, not evidence of an actual enterprise outcome or our own agent run."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "agentic-development.html",
+          "id": "source-25"
+        }
+      ]
     }
   ],
   "evidence_policy": "Portable source URLs, page-specific scope, limitations, supporting paraphrases and evidence hashes are retained here. Copyrighted full-source captures remain outside the published repository. Historical records are preserved without relabelling their dates.",
@@ -38147,6 +38275,19 @@
       "https://developers.openai.com/blog/skills-agents-sdk",
       "https://openai.com/index/introducing-the-codex-app/",
       "https://omnigent.ai/docs/deploy/overview"
+    ]
+  },
+  "issue207_targeted_followup": {
+    "checked_on": "2026-12-01",
+    "pages": [
+      "agentic-development.html"
+    ],
+    "scope": "Targeted review of four primary sources for issue #207; not a whole-page recheck. No benchmark, agent run, product evaluation or reader study was performed. The 30 November page-wide date and prior evidence remain unchanged.",
+    "added_urls": [
+      "https://www.thoughtworks.com/en-gb/radar/techniques/feedback-flywheel",
+      "https://arxiv.org/html/2604.25850v5",
+      "https://arxiv.org/html/2610.34938v1",
+      "https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop"
     ]
   }
 }
