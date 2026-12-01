@@ -35,13 +35,13 @@ TABLE_DIGESTS = {
     # Moved again when the Antigravity Carbon tier was corrected from
     # Ultra-only to paid Pro, Ultra and Enterprise (issue #179,
     # 27 November 2026).
-    'models-access': 'ac2efe827dcd1ec083ecae638f4a4af3ff1c219877b6758ade0cc5c02906c955',
+    'models-access': '44cfde558e23d28d3a9b7044968b10c46e43b6d7a4d6a53e34db0f4456e9244d',  # Agent configuration condition added.
     # Moved when Teleport Machine & Workload Identity and Google Cloud Model
     # Armor rows were added (issue #199, 30 November 2026).
     'gateways': '85a9d7abff0291be70330751801f20e6ca034ea36353c2f3b7f34e526d4cc1a4',
     'context-memory': '72be025cfe577a6d4255a81010118a2baa623092de10d0e725de36587d2151b0',
     # Moved when the Microsoft Agent Framework row gained its pin condition (issue #133).
-    'harness-frameworks': 'a584b2bb4a31942ace4e74295f3cb5a50147e22338477965e88c9ebba258cf6a',
+    'harness-frameworks': '43e430461de5677944b1be9ad63443574ff58117c356f6b71a66f16424b36d95',  # SDK trust condition added.
     # Moved when eight ADE products were added (Orca, T3 Code, Paradev, Paseo,
     # Orchestrator, Traycer, OpenChamber, Kepler) on 25 November 2026.
     'agentic-development-environments': '2fdaa3c9e84eec699cc38b84d06cb45e6bdf173072ce15db8a18921bf1e73f67',
