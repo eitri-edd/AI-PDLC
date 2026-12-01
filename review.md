@@ -162,7 +162,7 @@ authoring rules. A review checks them on every page it touches.
     zero from an unobserved or undefined measure. Keep observed
     findings, targets and hypothetical future results distinguishable.
 
-**Agentic development worked-example exception:** The Agentic development overview and its subpages, currently AI maturity and Collaboration, may omit worked examples. Review their explanatory content and applicable topic diagrams instead; existing examples need not be removed and remain subject to the example-labelling and design rules. This exception does not waive sources, accessibility, safety or decision authority requirements, and does not apply to other pages.
+**Agentic development worked-example exception:** The Agentic development overview and its subpages, currently AI maturity, Collaboration and Knowledge Factory, may omit worked examples. Review their explanatory content and applicable topic diagrams instead; existing examples need not be removed and remain subject to the example-labelling and design rules. This exception does not waive sources, accessibility, safety or decision authority requirements, and does not apply to other pages.
 
 ## Evaluation — the eight assessments
 

@@ -299,7 +299,7 @@ Choose the main purpose before drafting. Explanation helps readers understand; a
 5. **Limits:** Explain prerequisites, costs or cases where it may not help.
 6. **Next step:** Link to a relevant procedure or template.
 
-**Agentic development worked-example exception:** The Agentic development overview and its subpages, currently AI maturity and Collaboration, may omit worked examples. Explain the mechanism, relationships, limits and decision authority in the content; use an accessible topic diagram where it helps. Existing examples need not be removed, and any example retained or added still follows the example-labelling and design rules. This exception does not waive sources, accessibility, safety or decision authority requirements, and does not apply to other pages.
+**Agentic development worked-example exception:** The Agentic development overview and its subpages, currently AI maturity, Collaboration and Knowledge Factory, may omit worked examples. Explain the mechanism, relationships, limits and decision authority in the content; use an accessible topic diagram where it helps. Existing examples need not be removed, and any example retained or added still follows the example-labelling and design rules. This exception does not waive sources, accessibility, safety or decision authority requirements, and does not apply to other pages.
 
 ### Tutorial
 
