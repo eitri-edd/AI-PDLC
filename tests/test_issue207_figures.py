@@ -5,7 +5,7 @@ import unittest
 from html.parser import HTMLParser
 from pathlib import Path
 
-PAGE = Path(__file__).resolve().parents[1] / 'site/dist/agentic-development.html'
+PAGE = Path(__file__).resolve().parents[1] / 'site/dist/knowledge-factory.html'
 EXPECTED = {
  'delivery': 'goal:develop develop:checks checks:correction correction:checks checks:product develop:evidence checks:evidence product:evidence evidence:triage triage:candidate candidate:evaluate evaluate:owner evaluate:rejected owner:approved owner:rejected approved:future future:evidence',
  'workflow': 'session:evidence evidence:triage triage:none triage:product triage:unknown triage:candidate candidate:eval eval:stop eval:review review:reject review:publish publish:monitor monitor:rollback rollback:investigate',

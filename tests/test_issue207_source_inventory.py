@@ -20,7 +20,19 @@ def digest(value):
 
 
 def inherited_records_valid(inventory):
-    old = [r for r in inventory['references'] if r['url'] not in SOURCES.values()]
+    # Remove only issue 210 page additions before comparing the issue 207
+    # snapshot; retain every earlier field, including empty lists and history.
+    old = []
+    for record in inventory['references']:
+        if record['url'] in SOURCES.values() or set(record['files']) == {'knowledge-factory.html'}:
+            continue
+        record = copy.deepcopy(record)
+        record['files'] = [f for f in record['files'] if f != 'knowledge-factory.html']
+        if 'claim_reviews' in record:
+            record['claim_reviews'] = [r for r in record['claim_reviews'] if r.get('file') != 'knowledge-factory.html']
+        if 'source_entries' in record:
+            record['source_entries'] = [e for e in record['source_entries'] if e.get('file') != 'knowledge-factory.html']
+        old.append(record)
     # Re-pinned for the 1 December 2026 full Tech Radar product refresh:
     # twenty references records were refreshed in place, four superseded
     # release-tag or pinned-release records moved to uncited_replacements
