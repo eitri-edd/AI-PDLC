@@ -111,7 +111,7 @@ class LearningFiguresTest(unittest.TestCase):
    elif mutation=='reverse':
     p=re.findall(r'[ML]\s*[-\d.]+\s+[-\d.]+',path); f['edges'][edge]=('M'+p[-1][1:]+' L'+p[0][1:],marker)
    elif mutation=='move': f['edges'][edge]=(path+' L5 5',marker)
-   else: f['edges'][edge]=(path.replace('360 590','360 685'),marker)
+   else: f['edges'][edge]=(path.replace('350 495','350 590'),marker)
    self.assertTrue(errors(name,f),mutation)
 
 

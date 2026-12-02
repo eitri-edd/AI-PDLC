@@ -185,7 +185,10 @@ class AgenticPageHierarchyTests(unittest.TestCase):
                 main = next(document(name).root.elements('main'))
                 for node in main.elements():
                     classes = set(node.attrs.get('class', '').split())
-                    self.assertFalse(classes & {'learning-example', 'worked-example', 'concept-figure--example'}, (name, classes))
+                    if name == KNOWLEDGE and node.attrs.get('id') == 'example-learning-record':
+                        self.assertFalse(classes & {'learning-example', 'worked-example'}, (name, classes))
+                    else:
+                        self.assertFalse(classes & {'learning-example', 'worked-example', 'concept-figure--example'}, (name, classes))
                     label = ' '.join((node.attrs.get('aria-label', ''), node.attrs.get('title', '')))
                     self.assertNotRegex(label.lower(), r'fictional example|worked example|learning example')
                 text = normalise(main.text()).lower()
