@@ -178,9 +178,9 @@ class HarnessSandboxTests(unittest.TestCase):
                     entry = node_by_id(doc, f"source-{ordinal}")
                     self.assertEqual(next(entry.elements('a')).attrs['href'], url)
                 nav = next(n for n in doc.root.elements('nav') if n.attrs.get('aria-label') == 'Guide')
-                expected = (before['nav'][:3] + [('agentic-development-overview.html', 'Agentic development')]
-                            + [('concept-maturity.html', 'AI maturity'), ('agentic-development.html', 'Collaboration'), ('knowledge-factory.html', 'Knowledge Factory')]
-                            + [('tech-radar.html', 'Tech Radar (experimental)')] + before['nav'][8:])
+                expected = (before['nav'][:3] + [('agentic-development-overview.html', 'Agentic Development')]
+                            + [('concept-maturity.html', 'AI Maturity'), ('agentic-development.html', 'Collaboration'), ('knowledge-factory.html', 'Knowledge Factory')]
+                            + [('tech-radar.html', 'Tech Radar (Experimental)')] + before['nav'][8:])
                 self.assertEqual([(a.attrs.get('href'), text(a)) for a in nav.elements('a')], expected)
                 self.assertEqual([(n.attrs.get('datetime'), text(n)) for n in doc.root.elements('time')], before['dates'])
 
@@ -245,7 +245,7 @@ BASELINE = {'harness': {'ids': ['aws-first-default',
                          'https://www.getzep.com/blog/announcing-a-new-direction-for-zeps-open-source-strategy/',
                          'https://theainewsreport.com/2026-11-02-trigger-dev-env-vars-exposure-explained.html'],
              'nav': [('index.html', 'Introduction'),
-                     ('transformation.html', 'Organisation transformation'),
+                     ('transformation.html', 'Organisation Transformation'),
                      ('concept.html', 'Concepts'),
                      ('tech-scan.html', 'Tech Scan (draft)'),
                      ('tech-scan-models.html', 'Models'),
@@ -254,10 +254,10 @@ BASELINE = {'harness': {'ids': ['aws-first-default',
                      ('tech-scan-sandbox.html', 'Sandbox'),
                      ('ai-pdlc.html', 'AI-SDLC'),
                      ('product-discovery.html', 'Project Discovery'),
-                     ('product-implementation.html', 'Product implementation'),
+                     ('product-implementation.html', 'Product Implementation'),
                      ('eds-ai-workflow.html', 'EDS AI Workflow (Forge)'),
-                     ('eds-po-ba-harness.html', 'PO/BA harness'),
-                     ('eds-developer-harness.html', 'Developer harness'),
+                     ('eds-po-ba-harness.html', 'PO/BA Harness'),
+                     ('eds-developer-harness.html', 'Developer Harness'),
                      ('training-maintenance.html', 'Training'),
                      ('about.html', 'About')],
              'dates': [('2026-11-30', '30 November 2026'), ('2026-11-12', '12 November 2026')]},
@@ -303,7 +303,7 @@ BASELINE = {'harness': {'ids': ['aws-first-default',
                          'https://aws.amazon.com/blogs/aws/run-isolated-sandboxes-with-full-lifecycle-control-aws-lambda-introduces-microvms/',
                          'https://builder.aws.com/content/3LmNG2STjfdIrh1BIvWkHHDZpsi'],
              'nav': [('index.html', 'Introduction'),
-                     ('transformation.html', 'Organisation transformation'),
+                     ('transformation.html', 'Organisation Transformation'),
                      ('concept.html', 'Concepts'),
                      ('tech-scan.html', 'Tech Scan (draft)'),
                      ('tech-scan-models.html', 'Models'),
@@ -312,10 +312,10 @@ BASELINE = {'harness': {'ids': ['aws-first-default',
                      ('tech-scan-sandbox.html', 'Sandbox'),
                      ('ai-pdlc.html', 'AI-SDLC'),
                      ('product-discovery.html', 'Project Discovery'),
-                     ('product-implementation.html', 'Product implementation'),
+                     ('product-implementation.html', 'Product Implementation'),
                      ('eds-ai-workflow.html', 'EDS AI Workflow (Forge)'),
-                     ('eds-po-ba-harness.html', 'PO/BA harness'),
-                     ('eds-developer-harness.html', 'Developer harness'),
+                     ('eds-po-ba-harness.html', 'PO/BA Harness'),
+                     ('eds-developer-harness.html', 'Developer Harness'),
                      ('training-maintenance.html', 'Training'),
                      ('about.html', 'About')],
              'dates': [('2026-11-30', '30 November 2026'), ('2026-11-12', '12 November 2026')]}}
