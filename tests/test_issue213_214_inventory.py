@@ -71,10 +71,12 @@ class FollowupInventoryTests(unittest.TestCase):
     def test_historical_records_and_dates_preserved(self):
         inv = self.inventory
         prior = [r for r in inv['references'] if r['url'] not in NEW_URLS]
-        self.assertEqual(digest(prior), 'daefe2b1adf836459a5e49b26dcac21da0e94840480ff401ba4f0895f0b44208')
+        # Prior-records digest re-pinned by the daily reference check on
+        # 2 December 2026 (page-wide checked_on advance only).
+        self.assertEqual(digest(prior), '9233efa96de7e0481d715fafbc4d47b7e97a0ec333c1629bba4a10586a764c8a')
         self.assertEqual(digest(inv['history']), '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab')
         p = inv['page_passes'][PAGE]
-        self.assertEqual(p['checked_on'], '2026-12-01')
+        self.assertEqual(p['checked_on'], '2026-12-02')
         self.assertIn('targeted', p['scope'].lower())
         self.assertIn('2 December 2026', p['scope'])
         self.assertIn('whole-page', p['scope'])

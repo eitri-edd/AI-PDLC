@@ -224,7 +224,8 @@ class ADEInventoryTests(unittest.TestCase):
         # CodeGuru Reviewer wording were corrected on the cited pages, and
         # again on 29 November 2026 with the issue #192 fix (deleted Postman
         # issue replaced by Notebookcheck + DEV Community sources), and again
-        # on 30 November 2026 with the daily reference check.
+        # on 30 November 2026 with the daily reference check, and again on
+        # 2 December 2026 with the daily reference check.
         # Issue 133 review: targeted market-research additions advance the
         # inherited digests for gateway, harness, agents, workflows and sandbox sources.
         # Issue 131 review: targeted discovery-evidence additions advance the
@@ -256,7 +257,7 @@ class ADEInventoryTests(unittest.TestCase):
         # Issue 199 pass on 30 November 2026: the verification, gateway,
         # sandbox and workflows-factories page pass scopes and
         # entry/destination counts advance the reviews digest.
-        self.assertEqual(digest, 'ebaaa26ff09761ae3864b215486a30e0f7af910fdd79851f91d94b95a21a8b5c')
+        self.assertEqual(digest, '8e75dbfbf03192a8a60824dff8b8b6fe2c86872779731a3a1e7b06a6b3d46471')
         # Compare inherited retrieval metadata and source mappings to a digest
         # of the PR's original inventory. New page mappings are excluded only
         # from the one inherited URL to which this follow-up adds entries.
@@ -299,8 +300,9 @@ class ADEInventoryTests(unittest.TestCase):
         # digests moved again on 29 November 2026 with the issue #192
         # fix: the deleted Postman GitHub issue left the inventory and
         # the Notebookcheck + DEV Community replacements joined it, and
-        # again on 30 November 2026 with the daily reference check.
-        self.assertEqual(actual, '872072212e143dd020bf028d865393a9df45f21822016aac151d2513e8b9b4b2')
+        # again on 30 November 2026 with the daily reference check, and
+        # again on 2 December 2026 with the daily reference check.
+        self.assertEqual(actual, 'c38f68b94e14499e37becd31cf221999067902c8972259fd4da6bfdc40129759')
 
     def test_misidentified_issue101_review_scopes_match_source_entries(self):
         for url, source_id in [('https://x.com/aparnadhinak/status/2109040646627721384', 'source-41'), ('https://claude.com/resources/articles/auto-mode-default-in-claude-code', 'source-42')]:

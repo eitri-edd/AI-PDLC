@@ -167,8 +167,8 @@ class Issue213And214(unittest.TestCase):
                 self.assertIn(url, [a.attrs.get('href') for a in node.elements('a')])
         sources = self.section('sources')
         times = [(n.attrs.get('datetime'), n.parent) for n in sources.elements('time') if n.parent is not None]
-        self.assertTrue(any(date == '2026-12-01' and 'source-check-date' in parent.attrs.get('class', '')
-                            for date, parent in times), 'preserve page-wide 1 December check date')
+        self.assertTrue(any(date == '2026-12-02' and 'source-check-date' in parent.attrs.get('class', '')
+                            for date, parent in times), 'preserve page-wide 2 December check date')
         notes = [n for n in sources.elements('span') if n.parent is not None
                  and n.parent.tag == 'p' and n.parent.parent is sources]
         self.assertTrue(any('additional source verification for sources 10–15: 2 december 2026' in text(n)

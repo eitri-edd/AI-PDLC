@@ -47,12 +47,12 @@ LEGACY_URLS = {
     ],
 }
 # "References last checked" / "Last editorial review" per page.
-# Check dates moved to 30 November 2026 with the daily reference check;
+# Check dates moved to 2 December 2026 with the daily reference check;
 # gateway was 13 November 2026 after the issue #81 source replacement.
 # Editorial review dates stay where the last edit left them.
 CHECK_DATES = {
-    "models": ("30 November 2026", "2026-11-30"),
-    "gateway": ("30 November 2026", "2026-11-30"),
+    "models": ("2 December 2026", "2026-12-02"),
+    "gateway": ("2 December 2026", "2026-12-02"),
 }
 EDITORIAL_DATES = {
     "models": "2026-11-12",
