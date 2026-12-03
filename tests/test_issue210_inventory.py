@@ -26,7 +26,8 @@ URLS = [
 
 def issue207_projection_valid(inventory):
     # Projection digest re-pinned by the daily reference check on
-    # 2 December 2026 (page-wide checked_on advance only).
+    # 2 December 2026 (page-wide checked_on advance only), and again
+    # on 3 December 2026 for the same reason.
     records = []
     for r in inventory['references']:
         if r['url'] not in SOURCES.values():
@@ -37,7 +38,7 @@ def issue207_projection_valid(inventory):
         r['source_entries'] = [v for v in r['source_entries'] if v.get('file') != PAGE]
         records.append(r)
     digest = hashlib.sha256(json.dumps(records, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
-    return digest == 'b78f3c3b5b3544690049d369ac71fe58a2524462aab3215bbb27862dfa181241'
+    return digest == '60c32d349f63472f8deccff7e6bff9a73e4adef5963ece1e7fba755788edffac'
 
 
 class Issue210InventoryTests(unittest.TestCase):
@@ -71,7 +72,7 @@ class Issue210InventoryTests(unittest.TestCase):
 
     def test_pass_date_and_exact_external_census(self):
         p = self.inventory['page_passes'][PAGE]
-        self.assertEqual(p['checked_on'], '2026-12-02')
+        self.assertEqual(p['checked_on'], '2026-12-03')
         self.assertEqual(p['source_entries'], len(URLS) + 6)
         external = {urldefrag(node.attrs[attr])[0]
                     for node in self.doc.root.elements() for attr in ('href', 'src')
@@ -88,7 +89,7 @@ class Issue210InventoryTests(unittest.TestCase):
     def test_prior_source_history_projection_and_mutations(self):
         self.assertTrue(inherited_records_valid(self.inventory))
         self.assertTrue(issue207_projection_valid(self.inventory))
-        self.assertEqual(self.inventory['page_passes']['agentic-development.html']['checked_on'], '2026-12-02')
+        self.assertEqual(self.inventory['page_passes']['agentic-development.html']['checked_on'], '2026-12-03')
         altered = copy.deepcopy(self.inventory)
         r = next(r for r in altered['references'] if r['url'] == URLS[0])
         r['source_entries'].remove({'file': 'agentic-development.html', 'id': 'source-22'})
