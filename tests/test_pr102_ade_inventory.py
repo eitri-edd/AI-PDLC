@@ -204,6 +204,22 @@ class ADEInventoryTests(unittest.TestCase):
             'https://learn.microsoft.com/en-us/azure/container-apps/sessions',
             'https://support.atlassian.com/jira-software-cloud/docs/generate-code-from-a-work-item-in-jira/',
         }
+        # Issues 217/218: replacement citations for fast-moving releases, moved
+        # GitHub Blog content and the two refreshed Concepts model examples
+        # are targeted additions; inherited records remain pinned.
+        new_urls |= {
+            'https://github.com/anthropics/claude-code/releases/tag/v2.1.335',
+            'https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.0',
+            'https://github.com/gvisor/gvisor/releases/tag/release-20261130.0',
+            'https://github.com/github/spec-kit/releases/tag/v1.4.7',
+            'https://blog.github.com/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion/',
+            'https://blog.github.com/changelog/2025-09-25-copilot-coding-agent-is-now-generally-available/',
+            'https://blog.github.com/changelog/2026-02-04-claude-and-codex-are-now-available-in-public-preview-on-github/',
+            'https://blog.github.com/changelog/2026-02-25-github-copilot-cli-is-now-generally-available/',
+            'https://blog.github.com/changelog/2026-10-28-github-agentic-workflows-generally-available/',
+            'https://developers.openai.com/api/docs/models/gpt-6.2-astra',
+            'https://developers.openai.com/api/docs/models/gpt-6.2-sol',
+        }
         baseline = {'page_passes': {k: v for k, v in self.inventory['page_passes'].items() if k not in later_pages},
                     'history': self.inventory['history'],
                     'reviews': {r['url']: [v for v in r['claim_reviews']
@@ -257,7 +273,12 @@ class ADEInventoryTests(unittest.TestCase):
         # Issue 199 pass on 30 November 2026: the verification, gateway,
         # sandbox and workflows-factories page pass scopes and
         # entry/destination counts advance the reviews digest.
-        self.assertEqual(digest, '8e75dbfbf03192a8a60824dff8b8b6fe2c86872779731a3a1e7b06a6b3d46471')
+        # Issues 217/218 pass on 3 December 2026: the concept page-pass scope and
+        # the replacement of its two inherited OpenAI model citations advance
+        # this digest; the page-wide checked_on date remains the 2 December
+        # full check, and replacement URLs are excluded above rather than
+        # merged into the inherited review baseline.
+        self.assertEqual(digest, '6d84216848422ab6af2e82ac7213ab7e6d537fe874e6b00882073d67c9b36782')
         # Compare inherited retrieval metadata and source mappings to a digest
         # of the PR's original inventory. New page mappings are excluded only
         # from the one inherited URL to which this follow-up adds entries.
@@ -302,7 +323,11 @@ class ADEInventoryTests(unittest.TestCase):
         # the Notebookcheck + DEV Community replacements joined it, and
         # again on 30 November 2026 with the daily reference check, and
         # again on 2 December 2026 with the daily reference check.
-        self.assertEqual(actual, 'c38f68b94e14499e37becd31cf221999067902c8972259fd4da6bfdc40129759')
+        # Issues 217/218 pass on 3 December 2026: the two inherited OpenAI model
+        # documentation URLs moved to uncited_replacements when the Concepts
+        # examples advanced to GPT-6.2, so this metadata digest advances. The
+        # new replacement URLs are excluded above.
+        self.assertEqual(actual, 'a7f43b00b9d6b46b71d4397f912abefbe1bddeb1247c7afc7720631433537a0f')
 
     def test_misidentified_issue101_review_scopes_match_source_entries(self):
         for url, source_id in [('https://x.com/aparnadhinak/status/2109040646627721384', 'source-41'), ('https://claude.com/resources/articles/auto-mode-default-in-claude-code', 'source-42')]:

@@ -33,7 +33,7 @@
     },
     "concept.html": {
       "checked_on": "2026-12-02",
-      "scope": "Daily maintenance verification on 2026-12-02: every cited link re-fetched live and new/changed claims checked; whole-page claim review retained from 12 November 2026 (see maintenance record). A targeted issues #188/#189 pass on 29 November 2026 added 15 sources for the action-bound approval, retry-reconciliation and protect-the-workflow additions; the whole-page review is unchanged.",
+      "scope": "Daily maintenance verification on 2026-12-02: every cited link re-fetched live and new/changed claims checked; whole-page claim review retained from 12 November 2026 (see maintenance record). A targeted issues #188/#189 pass on 29 November 2026 added 15 sources for the action-bound approval, retry-reconciliation and protect-the-workflow additions; the whole-page review is unchanged. A targeted issue #217 pass on 3 December 2026 refreshed the two OpenAI model-example citations to GPT-6.2 and updated the model-example framing; the whole-page claim review is unchanged.",
       "status": "completed with explicit limitations",
       "source_entries": 54,
       "unique_fetch_destinations": 59,
@@ -105,7 +105,7 @@
     },
     "tech-radar.html": {
       "checked_on": "2026-12-02",
-      "scope": "Targeted issue #175 supplement plus issue #177 supplement: 53 new or newly mapped vendor, project, advisory, incident and vulnerability sources, plus one release-citation correction, checked for the Tech Radar updates; all other radar sources retain their existing 25 November 2026 pass. The whole-page source-check date remains 26 November 2026 rather than being advanced by the targeted issue #177 addition. A targeted issue #183/#185 pass on 28 November 2026 refreshed 20 stale version cells and one release-tag citation; the whole-page claim review is unchanged. A targeted issue #189 pass on 29 November 2026 added 4 sources for the software-factories product note and three condition edits; the whole-page claim review is unchanged. A targeted issue #192 pass on 29 November 2026 refreshed 9 stale version cells and one release-tag citation (gVisor release-20261123.2); the whole-page claim review is unchanged. A targeted issue #199 pass on 30 November 2026 added 9 sources for the five product-example rows (SonarQube Server, Teleport Machine & Workload Identity, Google Cloud Model Armor, Azure Container Apps Sandboxes and Dynamic Sessions, Atlassian Jira Coding Agent); the whole-page claim review is unchanged. A targeted issue-radar-refresh pass on 1 December 2026 refreshed 25 stale version cells and four superseded release-tag or pinned-release citations (Claude Code v2.1.333, Git AI v1.7.7, MCP Scanner 4.8.8 release and pinned README); the whole-page claim review is unchanged.",
+      "scope": "Targeted issue #175 supplement plus issue #177 supplement: 53 new or newly mapped vendor, project, advisory, incident and vulnerability sources, plus one release-citation correction, checked for the Tech Radar updates; all other radar sources retain their existing 25 November 2026 pass. The whole-page source-check date remains 26 November 2026 rather than being advanced by the targeted issue #177 addition. A targeted issue #183/#185 pass on 28 November 2026 refreshed 20 stale version cells and one release-tag citation; the whole-page claim review is unchanged. A targeted issue #189 pass on 29 November 2026 added 4 sources for the software-factories product note and three condition edits; the whole-page claim review is unchanged. A targeted issue #192 pass on 29 November 2026 refreshed 9 stale version cells and one release-tag citation (gVisor release-20261123.2); the whole-page claim review is unchanged. A targeted issue #199 pass on 30 November 2026 added 9 sources for the five product-example rows (SonarQube Server, Teleport Machine & Workload Identity, Google Cloud Model Armor, Azure Container Apps Sandboxes and Dynamic Sessions, Atlassian Jira Coding Agent); the whole-page claim review is unchanged. A targeted issue-radar-refresh pass on 1 December 2026 refreshed 25 stale version cells and four superseded release-tag or pinned-release citations (Claude Code v2.1.333, Git AI v1.7.7, MCP Scanner 4.8.8 release and pinned README); the whole-page claim review is unchanged. A targeted issue #218 pass on 3 December 2026 refreshed 24 version/availability drifts, four superseded release citations, five moved GitHub Blog citations and related source evidence and the live GLM flagship wording; the whole-page claim review is unchanged.",
       "status": "completed with explicit limitations",
       "source_entries": 67,
       "unique_fetch_destinations": 67
@@ -2030,32 +2030,34 @@
       ]
     },
     {
-      "url": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
       "files": [
         "concept.html"
       ],
       "hrefs": [
-        "https://developers.openai.com/api/docs/models/gpt-6-astra"
+        "https://developers.openai.com/api/docs/models/gpt-6.2-astra"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "result": "retrieved",
       "http_status": 200,
-      "final_url": "https://developers.openai.com/api/docs/models/gpt-6-astra",
-      "method": "direct HTTP GET",
+      "final_url": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+      "method": "direct HTTP GET plus registry or release API verification",
       "claim_reviews": [
         {
           "file": "concept.html",
           "outcome": "supported",
-          "scope": "Astra supports reasoning, coding/computer use, text/image input and text output, configurable reasoning and Responses tools; it is a current example rather than a guaranteed best choice.",
-          "evidence_summary": "Astra documentation lists complex reasoning/coding/computer use, text/image inputs, text output and configurable reasoning effort with supported Responses tools.",
-          "limitation": "An available model ID and capability listing do not establish fitness for a local task or a future lifecycle guarantee."
+          "scope": "GPT-6.2 Astra supports reasoning, coding/computer use, text/image input and text output, configurable reasoning and Responses tools; it is a current example rather than a guaranteed best choice.",
+          "evidence_summary": "GPT-6.2 Astra documentation returned 200 and lists complex reasoning/coding/computer use, text/image inputs, text output and configurable reasoning effort with supported Responses tools.",
+          "limitation": "Targeted issue #217 pass verified the replacement citation against the live page, release record or machine-readable source on 3 December 2026; fast-moving version details should be reconfirmed before adoption.",
+          "checked_on": "2026-12-03",
+          "followup": "issue217"
         }
       ],
       "evidence_digests": [
         {
-          "sha256": "ba54cee36a5dd9deed63236052070ac79891010c83ee30605df85a8f6355c241",
-          "format": "readable primary-source text",
-          "source_url": "https://developers.openai.com/api/docs/models/gpt-6-astra"
+          "sha256": "b3a7505f681c6dcae927c036e865ad49528bcf59c2bb75ed44373346cb203e26",
+          "format": "direct HTTP response",
+          "source_url": "https://developers.openai.com/api/docs/models/gpt-6.2-astra"
         }
       ],
       "source_entries": [
@@ -2063,35 +2065,38 @@
           "file": "concept.html",
           "id": "source-12"
         }
-      ]
+      ],
+      "targeted_checked_on": "2026-12-03"
     },
     {
-      "url": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
       "files": [
         "concept.html"
       ],
       "hrefs": [
-        "https://developers.openai.com/api/docs/models/gpt-6.1-sol"
+        "https://developers.openai.com/api/docs/models/gpt-6.2-sol"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "result": "retrieved",
       "http_status": 200,
-      "final_url": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
-      "method": "direct HTTP GET",
+      "final_url": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+      "method": "direct HTTP GET plus registry or release API verification",
       "claim_reviews": [
         {
           "file": "concept.html",
           "outcome": "limited",
-          "scope": "Sol supports complex coding/professional work, text/image-to-text, configurable reasoning and listed prices below Astra; tool support has endpoint restrictions.",
-          "evidence_summary": "Sol supports complex coding and professional work, text/image inputs and text outputs; listed token prices are below Astra\u2019s. Tool calling specifically requires Responses API.",
-          "limitation": "The capability and lower-listed-cost claims are supported; pricing varies with request/mode and this does not prove lower cost per successful task.; Chat Completions is supported, but not Sol tool calling: use Responses API."
+          "scope": "GPT-6.2 Sol supports complex coding/professional work, text/image-to-text, configurable reasoning and listed prices below Astra; tool support has endpoint restrictions.",
+          "evidence_summary": "GPT-6.2 Sol documentation returned 200 and lists complex coding and professional work, text/image inputs, text output, configurable reasoning and lower listed token prices than Astra; tool calling requires the Responses API.",
+          "limitation": "Targeted issue #217 pass verified the replacement citation against the live page, release record or machine-readable source on 3 December 2026; fast-moving version details should be reconfirmed before adoption.",
+          "checked_on": "2026-12-03",
+          "followup": "issue217"
         }
       ],
       "evidence_digests": [
         {
-          "sha256": "c29cbdfa2cada92ef9d31f40d72eb149287a34520186a79d61438f9e887bd824",
-          "format": "readable primary-source text",
-          "source_url": "https://developers.openai.com/api/docs/models/gpt-6.1-sol"
+          "sha256": "64729045878bb134c66a87330612c84e01bb857071eee09e8ce84f8bcc515061",
+          "format": "direct HTTP response",
+          "source_url": "https://developers.openai.com/api/docs/models/gpt-6.2-sol"
         }
       ],
       "source_entries": [
@@ -2099,7 +2104,8 @@
           "file": "concept.html",
           "id": "source-17"
         }
-      ]
+      ],
+      "targeted_checked_on": "2026-12-03"
     },
     {
       "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-guard.html",
@@ -15112,19 +15118,20 @@
       "hrefs": [
         "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "result": "retrieved",
       "http_status": 200,
       "final_url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
-      "method": "direct HTTP GET",
+      "method": "direct HTTP GET plus registry or release API verification",
       "claim_reviews": [
         {
           "file": "tech-radar.html",
-          "outcome": "supported",
-          "scope": "Claude Code v2.1.333 is the latest changelog entry.",
-          "evidence_summary": "Direct GET returned 200 on 1 December 2026; the changelog head reads '## 2.1.333' and the GitHub releases API returned tag v2.1.333 published 2026-11-30T22:30Z; npm records @anthropic-ai/claude-code 2.1.333.",
-          "followup": "issue136",
-          "limitation": "Targeted issue-radar-refresh pass verified the cited claim against the live page, release record or machine-readable source on 1 December 2026; fast-moving version details should be reconfirmed before adoption."
+          "outcome": "limited",
+          "scope": "Claude Code v2.1.335 is the latest changelog entry.",
+          "evidence_summary": "Direct GET returned 200 on 3 December 2026; the changelog head reads '## 2.1.335' and the GitHub releases API returned tag v2.1.335 published 2026-12-03T00:17Z.",
+          "followup": "issue218",
+          "limitation": "Targeted issue #218 pass verified the cited claim against the live page, release record or machine-readable source on 3 December 2026; fast-moving version details should be reconfirmed before adoption.",
+          "checked_on": "2026-12-03"
         }
       ],
       "source_entries": [
@@ -15133,10 +15140,10 @@
           "id": "source-31"
         }
       ],
-      "targeted_checked_on": "2026-12-01",
+      "targeted_checked_on": "2026-12-03",
       "evidence_digests": [
         {
-          "sha256": "90c58b9aca51b21b3fc181dff1771ae682790cdabbf25cf4e85d4f96d2cfb540",
+          "sha256": "3deeab8b3490df6831545d41b22c3624354e01e8a5273f935d5da5ff714d42cd",
           "format": "direct HTTP response",
           "source_url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
         }
@@ -15150,18 +15157,20 @@
       "hrefs": [
         "https://github.com/openai/codex"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "result": "retrieved",
       "http_status": 200,
       "final_url": "https://github.com/openai/codex",
-      "method": "direct HTTP GET",
+      "method": "direct HTTP GET plus registry or release API verification",
       "claim_reviews": [
         {
           "file": "tech-radar.html",
-          "outcome": "supported",
-          "scope": "Codex is an Apache-2.0 open-source CLI. The latest stable CLI release is 0.170.0, published 18 November 2026.",
-          "evidence_summary": "Targeted 20 November 2026 supplement re-check: the Codex changelog lists 0.170.0 as the latest stable release on 18 November 2026; no rust-v0.172.0 release exists in the sources checked.",
-          "followup": "issue136"
+          "outcome": "limited",
+          "scope": "Codex is an Apache-2.0 open-source CLI. The latest stable CLI release is 0.173.0, published 2 December 2026.",
+          "evidence_summary": "The GitHub releases API returned rust-v0.173.0 published 2026-12-02T02:16Z as the newest non-prerelease; newer rust-v0.175.0-alpha entries are pre-releases.",
+          "followup": "issue218",
+          "checked_on": "2026-12-03",
+          "limitation": "Targeted issue #218 pass verified the cited claim against the live page, release record or machine-readable source on 3 December 2026; fast-moving version details should be reconfirmed before adoption."
         }
       ],
       "source_entries": [
@@ -15170,7 +15179,14 @@
           "id": "source-32"
         }
       ],
-      "targeted_checked_on": "2026-11-20"
+      "targeted_checked_on": "2026-12-03",
+      "evidence_digests": [
+        {
+          "sha256": "4d343cafd6265191267d482a1c4b8ff1507ed7a2459923528b9a60a619e88310",
+          "format": "direct HTTP response",
+          "source_url": "https://github.com/openai/codex"
+        }
+      ]
     },
     {
       "url": "https://kiro.dev/changelog/cli/",
@@ -15520,18 +15536,20 @@
       "hrefs": [
         "https://github.com/garrytan/gstack"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "result": "retrieved",
       "http_status": 200,
       "final_url": "https://github.com/garrytan/gstack",
-      "method": "direct HTTP GET",
+      "method": "direct HTTP GET plus registry or release API verification",
       "claim_reviews": [
         {
           "file": "tech-radar.html",
-          "outcome": "supported",
-          "scope": "gstack v1.105.4.0 was published on 30 November 2026.",
-          "evidence_summary": "The GitHub releases API returned tag v1.105.4.0 published 2026-11-30T14:06Z on 1 December 2026; the repository page returned HTTP 200.",
-          "limitation": "Targeted issue-radar-refresh pass verified the cited claim against the live page, release record or machine-readable source on 1 December 2026; fast-moving version details should be reconfirmed before adoption."
+          "outcome": "limited",
+          "scope": "gstack v1.106.5.0 was published on 2 December 2026.",
+          "evidence_summary": "The GitHub releases API returned tag v1.106.5.0 published 2026-12-02T20:36Z on 3 December 2026; the repository page returned HTTP 200.",
+          "limitation": "Targeted issue #218 pass verified the cited claim against the live page, release record or machine-readable source on 3 December 2026; fast-moving version details should be reconfirmed before adoption.",
+          "checked_on": "2026-12-03",
+          "followup": "issue218"
         }
       ],
       "source_entries": [
@@ -15540,10 +15558,10 @@
           "id": "source-50"
         }
       ],
-      "targeted_checked_on": "2026-12-01",
+      "targeted_checked_on": "2026-12-03",
       "evidence_digests": [
         {
-          "sha256": "6e2a9fd23d0af90bfe0f04b593a6d62dadcd86488b43824c30953dc0e5f127ae",
+          "sha256": "9a181b7aaa9537d79c8fe36b4b09c9faa91180c2b4d6ba850027bdcbdfa2d5ac",
           "format": "direct HTTP response",
           "source_url": "https://github.com/garrytan/gstack"
         }
@@ -15731,24 +15749,27 @@
       ]
     },
     {
-      "url": "https://github.blog/changelog/2025-09-25-copilot-coding-agent-is-now-generally-available/",
+      "url": "https://blog.github.com/changelog/2025-09-25-copilot-coding-agent-is-now-generally-available/",
       "files": [
         "tech-radar.html"
       ],
       "hrefs": [
-        "https://github.blog/changelog/2025-09-25-copilot-coding-agent-is-now-generally-available/"
+        "https://blog.github.com/changelog/2025-09-25-copilot-coding-agent-is-now-generally-available/"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "result": "retrieved",
       "http_status": 200,
       "final_url": "https://blog.github.com/changelog/2025-09-25-copilot-coding-agent-is-now-generally-available/",
-      "method": "direct HTTP GET",
+      "method": "direct HTTP GET; destination verified after github.blog to blog.github.com migration",
       "claim_reviews": [
         {
           "file": "tech-radar.html",
           "outcome": "supported",
           "scope": "The Copilot coding agent became generally available on 25 September 2025.",
-          "evidence_summary": "The GitHub Changelog entry is dated 25 September 2025 and says the agent is generally available."
+          "evidence_summary": "The blog.github.com article returned 200 on 3 December 2026 and retains the cited claim; the former github.blog URL redirects to this destination.",
+          "checked_on": "2026-12-03",
+          "followup": "issue218",
+          "limitation": "Targeted issue #218 link-migration check; the underlying claim remains as previously reviewed."
         }
       ],
       "source_entries": [
@@ -15756,33 +15777,52 @@
           "file": "tech-radar.html",
           "id": "source-53"
         }
+      ],
+      "targeted_checked_on": "2026-12-03",
+      "evidence_digests": [
+        {
+          "sha256": "a182dede789e1ec4e9a259e939f3381ed4c11d66bfa908f80365002a892c60a2",
+          "format": "direct HTTP response",
+          "source_url": "https://blog.github.com/changelog/2025-09-25-copilot-coding-agent-is-now-generally-available/"
+        }
       ]
     },
     {
-      "url": "https://github.blog/changelog/2026-02-04-claude-and-codex-are-now-available-in-public-preview-on-github/",
+      "url": "https://blog.github.com/changelog/2026-02-04-claude-and-codex-are-now-available-in-public-preview-on-github/",
       "files": [
         "tech-radar.html"
       ],
       "hrefs": [
-        "https://github.blog/changelog/2026-02-04-claude-and-codex-are-now-available-in-public-preview-on-github/"
+        "https://blog.github.com/changelog/2026-02-04-claude-and-codex-are-now-available-in-public-preview-on-github/"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "result": "retrieved",
       "http_status": 200,
       "final_url": "https://blog.github.com/changelog/2026-02-04-claude-and-codex-are-now-available-in-public-preview-on-github/",
-      "method": "direct HTTP GET",
+      "method": "direct HTTP GET; destination verified after github.blog to blog.github.com migration",
       "claim_reviews": [
         {
           "file": "tech-radar.html",
           "outcome": "supported",
           "scope": "Claude and Codex became available in public preview on GitHub on 4 February 2026.",
-          "evidence_summary": "The GitHub Changelog entry is dated 4 February 2026."
+          "evidence_summary": "The blog.github.com article returned 200 on 3 December 2026 and retains the cited claim; the former github.blog URL redirects to this destination.",
+          "checked_on": "2026-12-03",
+          "followup": "issue218",
+          "limitation": "Targeted issue #218 link-migration check; the underlying claim remains as previously reviewed."
         }
       ],
       "source_entries": [
         {
           "file": "tech-radar.html",
           "id": "source-54"
+        }
+      ],
+      "targeted_checked_on": "2026-12-03",
+      "evidence_digests": [
+        {
+          "sha256": "b8ba07a6664d6667919dafb5d0b43ce2313c06c76dd791caae92097d6989b04f",
+          "format": "direct HTTP response",
+          "source_url": "https://blog.github.com/changelog/2026-02-04-claude-and-codex-are-now-available-in-public-preview-on-github/"
         }
       ]
     },
@@ -16268,18 +16308,20 @@
       "hrefs": [
         "https://github.com/openai/openai-agents-python/issues/2921"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "result": "retrieved",
       "http_status": 200,
       "final_url": "https://github.com/openai/openai-agents-python/issues/2921",
-      "method": "direct HTTP GET",
+      "method": "direct HTTP GET plus registry or release API verification",
       "claim_reviews": [
         {
           "file": "tech-radar.html",
-          "outcome": "supported",
-          "scope": "A closed issue opened on 17 April 2026 plans to mark Agents SDK 1.0 Production/Stable. The current stable release is 0.26.1, from 30 November 2026.",
-          "evidence_summary": "Direct GET returned 200 on 1 December 2026; the issue title is Planned changes for v1.0 release and the body adds the Production/Stable classifier. PyPI shows openai-agents 0.26.1 uploaded 2026-11-30T18:59Z, checked 1 December 2026; still before 1.0.",
-          "limitation": "Targeted issue-radar-refresh pass verified the cited claim against the live page, release record or machine-readable source on 1 December 2026; fast-moving version details should be reconfirmed before adoption."
+          "outcome": "limited",
+          "scope": "A closed issue opened on 17 April 2026 plans to mark Agents SDK 1.0 Production/Stable. The current stable release is 0.26.2, from 1 December 2026.",
+          "evidence_summary": "PyPI records openai-agents 0.26.2 uploaded 2026-12-01T18:48Z, checked 3 December 2026; the package remains before 1.0.",
+          "limitation": "Targeted issue #218 pass verified the cited claim against the live page, release record or machine-readable source on 3 December 2026; fast-moving version details should be reconfirmed before adoption.",
+          "checked_on": "2026-12-03",
+          "followup": "issue218"
         }
       ],
       "source_entries": [
@@ -16288,10 +16330,10 @@
           "id": "source-73"
         }
       ],
-      "targeted_checked_on": "2026-12-01",
+      "targeted_checked_on": "2026-12-03",
       "evidence_digests": [
         {
-          "sha256": "5a458d75d0b3149780dd9a40b56ed4160919c9db539727a9887e52f91fc74fe9",
+          "sha256": "973794549c9f6e5bc57f82b1075f44efd136f89b3aa5a2c11db02a475d2a78de",
           "format": "direct HTTP response",
           "source_url": "https://github.com/openai/openai-agents-python/issues/2921"
         }
@@ -18714,12 +18756,12 @@
       "hrefs": [
         "https://github.com/openclaw/openclaw"
       ],
-      "checked_on": "2026-12-02",
-      "targeted_checked_on": "2026-11-29",
+      "checked_on": "2026-12-03",
+      "targeted_checked_on": "2026-12-03",
       "result": "retrieved",
       "http_status": 200,
       "final_url": "https://github.com/openclaw/openclaw",
-      "method": "direct HTTP GET",
+      "method": "direct HTTP GET plus registry or release API verification",
       "claim_reviews": [
         {
           "file": "tech-scan-agents.html",
@@ -18730,16 +18772,17 @@
         },
         {
           "file": "tech-radar.html",
-          "outcome": "supported",
-          "scope": "The OpenClaw repository is MIT-licensed and describes one gateway running as a personal claw or a shared multiplayer claw; latest release v2026.11.12, 29 November 2026.",
-          "evidence_summary": "The GitHub releases API returned tag v2026.11.12 published 2026-11-29T05:53Z on 29 November 2026; the repository page returned HTTP 200.",
-          "followup": "issue136",
-          "limitation": "Targeted issue #192 pass verified the cited claim against the live page, release record or machine-readable source on 29 November 2026; fast-moving version details should be reconfirmed before adoption."
+          "outcome": "limited",
+          "scope": "The OpenClaw repository is MIT-licensed and describes one gateway running as a personal claw or a shared multiplayer claw; latest release v2026.12.1, 2 December 2026.",
+          "evidence_summary": "The GitHub releases API returned tag v2026.12.1 published 2026-12-02T05:55Z on 3 December 2026; the repository page returned HTTP 200.",
+          "followup": "issue218",
+          "limitation": "Targeted issue #218 pass verified the cited claim against the live page, release record or machine-readable source on 3 December 2026; fast-moving version details should be reconfirmed before adoption.",
+          "checked_on": "2026-12-03"
         }
       ],
       "evidence_digests": [
         {
-          "sha256": "095930247629ea4922136643568a9742675a88f076db6a95530c394387846ef9",
+          "sha256": "ca14374d145fd84bdaf6aa72bc53f57a315006a96c228d30833ac1d344babe25",
           "format": "direct HTTP response",
           "source_url": "https://github.com/openclaw/openclaw"
         }
@@ -18768,12 +18811,12 @@
       "hrefs": [
         "https://github.com/nousresearch/hermes-agent"
       ],
-      "checked_on": "2026-12-02",
-      "targeted_checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
+      "targeted_checked_on": "2026-12-03",
       "result": "retrieved",
       "http_status": 200,
       "final_url": "https://github.com/nousresearch/hermes-agent",
-      "method": "direct HTTP GET",
+      "method": "direct HTTP GET plus registry or release API verification",
       "claim_reviews": [
         {
           "file": "tech-scan-agents.html",
@@ -18784,16 +18827,17 @@
         },
         {
           "file": "tech-radar.html",
-          "outcome": "supported",
-          "scope": "Hermes Agent is MIT-licensed and documents agent-curated memory, autonomous skill creation, a built-in cron scheduler, isolated subagents and one gateway for chat apps and the CLI; latest release v0.23.5, 28 November 2026.",
-          "evidence_summary": "The GitHub releases API returned tag v0.23.5 published 2026-11-28T03:20Z on 28 November 2026; the repository page returned HTTP 200.",
-          "followup": "issue136",
-          "limitation": "Targeted issue #185 pass verified the cited claim against the live page, release record or machine-readable source on 28 November 2026; fast-moving version details should be reconfirmed before adoption."
+          "outcome": "limited",
+          "scope": "Hermes Agent is MIT-licensed and documents agent-curated memory, autonomous skill creation, a built-in cron scheduler, isolated subagents and one gateway for chat apps and the CLI; latest release v0.23.6, 2 December 2026.",
+          "evidence_summary": "The GitHub releases API returned tag v0.23.6 published 2026-12-02T05:35Z on 3 December 2026; the repository page returned HTTP 200.",
+          "followup": "issue218",
+          "limitation": "Targeted issue #218 pass verified the cited claim against the live page, release record or machine-readable source on 3 December 2026; fast-moving version details should be reconfirmed before adoption.",
+          "checked_on": "2026-12-03"
         }
       ],
       "evidence_digests": [
         {
-          "sha256": "cef64e4c6f9663bb05f4bbdb91a54d8026b2f0a0e6a3caf2a7b2ff2d5f54bc35",
+          "sha256": "7ab0ed1c09ce710dabab0c8f73e1190a7892b9af172d4975a2c803d8cc78f513",
           "format": "direct HTTP response",
           "source_url": "https://github.com/nousresearch/hermes-agent"
         }
@@ -19112,24 +19156,26 @@
       "hrefs": [
         "https://docs.z.ai/guides/overview/quick-start"
       ],
-      "checked_on": "2026-12-02",
-      "targeted_checked_on": "2026-11-20",
+      "checked_on": "2026-12-03",
+      "targeted_checked_on": "2026-12-03",
       "result": "retrieved",
       "http_status": 200,
       "final_url": "https://docs.z.ai/guides/overview/quick-start",
-      "method": "direct HTTP GET",
+      "method": "direct HTTP GET plus registry or release API verification",
       "claim_reviews": [
         {
           "file": "tech-radar.html",
-          "outcome": "supported",
-          "scope": "Describes GLM-5.3 as Z.ai\u2019s flagship for software engineering and agent work, and documents GLM models in coding clients such as Claude Code and OpenCode.",
-          "evidence_summary": "Targeted models sub-group check on 2026-11-20; the cited page states each claim.",
-          "followup": "issue136"
+          "outcome": "limited",
+          "scope": "Describes GLM-5.4 as Z.ai\u2019s latest flagship, shows glm-5.4 API calls, and documents GLM models in coding clients such as Claude Code and OpenCode.",
+          "evidence_summary": "The quick-start returned 200 on 3 December 2026; it describes GLM-5.4 as Z.ai\u2019s latest flagship and shows chat-completions and SDK examples using model glm-5.4 against the api.z.ai endpoint.",
+          "followup": "issue218",
+          "checked_on": "2026-12-03",
+          "limitation": "Targeted issue #218 pass verified the cited claim against the live page, release record or machine-readable source on 3 December 2026; fast-moving version details should be reconfirmed before adoption."
         }
       ],
       "evidence_digests": [
         {
-          "sha256": "187e80406ab9a7028b4791d22db00b5dea929f7d32a787d957411fb9aecd7da0",
+          "sha256": "c8617683dfcc4e4b29bcb56f91303c90bc05ec9f3ee201e5ecfd41b23ee29b5a",
           "format": "direct HTTP response",
           "source_url": "https://docs.z.ai/guides/overview/quick-start"
         }
@@ -19520,25 +19566,26 @@
       "hrefs": [
         "https://docs.factory.com/"
       ],
-      "checked_on": "2026-12-02",
-      "targeted_checked_on": "2026-12-01",
+      "checked_on": "2026-12-03",
+      "targeted_checked_on": "2026-12-03",
       "result": "retrieved",
       "http_status": 200,
       "final_url": "https://docs.factory.com/",
-      "method": "direct HTTP GET",
+      "method": "direct HTTP GET plus registry or release API verification",
       "claim_reviews": [
         {
           "file": "tech-radar.html",
-          "outcome": "supported",
-          "scope": "States that Droid runs the same across the Factory desktop app, Droid CLI and web and mobile, from a single session to automated delivery workflows. Current droid CLI release 1.24.0, 1 December 2026.",
-          "evidence_summary": "Direct GET returned 200 on 1 December 2026; the cited page states each claim. The npm registry records droid latest version 1.24.0 published 2026-12-01T01:47Z, checked 1 December 2026.",
-          "followup": "issue136",
-          "limitation": "Targeted issue-radar-refresh pass verified the cited claim against the live page, release record or machine-readable source on 1 December 2026; fast-moving version details should be reconfirmed before adoption."
+          "outcome": "limited",
+          "scope": "States that Droid runs the same across the Factory desktop app, Droid CLI and web and mobile, from a single session to automated delivery workflows. Current droid CLI release 1.26.0, 3 December 2026.",
+          "evidence_summary": "The npm registry records droid latest version 1.26.0 published 2026-12-03T03:25Z, checked 3 December 2026; the documentation page returned HTTP 200.",
+          "followup": "issue218",
+          "limitation": "Targeted issue #218 pass verified the cited claim against the live page, release record or machine-readable source on 3 December 2026; fast-moving version details should be reconfirmed before adoption.",
+          "checked_on": "2026-12-03"
         }
       ],
       "evidence_digests": [
         {
-          "sha256": "9af2a24636093a37d39221071e717a19ca9cbdc4fe8258bd74a8ead8b4552a14",
+          "sha256": "3d962f7a242cac7ab2327ce00b322c1953bb54a8da7f07518e0e05844a82a79c",
           "format": "direct HTTP response",
           "source_url": "https://docs.factory.com/"
         }
@@ -19836,31 +19883,41 @@
       ]
     },
     {
-      "url": "https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion/",
+      "url": "https://blog.github.com/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion/",
       "files": [
         "tech-radar.html"
       ],
       "hrefs": [
-        "https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion/"
+        "https://blog.github.com/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion/"
       ],
-      "checked_on": "2026-12-02",
-      "targeted_checked_on": "2026-11-20",
+      "checked_on": "2026-12-03",
+      "targeted_checked_on": "2026-12-03",
       "result": "retrieved",
       "http_status": 200,
       "final_url": "https://blog.github.com/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion/",
-      "method": "Direct HTTP 200; full article text read live in the browser",
+      "method": "direct HTTP GET plus registry or release API verification",
       "claim_reviews": [
         {
           "file": "tech-radar.html",
           "outcome": "supported",
           "scope": "Copilot Fusion is generally available since 28 October 2026: a runtime model router in VS Code, the Copilot app, the CLI and JetBrains IDEs.",
-          "evidence_summary": "Targeted Tech Radar supplement check on 2026-11-20; the cited page states each claim."
+          "evidence_summary": "The blog.github.com article returned 200 on 3 December 2026 and retains the cited Copilot Fusion claims; the old github.blog URL redirects here.",
+          "checked_on": "2026-12-03",
+          "followup": "issue218",
+          "limitation": "Targeted issue #218 pass verified the replacement citation against the live page, release record or machine-readable source on 3 December 2026; fast-moving version details should be reconfirmed before adoption."
         }
       ],
       "source_entries": [
         {
           "file": "tech-radar.html",
           "id": "source-139"
+        }
+      ],
+      "evidence_digests": [
+        {
+          "sha256": "e00aae19e8c5f5d80fb691d58e5a934e1926973b2b5300cd90d8c7bb97cb103a",
+          "format": "direct HTTP response",
+          "source_url": "https://blog.github.com/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion/"
         }
       ]
     },
@@ -20191,24 +20248,34 @@
       "hrefs": [
         "https://developers.openai.com/codex/changelog/"
       ],
-      "checked_on": "2026-12-02",
-      "targeted_checked_on": "2026-11-20",
+      "checked_on": "2026-12-03",
+      "targeted_checked_on": "2026-12-03",
       "result": "retrieved",
       "http_status": 200,
       "final_url": "https://learn.chatgpt.com/docs/changelog",
-      "method": "Direct HTTP 200; full article text read live in the browser",
+      "method": "direct HTTP GET plus registry or release API verification",
       "claim_reviews": [
         {
           "file": "tech-radar.html",
-          "outcome": "supported",
-          "scope": "Codex CLI 0.170.0 is the latest stable release, 18 November 2026, adding GPT-6.2 Astra and Sol.",
-          "evidence_summary": "Targeted Tech Radar supplement check on 2026-11-20; the cited page states each claim."
+          "outcome": "limited",
+          "scope": "Codex CLI 0.173.0 is the latest stable release, listed 1 December 2026, adding GPT-6.2 Astra and Sol.",
+          "evidence_summary": "The cited URL redirects to https://learn.chatgpt.com/docs/changelog and returned 200; the changelog records CLI 0.173.0 on 1 December 2026, while the GitHub release was published 2 December 2026.",
+          "checked_on": "2026-12-03",
+          "followup": "issue218",
+          "limitation": "Targeted issue #218 pass verified the cited claim against the live page, release record or machine-readable source on 3 December 2026; fast-moving version details should be reconfirmed before adoption."
         }
       ],
       "source_entries": [
         {
           "file": "tech-radar.html",
           "id": "source-152"
+        }
+      ],
+      "evidence_digests": [
+        {
+          "sha256": "aa25c2454f97134d1191689d6141d0a07b88a2906cde2c721586d37f8ff12b7b",
+          "format": "direct HTTP response",
+          "source_url": "https://developers.openai.com/codex/changelog/"
         }
       ]
     },
@@ -20858,24 +20925,26 @@
       "hrefs": [
         "https://github.com/stablyai/orca"
       ],
-      "checked_on": "2026-12-02",
-      "targeted_checked_on": "2026-12-01",
+      "checked_on": "2026-12-03",
+      "targeted_checked_on": "2026-12-03",
       "result": "retrieved",
       "http_status": 200,
       "final_url": "https://github.com/stablyai/orca",
-      "method": "direct HTTP GET",
+      "method": "direct HTTP GET plus registry or release API verification",
       "claim_reviews": [
         {
           "file": "tech-radar.html",
-          "outcome": "supported",
-          "scope": "The Orca repository: MIT-licensed ADE that runs any CLI coding agent in parallel git worktrees, with mobile apps, bots and scheduled automations; latest release v1.4.285, 1 December 2026.",
-          "evidence_summary": "Direct GET returned 200 on 1 December 2026; the GitHub releases API returned tag v1.4.285 published 2026-12-01T11:43Z.",
-          "limitation": "Targeted issue-radar-refresh pass verified the cited claim against the live page, release record or machine-readable source on 1 December 2026; fast-moving version details should be reconfirmed before adoption."
+          "outcome": "limited",
+          "scope": "The Orca repository: MIT-licensed ADE that runs any CLI coding agent in parallel git worktrees, with mobile apps, bots and scheduled automations; latest release v1.4.287, 2 December 2026.",
+          "evidence_summary": "The GitHub releases API returned tag v1.4.287 published 2026-12-02T11:08Z on 3 December 2026; the repository page returned HTTP 200.",
+          "limitation": "Targeted issue #218 pass verified the cited claim against the live page, release record or machine-readable source on 3 December 2026; fast-moving version details should be reconfirmed before adoption.",
+          "checked_on": "2026-12-03",
+          "followup": "issue218"
         }
       ],
       "evidence_digests": [
         {
-          "sha256": "55d6aed256f6c6df3a9cbec52e322926a13d285e10485f9b82bfb0dbbb46bb16",
+          "sha256": "804a592cbb13d723dd5a975bbc7f7471a70f625477708d80370b2b400c2cbb28",
           "format": "direct HTTP response",
           "source_url": "https://github.com/stablyai/orca"
         }
@@ -21412,17 +21481,19 @@
       "hrefs": [
         "https://github.com/agentgateway/agentgateway/releases"
       ],
-      "checked_on": "2026-12-02",
-      "targeted_checked_on": "2026-12-01",
+      "checked_on": "2026-12-03",
+      "targeted_checked_on": "2026-12-03",
       "result": "retrieved",
-      "method": "direct HTTP GET",
+      "method": "direct HTTP GET plus registry or release API verification",
       "claim_reviews": [
         {
           "file": "tech-radar.html",
-          "outcome": "supported",
-          "scope": "agentgateway current release and project maintenance signal; latest release v1.8.0, 1 December 2026.",
-          "evidence_summary": "Direct GET returned 200 on 1 December 2026; the GitHub releases API returned tag v1.8.0 published 2026-12-01T00:01Z.",
-          "limitation": "Targeted issue-radar-refresh pass verified the cited claim against the live page, release record or machine-readable source on 1 December 2026; fast-moving version details should be reconfirmed before adoption."
+          "outcome": "limited",
+          "scope": "agentgateway current release and project maintenance signal; latest release v1.8.1, 1 December 2026.",
+          "evidence_summary": "The GitHub releases API returned tag v1.8.1 published 2026-12-01T16:30Z on 3 December 2026; the releases page returned HTTP 200.",
+          "limitation": "Targeted issue #218 pass verified the cited claim against the live page, release record or machine-readable source on 3 December 2026; fast-moving version details should be reconfirmed before adoption.",
+          "checked_on": "2026-12-03",
+          "followup": "issue218"
         }
       ],
       "source_entries": [
@@ -21435,7 +21506,7 @@
       "final_url": "https://github.com/agentgateway/agentgateway/releases",
       "evidence_digests": [
         {
-          "sha256": "5fd6aad5c9f940b93313de20d31cd9733ee1aed6f6a4c4d1666a7dd4afffa53c",
+          "sha256": "427d4213e5377b68e41616b4ff5d5070c964caec73227436bcd72fc02f053cb0",
           "format": "direct HTTP response",
           "source_url": "https://github.com/agentgateway/agentgateway/releases"
         }
@@ -21671,17 +21742,19 @@
       "hrefs": [
         "https://github.com/anthropics/claude-agent-sdk-python/releases"
       ],
-      "checked_on": "2026-12-02",
-      "targeted_checked_on": "2026-12-01",
+      "checked_on": "2026-12-03",
+      "targeted_checked_on": "2026-12-03",
       "result": "retrieved",
-      "method": "direct HTTP GET",
+      "method": "direct HTTP GET plus registry or release API verification",
       "claim_reviews": [
         {
           "file": "tech-radar.html",
-          "outcome": "supported",
-          "scope": "Claude Agent SDK current release cadence; Python 0.2.189 on 25 November 2026, TypeScript @anthropic-ai/claude-agent-sdk 0.3.333 on 30 November 2026.",
-          "evidence_summary": "Direct GET returned 200 on 1 December 2026; the GitHub releases API returned tag v0.2.189 published 2026-11-25T02:22Z and the npm registry records @anthropic-ai/claude-agent-sdk latest 0.3.333 published 2026-11-30T19:07Z.",
-          "limitation": "Targeted issue-radar-refresh pass verified the cited claim against the live page, release record or machine-readable source on 1 December 2026; fast-moving version details should be reconfirmed before adoption."
+          "outcome": "limited",
+          "scope": "Claude Agent SDK current release cadence; Python 0.2.189 on 25 November 2026, TypeScript @anthropic-ai/claude-agent-sdk 0.3.335 on 2 December 2026.",
+          "evidence_summary": "The GitHub releases API returned Python tag v0.2.189 published 2026-11-25T02:22Z; npm records @anthropic-ai/claude-agent-sdk latest 0.3.335 published 2026-12-02T21:55Z, checked 3 December 2026.",
+          "limitation": "Targeted issue #218 pass verified the cited claim against the live page, release record or machine-readable source on 3 December 2026; fast-moving version details should be reconfirmed before adoption.",
+          "checked_on": "2026-12-03",
+          "followup": "issue218"
         }
       ],
       "source_entries": [
@@ -21694,7 +21767,7 @@
       "final_url": "https://github.com/anthropics/claude-agent-sdk-python/releases",
       "evidence_digests": [
         {
-          "sha256": "b9506266b667c55febbe547536d265990beffad59e2220433b32b0aea2ac158b",
+          "sha256": "d1928aa151d4ac08f9a9b60992a569e7b37a924232da5dc7a02f8c48d01bf932",
           "format": "direct HTTP response",
           "source_url": "https://github.com/anthropics/claude-agent-sdk-python/releases"
         }
@@ -21997,24 +22070,26 @@
       ]
     },
     {
-      "url": "https://github.com/gvisor/gvisor/releases/tag/release-20261123.2",
+      "url": "https://github.com/gvisor/gvisor/releases/tag/release-20261130.0",
       "files": [
         "tech-radar.html"
       ],
       "hrefs": [
-        "https://github.com/gvisor/gvisor/releases/tag/release-20261123.2"
+        "https://github.com/gvisor/gvisor/releases/tag/release-20261130.0"
       ],
-      "checked_on": "2026-12-02",
-      "targeted_checked_on": "2026-11-29",
+      "checked_on": "2026-12-03",
+      "targeted_checked_on": "2026-12-03",
       "result": "retrieved",
-      "method": "direct HTTP GET",
+      "method": "direct HTTP GET plus registry or release API verification",
       "claim_reviews": [
         {
           "file": "tech-radar.html",
           "outcome": "supported",
-          "scope": "gVisor release-20261123.2 is the latest release.",
-          "evidence_summary": "The GitHub releases API returned tag release-20261123.2 published 2026-11-28T23:22Z on 29 November 2026; git ls-remote confirmed refs/tags/release-20261123.2 and the cited release page returned HTTP 200.",
-          "limitation": "Targeted issue #192 pass verified the cited claim against the live page, release record or machine-readable source on 29 November 2026; fast-moving version details should be reconfirmed before adoption."
+          "scope": "gVisor release-20261130.0 is the latest stable release.",
+          "evidence_summary": "GitHub release page returned 200 for release-20261130.0; the releases API records it published 2026-12-02T10:22Z.",
+          "limitation": "Targeted issue #218 pass verified the replacement citation against the live page, release record or machine-readable source on 3 December 2026; fast-moving version details should be reconfirmed before adoption.",
+          "checked_on": "2026-12-03",
+          "followup": "issue218"
         }
       ],
       "source_entries": [
@@ -22024,12 +22099,12 @@
         }
       ],
       "http_status": 200,
-      "final_url": "https://github.com/gvisor/gvisor/releases/tag/release-20261123.2",
+      "final_url": "https://github.com/gvisor/gvisor/releases/tag/release-20261130.0",
       "evidence_digests": [
         {
-          "sha256": "9d7e578527f6902224f586a70258f0cb6ada09aac7addb0d51122a1af3261f82",
+          "sha256": "151bfa21bf416c9df98dabb23e8dc5c778c1c4bb8da55c8fd1bdb46f0fb70afb",
           "format": "direct HTTP response",
-          "source_url": "https://github.com/gvisor/gvisor/releases/tag/release-20261123.2"
+          "source_url": "https://github.com/gvisor/gvisor/releases/tag/release-20261130.0"
         }
       ]
     },
@@ -22071,24 +22146,26 @@
       ]
     },
     {
-      "url": "https://github.com/google-gemini/gemini-cli/pull/30429",
+      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.0",
       "files": [
         "tech-radar.html"
       ],
       "hrefs": [
-        "https://github.com/google-gemini/gemini-cli/pull/30429"
+        "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.0"
       ],
-      "checked_on": "2026-12-02",
-      "targeted_checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
+      "targeted_checked_on": "2026-12-03",
       "result": "retrieved",
-      "method": "direct HTTP GET",
+      "method": "direct HTTP GET plus registry or release API verification",
       "claim_reviews": [
         {
           "file": "tech-radar.html",
-          "outcome": "limited",
-          "scope": "Gemini CLI current release and A2A authentication change.",
-          "evidence_summary": "Direct GET returned 200 on 25 November 2026; page title: 'fix(patch): cherry-pick aafdfdf to release/v0.71.0-pr-30420 to patch version v0.71.0 and create version 0.71.1 by gemini-cli-robot \u00b7 Pull Request #30429 \u00b7 google-gemini/gemini-cli \u00b7 GitHub'.",
-          "limitation": "Targeted issue #166 pass verified the claim against the live page or release record on 25 November 2026; fast-moving version details should be reconfirmed before adoption."
+          "outcome": "supported",
+          "scope": "Gemini CLI stable release v0.72.0, published 2 December 2026.",
+          "evidence_summary": "GitHub release page returned 200 for Gemini CLI v0.72.0; the releases API records it published 2026-12-02T05:40Z and npm stable is 0.72.0.",
+          "limitation": "Targeted issue #218 pass verified the replacement citation against the live page, release record or machine-readable source on 3 December 2026; fast-moving version details should be reconfirmed before adoption.",
+          "checked_on": "2026-12-03",
+          "followup": "issue218"
         }
       ],
       "source_entries": [
@@ -22098,12 +22175,12 @@
         }
       ],
       "http_status": 200,
-      "final_url": "https://github.com/google-gemini/gemini-cli/pull/30429",
+      "final_url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.0",
       "evidence_digests": [
         {
-          "sha256": "78d6eae44c1c874315e6ce67a87a262030dd632645a635c71fc7f7668fdf5011",
+          "sha256": "06463e3779d3276edde67f7ebb0b36397f5d0238ffe4a982fe694e513e9204a6",
           "format": "direct HTTP response",
-          "source_url": "https://github.com/google-gemini/gemini-cli/pull/30429"
+          "source_url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.0"
         }
       ]
     },
@@ -22144,23 +22221,26 @@
       ]
     },
     {
-      "url": "https://github.com/github/spec-kit/releases/tag/v1.4.5",
+      "url": "https://github.com/github/spec-kit/releases/tag/v1.4.7",
       "files": [
         "tech-radar.html"
       ],
       "hrefs": [
-        "https://github.com/github/spec-kit/releases/tag/v1.4.5"
+        "https://github.com/github/spec-kit/releases/tag/v1.4.7"
       ],
-      "checked_on": "2026-12-02",
-      "targeted_checked_on": "2026-11-27",
+      "checked_on": "2026-12-03",
+      "targeted_checked_on": "2026-12-03",
       "result": "retrieved",
-      "method": "direct HTTP GET",
+      "method": "direct HTTP GET plus registry or release API verification",
       "claim_reviews": [
         {
           "file": "tech-radar.html",
           "outcome": "supported",
-          "scope": "Spec Kit v1.4.5 release on 25 November 2026.",
-          "evidence_summary": "Git tag refs/tags/v1.4.5 confirmed via git ls-remote on 2026-11-27; the 27 Nov 2026 status review read the release page live."
+          "scope": "Spec Kit v1.4.7 release on 2 December 2026.",
+          "evidence_summary": "GitHub release page returned 200 for Spec Kit v1.4.7; the releases API records it published 2026-12-02T11:50Z.",
+          "checked_on": "2026-12-03",
+          "followup": "issue218",
+          "limitation": "Targeted issue #218 pass verified the replacement citation against the live page, release record or machine-readable source on 3 December 2026; fast-moving version details should be reconfirmed before adoption."
         }
       ],
       "source_entries": [
@@ -22170,12 +22250,12 @@
         }
       ],
       "http_status": 200,
-      "final_url": "https://github.com/github/spec-kit/releases/tag/v1.4.5",
+      "final_url": "https://github.com/github/spec-kit/releases/tag/v1.4.7",
       "evidence_digests": [
         {
-          "sha256": "20893a520f91223d534089d311b0c32fb525fdda1b4c87b19c49a2cec1b4d9d9",
+          "sha256": "78bae97a6db3bc5204158a8d296b011a135343361645e440cb781c106196f940",
           "format": "direct HTTP response",
-          "source_url": "https://github.com/github/spec-kit/releases/tag/v1.4.5"
+          "source_url": "https://github.com/github/spec-kit/releases/tag/v1.4.7"
         }
       ]
     },
@@ -22261,17 +22341,19 @@
       "hrefs": [
         "https://github.com/anthropics/claude-code-action/releases"
       ],
-      "checked_on": "2026-12-02",
-      "targeted_checked_on": "2026-12-01",
+      "checked_on": "2026-12-03",
+      "targeted_checked_on": "2026-12-03",
       "result": "retrieved",
-      "method": "direct HTTP GET",
+      "method": "direct HTTP GET plus registry or release API verification",
       "claim_reviews": [
         {
           "file": "tech-radar.html",
-          "outcome": "supported",
-          "scope": "Claude Code GitHub Action current release; latest tag v1.0.291, 30 November 2026.",
-          "evidence_summary": "Direct GET returned 200 on 1 December 2026; the GitHub releases API returned release v1.0.291 published 2026-11-30T22:33Z.",
-          "limitation": "Targeted issue-radar-refresh pass verified the cited claim against the live page, release record or machine-readable source on 1 December 2026; fast-moving version details should be reconfirmed before adoption."
+          "outcome": "limited",
+          "scope": "Claude Code GitHub Action current release; latest tag v1.0.293, 3 December 2026.",
+          "evidence_summary": "The GitHub releases API returned release v1.0.293 published 2026-12-03T00:20Z; the releases page returned HTTP 200.",
+          "limitation": "Targeted issue #218 pass verified the cited claim against the live page, release record or machine-readable source on 3 December 2026; fast-moving version details should be reconfirmed before adoption.",
+          "checked_on": "2026-12-03",
+          "followup": "issue218"
         }
       ],
       "source_entries": [
@@ -22284,7 +22366,7 @@
       "final_url": "https://github.com/anthropics/claude-code-action/releases",
       "evidence_digests": [
         {
-          "sha256": "b2aedb54bb95b4c84303290e5ba37afd7d924518aa240573ba9a614b1df06f60",
+          "sha256": "80916657880985c7d0e55dc43dc3233e0e603bedfecebfcd21a1e17d5da6cc39",
           "format": "direct HTTP response",
           "source_url": "https://github.com/anthropics/claude-code-action/releases"
         }
@@ -22298,17 +22380,19 @@
       "hrefs": [
         "https://microsoft.github.io/apm/"
       ],
-      "checked_on": "2026-12-02",
-      "targeted_checked_on": "2026-12-01",
+      "checked_on": "2026-12-03",
+      "targeted_checked_on": "2026-12-03",
       "result": "retrieved",
-      "method": "direct HTTP GET",
+      "method": "direct HTTP GET plus registry or release API verification",
       "claim_reviews": [
         {
           "file": "tech-radar.html",
-          "outcome": "supported",
-          "scope": "Agent Package Manager pinning and provenance model; current release v0.39.2, 30 November 2026.",
-          "evidence_summary": "Direct GET returned 200 on 1 December 2026; the GitHub releases API returned tag v0.39.2 published 2026-11-30T09:28Z.",
-          "limitation": "Targeted issue-radar-refresh pass verified the cited claim against the live page, release record or machine-readable source on 1 December 2026; fast-moving version details should be reconfirmed before adoption."
+          "outcome": "limited",
+          "scope": "Agent Package Manager pinning and provenance model; current release v0.39.4, 2 December 2026.",
+          "evidence_summary": "The GitHub releases API returned tag v0.39.4 published 2026-12-02T20:47Z on 3 December 2026; the documentation page returned HTTP 200.",
+          "limitation": "Targeted issue #218 pass verified the cited claim against the live page, release record or machine-readable source on 3 December 2026; fast-moving version details should be reconfirmed before adoption.",
+          "checked_on": "2026-12-03",
+          "followup": "issue218"
         }
       ],
       "source_entries": [
@@ -22321,7 +22405,7 @@
       "final_url": "https://microsoft.github.io/apm/",
       "evidence_digests": [
         {
-          "sha256": "7a4fff14cb0af0510151b276b72524ddac2ead24e638d287169abe3732345279",
+          "sha256": "18faef03a2af6f47efa93cd103ac38962a63a77aa9f97c3ec9b1620af06210ec",
           "format": "direct HTTP response",
           "source_url": "https://microsoft.github.io/apm/"
         }
@@ -22483,17 +22567,19 @@
       "hrefs": [
         "https://inspect.aisi.org.uk/CHANGELOG.html"
       ],
-      "checked_on": "2026-12-02",
-      "targeted_checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
+      "targeted_checked_on": "2026-12-03",
       "result": "retrieved",
-      "method": "direct HTTP GET",
+      "method": "direct HTTP GET plus registry or release API verification",
       "claim_reviews": [
         {
           "file": "tech-radar.html",
           "outcome": "limited",
-          "scope": "Inspect AI current release and maintenance cadence.",
-          "evidence_summary": "Direct GET returned 200 on 25 November 2026; page title: 'changelog \u2013 Inspect'.",
-          "limitation": "Targeted issue #166 pass verified the claim against the live page or release record on 25 November 2026; fast-moving version details should be reconfirmed before adoption."
+          "scope": "Inspect AI current release and maintenance cadence; current release 0.3.294, 1 December 2026.",
+          "evidence_summary": "The Inspect changelog includes 0.3.293 and 0.3.294; PyPI records inspect_ai 0.3.294 uploaded 2026-12-01T23:04Z, checked 3 December 2026.",
+          "limitation": "Targeted issue #218 pass verified the cited claim against the live page, release record or machine-readable source on 3 December 2026; fast-moving version details should be reconfirmed before adoption.",
+          "checked_on": "2026-12-03",
+          "followup": "issue218"
         }
       ],
       "source_entries": [
@@ -22506,7 +22592,7 @@
       "final_url": "https://inspect.aisi.org.uk/CHANGELOG.html",
       "evidence_digests": [
         {
-          "sha256": "a9a65a1139f437668dbbc9c1b896555535ff5bc51284cbb2328a36f9524384d3",
+          "sha256": "aece5da3a0ff8109ccbfafc3ab9f52dad82f1adf72f58d4e0c5ec279974094ca",
           "format": "direct HTTP response",
           "source_url": "https://inspect.aisi.org.uk/CHANGELOG.html"
         }
@@ -22920,24 +23006,26 @@
       ]
     },
     {
-      "url": "https://github.blog/changelog/2026-02-25-github-copilot-cli-is-now-generally-available/",
+      "url": "https://blog.github.com/changelog/2026-02-25-github-copilot-cli-is-now-generally-available/",
       "files": [
         "tech-radar.html"
       ],
       "hrefs": [
-        "https://github.blog/changelog/2026-02-25-github-copilot-cli-is-now-generally-available/"
+        "https://blog.github.com/changelog/2026-02-25-github-copilot-cli-is-now-generally-available/"
       ],
-      "checked_on": "2026-12-02",
-      "targeted_checked_on": "2026-12-01",
+      "checked_on": "2026-12-03",
+      "targeted_checked_on": "2026-12-03",
       "result": "retrieved",
-      "method": "direct HTTP GET",
+      "method": "direct HTTP GET; destination verified after github.blog to blog.github.com migration",
       "claim_reviews": [
         {
           "file": "tech-radar.html",
           "outcome": "supported",
           "scope": "Copilot CLI general availability; current CLI release v1.0.118, 1 December 2026.",
-          "evidence_summary": "Direct GET returned 200 on 1 December 2026; page title: 'GitHub Copilot CLI is now generally available - GitHub Changelog'. The npm registry records @github/copilot latest version 1.0.118 published 2026-12-01T12:35Z, checked 1 December 2026.",
-          "limitation": "Targeted issue-radar-refresh pass verified the cited claim against the live page, release record or machine-readable source on 1 December 2026; fast-moving version details should be reconfirmed before adoption."
+          "evidence_summary": "The blog.github.com article returned 200 on 3 December 2026 and retains the cited claim; the former github.blog URL redirects to this destination.",
+          "limitation": "Targeted issue #218 link-migration check; the underlying claim remains as previously reviewed.",
+          "checked_on": "2026-12-03",
+          "followup": "issue218"
         }
       ],
       "source_entries": [
@@ -22950,9 +23038,9 @@
       "final_url": "https://blog.github.com/changelog/2026-02-25-github-copilot-cli-is-now-generally-available/",
       "evidence_digests": [
         {
-          "sha256": "157c56c5adb79c9f4a2165186845c31bb36c3ecc7453314c217333c5fe345bc0",
+          "sha256": "889b6a313592465ffe204ae48c04168e762167197caa92732ec9587b708a385b",
           "format": "direct HTTP response",
-          "source_url": "https://github.blog/changelog/2026-02-25-github-copilot-cli-is-now-generally-available/"
+          "source_url": "https://blog.github.com/changelog/2026-02-25-github-copilot-cli-is-now-generally-available/"
         }
       ]
     },
@@ -23038,17 +23126,19 @@
       "hrefs": [
         "https://z.ai/blog/glm-5.4"
       ],
-      "checked_on": "2026-12-02",
-      "targeted_checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
+      "targeted_checked_on": "2026-12-03",
       "result": "retrieved",
-      "method": "direct HTTP GET plus supporting machine-readable or bundled content",
+      "method": "direct HTTP GET plus registry or release API verification",
       "claim_reviews": [
         {
           "file": "tech-radar.html",
           "outcome": "limited",
           "scope": "GLM-5.4 availability, API state and unreleased weights.",
-          "evidence_summary": "Z.ai GLM-5.4 page returned 200; its metadata names the Loop Transformer article, and the linked JavaScript bundle states that the API is coming soon and weights are planned only after safety hardening. HTTP status 200; page title: 'Toward Generalized Coding with Our First Loop Transformer'.",
-          "limitation": "Targeted issue #175 pass verified the cited claim against the live page, release record or machine-readable source on 26 November 2026; no independent product runtime, detection-rate or security testing was performed."
+          "evidence_summary": "The GLM-5.4 announcement still concerns the 23 November 2026 model release. Current Z.ai developer documentation lists GLM-5.4 and documents the api.z.ai coding endpoint; weight availability was not established on 3 December 2026.",
+          "limitation": "Targeted issue #218 pass verified the cited claim against the live page, release record or machine-readable source on 3 December 2026; fast-moving version details should be reconfirmed before adoption.",
+          "checked_on": "2026-12-03",
+          "followup": "issue218"
         }
       ],
       "source_entries": [
@@ -23061,9 +23151,9 @@
       "final_url": "https://z.ai/blog/glm-5.4",
       "evidence_digests": [
         {
-          "sha256": "98510b658aded206e024630a7b64bf01c1358d64e6bf422ecc509e46a696369c",
-          "format": "direct HTTP response from linked JavaScript bundle",
-          "source_url": "https://z.ai/blog/assets/glm-5.4-BMkt6-kI.js"
+          "sha256": "1ccab50ac94ace8c7d2ca78dbb192b85ff08ed65e8593d5ff815c35c810ef5e8",
+          "format": "direct HTTP response",
+          "source_url": "https://z.ai/blog/glm-5.4"
         }
       ]
     },
@@ -23260,17 +23350,19 @@
       "hrefs": [
         "https://github.com/NVIDIA/SkillSpector"
       ],
-      "checked_on": "2026-12-02",
-      "targeted_checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
+      "targeted_checked_on": "2026-12-03",
       "result": "retrieved",
-      "method": "direct HTTP GET",
+      "method": "direct HTTP GET plus registry or release API verification",
       "claim_reviews": [
         {
           "file": "tech-radar.html",
           "outcome": "limited",
-          "scope": "SkillSpector purpose, licence, scan outputs and GitHub installation route.",
-          "evidence_summary": "NVIDIA SkillSpector repository returned 200; the repository identifies an Apache-2.0 security scanner for agent skills with static and model-based checks and GitHub installation instructions. HTTP status 200; page title: 'GitHub - NVIDIA/SkillSpector: Security scanner for AI agent skills. Detect vulnerabilities, malicious patterns, security risks, prompt injection, data exfiltration, and supply-chain risks in Claude Code, Codex, and MCP skills before you install them. \u00b7 GitHub'.",
-          "limitation": "Targeted issue #175 pass verified the cited claim against the live page, release record or machine-readable source on 26 November 2026; no independent product runtime, detection-rate or security testing was performed."
+          "scope": "SkillSpector purpose, licence, scan outputs and GitHub installation route; current release v2.13.8, 2 December 2026.",
+          "evidence_summary": "The GitHub releases API returned tag v2.13.8 published 2026-12-02T04:45Z on 3 December 2026; the repository page returned HTTP 200.",
+          "limitation": "Targeted issue #218 pass verified the cited claim against the live page, release record or machine-readable source on 3 December 2026; fast-moving version details should be reconfirmed before adoption.",
+          "checked_on": "2026-12-03",
+          "followup": "issue218"
         }
       ],
       "source_entries": [
@@ -23283,7 +23375,7 @@
       "final_url": "https://github.com/NVIDIA/SkillSpector",
       "evidence_digests": [
         {
-          "sha256": "67db915801c411a1c83b7eea3b7e98044a3724fde600667ca0fe4ebbad3d3dfb",
+          "sha256": "9e13f3a247b90ee3b0344e0b440b860aae04d4f75483b16213e5a88249d5dac1",
           "format": "direct HTTP response",
           "source_url": "https://github.com/NVIDIA/SkillSpector"
         }
@@ -23881,24 +23973,26 @@
       ]
     },
     {
-      "url": "https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/",
+      "url": "https://blog.github.com/changelog/2026-10-28-github-agentic-workflows-generally-available/",
       "files": [
         "tech-radar.html"
       ],
       "hrefs": [
-        "https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/"
+        "https://blog.github.com/changelog/2026-10-28-github-agentic-workflows-generally-available/"
       ],
-      "checked_on": "2026-12-02",
-      "targeted_checked_on": "2026-11-27",
+      "checked_on": "2026-12-03",
+      "targeted_checked_on": "2026-12-03",
       "result": "retrieved",
-      "method": "direct HTTP GET",
+      "method": "direct HTTP GET; destination verified after github.blog to blog.github.com migration",
       "claim_reviews": [
         {
           "file": "tech-radar.html",
           "outcome": "limited",
           "scope": "GitHub Agentic Workflows general-availability date and supported use.",
-          "evidence_summary": "GitHub changelog returned 200 and announces Agentic Workflows as generally available on 28 October 2026. Page title: 'GitHub Agentic Workflows generally available - GitHub Changelog'.",
-          "limitation": "Targeted issue #177 pass verified the cited claim against the live page, release record or machine-readable source on 27 November 2026; no independent product runtime, detection-rate or security testing was performed."
+          "evidence_summary": "The blog.github.com article returned 200 on 3 December 2026 and retains the cited claim; the former github.blog URL redirects to this destination.",
+          "limitation": "Targeted issue #218 link-migration check; the underlying claim remains as previously reviewed.",
+          "checked_on": "2026-12-03",
+          "followup": "issue218"
         }
       ],
       "source_entries": [
@@ -23911,9 +24005,9 @@
       "final_url": "https://blog.github.com/changelog/2026-10-28-github-agentic-workflows-generally-available/",
       "evidence_digests": [
         {
-          "sha256": "46f6d3c37fe52dc167dee57fe4bffda108580258d87e6f156ff78ab8f4668f84",
+          "sha256": "cdc43c6419acfaa9754b1f51908fff1d01a50db0666df1c6e0a6ce6736b85688",
           "format": "direct HTTP response",
-          "source_url": "https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/"
+          "source_url": "https://blog.github.com/changelog/2026-10-28-github-agentic-workflows-generally-available/"
         }
       ]
     },
@@ -26794,26 +26888,28 @@
       ]
     },
     {
-      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
       "files": [
         "tech-radar.html"
       ],
       "hrefs": [
-        "https://github.com/anthropics/claude-code/releases/tag/v2.1.333"
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.335"
       ],
-      "checked_on": "2026-12-02",
-      "targeted_checked_on": "2026-12-01",
+      "checked_on": "2026-12-03",
+      "targeted_checked_on": "2026-12-03",
       "result": "retrieved",
       "http_status": 200,
-      "final_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
-      "method": "direct HTTP GET",
+      "final_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
+      "method": "direct HTTP GET plus registry or release API verification",
       "claim_reviews": [
         {
           "file": "tech-radar.html",
-          "outcome": "limited",
-          "scope": "Claude Code v2.1.333 release date.",
-          "evidence_summary": "GitHub release page returned 200 for Claude Code v2.1.333, published 30 November 2026. Page title: 'Release v2.1.333 \u00b7 anthropics/claude-code \u00b7 GitHub'.",
-          "limitation": "Targeted issue-radar-refresh pass verified the cited claim against the live page, release record or machine-readable source on 1 December 2026; fast-moving version details should be reconfirmed before adoption."
+          "outcome": "supported",
+          "scope": "Claude Code v2.1.335 release date.",
+          "evidence_summary": "GitHub release page returned 200 for Claude Code v2.1.335; the releases API records it published 2026-12-03T00:17Z.",
+          "limitation": "Targeted issue #218 pass verified the replacement citation against the live page, release record or machine-readable source on 3 December 2026; fast-moving version details should be reconfirmed before adoption.",
+          "checked_on": "2026-12-03",
+          "followup": "issue218"
         }
       ],
       "source_entries": [
@@ -26824,9 +26920,9 @@
       ],
       "evidence_digests": [
         {
-          "sha256": "053b99fb57269832dd58e001610b8c8c2208be86efb29fbe712e9258ff1bc0eb",
+          "sha256": "15751147f98262ac79274c57dec144977afd8b8aef4d8d79dae06107efd78705",
           "format": "direct HTTP response",
-          "source_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333"
+          "source_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335"
         }
       ]
     },
@@ -28110,6 +28206,472 @@
             "sha256": "fd168ddb804d3beb19b2771aec2175fcd439c97e38d72f4ffd38417781351093",
             "format": "direct HTTP response",
             "source_url": "https://github.com/cisco-ai-defense/mcp-scanner/releases/tag/4.8.7"
+          }
+        ]
+      }
+    },
+    {
+      "removed_on": "2026-12-03",
+      "reason": "Superseded on tech-radar.html by the Claude Code v2.1.335 release. The v2.1.333 page is no longer cited.",
+      "replaced_by": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
+      "no_longer_cited_from": [
+        "tech-radar.html"
+      ],
+      "record": {
+        "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+        "files": [
+          "tech-radar.html"
+        ],
+        "hrefs": [
+          "https://github.com/anthropics/claude-code/releases/tag/v2.1.333"
+        ],
+        "checked_on": "2026-12-02",
+        "targeted_checked_on": "2026-12-01",
+        "result": "retrieved",
+        "http_status": 200,
+        "final_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+        "method": "direct HTTP GET",
+        "claim_reviews": [
+          {
+            "file": "tech-radar.html",
+            "outcome": "limited",
+            "scope": "Claude Code v2.1.333 release date.",
+            "evidence_summary": "GitHub release page returned 200 for Claude Code v2.1.333, published 30 November 2026. Page title: 'Release v2.1.333 \u00b7 anthropics/claude-code \u00b7 GitHub'.",
+            "limitation": "Targeted issue-radar-refresh pass verified the cited claim against the live page, release record or machine-readable source on 1 December 2026; fast-moving version details should be reconfirmed before adoption."
+          }
+        ],
+        "source_entries": [
+          {
+            "file": "tech-radar.html",
+            "id": "source-247"
+          }
+        ],
+        "evidence_digests": [
+          {
+            "sha256": "053b99fb57269832dd58e001610b8c8c2208be86efb29fbe712e9258ff1bc0eb",
+            "format": "direct HTTP response",
+            "source_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333"
+          }
+        ]
+      }
+    },
+    {
+      "removed_on": "2026-12-03",
+      "reason": "Superseded on tech-radar.html by the Gemini CLI v0.72.0 release citation. The 0.71.1 pull request is no longer cited.",
+      "replaced_by": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.0",
+      "no_longer_cited_from": [
+        "tech-radar.html"
+      ],
+      "record": {
+        "url": "https://github.com/google-gemini/gemini-cli/pull/30429",
+        "files": [
+          "tech-radar.html"
+        ],
+        "hrefs": [
+          "https://github.com/google-gemini/gemini-cli/pull/30429"
+        ],
+        "checked_on": "2026-12-02",
+        "targeted_checked_on": "2026-12-02",
+        "result": "retrieved",
+        "method": "direct HTTP GET",
+        "claim_reviews": [
+          {
+            "file": "tech-radar.html",
+            "outcome": "limited",
+            "scope": "Gemini CLI current release and A2A authentication change.",
+            "evidence_summary": "Direct GET returned 200 on 25 November 2026; page title: 'fix(patch): cherry-pick aafdfdf to release/v0.71.0-pr-30420 to patch version v0.71.0 and create version 0.71.1 by gemini-cli-robot \u00b7 Pull Request #30429 \u00b7 google-gemini/gemini-cli \u00b7 GitHub'.",
+            "limitation": "Targeted issue #166 pass verified the claim against the live page or release record on 25 November 2026; fast-moving version details should be reconfirmed before adoption."
+          }
+        ],
+        "source_entries": [
+          {
+            "file": "tech-radar.html",
+            "id": "source-188"
+          }
+        ],
+        "http_status": 200,
+        "final_url": "https://github.com/google-gemini/gemini-cli/pull/30429",
+        "evidence_digests": [
+          {
+            "sha256": "78d6eae44c1c874315e6ce67a87a262030dd632645a635c71fc7f7668fdf5011",
+            "format": "direct HTTP response",
+            "source_url": "https://github.com/google-gemini/gemini-cli/pull/30429"
+          }
+        ]
+      }
+    },
+    {
+      "removed_on": "2026-12-03",
+      "reason": "Superseded on tech-radar.html by gVisor release-20261130.0. The release-20261123.2 page is no longer cited.",
+      "replaced_by": "https://github.com/gvisor/gvisor/releases/tag/release-20261130.0",
+      "no_longer_cited_from": [
+        "tech-radar.html"
+      ],
+      "record": {
+        "url": "https://github.com/gvisor/gvisor/releases/tag/release-20261123.2",
+        "files": [
+          "tech-radar.html"
+        ],
+        "hrefs": [
+          "https://github.com/gvisor/gvisor/releases/tag/release-20261123.2"
+        ],
+        "checked_on": "2026-12-02",
+        "targeted_checked_on": "2026-11-29",
+        "result": "retrieved",
+        "method": "direct HTTP GET",
+        "claim_reviews": [
+          {
+            "file": "tech-radar.html",
+            "outcome": "supported",
+            "scope": "gVisor release-20261123.2 is the latest release.",
+            "evidence_summary": "The GitHub releases API returned tag release-20261123.2 published 2026-11-28T23:22Z on 29 November 2026; git ls-remote confirmed refs/tags/release-20261123.2 and the cited release page returned HTTP 200.",
+            "limitation": "Targeted issue #192 pass verified the cited claim against the live page, release record or machine-readable source on 29 November 2026; fast-moving version details should be reconfirmed before adoption."
+          }
+        ],
+        "source_entries": [
+          {
+            "file": "tech-radar.html",
+            "id": "source-186"
+          }
+        ],
+        "http_status": 200,
+        "final_url": "https://github.com/gvisor/gvisor/releases/tag/release-20261123.2",
+        "evidence_digests": [
+          {
+            "sha256": "9d7e578527f6902224f586a70258f0cb6ada09aac7addb0d51122a1af3261f82",
+            "format": "direct HTTP response",
+            "source_url": "https://github.com/gvisor/gvisor/releases/tag/release-20261123.2"
+          }
+        ]
+      }
+    },
+    {
+      "removed_on": "2026-12-03",
+      "reason": "Superseded on tech-radar.html by the Spec Kit v1.4.7 release. The v1.4.5 page is no longer cited.",
+      "replaced_by": "https://github.com/github/spec-kit/releases/tag/v1.4.7",
+      "no_longer_cited_from": [
+        "tech-radar.html"
+      ],
+      "record": {
+        "url": "https://github.com/github/spec-kit/releases/tag/v1.4.5",
+        "files": [
+          "tech-radar.html"
+        ],
+        "hrefs": [
+          "https://github.com/github/spec-kit/releases/tag/v1.4.5"
+        ],
+        "checked_on": "2026-12-02",
+        "targeted_checked_on": "2026-11-27",
+        "result": "retrieved",
+        "method": "direct HTTP GET",
+        "claim_reviews": [
+          {
+            "file": "tech-radar.html",
+            "outcome": "supported",
+            "scope": "Spec Kit v1.4.5 release on 25 November 2026.",
+            "evidence_summary": "Git tag refs/tags/v1.4.5 confirmed via git ls-remote on 2026-11-27; the 27 Nov 2026 status review read the release page live."
+          }
+        ],
+        "source_entries": [
+          {
+            "file": "tech-radar.html",
+            "id": "source-190"
+          }
+        ],
+        "http_status": 200,
+        "final_url": "https://github.com/github/spec-kit/releases/tag/v1.4.5",
+        "evidence_digests": [
+          {
+            "sha256": "20893a520f91223d534089d311b0c32fb525fdda1b4c87b19c49a2cec1b4d9d9",
+            "format": "direct HTTP response",
+            "source_url": "https://github.com/github/spec-kit/releases/tag/v1.4.5"
+          }
+        ]
+      }
+    },
+    {
+      "removed_on": "2026-12-03",
+      "reason": "The GitHub Blog changelog moved from github.blog to blog.github.com; the old URL now redirects and is no longer cited.",
+      "replaced_by": "https://blog.github.com/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion/",
+      "no_longer_cited_from": [
+        "tech-radar.html"
+      ],
+      "record": {
+        "url": "https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion/",
+        "files": [
+          "tech-radar.html"
+        ],
+        "hrefs": [
+          "https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion/"
+        ],
+        "checked_on": "2026-12-02",
+        "targeted_checked_on": "2026-11-20",
+        "result": "retrieved",
+        "http_status": 200,
+        "final_url": "https://blog.github.com/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion/",
+        "method": "Direct HTTP 200; full article text read live in the browser",
+        "claim_reviews": [
+          {
+            "file": "tech-radar.html",
+            "outcome": "supported",
+            "scope": "Copilot Fusion is generally available since 28 October 2026: a runtime model router in VS Code, the Copilot app, the CLI and JetBrains IDEs.",
+            "evidence_summary": "Targeted Tech Radar supplement check on 2026-11-20; the cited page states each claim."
+          }
+        ],
+        "source_entries": [
+          {
+            "file": "tech-radar.html",
+            "id": "source-139"
+          }
+        ]
+      }
+    },
+    {
+      "removed_on": "2026-12-03",
+      "reason": "Superseded on concept.html by the GPT-6.2 Astra model documentation. The GPT-6 Astra page is no longer cited.",
+      "replaced_by": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+      "no_longer_cited_from": [
+        "concept.html"
+      ],
+      "record": {
+        "url": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+        "files": [
+          "concept.html"
+        ],
+        "hrefs": [
+          "https://developers.openai.com/api/docs/models/gpt-6-astra"
+        ],
+        "checked_on": "2026-12-02",
+        "result": "retrieved",
+        "http_status": 200,
+        "final_url": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+        "method": "direct HTTP GET",
+        "claim_reviews": [
+          {
+            "file": "concept.html",
+            "outcome": "supported",
+            "scope": "Astra supports reasoning, coding/computer use, text/image input and text output, configurable reasoning and Responses tools; it is a current example rather than a guaranteed best choice.",
+            "evidence_summary": "Astra documentation lists complex reasoning/coding/computer use, text/image inputs, text output and configurable reasoning effort with supported Responses tools.",
+            "limitation": "An available model ID and capability listing do not establish fitness for a local task or a future lifecycle guarantee."
+          }
+        ],
+        "evidence_digests": [
+          {
+            "sha256": "ba54cee36a5dd9deed63236052070ac79891010c83ee30605df85a8f6355c241",
+            "format": "readable primary-source text",
+            "source_url": "https://developers.openai.com/api/docs/models/gpt-6-astra"
+          }
+        ],
+        "source_entries": [
+          {
+            "file": "concept.html",
+            "id": "source-12"
+          }
+        ]
+      }
+    },
+    {
+      "removed_on": "2026-12-03",
+      "reason": "Superseded on concept.html by the GPT-6.2 Sol model documentation. The GPT-6.1 Sol page is no longer cited.",
+      "replaced_by": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+      "no_longer_cited_from": [
+        "concept.html"
+      ],
+      "record": {
+        "url": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+        "files": [
+          "concept.html"
+        ],
+        "hrefs": [
+          "https://developers.openai.com/api/docs/models/gpt-6.1-sol"
+        ],
+        "checked_on": "2026-12-02",
+        "result": "retrieved",
+        "http_status": 200,
+        "final_url": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+        "method": "direct HTTP GET",
+        "claim_reviews": [
+          {
+            "file": "concept.html",
+            "outcome": "limited",
+            "scope": "Sol supports complex coding/professional work, text/image-to-text, configurable reasoning and listed prices below Astra; tool support has endpoint restrictions.",
+            "evidence_summary": "Sol supports complex coding and professional work, text/image inputs and text outputs; listed token prices are below Astra\u2019s. Tool calling specifically requires Responses API.",
+            "limitation": "The capability and lower-listed-cost claims are supported; pricing varies with request/mode and this does not prove lower cost per successful task.; Chat Completions is supported, but not Sol tool calling: use Responses API."
+          }
+        ],
+        "evidence_digests": [
+          {
+            "sha256": "c29cbdfa2cada92ef9d31f40d72eb149287a34520186a79d61438f9e887bd824",
+            "format": "readable primary-source text",
+            "source_url": "https://developers.openai.com/api/docs/models/gpt-6.1-sol"
+          }
+        ],
+        "source_entries": [
+          {
+            "file": "concept.html",
+            "id": "source-17"
+          }
+        ]
+      }
+    },
+    {
+      "removed_on": "2026-12-03",
+      "reason": "The GitHub Blog changelog moved from github.blog to blog.github.com; the old URL now redirects and is no longer cited.",
+      "replaced_by": "https://blog.github.com/changelog/2025-09-25-copilot-coding-agent-is-now-generally-available/",
+      "no_longer_cited_from": [
+        "tech-radar.html"
+      ],
+      "record": {
+        "url": "https://github.blog/changelog/2025-09-25-copilot-coding-agent-is-now-generally-available/",
+        "files": [
+          "tech-radar.html"
+        ],
+        "hrefs": [
+          "https://github.blog/changelog/2025-09-25-copilot-coding-agent-is-now-generally-available/"
+        ],
+        "checked_on": "2026-12-02",
+        "result": "retrieved",
+        "http_status": 200,
+        "final_url": "https://blog.github.com/changelog/2025-09-25-copilot-coding-agent-is-now-generally-available/",
+        "method": "direct HTTP GET",
+        "claim_reviews": [
+          {
+            "file": "tech-radar.html",
+            "outcome": "supported",
+            "scope": "The Copilot coding agent became generally available on 25 September 2025.",
+            "evidence_summary": "The GitHub Changelog entry is dated 25 September 2025 and says the agent is generally available."
+          }
+        ],
+        "source_entries": [
+          {
+            "file": "tech-radar.html",
+            "id": "source-53"
+          }
+        ]
+      }
+    },
+    {
+      "removed_on": "2026-12-03",
+      "reason": "The GitHub Blog changelog moved from github.blog to blog.github.com; the old URL now redirects and is no longer cited.",
+      "replaced_by": "https://blog.github.com/changelog/2026-02-04-claude-and-codex-are-now-available-in-public-preview-on-github/",
+      "no_longer_cited_from": [
+        "tech-radar.html"
+      ],
+      "record": {
+        "url": "https://github.blog/changelog/2026-02-04-claude-and-codex-are-now-available-in-public-preview-on-github/",
+        "files": [
+          "tech-radar.html"
+        ],
+        "hrefs": [
+          "https://github.blog/changelog/2026-02-04-claude-and-codex-are-now-available-in-public-preview-on-github/"
+        ],
+        "checked_on": "2026-12-02",
+        "result": "retrieved",
+        "http_status": 200,
+        "final_url": "https://blog.github.com/changelog/2026-02-04-claude-and-codex-are-now-available-in-public-preview-on-github/",
+        "method": "direct HTTP GET",
+        "claim_reviews": [
+          {
+            "file": "tech-radar.html",
+            "outcome": "supported",
+            "scope": "Claude and Codex became available in public preview on GitHub on 4 February 2026.",
+            "evidence_summary": "The GitHub Changelog entry is dated 4 February 2026."
+          }
+        ],
+        "source_entries": [
+          {
+            "file": "tech-radar.html",
+            "id": "source-54"
+          }
+        ]
+      }
+    },
+    {
+      "removed_on": "2026-12-03",
+      "reason": "The GitHub Blog changelog moved from github.blog to blog.github.com; the old URL now redirects and is no longer cited.",
+      "replaced_by": "https://blog.github.com/changelog/2026-02-25-github-copilot-cli-is-now-generally-available/",
+      "no_longer_cited_from": [
+        "tech-radar.html"
+      ],
+      "record": {
+        "url": "https://github.blog/changelog/2026-02-25-github-copilot-cli-is-now-generally-available/",
+        "files": [
+          "tech-radar.html"
+        ],
+        "hrefs": [
+          "https://github.blog/changelog/2026-02-25-github-copilot-cli-is-now-generally-available/"
+        ],
+        "checked_on": "2026-12-02",
+        "targeted_checked_on": "2026-12-01",
+        "result": "retrieved",
+        "method": "direct HTTP GET",
+        "claim_reviews": [
+          {
+            "file": "tech-radar.html",
+            "outcome": "supported",
+            "scope": "Copilot CLI general availability; current CLI release v1.0.118, 1 December 2026.",
+            "evidence_summary": "Direct GET returned 200 on 1 December 2026; page title: 'GitHub Copilot CLI is now generally available - GitHub Changelog'. The npm registry records @github/copilot latest version 1.0.118 published 2026-12-01T12:35Z, checked 1 December 2026.",
+            "limitation": "Targeted issue-radar-refresh pass verified the cited claim against the live page, release record or machine-readable source on 1 December 2026; fast-moving version details should be reconfirmed before adoption."
+          }
+        ],
+        "source_entries": [
+          {
+            "file": "tech-radar.html",
+            "id": "source-212"
+          }
+        ],
+        "http_status": 200,
+        "final_url": "https://blog.github.com/changelog/2026-02-25-github-copilot-cli-is-now-generally-available/",
+        "evidence_digests": [
+          {
+            "sha256": "157c56c5adb79c9f4a2165186845c31bb36c3ecc7453314c217333c5fe345bc0",
+            "format": "direct HTTP response",
+            "source_url": "https://github.blog/changelog/2026-02-25-github-copilot-cli-is-now-generally-available/"
+          }
+        ]
+      }
+    },
+    {
+      "removed_on": "2026-12-03",
+      "reason": "The GitHub Blog changelog moved from github.blog to blog.github.com; the old URL now redirects and is no longer cited.",
+      "replaced_by": "https://blog.github.com/changelog/2026-10-28-github-agentic-workflows-generally-available/",
+      "no_longer_cited_from": [
+        "tech-radar.html"
+      ],
+      "record": {
+        "url": "https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/",
+        "files": [
+          "tech-radar.html"
+        ],
+        "hrefs": [
+          "https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/"
+        ],
+        "checked_on": "2026-12-02",
+        "targeted_checked_on": "2026-11-27",
+        "result": "retrieved",
+        "method": "direct HTTP GET",
+        "claim_reviews": [
+          {
+            "file": "tech-radar.html",
+            "outcome": "limited",
+            "scope": "GitHub Agentic Workflows general-availability date and supported use.",
+            "evidence_summary": "GitHub changelog returned 200 and announces Agentic Workflows as generally available on 28 October 2026. Page title: 'GitHub Agentic Workflows generally available - GitHub Changelog'.",
+            "limitation": "Targeted issue #177 pass verified the cited claim against the live page, release record or machine-readable source on 27 November 2026; no independent product runtime, detection-rate or security testing was performed."
+          }
+        ],
+        "source_entries": [
+          {
+            "file": "tech-radar.html",
+            "id": "source-239"
+          }
+        ],
+        "http_status": 200,
+        "final_url": "https://blog.github.com/changelog/2026-10-28-github-agentic-workflows-generally-available/",
+        "evidence_digests": [
+          {
+            "sha256": "46f6d3c37fe52dc167dee57fe4bffda108580258d87e6f156ff78ab8f4668f84",
+            "format": "direct HTTP response",
+            "source_url": "https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/"
           }
         ]
       }
@@ -38931,5 +39493,69 @@
     "uncited_replacements": 4,
     "version_refreshes": 25,
     "limits": "Version values come from release APIs, registries and vendor pages checked on 1 December 2026; fast-moving cells will drift again and should be reconfirmed before adoption. No Status or Type cells changed; the Cursor-to-Grok Build rebrand and the docs.x.ai-to-docs.grok.com link moves tracked in issue #209 remain open for the owning daily pass and are not fixed here. No representative-reader session."
+  },
+  "issue218_targeted_followup": {
+    "checked_on": "2026-12-03",
+    "pages": [
+      "tech-radar.html",
+      "concept.html"
+    ],
+    "scope": "Targeted live re-verification for issue #218: 24 version/availability drifts and GitHub Blog link maintenance. The four non-Fusion slugs named in the issue were not present in the current dev inventory; instead, all five github.blog/changelog URLs actually cited by the current Radar were canonicalised to blog.github.com. The GLM row also reflects the live quick-start wording that GLM-5.4 is now Z.ai\u2019s latest flagship.",
+    "new_external_sources": [],
+    "replacement_urls": [
+      "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
+      "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.0",
+      "https://github.com/gvisor/gvisor/releases/tag/release-20261130.0",
+      "https://github.com/github/spec-kit/releases/tag/v1.4.7",
+      "https://blog.github.com/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion/",
+      "https://blog.github.com/changelog/2025-09-25-copilot-coding-agent-is-now-generally-available/",
+      "https://blog.github.com/changelog/2026-02-04-claude-and-codex-are-now-available-in-public-preview-on-github/",
+      "https://blog.github.com/changelog/2026-02-25-github-copilot-cli-is-now-generally-available/",
+      "https://blog.github.com/changelog/2026-10-28-github-agentic-workflows-generally-available/"
+    ],
+    "verified_versions": {
+      "Claude Code": "v2.1.335, 3 Dec 2026",
+      "Codex CLI": "0.173.0, 2 Dec 2026",
+      "Gemini CLI": "0.72.0, 2 Dec 2026",
+      "Kiro Crew": "0.14.0, 30 Nov 2026",
+      "agentgateway": "v1.8.1, 1 Dec 2026",
+      "Hermes Agent": "v0.23.6, 2 Dec 2026",
+      "Spec Kit": "v1.4.7, 2 Dec 2026",
+      "SkillSpector": "v2.13.8, 2 Dec 2026",
+      "OpenClaw": "v2026.12.1, 2 Dec 2026",
+      "gVisor": "release-20261130.0, 2 Dec 2026",
+      "LiteLLM": "1.112.1, 2 Dec 2026",
+      "Agent Package Manager": "v0.39.4, 2 Dec 2026",
+      "gstack": "v1.106.5.0, 2 Dec 2026",
+      "Orca": "v1.4.287, 2 Dec 2026",
+      "Claude Code GitHub Action": "v1.0.293, 3 Dec 2026",
+      "LangGraph Python": "1.2.25, 1 Dec 2026",
+      "OpenAI Agents SDK Python": "0.26.2, 1 Dec 2026",
+      "Inspect AI": "0.3.294, 1 Dec 2026",
+      "DeepEval": "4.3.7, 1 Dec 2026",
+      "Langfuse Python SDK": "5.3.0, 2 Dec 2026",
+      "Claude Agent SDK TypeScript": "0.3.335, 2 Dec 2026",
+      "Droid": "1.26.0, 3 Dec 2026",
+      "AI SDK": "7.0.188, 2 Dec 2026",
+      "GLM-5.4": "API documented; weights not established"
+    },
+    "limits": "Registry/release values were current when checked on 3 December 2026 and remain fast-moving. DeepEval, LangGraph, Langfuse, LiteLLM, AI SDK and Kiro Crew rows are uncited version cells and therefore did not add bibliography URLs."
+  },
+  "issue217_targeted_followup": {
+    "checked_on": "2026-12-03",
+    "pages": [
+      "concept.html",
+      "agentic-development-overview.html",
+      "agentic-development.html",
+      "product-implementation.html",
+      "index.html",
+      "ai-pdlc.html",
+      "tech-scan-harness.html"
+    ],
+    "scope": "Targeted issue #217 content-flow pass: body-level handoffs, model-example refresh, figure renumbering, stack-selection routes and small consistency corrections.",
+    "replacement_urls": [
+      "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+      "https://developers.openai.com/api/docs/models/gpt-6.2-sol"
+    ]
   }
 }

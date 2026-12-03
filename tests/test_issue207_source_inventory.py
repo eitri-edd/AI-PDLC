@@ -39,10 +39,13 @@ def inherited_records_valid(inventory):
     # and four replacement records were added; history is unchanged.
     # Re-pinned again by the daily reference check on 2 December 2026
     # (page-wide checked_on advance; history and uncited_replacements
-    # unchanged).
-    return (digest(old) == '27d647862aa37f3352a6195396d9e3ed09219e6bc91f333f570444efe370d70c'
+    # unchanged). Re-pinned for the targeted issue #218 pass on
+    # 3 December 2026: twenty-four version/availability claims were refreshed,
+    # eleven superseded or moved citations entered uncited_replacements and
+    # replacement records joined the current inventory; history is unchanged.
+    return (digest(old) == '2465ffbdfa65e1a704b74c4b8008c45a2183ca25b3be971de24dc9ab9b87cdd0'
             and digest(inventory['history']) == '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab'
-            and digest(inventory['uncited_replacements']) == 'c13a44673b10caea00c0ec01f3c55eb6b640a18ad472f27ce85d3b4ede594ab9')
+            and digest(inventory['uncited_replacements']) == '86b97ae469c3355bf20d8231080bddd1e1012ba5a817773c5e02b7ad438b6251')
 
 
 class Issue207InventoryTests(unittest.TestCase):
