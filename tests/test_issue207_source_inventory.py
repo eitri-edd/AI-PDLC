@@ -37,7 +37,10 @@ def inherited_records_valid(inventory):
     # twenty references records were refreshed in place, four superseded
     # release-tag or pinned-release records moved to uncited_replacements
     # and four replacement records were added; history is unchanged.
-    return (digest(old) == 'a10fa6efc08ccf41361fd436d670970865ac834418c75cf4206af7d140d31304'
+    # Re-pinned again by the daily reference check on 2 December 2026
+    # (page-wide checked_on advance; history and uncited_replacements
+    # unchanged).
+    return (digest(old) == '27d647862aa37f3352a6195396d9e3ed09219e6bc91f333f570444efe370d70c'
             and digest(inventory['history']) == '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab'
             and digest(inventory['uncited_replacements']) == 'c13a44673b10caea00c0ec01f3c55eb6b640a18ad472f27ce85d3b4ede594ab9')
 
@@ -67,7 +70,7 @@ class Issue207InventoryTests(unittest.TestCase):
 
     def test_targeted_not_pagewide_review_and_counts(self):
         p = self.inventory['page_passes'][PAGE]
-        self.assertEqual(p['checked_on'], '2026-11-30')
+        self.assertEqual(p['checked_on'], '2026-12-02')
         self.assertEqual(p['source_entries'], 25)
         self.assertEqual(p['unique_fetch_destinations'], 28)
         followup = self.inventory['issue207_targeted_followup']
