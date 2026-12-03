@@ -26,14 +26,16 @@ CATEGORIES = {
 # moved again when the issue #192 pass refreshed 9 stale version cells and
 # one release-tag citation on 29 November 2026. All eleven pinned categories
 # moved again when the full product refresh updated 25 stale version cells
-# on 1 December 2026.
+# on 1 December 2026. Nine categories moved again when the targeted
+# issue #218 pass refreshed 24 version/availability cells on 3 December 2026;
+# context-memory and delivery were unchanged.
 TABLE_DIGESTS = {
     # Moved when the Hermes Agent release date was corrected 23 Nov to
     # 24 Nov 2026 (issue #179, 27 November 2026). Moved again when the
     # OpenClaw version cell was refreshed (issue #192, 29 November 2026).
     # Moved again when the full product refresh updated the OpenClaw
     # version cell to v2026.11.13 (issue-radar-refresh, 1 December 2026).
-    'persistent-agents': '509ab9bf7a2b694a9b330a79be158d407f1816e0fbe66188a406f1a61fd9b511',
+    'persistent-agents': '4a0f121f387fc1008390e1e9db8fdda53c922992d88a5101a73e3db79eaf9fc6',
     # Moved when Models and model access split into LLM model, coding tool,
     # provider and decision-model tables (20 November 2026).
     # Moved again when the Antigravity Carbon tier was corrected from
@@ -41,45 +43,45 @@ TABLE_DIGESTS = {
     # 27 November 2026). Moved again when the full product refresh updated
     # the Claude Code, Kiro CLI, Droid and Copilot CLI version cells
     # (issue-radar-refresh, 1 December 2026).
-    'models-access': 'a641e2a209ce1188ad7fb9e216ee1accfe1e2be5d6cd102df1e0e7ca7ca2963d',
+    'models-access': 'a81928a286d13b35eb9f89d37ae9a207b81921101ec339ea79938eae6a569212',
     # Moved when Teleport Machine & Workload Identity and Google Cloud Model
     # Armor rows were added (issue #199, 30 November 2026). Moved again when
     # the agentgateway version cell was refreshed to v1.8.0
     # (issue-radar-refresh, 1 December 2026).
-    'gateways': 'a56538b8d667b72d4666ffd8b78cf889414b3811c9f42ac406fbf58a82eeabfe',
+    'gateways': '0bbee1b290836e31016d4cc051a62922e967120185f61a0d370452459882e9ef',
     # Moved when the Context7 version cell was refreshed to 4.9.2
     # (issue-radar-refresh, 1 December 2026).
     'context-memory': '0bf9527cae6849d3b57e21b54b9297d4216450434d27425afeb2bf1749cdc569',
     # Moved when the Microsoft Agent Framework row gained its pin condition (issue #133).
     # Moved again when the AI SDK, OpenAI Agents SDK, CrewAI and Claude Agent
     # SDK version cells were refreshed (issue-radar-refresh, 1 December 2026).
-    'harness-frameworks': '521d8e8706b5b6b2a62bec519a2f690f63961f3515fdef61ccb8302f7a3fece7',
+    'harness-frameworks': 'aefc546fb0420815f649592f294265be45020fcc436cda717f882cca50a38c91',
     # Moved when eight ADE products were added (Orca, T3 Code, Paradev, Paseo,
     # Orchestrator, Traycer, OpenChamber, Kepler) on 25 November 2026.
     # Moved again when the Orca, Paradev, Paseo, OpenChamber and Kepler
     # version cells were refreshed (issue-radar-refresh, 1 December 2026).
-    'agentic-development-environments': '4ecf0d355a7162889cbdea09b106ee9901447cd2db13bd2e6a4f23c5d9435ef8',
+    'agentic-development-environments': 'ddab7b41de7de00408628f6def9163e7d3827b8f617daccb1f07a16365fe7071',
     # Moved when the SonarQube Server row was added (issue #199, 30 November 2026).
     # Moved again when the Cisco MCP Scanner and Apache DevLake version cells
     # were refreshed (issue-radar-refresh, 1 December 2026).
-    'verification': 'bab8092c0c763f0d75fb7a741dc69b25e010b84f8d9fde403de4c1ff0f2706e2',
+    'verification': 'bff1721c1e455a4ad419ca7982112a6b84ea376da8a20480ecc639d4168207e0',
     # Moved when the Azure Container Apps Sandboxes and Dynamic Sessions row
     # was added (issue #199, 30 November 2026). Moved again when the E2B and
     # Modal version cells were refreshed (issue-radar-refresh, 1 December 2026).
-    'sandbox': '3ad350c757b46317a53940976f0a14e41680efab0b610f85660e6bc877f5fd43',
+    'sandbox': '3906a85c7b141a318903308fe68410618db76951cab21b8d4284c52de3f95ca2',
     # Moved when the issue #189 conditions were added to Claude Code GitHub
     # Action, GitHub Agentic Workflows and Claude Ship (29 November 2026).
     # Moved again when the Atlassian Jira Coding Agent row was added
     # (issue #199, 30 November 2026). Moved again when the Claude Code
     # GitHub Action, pstack and gstack version cells were refreshed
     # (issue-radar-refresh, 1 December 2026).
-    'software-factories': 'c03d61d6c4d161bc4cbe46c6fd301624089de5cddb3bc7c9a87bccf42839d8ec',
+    'software-factories': 'bb517ca3705bcda556aa2c74815b196d9566a378a4165b6bdf802694ed61a2da',
     # Moved when the Git AI version cell was refreshed to v1.7.7
     # (issue-radar-refresh, 1 December 2026).
     'delivery': '0371391e486f6b7fde795b36bcb4c7d130fd08972627a1c4ff40f70aff011a1c',
     # Moved when the Agent Package Manager version cell was refreshed to
     # v0.39.2 (issue-radar-refresh, 1 December 2026).
-    'skill-packs': 'f0f79e582f0d481ea0b9462bf9be0d75b44e3ece1e734d0879ab78b4e71a04ae',
+    'skill-packs': 'd9b81fe59b2ef68f30bbbf2fed566fab6fcd2235045969d377af8bf64ff12a30',
 }
 
 
