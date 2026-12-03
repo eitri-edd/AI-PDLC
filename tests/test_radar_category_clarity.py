@@ -7,10 +7,10 @@ import unittest
 
 PAGE = Path(__file__).resolve().parents[1] / 'site/dist/tech-radar.html'
 CATEGORIES = {
-    'models-access': ('Models and model access', 46),
-    'gateways': ('AI gateways and routing', 14),
+    'models-access': ('Models and model access', 47),
+    'gateways': ('AI gateways and routing', 15),
     'context-memory': ('Context and memory', 9),
-    'harness-frameworks': ('Harness and agent frameworks', 15),
+    'harness-frameworks': ('Harness and agent frameworks', 16),
     'agentic-development-environments': ('Agentic development environments', 9),
     'persistent-agents': ('Persistent agents', 10),
     'verification': ('Verification', 12),
@@ -43,19 +43,19 @@ TABLE_DIGESTS = {
     # 27 November 2026). Moved again when the full product refresh updated
     # the Claude Code, Kiro CLI, Droid and Copilot CLI version cells
     # (issue-radar-refresh, 1 December 2026).
-    'models-access': 'a81928a286d13b35eb9f89d37ae9a207b81921101ec339ea79938eae6a569212',
+    'models-access': '91f7905f4582b84f2269382cc2bb3c099784b92817ae44788489e24c0d9a6faf',
     # Moved when Teleport Machine & Workload Identity and Google Cloud Model
     # Armor rows were added (issue #199, 30 November 2026). Moved again when
     # the agentgateway version cell was refreshed to v1.8.0
     # (issue-radar-refresh, 1 December 2026).
-    'gateways': '0bbee1b290836e31016d4cc051a62922e967120185f61a0d370452459882e9ef',
+    'gateways': '4b694d35f9b9a8bb2c4bdb96493e1b91d51465a36f3ff235530be6feee514505',
     # Moved when the Context7 version cell was refreshed to 4.9.2
     # (issue-radar-refresh, 1 December 2026).
     'context-memory': '0bf9527cae6849d3b57e21b54b9297d4216450434d27425afeb2bf1749cdc569',
     # Moved when the Microsoft Agent Framework row gained its pin condition (issue #133).
     # Moved again when the AI SDK, OpenAI Agents SDK, CrewAI and Claude Agent
     # SDK version cells were refreshed (issue-radar-refresh, 1 December 2026).
-    'harness-frameworks': 'aefc546fb0420815f649592f294265be45020fcc436cda717f882cca50a38c91',
+    'harness-frameworks': '440320b9301b379a52e0340c8ef887f59abde304e6d9dd1ae3f1e4f8b46067aa',
     # Moved when eight ADE products were added (Orca, T3 Code, Paradev, Paseo,
     # Orchestrator, Traycer, OpenChamber, Kepler) on 25 November 2026.
     # Moved again when the Orca, Paradev, Paseo, OpenChamber and Kepler
@@ -75,7 +75,7 @@ TABLE_DIGESTS = {
     # (issue #199, 30 November 2026). Moved again when the Claude Code
     # GitHub Action, pstack and gstack version cells were refreshed
     # (issue-radar-refresh, 1 December 2026).
-    'software-factories': 'bb517ca3705bcda556aa2c74815b196d9566a378a4165b6bdf802694ed61a2da',
+    'software-factories': '0c09e27f59fb06a8d16e2db40cfc3ed2c7f671d5db734f0b458ad32d933a2850',
     # Moved when the Git AI version cell was refreshed to v1.7.7
     # (issue-radar-refresh, 1 December 2026).
     'delivery': '0371391e486f6b7fde795b36bcb4c7d130fd08972627a1c4ff40f70aff011a1c',

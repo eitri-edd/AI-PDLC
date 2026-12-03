@@ -3,14 +3,14 @@
   "scope": "Daily maintenance verification on 2026-12-03 found 728 distinct external hrefs and no broken destination",
   "reviewed_base": "cc4fa64ebbe14523379ed67d7981ab06625ce6e6",
   "original_unique_urls": 100,
-  "current_unique_urls": 728,
-  "current_unique_hrefs": 734,
+  "current_unique_urls": 733,
+  "current_unique_hrefs": 739,
   "counts": {
     "dynamic_page_no_text": 5,
     "expected_login_redirect": 1,
     "expected_preconnect_root_response": 2,
     "partial_reader_recovery": 10,
-    "retrieved": 704,
+    "retrieved": 709,
     "retrieved_pdf_text": 3,
     "verification_challenge": 3
   },
@@ -27321,7 +27321,12 @@
         }
       ],
       "targeted_checked_on": "2026-12-03"
-    }
+    },
+    {"url":"https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html","files":["tech-radar.html"],"hrefs":["https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"],"checked_on":"2026-12-03","targeted_checked_on":"2026-12-03","result":"retrieved","http_status":200,"method":"AWS model card","claim_reviews":[{"file":"tech-radar.html","outcome":"supported","scope":"Ergo open weights, launch and Singapore inference profiles."}],"source_entries":[{"file":"tech-radar.html","id":"source-282"}]},
+    {"url":"https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-license.html","files":["tech-radar.html"],"hrefs":["https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-license.html"],"checked_on":"2026-12-03","targeted_checked_on":"2026-12-03","result":"retrieved","http_status":200,"method":"AWS licence text","claim_reviews":[{"file":"tech-radar.html","outcome":"supported","scope":"Custom open-weights licence terms."}],"source_entries":[{"file":"tech-radar.html","id":"source-283"}]},
+    {"url":"https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/","files":["tech-radar.html"],"hrefs":["https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/"],"checked_on":"2026-12-03","targeted_checked_on":"2026-12-03","result":"retrieved","http_status":200,"method":"AWS announcement","claim_reviews":[{"file":"tech-radar.html","outcome":"supported","scope":"Gateway controls, external providers and gated preview."}],"source_entries":[{"file":"tech-radar.html","id":"source-284"}]},
+    {"url":"https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-limitations.html","files":["tech-radar.html"],"hrefs":["https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-limitations.html"],"checked_on":"2026-12-03","targeted_checked_on":"2026-12-03","result":"retrieved","http_status":200,"method":"AWS documentation","claim_reviews":[{"file":"tech-radar.html","outcome":"supported","scope":"Preview Regions and limitations."}],"source_entries":[{"file":"tech-radar.html","id":"source-285"}]},
+    {"url":"https://grok.com/news/cursor-is-now-grok-build","files":["tech-radar.html"],"hrefs":["https://grok.com/news/cursor-is-now-grok-build"],"checked_on":"2026-12-03","targeted_checked_on":"2026-12-03","result":"retrieved","http_status":200,"method":"vendor announcement via web fetch","claim_reviews":[{"file":"tech-radar.html","outcome":"supported","scope":"Product rename, CLI compatibility and mention change."}],"source_entries":[{"file":"tech-radar.html","id":"source-286"}]}
   ],
   "evidence_policy": "Portable source URLs, page-specific scope, limitations, supporting paraphrases and evidence hashes are retained here. Copyrighted full-source captures remain outside the published repository. Historical records are preserved without relabelling their dates.",
   "maintenance_record": "tech-scan-refinement-review-2026-11-12.md",

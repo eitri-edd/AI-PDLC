@@ -220,6 +220,15 @@ class ADEInventoryTests(unittest.TestCase):
             'https://developers.openai.com/api/docs/models/gpt-6.2-astra',
             'https://developers.openai.com/api/docs/models/gpt-6.2-sol',
         }
+        # PR 223: the five re:Invent and Grok Build radar sources are targeted
+        # additions; inherited records remain pinned.
+        new_urls |= {
+            'https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html',
+            'https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-license.html',
+            'https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/',
+            'https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-limitations.html',
+            'https://grok.com/news/cursor-is-now-grok-build',
+        }
         baseline = {'page_passes': {k: v for k, v in self.inventory['page_passes'].items() if k not in later_pages},
                     'history': self.inventory['history'],
                     'reviews': {r['url']: [v for v in r['claim_reviews']

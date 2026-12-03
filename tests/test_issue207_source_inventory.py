@@ -45,7 +45,7 @@ def inherited_records_valid(inventory):
     # replacement records joined the current inventory; history is unchanged.
     # Re-pinned again by the daily reference check on 3 December 2026
     # (page-wide checked_on advance only).
-    return (digest(old) == '2465820e1d2c570c840f1159956d4367467adf2cbc1943324c9f18e438315f3c'
+    return (digest(old) == 'ce77e70c3642e61d5f0a676437ecc1c651c1cfd2fdfa883b7c51910e210e0dad'
             and digest(inventory['history']) == '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab'
             and digest(inventory['uncited_replacements']) == '86b97ae469c3355bf20d8231080bddd1e1012ba5a817773c5e02b7ad438b6251')
 

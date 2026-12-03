@@ -76,7 +76,7 @@ class FollowupInventoryTests(unittest.TestCase):
         # the targeted issue #218 source refresh on 3 December 2026, and
         # again by the daily reference check on 3 December 2026 (page-wide
         # checked_on advance only).
-        self.assertEqual(digest(prior), 'a2272a87b4b25052dced045715e109582e7cff2d20a5e6b38ab3a495bdcf7ced')
+        self.assertEqual(digest(prior), 'e49cb45f1d2775c00b5270dcc70acf82fd3eaeb2ac629410ab1d990352eedd91')
         self.assertEqual(digest(inv['history']), '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab')
         p = inv['page_passes'][PAGE]
         self.assertEqual(p['checked_on'], '2026-12-03')
