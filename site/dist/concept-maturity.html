@@ -11,6 +11,356 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400..600&family=Space+Grotesk:wght@300..700&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="site.js" defer></script>
+  <style>
+    #fig-ladder-overview {
+      overflow-anchor: none;
+    }
+    #fig-ladder-overview svg.fig-ladder-svg {
+      min-width: 0;
+      width: 100%;
+      height: auto;
+    }
+    #fig-ladder-overview .figure-scroll {
+      overflow-x: hidden;
+    }
+    #fig-ladder-overview.is-slideshow-active .figure-scroll {
+      position: relative;
+      overflow-y: auto;
+      overflow-x: hidden;
+      max-height: clamp(370px, 54vh, 480px);
+      padding: 0.75rem 1.25rem;
+      scroll-behavior: smooth;
+    }
+    #fig-ladder-overview .ladder-sticky-cap {
+      display: none;
+    }
+    #fig-ladder-overview.is-slideshow-active .ladder-sticky-cap {
+      display: flex;
+      justify-content: center;
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      height: 0;
+      overflow: visible;
+      pointer-events: none;
+    }
+    #fig-ladder-overview.is-slideshow-active .ladder-sticky-cap > span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      height: fit-content;
+      padding: 0.24rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(219, 234, 254, 0.96);
+      border: 1px solid #2563eb;
+      color: #1e3a8a;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.3;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 220ms ease, transform 220ms ease;
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #fig-ladder-overview.is-slideshow-active.has-scrolled-cap .ladder-sticky-cap > span {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #fig-ladder-overview .d-level {
+      opacity: 1;
+      cursor: pointer;
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 550ms cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 550ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #fig-ladder-overview.is-slideshow-active .d-level.is-slide-active {
+      opacity: 1;
+      transform: translateY(-4px) scale(1.018);
+      filter: drop-shadow(0 12px 22px rgba(15, 23, 42, 0.10));
+    }
+    #fig-ladder-overview.is-slideshow-active .d-level.d-level-inactive {
+      opacity: 0.26;
+      filter: saturate(0.45);
+    }
+    #fig-ladder-overview.is-slideshow-active .d-level.d-level-inactive .d-flow-pulse {
+      opacity: 0;
+      animation-play-state: paused;
+    }
+    #fig-ladder-overview.is-slideshow-active .d-level.d-level-inactive .d-dash,
+    #fig-ladder-overview.is-slideshow-active .d-level.d-level-inactive .d-factory-pad,
+    #fig-ladder-overview.is-slideshow-active .d-level.d-level-inactive .d-ade-beacon {
+      animation-play-state: paused;
+    }
+    #fig-ladder-overview .d-slab-arris {
+      transition: stroke 320ms ease;
+    }
+    #fig-ladder-overview .d-level.is-slide-active .d-slab-arris,
+    #fig-ladder-overview .d-level.is-static-selected .d-slab-arris {
+      stroke: #2563eb;
+    }
+    #fig-ladder-overview .d-watermark-num {
+      transition: fill 320ms ease;
+    }
+    #fig-ladder-overview .d-level.is-slide-active .d-watermark-num,
+    #fig-ladder-overview .d-level.is-static-selected .d-watermark-num {
+      fill: #dbeafe;
+    }
+    #fig-ladder-overview .d-watermark-role {
+      transition: fill 320ms ease;
+    }
+    #fig-ladder-overview .d-level.is-slide-active .d-watermark-role,
+    #fig-ladder-overview .d-level.is-static-selected .d-watermark-role {
+      fill: #1e3a8a;
+    }
+    #fig-ladder-overview .d-l0-focus-ring {
+      opacity: 0;
+      transition: opacity 320ms ease;
+    }
+    #fig-ladder-overview .d-level.is-slide-active .d-l0-focus-ring,
+    #fig-ladder-overview .d-level.is-static-selected .d-l0-focus-ring {
+      opacity: 1;
+    }
+    #fig-ladder-overview .d-level.is-slide-active .d-factory-pad {
+      animation: d-dash-march 2.2s linear infinite;
+    }
+    #fig-ladder-overview .d-level.is-slide-active .d-ade-beacon {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: fig-ladder-beacon 2.2s ease-in-out infinite;
+    }
+    #fig-ladder-overview .d-level.is-static-selected .d-level-plaque rect {
+      stroke: #2563eb;
+      stroke-width: 2.4;
+    }
+    #fig-ladder-overview.diagram-paused .d-factory-pad,
+    #fig-ladder-overview.diagram-paused .d-ade-beacon {
+      animation-play-state: paused !important;
+    }
+    #fig-ladder-overview g.d-node {
+      fill: none;
+      stroke: none;
+      stroke-width: 0;
+      filter: none;
+      transition: filter 180ms ease;
+    }
+    #fig-ladder-overview g.d-node.d-node-interactive:hover,
+    #fig-ladder-overview g.d-node.d-step-active {
+      fill: none !important;
+      stroke: none !important;
+      stroke-width: 0 !important;
+      filter: drop-shadow(0 5px 12px rgba(29, 78, 216, 0.24)) !important;
+    }
+    #fig-ladder-overview path.d-line {
+      stroke: #334155;
+      stroke-width: 2.3;
+    }
+    #fig-ladder-overview path.d-line-accent {
+      stroke: #2563eb;
+      stroke-width: 2.2;
+    }
+    #fig-ladder-overview #lvl-l5 path.d-line-accent {
+      stroke-width: 2.8;
+    }
+    #fig-ladder-overview .ladder-caption-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      padding: 0.9rem 1.25rem;
+      background: #ffffff;
+      border-top: 1px solid var(--border-subtle);
+    }
+    #fig-ladder-overview .ladder-level-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    #fig-ladder-overview .ladder-step-btn,
+    #fig-ladder-overview .ladder-level-btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.25rem;
+      padding: 0.24rem 0.62rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: background 140ms ease, color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+    }
+    #fig-ladder-overview .ladder-step-btn {
+      min-width: 1.95rem;
+      padding: 0.24rem 0.5rem;
+      font-size: 0.92rem;
+      line-height: 1.1;
+    }
+    #fig-ladder-overview .ladder-all-btn {
+      padding: 0.24rem 0.72rem;
+    }
+    #fig-ladder-overview .ladder-step-btn:hover,
+    #fig-ladder-overview .ladder-level-btn:hover {
+      background: var(--surface-selected);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+    #fig-ladder-overview .ladder-step-btn:focus-visible,
+    #fig-ladder-overview .ladder-level-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    #fig-ladder-overview .ladder-level-btn[aria-current="true"] {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 1px 3px rgba(29, 78, 216, 0.28);
+    }
+    #fig-ladder-overview .ladder-level-btn::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.92);
+      transform-origin: left center;
+      transform: scaleX(0);
+      opacity: 0;
+      pointer-events: none;
+    }
+    #fig-ladder-overview.is-slideshow-active .ladder-level-btn.is-progress-running::after {
+      opacity: 1;
+      animation: fig-ladder-pill-progress var(--slide-duration, 6000ms) linear forwards;
+    }
+    #fig-ladder-overview.is-slideshow-active.diagram-paused .ladder-level-btn.is-progress-running::after {
+      opacity: 0.65;
+      animation-play-state: paused;
+    }
+    #fig-ladder-overview .ladder-slide-counter {
+      margin-left: auto;
+      min-width: 11ch;
+      text-align: right;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+    #fig-ladder-overview .ladder-caption-stage {
+      min-height: 10.25rem;
+    }
+    @media (max-width: 760px) {
+      #fig-ladder-overview .ladder-caption-stage {
+        min-height: 11.75rem;
+      }
+    }
+    #fig-ladder-overview .ladder-caption-card {
+      display: none;
+    }
+    #fig-ladder-overview .ladder-caption-card.is-active {
+      display: block;
+      animation: fig-ladder-card-fade 380ms ease-out both;
+    }
+    #fig-ladder-overview .ladder-card-head {
+      margin: 0 0 0.2rem;
+      font-size: 0.88rem;
+      line-height: 1.35;
+      color: var(--text-primary);
+    }
+    #fig-ladder-overview .ladder-card-role {
+      font-weight: 600;
+      color: var(--accent);
+    }
+    #fig-ladder-overview .ladder-card-motif {
+      margin: 0 0 0.3rem;
+      font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.32;
+      color: #0f172a;
+    }
+    #fig-ladder-overview .ladder-card-body {
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+    #fig-ladder-overview .figure-reading {
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 0;
+    }
+    @keyframes fig-ladder-card-fade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fig-ladder-pill-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    @keyframes fig-ladder-beacon {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.82); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #fig-ladder-overview .figure-scroll {
+        max-height: none;
+        overflow-y: visible;
+        scroll-behavior: auto;
+      }
+      #fig-ladder-overview .ladder-sticky-cap {
+        display: none !important;
+      }
+      #fig-ladder-overview .d-level {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        transition: none;
+      }
+      #fig-ladder-overview .d-factory-pad,
+      #fig-ladder-overview .d-ade-beacon,
+      #fig-ladder-overview .ladder-level-btn::after {
+        animation: none !important;
+      }
+      #fig-ladder-overview .ladder-caption-card.is-active {
+        animation: none;
+      }
+    }
+    @media print {
+      #fig-ladder-overview .figure-scroll {
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 0.25rem !important;
+      }
+      #fig-ladder-overview .ladder-sticky-cap,
+      #fig-ladder-overview .ladder-level-nav {
+        display: none !important;
+      }
+      #fig-ladder-overview .d-level {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        transition: none !important;
+      }
+      #fig-ladder-overview svg.fig-ladder-svg {
+        min-width: 0 !important;
+        max-height: 9in;
+        width: auto;
+        margin: 0 auto;
+      }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -57,7 +407,7 @@
         <header class="article-header">
           <p class="eyebrow">Development Guide</p>
           <h1>Agentic Coding Maturity</h1>
-          <p class="lead">How far to let an agent go, level by level. The ladder runs from writing every line yourself (L0) to a dark factory where you only step in by exception (L5). At every level the question is the same: what does a person still read, and when?</p>
+          <p class="lead">How far to let an agent go on a given task — and what you gain back as delegation grows. The ladder runs from writing every line yourself (L0) to supervising an authorised low-risk route by exception (L5). Each step shifts different mechanical work off your plate, provided the checks behind it keep pace.</p>
           <p id="tech-scan-note">Draft research reference. Based on published research and practitioner accounts, not local deployment tests.</p>
           <p>For the practices behind each level, read <a href="concept.html#how-the-concepts-fit">How the concepts fit together</a> in Concepts.</p>
         </header>
@@ -87,9 +437,9 @@
         <aside class="tech-scan-key-points" aria-labelledby="tech-scan-key-points-label">
           <p class="tech-scan-key-points-label" id="tech-scan-key-points-label">Key points</p>
           <ul>
-            <li>Autonomy is a setting chosen per task and per deployment, not a property of a team or a tool. "Maturity" is the capability to choose and support a higher setting safely.</li>
-            <li>This page synthesises L0–L5 from several frameworks; its role labels and verification guidance are not a one-to-one mapping.</li>
-            <li>Score per task and cap by risk; L5 is a direction, not a target — unattended autonomy suits exploration and throwaway work, not production defaults.</li>
+            <li><strong>Choose per task, not per team:</strong> Autonomy is a setting for one task and deployment. <em>Maturity</em> is your team's ability to support a higher setting safely without losing the ability to detect and undo mistakes.</li>
+            <li><strong>Trade typing for higher-leverage judgment:</strong> Moving up the ladder shifts your time from line-by-line authoring toward diff review, evidence evaluation, and exception decisions — only as far as independent verification supports it.</li>
+            <li><strong>Cap by risk and delivery health:</strong> Your delivery system and verification checks cap how high any task can safely climb; L5 is a design direction for narrow, authorised low-risk work, not a production default.</li>
           </ul>
         </aside>
         <details class="mobile-contents">
@@ -106,55 +456,362 @@
         </details>
       <section id="start-here">
         <h2>Where are we?</h2>
-        <p>The diagrams show possible configurations, not mandatory architectures or automatic progression. Parallel agents, persistent triggers and the illustrated components are optional; select controls and human decisions for each task’s risk. The five-levels framing<a href="#source-1" aria-label="Source 1: Dan Shapiro, The Five Levels: from Spicy Autocomplete to the Dark Factory">[1]</a> describes delegation distance: how much of the work an agent does before a person has to understand it. The Knight First Amendment Institute<a href="#source-4" aria-label="Source 4: Knight First Amendment Institute, Levels of Autonomy for AI Agents">[4]</a> describes human roles from operator to observer. This page adapts those labels; they do not map one-to-one to Shapiro’s levels or define approval authority. Addy Osmani's agentic autonomy levels<a href="#source-2" aria-label="Source 2: Addy Osmani, Agentic Autonomy Levels">[2]</a> push the framing further: autonomy is a property of a deployment for a task, not of a person or a tool, and capability is something you grow deliberately through feedback loops. The AI Codebase Maturity Model<a href="#source-3" aria-label="Source 3: Daniel Vaughan, The AI Codebase Maturity Model">[3]</a> reaches a similar conclusion from a different direction: progress comes from tightening feedback loops, not from chasing a level.</p>
-        <p>So this page separates two things that maturity models often blur. The <strong>level</strong> is the autonomy setting for one task. <strong>Maturity</strong> is the team's capability to choose a higher setting for that task — and to support it — without losing the ability to detect and undo mistakes. A team can run L3 on one workflow and L1 on another — Qodo's L1–L4 earned-autonomy framework, analysed by Futurum, scopes autonomy per workflow in the same way<a href="#source-12" aria-label="Source 12: Futurum Group, Qodo Builds the Governance Layer Agentic SDLC Has Been Missing">[12]</a>.</p>
-        <p><strong>Self-test.</strong> Pick the last three changes your team shipped. For each one, answer: what did a person read, and when? Every line? Every diff? Evidence of checks? Nothing until after release? The answers describe oversight for each task, not the team as a whole. Also examine the permissions, evidence and applicable approval policy before deciding what level of delegation is appropriate.</p>
-        <figure class="concept-figure" data-diagram="static" id="fig-ladder-overview">
-          <figcaption id="fig-ladder-title-caption">Figure 1. Maturity block overview: each column shows the blocks present at that level, from L0 author to L5 observer, while the delivery system and repository gates cap every level.</figcaption>
+        <p>This page separates two things maturity models often blur. The <strong>level</strong> is the autonomy setting you pick for one task — how far an agent works before a person must understand the result<a href="#source-1" aria-label="Source 1: Dan Shapiro, The Five Levels: from Spicy Autocomplete to the Dark Factory">[1]</a><a href="#source-2" aria-label="Source 2: Addy Osmani, Agentic Autonomy Levels">[2]</a>. <strong>Maturity</strong> is your team's capability to support a higher setting safely, by tightening feedback loops so mistakes stay easy to catch and undo<a href="#source-3" aria-label="Source 3: Daniel Vaughan, The AI Codebase Maturity Model">[3]</a>. A single team routinely runs different tasks at different levels — for example, L3 on a well-tested UI chore and L1 on a sensitive migration<a href="#source-12" aria-label="Source 12: Futurum Group, Qodo Builds the Governance Layer Agentic SDLC Has Been Missing">[12]</a>.</p>
+        <aside class="callout" aria-label="Self-test">
+          <p><strong>Self-test.</strong> Pick the last three changes your team shipped. For each one, answer what a person read and when:</p>
+          <ul>
+            <li><strong>Every line?</strong> (L0–L1 oversight)</li>
+            <li><strong>Every diff?</strong> (L2 oversight)</li>
+            <li><strong>Check evidence?</strong> (L3–L4 oversight, with selective code inspection or approval where risk warrants)</li>
+            <li><strong>Only post-release outcomes?</strong> (L5 oversight, on an expressly authorised low-risk route)</li>
+          </ul>
+          <p>The answers describe oversight for each task, not the team as a whole. Also examine the permissions, evidence and applicable approval policy before deciding what level of delegation is appropriate.</p>
+        </aside>
+        <p>The diagrams below illustrate possible setups, not required tools or a mandatory climb; parallel agents, triggers, and gateways are optional. Role labels (operator through observer) are adapted from the Knight First Amendment Institute<a href="#source-4" aria-label="Source 4: Knight First Amendment Institute, Levels of Autonomy for AI Agents">[4]</a> and do not define formal merge or release authority.</p>
+        <figure class="concept-figure" data-diagram="levels" id="fig-ladder-overview">
+          <figcaption id="fig-ladder-title-caption">Figure 1. Maturity block overview: six stacked front-elevation floors show the macro-blocks present at each level, from L0 author at ground level to L5 observer at the top, while one spanning delivery system and repository CI gates roof beam caps every level.</figcaption>
+          <details class="diagram-detail" open>
+            <summary>Diagram detail</summary>
+            <div class="figure-scroll" tabindex="0" role="region" aria-label="Maturity tower overview; scroll vertically if needed">
+              <div class="ladder-sticky-cap" aria-hidden="true"><span>Capped by: Delivery system (7 DORA capabilities) · Repository CI &amp; delivery gates</span></div>
+              <svg class="fig-ladder-svg" viewBox="0 0 1040 2680" role="img" aria-labelledby="fig-ladder-title" aria-describedby="fig-ladder-desc">
+<defs><marker id="fig-ladder-overview-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/></marker><marker id="fig-ladder-overview-arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#2563eb"/></marker></defs>
+<title id="fig-ladder-title">Maturity block overview: six-story front-elevation architectural tower from L0 author to L5 observer under one spanning delivery and CI roof beam</title>
+<desc id="fig-ladder-desc">A flat-shaded front-elevation architectural tower showing the six agentic coding maturity levels stacked vertically from L0 at ground level to L5 at the top plateau, each carrying two to five macro-blocks on a horizontal floor slab alongside a right-hand Human Oversight spine. L0 holds a human author block and an own-check block on flat ground. L1 adds an agent inside one harness and a context gate. L2 places a dev bot with sandbox and bounded inner loop ahead of tests plus diff. L3 opens a dashed graph floor supervised by an ADE connecting a dev bot through a build gate to three parallel verification bots and a join gate. L4 runs a dashed blue factory floor connecting triage-to-dev through three verification bots and a light route. L5 mutes the L4 factory into one slate block and highlights the delta: a deep-blue dark route for authorised low-risk changes with monitoring and rollback, paired with an elevated observer stop control. A spanning roof beam with structural piers to ground footing caps every floor: Delivery system (7 DORA capabilities) and Repository CI and delivery gates.</desc>
+<g id="fig-ladder-beam" font-family="Inter,system-ui,sans-serif" text-anchor="middle" stroke-linejoin="round">
+<path d="M 48 114 L 48 2620 M 992 114 L 992 2620" fill="none" stroke="#64748b" stroke-width="2.2" stroke-dasharray="6 5"/>
+<line x1="34" y1="2628" x2="1006" y2="2628" stroke="#334155" stroke-width="2"/>
+<polygon points="34,2620 62,2620 62,2628 34,2628" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
+<polygon points="978,2620 1006,2620 1006,2628 978,2628" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
+<polygon points="40,32 56,20 1000,20 984,32" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/><polygon points="40,32 984,32 984,76 40,76" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/><polygon points="984,32 1000,20 1000,64 984,76" fill="#2563eb" stroke="#2563eb" stroke-width="1.6"/>
+<polygon points="40,76 984,76 984,114 40,114" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/><polygon points="984,76 1000,64 1000,102 984,114" fill="#cbd5e1" stroke="#64748b" stroke-width="1.4"/>
+<text x="512" y="61" font-size="21" fill="#1e3a8a" font-weight="700" font-family="Space Grotesk,Inter,system-ui,sans-serif">Delivery system (7 DORA capabilities)</text>
+<text x="512" y="102" font-size="18.5" fill="#0f172a" font-weight="600">Repository CI &amp; delivery gates</text>
+</g>
+<g id="fig-ladder-spine" font-family="Space Grotesk,Inter,system-ui,sans-serif" text-anchor="middle">
+<line x1="864" y1="154" x2="864" y2="2612" stroke="#cbd5e1" stroke-width="3"/>
+<text x="864" y="139" font-size="17.5" fill="#64748b" font-weight="700">HUMAN OVERSIGHT</text>
+</g>
+<g id="fig-ladder-levels" stroke-linejoin="round">
+<g id="lvl-l0" class="d-level" data-level="0">
+<line x1="48" y1="2578" x2="180" y2="2578" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="d-level-watermark" text-anchor="middle"><text class="d-watermark-num" x="118" y="2404" font-size="68" font-weight="700" fill="#e2e8f0" font-family="Space Grotesk,Inter,system-ui,sans-serif">L0</text><text class="d-watermark-role" x="118" y="2438" font-size="17.5" font-weight="700" fill="#64748b" font-family="Space Grotesk,Inter,system-ui,sans-serif">Baseline</text></g>
+<polygon points="180,2578 202,2540 762,2540 740,2578" fill="#f1f5f9" stroke="#334155" stroke-width="1.3"/><polygon points="180,2578 740,2578 740,2592 180,2592" fill="#cbd5e1" stroke="#334155" stroke-width="1.3"/><polygon points="740,2578 762,2540 762,2554 740,2592" fill="#64748b" stroke="#334155" stroke-width="1.3"/>
+<line class="d-slab-arris" x1="181" y1="2578" x2="739" y2="2578" stroke="#ffffff" stroke-width="2.5"/>
+<polygon points="780,2578 794,2554 964,2554 950,2578" fill="#f1f5f9" stroke="#334155" stroke-width="1.25"/><polygon points="780,2578 950,2578 950,2592 780,2592" fill="#cbd5e1" stroke="#334155" stroke-width="1.25"/><polygon points="950,2578 964,2554 964,2568 950,2592" fill="#64748b" stroke="#334155" stroke-width="1.25"/>
+<g class="d-node"><polygon points="458,2336 472,2325 682,2325 668,2336" fill="#ffffff" stroke="#334155" stroke-width="1.2"/><polygon points="458,2336 668,2336 668,2410 458,2410" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/><polygon points="668,2336 682,2325 682,2399 668,2410" fill="#64748b" stroke="#334155" stroke-width="1.2"/></g>
+<rect class="d-l0-focus-ring" x="786" y="2325" width="168" height="90" rx="10" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<g class="d-node"><polygon points="794,2340 806,2329 946,2329 934,2340" fill="#64748b" stroke="#0f172a" stroke-width="1.25"/><polygon points="794,2340 934,2340 934,2406 794,2406" fill="#334155" stroke="#0f172a" stroke-width="1.25"/><polygon points="934,2340 946,2329 946,2395 934,2406" fill="#0f172a" stroke="#0f172a" stroke-width="1.25"/></g>
+<g class="d-contact-meter" aria-hidden="true">
+<rect x="784" y="2424" width="172" height="10" rx="5" fill="#e2e8f0"/>
+<rect x="784" y="2424" width="172" height="10" rx="5" fill="#334155"/>
+</g>
+<g class="d-level-flows" stroke-linecap="round">
+<path class="d-line" d="M 790 2373 L 686 2373" fill="none" stroke="#334155" stroke-width="2.4" marker-end="url(#fig-ladder-overview-arrow)"/>
+</g>
+<g class="d-level-labels" font-family="Inter,system-ui,sans-serif" text-anchor="middle" font-weight="700">
+<text x="563" y="2379" font-size="18.5" fill="#0f172a">Own check</text>
+<text x="864" y="2379" font-size="18" fill="#ffffff">Person</text>
+</g>
+<g class="d-level-plaque" font-family="Inter,system-ui,sans-serif" text-anchor="start">
+<rect x="772" y="2450" width="202" height="68" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
+<text x="786" y="2479" font-size="20" fill="#0f172a" font-weight="700" font-family="Space Grotesk,Inter,system-ui,sans-serif">L0 Author</text>
+<text x="786" y="2504" font-size="17.5" fill="#334155" font-weight="500">owns every line</text>
+</g>
+</g>
+<g id="lvl-l1" class="d-level" data-level="1">
+<line x1="48" y1="2160" x2="180" y2="2160" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="d-level-watermark" text-anchor="middle"><text class="d-watermark-num" x="118" y="1990" font-size="68" font-weight="700" fill="#e2e8f0" font-family="Space Grotesk,Inter,system-ui,sans-serif">L1</text><text class="d-watermark-role" x="118" y="2024" font-size="17.5" font-weight="700" fill="#64748b" font-family="Space Grotesk,Inter,system-ui,sans-serif">Operator</text></g>
+<polygon points="180,2160 202,2122 762,2122 740,2160" fill="#f1f5f9" stroke="#334155" stroke-width="1.3"/><polygon points="180,2160 740,2160 740,2178 180,2178" fill="#cbd5e1" stroke="#334155" stroke-width="1.3"/><polygon points="740,2160 762,2122 762,2140 740,2178" fill="#64748b" stroke="#334155" stroke-width="1.3"/>
+<line class="d-slab-arris" x1="181" y1="2160" x2="739" y2="2160" stroke="#ffffff" stroke-width="2.5"/>
+<polygon points="780,2160 794,2136 964,2136 950,2160" fill="#f1f5f9" stroke="#334155" stroke-width="1.25"/><polygon points="780,2160 950,2160 950,2178 780,2178" fill="#cbd5e1" stroke="#334155" stroke-width="1.25"/><polygon points="950,2160 964,2136 964,2154 950,2178" fill="#64748b" stroke="#334155" stroke-width="1.25"/>
+<g class="d-node"><polygon points="198,1922 212,1911 430,1911 416,1922" fill="#ffffff" stroke="#334155" stroke-width="1.2"/><polygon points="198,1922 416,1922 416,1996 198,1996" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/><polygon points="416,1922 430,1911 430,1985 416,1996" fill="#64748b" stroke="#334155" stroke-width="1.2"/></g>
+<g class="d-node"><polygon points="490,1922 504,1911 710,1911 696,1922" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.2"/><polygon points="490,1922 696,1922 696,1996 490,1996" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/><polygon points="696,1922 710,1911 710,1985 696,1996" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="1.2"/></g>
+<g class="d-node"><polygon points="794,1926 806,1915 946,1915 934,1926" fill="#64748b" stroke="#0f172a" stroke-width="1.25"/><polygon points="794,1926 934,1926 934,1992 794,1992" fill="#334155" stroke="#0f172a" stroke-width="1.25"/><polygon points="934,1926 946,1915 946,1981 934,1992" fill="#0f172a" stroke="#0f172a" stroke-width="1.25"/></g>
+<g class="d-contact-meter" aria-hidden="true">
+<rect x="784" y="2010" width="172" height="10" rx="5" fill="#e2e8f0"/>
+<rect x="784" y="2010" width="142" height="10" rx="5" fill="#334155"/>
+</g>
+<g class="d-level-flows" stroke-linecap="round">
+<path class="d-line" d="M 432 1959 L 484 1959" fill="none" stroke="#334155" stroke-width="2.4" marker-end="url(#fig-ladder-overview-arrow)"/>
+<path class="d-line d-line-accent" d="M 712 1959 L 788 1959" fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#fig-ladder-overview-arrow-accent)"/>
+</g>
+<g class="d-level-labels" font-family="Inter,system-ui,sans-serif" text-anchor="middle" font-weight="700">
+<text x="307" y="1965" font-size="18" fill="#0f172a">Agent (1 harness)</text>
+<text x="593" y="1965" font-size="18" fill="#ffffff">Context gate</text>
+<text x="864" y="1965" font-size="18" fill="#ffffff">Person</text>
+</g>
+<g class="d-level-plaque" font-family="Inter,system-ui,sans-serif" text-anchor="start">
+<rect x="772" y="2036" width="202" height="68" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
+<text x="786" y="2065" font-size="20" fill="#0f172a" font-weight="700" font-family="Space Grotesk,Inter,system-ui,sans-serif">L1 Operator</text>
+<text x="786" y="2090" font-size="17.5" fill="#334155" font-weight="500">reads every line</text>
+</g>
+</g>
+<g id="lvl-l2" class="d-level" data-level="2">
+<line x1="48" y1="1742" x2="180" y2="1742" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="d-level-watermark" text-anchor="middle"><text class="d-watermark-num" x="118" y="1576" font-size="68" font-weight="700" fill="#e2e8f0" font-family="Space Grotesk,Inter,system-ui,sans-serif">L2</text><text class="d-watermark-role" x="118" y="1610" font-size="17.5" font-weight="700" fill="#64748b" font-family="Space Grotesk,Inter,system-ui,sans-serif">Collaborator</text></g>
+<polygon points="180,1742 202,1704 762,1704 740,1742" fill="#f1f5f9" stroke="#334155" stroke-width="1.3"/><polygon points="180,1742 740,1742 740,1764 180,1764" fill="#cbd5e1" stroke="#334155" stroke-width="1.3"/><polygon points="740,1742 762,1704 762,1726 740,1764" fill="#64748b" stroke="#334155" stroke-width="1.3"/>
+<line class="d-slab-arris" x1="181" y1="1742" x2="739" y2="1742" stroke="#ffffff" stroke-width="2.5"/>
+<polygon points="780,1742 794,1718 964,1718 950,1742" fill="#f1f5f9" stroke="#334155" stroke-width="1.25"/><polygon points="780,1742 950,1742 950,1764 780,1764" fill="#cbd5e1" stroke="#334155" stroke-width="1.25"/><polygon points="950,1742 964,1718 964,1740 950,1764" fill="#64748b" stroke="#334155" stroke-width="1.25"/>
+<polygon stroke-dasharray="7 5" points="196,1430 482,1430 482,1674 196,1674" fill="#ffffff" stroke="#64748b" stroke-width="2.0"/>
+<g class="d-node"><polygon points="218,1502 232,1491 468,1491 454,1502" fill="#ffffff" stroke="#334155" stroke-width="1.2"/><polygon points="218,1502 454,1502 454,1584 218,1584" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/><polygon points="454,1502 468,1491 468,1573 454,1584" fill="#64748b" stroke="#334155" stroke-width="1.2"/></g>
+<g class="d-node"><polygon points="526,1508 540,1497 726,1497 712,1508" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.2"/><polygon points="526,1508 712,1508 712,1582 526,1582" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/><polygon points="712,1508 726,1497 726,1571 712,1582" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="1.2"/></g>
+<g class="d-node"><polygon points="794,1512 806,1501 946,1501 934,1512" fill="#64748b" stroke="#0f172a" stroke-width="1.25"/><polygon points="794,1512 934,1512 934,1578 794,1578" fill="#334155" stroke="#0f172a" stroke-width="1.25"/><polygon points="934,1512 946,1501 946,1567 934,1578" fill="#0f172a" stroke="#0f172a" stroke-width="1.25"/></g>
+<g class="d-contact-meter" aria-hidden="true">
+<rect x="784" y="1596" width="172" height="10" rx="5" fill="#e2e8f0"/>
+<rect x="784" y="1596" width="108" height="10" rx="5" fill="#334155"/>
+</g>
+<g class="d-level-flows" stroke-linecap="round">
+<path class="d-line d-dash" d="M 272 1596 C 272 1652, 402 1652, 402 1600" fill="none" stroke="#2563eb" stroke-width="2.3" marker-end="url(#fig-ladder-overview-arrow-accent)"/>
+<path class="d-line" d="M 470 1545 L 520 1545" fill="none" stroke="#334155" stroke-width="2.4" marker-end="url(#fig-ladder-overview-arrow)"/>
+<path class="d-line d-line-accent" d="M 728 1545 L 788 1545" fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#fig-ladder-overview-arrow-accent)"/>
+</g>
+<g class="d-level-labels" font-family="Inter,system-ui,sans-serif" text-anchor="middle" font-weight="700">
+<text x="212" y="1458" text-anchor="start" font-size="17.5" fill="#64748b">Sandbox</text>
+<text x="336" y="1537" font-size="18" fill="#0f172a">Dev bot<tspan x="336" dy="23" font-size="17.5" fill="#334155">(sandbox + loop)</tspan></text>
+<text x="619" y="1551" font-size="18" fill="#ffffff">Tests + diff</text>
+<text x="864" y="1551" font-size="18" fill="#ffffff">Person</text>
+</g>
+<g class="d-level-plaque" font-family="Inter,system-ui,sans-serif" text-anchor="start">
+<rect x="772" y="1622" width="202" height="68" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
+<text x="786" y="1651" font-size="20" fill="#0f172a" font-weight="700" font-family="Space Grotesk,Inter,system-ui,sans-serif">L2 Collaborator</text>
+<text x="786" y="1676" font-size="17.5" fill="#334155" font-weight="500">reads every diff</text>
+</g>
+</g>
+<g id="lvl-l3" class="d-level" data-level="3">
+<line x1="48" y1="1324" x2="180" y2="1324" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="d-level-watermark" text-anchor="middle"><text class="d-watermark-num" x="118" y="1162" font-size="68" font-weight="700" fill="#e2e8f0" font-family="Space Grotesk,Inter,system-ui,sans-serif">L3</text><text class="d-watermark-role" x="118" y="1196" font-size="17.5" font-weight="700" fill="#64748b" font-family="Space Grotesk,Inter,system-ui,sans-serif">Consultant</text></g>
+<polygon points="180,1324 202,1286 762,1286 740,1324" fill="#f1f5f9" stroke="#334155" stroke-width="1.3"/><polygon points="180,1324 740,1324 740,1350 180,1350" fill="#cbd5e1" stroke="#334155" stroke-width="1.3"/><polygon points="740,1324 762,1286 762,1312 740,1350" fill="#64748b" stroke="#334155" stroke-width="1.3"/>
+<line class="d-slab-arris" x1="181" y1="1324" x2="739" y2="1324" stroke="#ffffff" stroke-width="2.5"/>
+<polygon points="780,1324 794,1300 964,1300 950,1324" fill="#f1f5f9" stroke="#334155" stroke-width="1.25"/><polygon points="780,1324 950,1324 950,1350 780,1350" fill="#cbd5e1" stroke="#334155" stroke-width="1.25"/><polygon points="950,1324 964,1300 964,1326 950,1350" fill="#64748b" stroke="#334155" stroke-width="1.25"/>
+<polygon stroke-dasharray="6 4" points="192,994 736,994 736,1266 192,1266" fill="#ffffff" stroke="#64748b" stroke-width="2.0"/>
+<g class="d-node"><polygon points="204,1097 215,1088 321,1088 310,1097" fill="#ffffff" stroke="#334155" stroke-width="1.15"/><polygon points="204,1097 310,1097 310,1165 204,1165" fill="#e2e8f0" stroke="#334155" stroke-width="1.15"/><polygon points="310,1097 321,1088 321,1156 310,1165" fill="#64748b" stroke="#334155" stroke-width="1.15"/></g>
+<g class="d-node"><polygon points="338,1097 348,1088 434,1088 424,1097" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.15"/><polygon points="338,1097 424,1097 424,1165 338,1165" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.15"/><polygon points="424,1097 434,1088 434,1156 424,1165" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="1.15"/></g>
+<g class="d-node"><polygon points="466,1028 476,1020 598,1020 588,1028" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.15"/><polygon points="466,1028 588,1028 588,1078 466,1078" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.15"/><polygon points="588,1028 598,1020 598,1070 588,1078" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="1.15"/></g>
+<g class="d-node"><polygon points="466,1106 476,1098 598,1098 588,1106" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.15"/><polygon points="466,1106 588,1106 588,1156 466,1156" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.15"/><polygon points="588,1106 598,1098 598,1148 588,1156" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="1.15"/></g>
+<g class="d-node"><polygon points="466,1184 476,1176 598,1176 588,1184" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.15"/><polygon points="466,1184 588,1184 588,1234 466,1234" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.15"/><polygon points="588,1184 598,1176 598,1226 588,1234" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="1.15"/></g>
+<rect x="492" y="1050" width="70" height="6" rx="3" fill="#dbeafe"/>
+<rect x="492" y="1206" width="70" height="6" rx="3" fill="#dbeafe"/>
+<g class="d-node"><polygon points="630,1097 640,1088 726,1088 716,1097" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.15"/><polygon points="630,1097 716,1097 716,1165 630,1165" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.15"/><polygon points="716,1097 726,1088 726,1156 716,1165" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="1.15"/></g>
+<g class="d-node"><polygon points="794,1098 806,1087 946,1087 934,1098" fill="#64748b" stroke="#0f172a" stroke-width="1.25"/><polygon points="794,1098 934,1098 934,1164 794,1164" fill="#334155" stroke="#0f172a" stroke-width="1.25"/><polygon points="934,1098 946,1087 946,1153 934,1164" fill="#0f172a" stroke="#0f172a" stroke-width="1.25"/></g>
+<g class="d-contact-meter" aria-hidden="true">
+<rect x="784" y="1182" width="172" height="10" rx="5" fill="#e2e8f0"/>
+<rect x="784" y="1182" width="72" height="10" rx="5" fill="#2563eb"/>
+</g>
+<g class="d-level-flows" stroke-linecap="round">
+<path class="d-line" d="M 321 1131 L 334 1131" fill="none" stroke="#334155" stroke-width="2.3" marker-end="url(#fig-ladder-overview-arrow)"/>
+<path class="d-line d-line-accent" d="M 434 1115 C 450 1115, 448 1053, 462 1053" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#fig-ladder-overview-arrow-accent)"/>
+<path class="d-line d-line-accent" d="M 434 1131 L 462 1131" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#fig-ladder-overview-arrow-accent)"/>
+<path class="d-line d-line-accent" d="M 434 1147 C 450 1147, 448 1209, 462 1209" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#fig-ladder-overview-arrow-accent)"/>
+<path class="d-line d-line-accent" d="M 598 1053 C 612 1053, 612 1115, 626 1115" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#fig-ladder-overview-arrow-accent)"/>
+<path class="d-line d-line-accent" d="M 598 1131 L 626 1131" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#fig-ladder-overview-arrow-accent)"/>
+<path class="d-line d-line-accent" d="M 598 1209 C 612 1209, 612 1147, 626 1147" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#fig-ladder-overview-arrow-accent)"/>
+<path class="d-line d-line-accent" d="M 728 1131 L 788 1131" fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#fig-ladder-overview-arrow-accent)"/>
+</g>
+<g class="d-level-labels" font-family="Inter,system-ui,sans-serif" text-anchor="middle" font-weight="700">
+<text x="208" y="1020" text-anchor="start" font-size="17.5" fill="#64748b">Graph floor (ADE)</text>
+<text x="257" y="1137" font-size="17.5" fill="#0f172a">Dev bot</text>
+<text x="381" y="1126" font-size="17.5" fill="#ffffff">Build<tspan x="381" dy="21" font-size="17.5" fill="#dbeafe">gate</tspan></text>
+<text x="527" y="1137" font-size="17.5" fill="#ffffff">3 Verif. bots</text>
+<text x="673" y="1126" font-size="17.5" fill="#ffffff">Join<tspan x="673" dy="21" font-size="17.5" fill="#dbeafe">gate</tspan></text>
+<text x="864" y="1137" font-size="18" fill="#ffffff">Person</text>
+</g>
+<g class="d-level-plaque" font-family="Inter,system-ui,sans-serif" text-anchor="start">
+<rect x="772" y="1208" width="202" height="68" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
+<text x="786" y="1237" font-size="20" fill="#0f172a" font-weight="700" font-family="Space Grotesk,Inter,system-ui,sans-serif">L3 Consultant</text>
+<text x="786" y="1262" font-size="17.5" fill="#334155" font-weight="500">reads task evidence</text>
+</g>
+</g>
+<g id="lvl-l4" class="d-level" data-level="4">
+<line x1="48" y1="906" x2="180" y2="906" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="d-level-watermark" text-anchor="middle"><text class="d-watermark-num" x="118" y="748" font-size="68" font-weight="700" fill="#e2e8f0" font-family="Space Grotesk,Inter,system-ui,sans-serif">L4</text><text class="d-watermark-role" x="118" y="782" font-size="17.5" font-weight="700" fill="#64748b" font-family="Space Grotesk,Inter,system-ui,sans-serif">Approver</text></g>
+<polygon points="180,906 202,868 762,868 740,906" fill="#f1f5f9" stroke="#334155" stroke-width="1.3"/><polygon points="180,906 740,906 740,936 180,936" fill="#cbd5e1" stroke="#334155" stroke-width="1.3"/><polygon points="740,906 762,868 762,898 740,936" fill="#64748b" stroke="#334155" stroke-width="1.3"/>
+<line class="d-slab-arris" x1="181" y1="906" x2="739" y2="906" stroke="#ffffff" stroke-width="2.5"/>
+<polygon points="780,906 794,882 964,882 950,906" fill="#f1f5f9" stroke="#334155" stroke-width="1.25"/><polygon points="780,906 950,906 950,936 780,936" fill="#cbd5e1" stroke="#334155" stroke-width="1.25"/><polygon points="950,906 964,882 964,912 950,936" fill="#64748b" stroke="#334155" stroke-width="1.25"/>
+<polygon stroke-dasharray="8 5" class="d-factory-pad" points="192,580 736,580 736,852 192,852" fill="#ffffff" stroke="#2563eb" stroke-width="2.4"/>
+<circle class="d-ade-beacon" cx="212" cy="601" r="5.5" fill="#2563eb"/>
+<g class="d-node"><polygon points="212,680 224,670 386,670 374,680" fill="#ffffff" stroke="#334155" stroke-width="1.2"/><polygon points="212,680 374,680 374,754 212,754" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/><polygon points="374,680 386,670 386,744 374,754" fill="#64748b" stroke="#334155" stroke-width="1.2"/></g>
+<g class="d-node"><polygon points="426,614 436,606 566,606 556,614" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.15"/><polygon points="426,614 556,614 556,664 426,664" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.15"/><polygon points="556,614 566,606 566,656 556,664" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="1.15"/></g>
+<g class="d-node"><polygon points="426,692 436,684 566,684 556,692" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.15"/><polygon points="426,692 556,692 556,742 426,742" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.15"/><polygon points="556,692 566,684 566,734 556,742" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="1.15"/></g>
+<g class="d-node"><polygon points="426,770 436,762 566,762 556,770" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.15"/><polygon points="426,770 556,770 556,820 426,820" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.15"/><polygon points="556,770 566,762 566,812 556,820" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="1.15"/></g>
+<rect x="456" y="636" width="70" height="6" rx="3" fill="#dbeafe"/>
+<rect x="456" y="792" width="70" height="6" rx="3" fill="#dbeafe"/>
+<g class="d-node"><polygon points="608,680 618,671 724,671 714,680" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.2"/><polygon points="608,680 714,680 714,754 608,754" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/><polygon points="714,680 724,671 724,745 714,754" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="1.2"/></g>
+<g class="d-node"><polygon points="794,684 806,673 946,673 934,684" fill="#64748b" stroke="#0f172a" stroke-width="1.25"/><polygon points="794,684 934,684 934,750 794,750" fill="#334155" stroke="#0f172a" stroke-width="1.25"/><polygon points="934,684 946,673 946,739 934,750" fill="#0f172a" stroke="#0f172a" stroke-width="1.25"/></g>
+<g class="d-contact-meter" aria-hidden="true">
+<rect x="784" y="768" width="172" height="10" rx="5" fill="#e2e8f0"/>
+<rect x="784" y="768" width="38" height="10" rx="5" fill="#2563eb"/>
+</g>
+<g class="d-level-flows" stroke-linecap="round">
+<path class="d-line d-line-accent" d="M 386 701 C 406 701, 404 639, 422 639" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#fig-ladder-overview-arrow-accent)"/>
+<path class="d-line d-line-accent" d="M 386 717 L 422 717" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#fig-ladder-overview-arrow-accent)"/>
+<path class="d-line d-line-accent" d="M 386 733 C 406 733, 404 795, 422 795" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#fig-ladder-overview-arrow-accent)"/>
+<path class="d-line d-line-accent" d="M 566 639 C 586 639, 586 701, 604 701" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#fig-ladder-overview-arrow-accent)"/>
+<path class="d-line d-line-accent" d="M 566 717 L 604 717" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#fig-ladder-overview-arrow-accent)"/>
+<path class="d-line d-line-accent" d="M 566 795 C 586 795, 586 733, 604 733" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#fig-ladder-overview-arrow-accent)"/>
+<path class="d-line d-line-accent" d="M 726 717 L 788 717" fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#fig-ladder-overview-arrow-accent)"/>
+</g>
+<g class="d-level-labels" font-family="Inter,system-ui,sans-serif" text-anchor="middle" font-weight="700">
+<text x="226" y="607" text-anchor="start" font-size="17.5" fill="#2563eb">Factory floor</text>
+<text x="293" y="723" font-size="18" fill="#0f172a">Triage → Dev</text>
+<text x="491" y="723" font-size="17.5" fill="#ffffff">3 Verif. bots</text>
+<text x="661" y="712" font-size="17.5" fill="#ffffff">Light<tspan x="661" dy="21" font-size="17.5" fill="#dbeafe">route</tspan></text>
+<text x="864" y="723" font-size="18" fill="#ffffff">Person</text>
+</g>
+<g class="d-level-plaque" font-family="Inter,system-ui,sans-serif" text-anchor="start">
+<rect x="772" y="794" width="202" height="68" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.6"/>
+<text x="786" y="823" font-size="20" fill="#0f172a" font-weight="700" font-family="Space Grotesk,Inter,system-ui,sans-serif">L4 Approver</text>
+<text x="786" y="848" font-size="17.5" fill="#334155" font-weight="500">exceptions &amp; final</text>
+</g>
+</g>
+<g id="lvl-l5" class="d-level" data-level="5">
+<line x1="48" y1="488" x2="180" y2="488" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="d-level-watermark" text-anchor="middle"><text class="d-watermark-num" x="118" y="334" font-size="68" font-weight="700" fill="#e2e8f0" font-family="Space Grotesk,Inter,system-ui,sans-serif">L5</text><text class="d-watermark-role" x="118" y="368" font-size="17.5" font-weight="700" fill="#64748b" font-family="Space Grotesk,Inter,system-ui,sans-serif">Observer</text></g>
+<polygon points="180,488 202,450 762,450 740,488" fill="#f1f5f9" stroke="#334155" stroke-width="1.3"/><polygon points="180,488 740,488 740,522 180,522" fill="#cbd5e1" stroke="#334155" stroke-width="1.3"/><polygon points="740,488 762,450 762,484 740,522" fill="#64748b" stroke="#334155" stroke-width="1.3"/>
+<line class="d-slab-arris" x1="181" y1="488" x2="739" y2="488" stroke="#ffffff" stroke-width="2.5"/>
+<polygon points="780,488 794,464 964,464 950,488" fill="#f1f5f9" stroke="#334155" stroke-width="1.25"/><polygon points="780,488 950,488 950,522 780,522" fill="#cbd5e1" stroke="#334155" stroke-width="1.25"/><polygon points="950,488 964,464 964,498 950,522" fill="#64748b" stroke="#334155" stroke-width="1.25"/>
+<g class="d-node"><polygon points="198,258 212,247 422,247 408,258" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/><polygon points="198,258 408,258 408,340 198,340" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/><polygon points="408,258 422,247 422,329 408,340" fill="#64748b" stroke="#64748b" stroke-width="1.2"/></g>
+<g class="d-node"><polygon points="466,240 480,228 728,228 714,240" fill="#2563eb" stroke="#0f172a" stroke-width="1.35"/><polygon points="466,240 714,240 714,332 466,332" fill="#1e3a8a" stroke="#0f172a" stroke-width="1.35"/><polygon points="714,240 728,228 728,320 714,332" fill="#0f172a" stroke="#0f172a" stroke-width="1.35"/></g>
+<rect x="484" y="350" width="212" height="36" rx="18" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+<g class="d-node"><polygon points="794,246 806,235 946,235 934,246" fill="#64748b" stroke="#0f172a" stroke-width="1.25"/><polygon points="794,246 934,246 934,312 794,312" fill="#334155" stroke="#0f172a" stroke-width="1.25"/><polygon points="934,246 946,235 946,301 934,312" fill="#0f172a" stroke="#0f172a" stroke-width="1.25"/></g>
+<g class="d-l5-stop-badge"><rect x="920" y="228" width="26" height="26" rx="5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/><rect x="928" y="236" width="10" height="10" rx="1.5" fill="#ffffff"/></g>
+<g class="d-contact-meter" aria-hidden="true">
+<rect x="784" y="338" width="172" height="10" rx="5" fill="#e2e8f0"/>
+<rect x="784" y="338" width="12" height="10" rx="5" fill="#2563eb"/>
+<rect x="942" y="336" width="14" height="14" rx="2.5" fill="#1e3a8a"/>
+<rect x="946" y="340" width="6" height="6" rx="1" fill="#ffffff"/>
+</g>
+<g class="d-level-flows" stroke-linecap="round">
+<path class="d-line d-line-accent" d="M 424 292 L 460 292" fill="none" stroke="#2563eb" stroke-width="2.8" marker-end="url(#fig-ladder-overview-arrow-accent)"/>
+<path class="d-line d-line-accent" d="M 730 280 L 788 280" fill="none" stroke="#2563eb" stroke-width="2.8" marker-end="url(#fig-ladder-overview-arrow-accent)"/>
+</g>
+<g class="d-level-labels" font-family="Inter,system-ui,sans-serif" text-anchor="middle" font-weight="700">
+<text x="303" y="305" font-size="18" fill="#334155">Same L4 factory</text>
+<text x="590" y="279" font-size="18.5" fill="#ffffff">Dark route<tspan x="590" dy="24" font-size="17.5" fill="#dbeafe">(low-risk)</tspan></text>
+<text x="590" y="374" font-size="17.5" fill="#1e3a8a" font-weight="600">Monitor &amp; rollback</text>
+<text x="864" y="285" font-size="17.5" fill="#ffffff">Person (stop)</text>
+</g>
+<g class="d-level-plaque" font-family="Inter,system-ui,sans-serif" text-anchor="start">
+<rect x="772" y="380" width="202" height="68" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="786" y="409" font-size="20" fill="#1e3a8a" font-weight="700" font-family="Space Grotesk,Inter,system-ui,sans-serif">L5 Observer</text>
+<text x="786" y="434" font-size="17.5" fill="#334155" font-weight="500">by exception · stop</text>
+</g>
+</g>
+</g>
+</svg>
+            </div>
+            <div class="ladder-caption-panel" id="fig-ladder-walkthrough" aria-live="off">
+              <div class="ladder-level-nav" role="group" aria-label="Navigate maturity tower floors">
+                <button type="button" class="ladder-step-btn" data-dir="prev" aria-label="Previous maturity level">‹</button>
+                <button type="button" class="ladder-level-btn" data-level="0">L0</button>
+                <button type="button" class="ladder-level-btn" data-level="1">L1</button>
+                <button type="button" class="ladder-level-btn" data-level="2">L2</button>
+                <button type="button" class="ladder-level-btn" data-level="3">L3</button>
+                <button type="button" class="ladder-level-btn" data-level="4">L4</button>
+                <button type="button" class="ladder-level-btn" data-level="5">L5</button>
+                <button type="button" class="ladder-level-btn ladder-all-btn" data-level="all" aria-current="true">All levels</button>
+                <button type="button" class="ladder-step-btn" data-dir="next" aria-label="Next maturity level">›</button>
+                <span class="ladder-slide-counter" aria-hidden="true">Overview</span>
+              </div>
+              <div class="ladder-caption-stage">
+                <div class="ladder-caption-card is-active" data-card="all">
+                  <p class="ladder-card-head"><strong>All six levels</strong> · <span class="ladder-card-role">L0 Author to L5 Observer</span></p>
+                  <p class="ladder-card-motif">One tower, six delegation settings — all capped by your delivery system.</p>
+                  <p class="ladder-card-body">Autonomy is chosen per task, not worn as a team badge. Ride floor by floor from writing every line yourself (L0) to supervising an authorised low-risk dark route by exception (L5), with repository CI and DORA capabilities capping every rung.</p>
+                </div>
+                <div class="ladder-caption-card" data-card="0" hidden>
+                  <p class="ladder-card-head"><strong>L0 — Baseline</strong> · <span class="ladder-card-role">Author: owns every line</span></p>
+                  <p class="ladder-card-motif">Every keystroke is yours.</p>
+                  <p class="ladder-card-body">Flat ground, zero delegation: you write the change yourself, with autocomplete at most, and run your own check before shipping. No agent, harness, sandbox, or loop sits between your hands and the repository — this is the floor the rest of the ladder measures from.</p>
+                </div>
+                <div class="ladder-caption-card" data-card="1" hidden>
+                  <p class="ladder-card-head"><strong>L1 — Operator</strong> · <span class="ladder-card-role">Operator: reads every line</span></p>
+                  <p class="ladder-card-motif">One assistant, one disciplined harness.</p>
+                  <p class="ladder-card-body">A coding agent drafts inside a single harness — bounded by granted tools, permissions, run records, a versioned skill pack, and a select-and-check context gate. There is no sandbox or autonomous loop yet, so you still read every suggested line before it lands and choose security controls for the task’s risk.</p>
+                </div>
+                <div class="ladder-caption-card" data-card="2" hidden>
+                  <p class="ladder-card-head"><strong>L2 — Collaborator</strong> · <span class="ladder-card-role">Collaborator: reads every diff</span></p>
+                  <p class="ladder-card-motif">The bot takes the keyboard; you keep the diff.</p>
+                  <p class="ladder-card-body">The dev bot moves into its own isolated sandbox and nested harness, running a bounded edit, test, and rework loop until tests pass or the run limit triggers escalation. You stop reading keystroke-by-keystroke and pair those automated test runs with a full read of every diff before it ships.</p>
+                </div>
+                <div class="ladder-caption-card" data-card="3" hidden>
+                  <p class="ladder-card-head"><strong>L3 — Consultant</strong> · <span class="ladder-card-role">Consultant: reads task evidence</span></p>
+                  <p class="ladder-card-motif">The graph opens — verification leaves the author’s hands.</p>
+                  <p class="ladder-card-body">An ADE supervises a branching floor (with an optional gateway for approved traffic): the dev bot clears the Decision 1 build gate, then three independent verification bots check the same commit in separate sandboxes before Decision 2 joins and routes the result. Because checks are independent of the authoring bot, you shift from reading every diff to weighing task evidence and inspecting code where needed.</p>
+                </div>
+                <div class="ladder-caption-card" data-card="4" hidden>
+                  <p class="ladder-card-head"><strong>L4 — Approver</strong> · <span class="ladder-card-role">Approver: decides exceptions &amp; final evidence</span></p>
+                  <p class="ladder-card-motif">The factory floor hums; you decide the exceptions.</p>
+                  <p class="ladder-card-body">Inside a guardrailed factory floor governed by an ADE dashboard and run contract (goals, budget/cost, and recovery), an optional persistent triage bot with a memory write gate kicks off dev sessions and three verification bots. Bots run the routine orchestration on the light route, while an authorised person still owns goals, exceptions, and final merge or release decisions.</p>
+                </div>
+                <div class="ladder-caption-card" data-card="5" hidden>
+                  <p class="ladder-card-head"><strong>L5 — Observer</strong> · <span class="ladder-card-role">Observer: watches outcomes · can stop</span></p>
+                  <p class="ladder-card-motif">You watch the skyline; the authorised floor runs itself.</p>
+                  <p class="ladder-card-body">The factory floor itself does not gain new bots — only the delta changes: for an expressly authorised low-risk change type, passing independent checks and policy can carry a change down a dark route without a pre-release reader. Monitoring, tested rollback/recovery, and your stop control surround it, higher-risk changes remain on the light route, and L5 stays a design direction rather than a production target.</p>
+                </div>
+              </div>
+            </div>
+            <p class="diagram-key"><strong>Key:</strong> Six stacked flat-shaded front-elevation floors show only the macro-blocks present at each level from L0 (ground floor) to L5 (top plateau). The right-hand Human Oversight spine aligns every dark-slate Person block with a stepped code-contact bar and L0–L5 role plaque; white-slate blocks mark agents, bots and own checks; accent-blue blocks mark context, test, build/join gates, light route and three parallel verification bots; dashed outlines mark the L2 sandbox, L3 graph floor and L4 factory floor; and L5 mutes the L4 factory into one slate block to highlight the deep-blue dark route, monitoring/rollback badge and observer stop control. A spanning roof beam with structural piers to the ground footing marks the delivery-system cap (seven DORA capabilities) and repository CI and delivery gates across all levels.</p>
+          </details>
           <details class="figure-reading">
             <summary><span class="figure-reading-label">Text alternative</span> — Read the diagram as text</summary>
             <ol>
-<li>L0 baseline: the person is the author and owns every line, with an own check; there is no agent, harness, sandbox, loop or route overlay.</li>
-<li>L1 operator: the person reads every line while one agent works inside one harness with tools, permissions, context pack, run records, skill-pack version and a select-and-check context gate; this drawing omits a sandbox, loop and independent checks; choose security controls and review for the task’s risk.</li>
-<li>L2 collaborator: the person reads every diff while a dev bot works inside a sandbox and harness with a bounded edit, test and rework loop; the check is automated tests plus the diff read.</li>
-<li>L3 consultant: the ADE supervises work, an optional gateway controls approved traffic, the dev bot reaches Decision 1 build gate, three verification bots check the same commit and Decision 2 joins and routes the result; the person reads task evidence.</li>
-<li>L4 approver: a persistent triage bot with a memory write gate starts a dev session; dev and three verification bots work inside a factory with guardrails, ADE dashboard, budget/cost and recovery contract; the approver sets goals and decides exceptions and final evidence on the light route.</li>
-<li>L5 observer: the same factory floor adds an authorised dark route for a low-risk change type after checks and policy, with monitoring, an observer who watches outcomes by exception and can stop the route, tested rollback/recovery and feedback; higher-risk changes stay on the light route.</li>
-<li>The delivery system caps every level: clear AI stance, healthy data ecosystems, AI-accessible internal data, user-centric focus, strong version control, small batches and quality internal platforms.</li>
-<li>Repository CI and delivery gates keep immutable evidence and policy routes below supervision; human merge review remains a separate decision.</li>
+<li>L0 baseline: on the flat foreground ground plane, the person is the author and owns every line, with an own check; there is no agent, harness, sandbox, loop or route overlay.</li>
+<li>L1 operator: on the second terrace, the person reads every line while one agent works inside one harness pad with tools, permissions, context pack, run records, skill-pack version and a select-and-check context gate; this drawing omits a sandbox, loop and independent checks; choose security controls and review for the task’s risk.</li>
+<li>L2 collaborator: on the third terrace, the person reads every diff while a dev bot works inside a sandbox pad and nested harness with a bounded edit, test and rework inner loop; the check is automated tests plus the diff read.</li>
+<li>L3 consultant: on the fourth terrace, the floor shifts into a graph where the ADE supervises work, an optional gateway controls approved traffic, the dev bot reaches Decision 1 build gate, three verification bots check the same commit and Decision 2 joins and routes the result; the person reads task evidence.</li>
+<li>L4 approver: on the fifth terrace, a persistent triage bot with a memory write gate starts a dev session; dev and three verification bots work inside a guardrailed factory floor with an ADE dashboard and a run contract covering goals, budget/cost and recovery; the approver decides exceptions and final evidence on the light route.</li>
+<li>L5 observer: on the highest plateau, the same factory floor adds an authorised dark route for a low-risk change type after checks and policy, with monitoring, an observer who watches outcomes by exception and can stop the route, tested rollback/recovery and feedback; higher-risk changes stay on the light route.</li>
+<li>The spanning delivery system beam caps every terrace: clear AI stance, healthy data ecosystems, AI-accessible internal data, user-centric focus, strong version control, small batches and quality internal platforms.</li>
+<li>The spanning repository CI and delivery gates beam keeps immutable evidence, protected checks and policy routes across all levels; human merge review remains a separate decision.</li>
             </ol>
-          </details>
-          <details class="diagram-detail" open>
-            <summary>Diagram detail</summary>
-            <div class="figure-scroll" tabindex="0" role="region" aria-label="Maturity block overview; scroll horizontally if needed">
-              <svg class="fig-ladder-svg" viewBox="0 0 1640 1200" role="img" aria-labelledby="fig-ladder-title fig-ladder-desc"><defs><marker id="fig-ladder-overview-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/></marker></defs><title id="fig-ladder-title">Maturity block overview: blocks appear as each level adds capability</title><desc id="fig-ladder-desc">A block-presence overview of agentic coding maturity. L0 is one person author with an own check. L1 adds one agent inside one harness while the person reads every line. L2 adds a sandbox boundary, harness, bounded inner loop and a test-plus-diff check while the person reads every diff. L3 changes shape into a graph: an ADE, optional gateway, dev bot, Decision 1 build gate, three verification bots on one commit and Decision 2 join-and-route. L4 changes into a persistent factory: triage bot with memory gate, dev session, three verification bots, guardrails, ADE dashboard, budget/recovery contract and a light-route approver. L5 keeps the same floor and adds an authorised dark route with checks plus policy, monitoring, observer stop control, tested rollback/recovery and feedback; higher-risk changes stay on the light route. The bottom strips name all seven DORA delivery capabilities plus repository CI and delivery gates.</desc><text class="d-title" x="125" y="72" text-anchor="middle" style="font-size:13px">L0 — Baseline</text><text class="d-title" x="295" y="72" text-anchor="middle" style="font-size:13px">L1 — Operator</text><text class="d-title" x="480" y="72" text-anchor="middle" style="font-size:13px">L2 — Collaborator</text><text class="d-title" x="730" y="72" text-anchor="middle" style="font-size:13px">L3 — Consultant</text><text class="d-title" x="1060" y="72" text-anchor="middle" style="font-size:13px">L4 — Approver</text><text class="d-title" x="1430" y="72" text-anchor="middle" style="font-size:13px">L5 — Observer</text><rect class="d-node d-node-accent" x="73" y="112" width="104" height="60" rx="8"/><text class="d-title" x="125" y="133" text-anchor="middle" style="font-size:10px">Person</text><text class="d-sub" x="125" y="151" text-anchor="middle" style="font-size:8.5px">author</text><text class="d-sub" x="125" y="165" text-anchor="middle" style="font-size:8.5px">owns every line</text><path class="d-line" d="M125 172V190" marker-end="url(#fig-ladder-overview-arrow)"/><rect class="d-node" x="73" y="192" width="104" height="66" rx="8"/><text class="d-title" x="125" y="213" text-anchor="middle" style="font-size:10px">Own check</text><text class="d-sub" x="125" y="231" text-anchor="middle" style="font-size:8.5px">run + review</text><text class="d-sub" x="125" y="245" text-anchor="middle" style="font-size:8.5px">independent may apply</text><text class="d-sub" x="125" y="292" text-anchor="middle" style="font-size:8.5px">No agent, harness, sandbox, loop or route overlay</text><text class="d-label" x="125" y="770" text-anchor="middle" style="font-size:9px">Adds / changes:</text><text class="d-sub" x="125" y="783" text-anchor="middle" style="font-size:8.5px">baseline — no delegation</text><text class="d-label" x="125" y="826" text-anchor="middle" style="font-size:8.5px">Not yet:</text><text class="d-sub" x="125" y="837" text-anchor="middle" style="font-size:8px">agent</text><text class="d-sub" x="125" y="847" text-anchor="middle" style="font-size:8px">harness</text><text class="d-sub" x="125" y="857" text-anchor="middle" style="font-size:8px">sandbox/loop</text><text class="d-sub" x="125" y="867" text-anchor="middle" style="font-size:8px">route overlay</text><rect class="d-node d-node-accent" x="240" y="104" width="110" height="64" rx="8"/><text class="d-title" x="295" y="125" text-anchor="middle" style="font-size:10.5px">Person</text><text class="d-sub" x="295" y="143" text-anchor="middle" style="font-size:9px">operator</text><text class="d-sub" x="295" y="157" text-anchor="middle" style="font-size:9px">reads every line</text><path class="d-line" d="M295 168V184" marker-end="url(#fig-ladder-overview-arrow)"/><rect class="d-boundary" x="230" y="186" width="130" height="228" rx="10"/><text class="d-label" x="240" y="204" text-anchor="start" style="font-size:9.5px">1 harness</text><text class="d-sub" x="240" y="218" text-anchor="start" style="font-size:8.5px">tools · permissions</text><text class="d-sub" x="240" y="231" text-anchor="start" style="font-size:8.5px">context · run records</text><rect class="d-node" x="249" y="246" width="92" height="64" rx="8"/><text class="d-title" x="295" y="267" text-anchor="middle" style="font-size:10px">Agent</text><text class="d-sub" x="295" y="285" text-anchor="middle" style="font-size:8.5px">draft on request</text><text class="d-sub" x="295" y="299" text-anchor="middle" style="font-size:8.5px">model is a label</text><rect class="d-group" x="240" y="326" width="110" height="76" rx="8"/><text class="d-label" x="248" y="343" text-anchor="start" style="font-size:9px">Context gate</text><text class="d-sub" x="248" y="357" text-anchor="start" style="font-size:8.5px">select + check</text><text class="d-sub" x="248" y="370" text-anchor="start" style="font-size:8.5px">skill pack + version</text><text class="d-sub" x="295" y="438" text-anchor="middle" style="font-size:8.5px">Check = the person reads every line</text><text class="d-label" x="295" y="770" text-anchor="middle" style="font-size:9px">Adds / changes:</text><text class="d-sub" x="295" y="783" text-anchor="middle" style="font-size:8.5px">agent + harness</text><text class="d-sub" x="295" y="795" text-anchor="middle" style="font-size:8.5px">context gate</text><text class="d-label" x="295" y="826" text-anchor="middle" style="font-size:8.5px">Not yet:</text><text class="d-sub" x="295" y="837" text-anchor="middle" style="font-size:8px">sandbox/loop</text><text class="d-sub" x="295" y="847" text-anchor="middle" style="font-size:8px">independent checks</text><text class="d-sub" x="295" y="857" text-anchor="middle" style="font-size:8px">graph/ADE</text><text class="d-sub" x="295" y="867" text-anchor="middle" style="font-size:8px">route overlays</text><rect class="d-node d-node-accent" x="420" y="100" width="120" height="70" rx="8"/><text class="d-title" x="480" y="119" text-anchor="middle" style="font-size:10.5px">Person</text><text class="d-sub" x="480" y="133" text-anchor="middle" style="font-size:8.8px">collaborator</text><text class="d-sub" x="480" y="146" text-anchor="middle" style="font-size:8.8px">reads every diff</text><text class="d-sub" x="480" y="159" text-anchor="middle" style="font-size:8.8px">before it ships</text><path class="d-line" d="M480 170V188" marker-end="url(#fig-ladder-overview-arrow)"/><rect class="d-boundary" x="410" y="190" width="140" height="380" rx="10"/><text class="d-label" x="420" y="208" text-anchor="start" style="font-size:9.5px">Sandbox</text><text class="d-sub" x="420" y="222" text-anchor="start" style="font-size:8.5px">isolated execution</text><text class="d-sub" x="420" y="235" text-anchor="start" style="font-size:8.5px">+ test data</text><rect class="d-group" x="420" y="248" width="120" height="288" rx="8"/><text class="d-label" x="428" y="265" text-anchor="start" style="font-size:9px">Harness</text><text class="d-sub" x="428" y="279" text-anchor="start" style="font-size:8.5px">tools · permissions</text><text class="d-sub" x="428" y="292" text-anchor="start" style="font-size:8.5px">run records</text><rect class="d-node" x="428" y="306" width="104" height="104" rx="8"/><text class="d-title" x="480" y="325" text-anchor="middle" style="font-size:10px">Dev bot</text><text class="d-sub" x="480" y="339" text-anchor="middle" style="font-size:8.5px">edit → test</text><text class="d-sub" x="480" y="352" text-anchor="middle" style="font-size:8.5px">rework in limit</text><text class="d-sub" x="480" y="365" text-anchor="middle" style="font-size:8.5px">own branch/worktree</text><text class="d-label" x="480" y="424" text-anchor="middle" style="font-size:8.8px">Inner loop: edit → test → rework</text><text class="d-sub" x="480" y="438" text-anchor="middle" style="font-size:8.2px">bounded; stop and escalate at the limit</text><path class="d-line" d="M480 570V590" marker-end="url(#fig-ladder-overview-arrow)"/><rect class="d-node" x="415" y="592" width="130" height="66" rx="8"/><text class="d-title" x="480" y="613" text-anchor="middle" style="font-size:10px">Check</text><text class="d-sub" x="480" y="631" text-anchor="middle" style="font-size:8.8px">automated tests</text><text class="d-sub" x="480" y="645" text-anchor="middle" style="font-size:8.8px">+ your diff read</text><text class="d-label" x="480" y="770" text-anchor="middle" style="font-size:9px">Adds / changes:</text><text class="d-sub" x="480" y="783" text-anchor="middle" style="font-size:8.5px">sandbox boundary</text><text class="d-sub" x="480" y="795" text-anchor="middle" style="font-size:8.5px">harness + inner loop</text><text class="d-sub" x="480" y="807" text-anchor="middle" style="font-size:8.5px">test + diff check</text><text class="d-label" x="480" y="826" text-anchor="middle" style="font-size:8.5px">Not yet:</text><text class="d-sub" x="480" y="837" text-anchor="middle" style="font-size:8px">graph/ADE</text><text class="d-sub" x="480" y="847" text-anchor="middle" style="font-size:8px">verification bots</text><text class="d-sub" x="480" y="857" text-anchor="middle" style="font-size:8px">gateway/guardrails</text><text class="d-sub" x="480" y="867" text-anchor="middle" style="font-size:8px">dark route</text><rect class="d-node d-node-accent" x="635" y="94" width="190" height="66" rx="8"/><text class="d-title" x="730" y="113" text-anchor="middle" style="font-size:10.5px">Person</text><text class="d-sub" x="730" y="127" text-anchor="middle" style="font-size:8.8px">consultant</text><text class="d-sub" x="730" y="140" text-anchor="middle" style="font-size:8.8px">reads task evidence</text><text class="d-sub" x="730" y="153" text-anchor="middle" style="font-size:8.8px">may inspect code</text><rect class="d-boundary" x="610" y="172" width="240" height="38" rx="8"/><text class="d-label" x="620" y="190" text-anchor="start" style="font-size:9.5px">ADE supervisor</text><text class="d-sub" x="620" y="204" text-anchor="start" style="font-size:8.4px">status · blocked · decisions; routes only</text><rect class="d-boundary" x="610" y="218" width="240" height="34" rx="8"/><text class="d-label" x="620" y="236" text-anchor="start" style="font-size:9px">Gateway — optional</text><text class="d-sub" x="620" y="250" text-anchor="start" style="font-size:8.2px">approved endpoints only; not a boundary</text><rect class="d-boundary" x="610" y="262" width="240" height="180" rx="10"/><text class="d-label" x="620" y="280" text-anchor="start" style="font-size:9.5px">Sandbox</text><text class="d-sub" x="620" y="294" text-anchor="start" style="font-size:8.4px">isolated execution + test data</text><rect class="d-boundary" x="620" y="306" width="220" height="118" rx="10"/><text class="d-label" x="630" y="324" text-anchor="start" style="font-size:8.8px">Harness</text><text class="d-sub" x="630" y="338" text-anchor="start" style="font-size:8.2px">tools · permissions</text><text class="d-sub" x="630" y="351" text-anchor="start" style="font-size:8.2px">run records</text><rect class="d-node" x="650" y="362" width="160" height="62" rx="8"/><text class="d-title" x="730" y="381" text-anchor="middle" style="font-size:10px">Dev bot</text><text class="d-sub" x="730" y="395" text-anchor="middle" style="font-size:8.3px">builds / revises</text><text class="d-sub" x="730" y="408" text-anchor="middle" style="font-size:8.3px">edit → test → rework</text><text class="d-sub" x="730" y="421" text-anchor="middle" style="font-size:8.3px">bounded; stop/escalate</text><path class="d-line" d="M730 424V442" marker-end="url(#fig-ladder-overview-arrow)"/><rect class="d-decision" x="640" y="444" width="180" height="44" rx="8"/><text class="d-title" x="730" y="464" text-anchor="middle" style="font-size:10px">Decision 1 · build gate</text><text class="d-sub" x="730" y="478" text-anchor="middle" style="font-size:8.5px">pass: same commit</text><rect class="d-boundary" x="600" y="506" width="240" height="142" rx="8"/><text class="d-label" x="610" y="524" text-anchor="start" style="font-size:9.5px">Independent checks</text><path class="d-line" d="M730 488V536"/><path class="d-line" d="M730 536H660V560" marker-end="url(#fig-ladder-overview-arrow)"/><path class="d-line" d="M730 536V560" marker-end="url(#fig-ladder-overview-arrow)"/><path class="d-line" d="M730 536H800V560" marker-end="url(#fig-ladder-overview-arrow)"/><rect class="d-node" x="632" y="560" width="56" height="76" rx="8"/><text class="d-title" x="660" y="579" text-anchor="middle" style="font-size:8.2px">E2E/test</text><text class="d-sub" x="660" y="593" text-anchor="middle" style="font-size:7.4px">sandbox+harness</text><text class="d-sub" x="660" y="606" text-anchor="middle" style="font-size:7.4px">same commit</text><text class="d-sub" x="660" y="619" text-anchor="middle" style="font-size:7.4px">spec + protected</text><rect class="d-node" x="702" y="560" width="56" height="76" rx="8"/><text class="d-title" x="730" y="579" text-anchor="middle" style="font-size:8.2px">Security</text><text class="d-sub" x="730" y="593" text-anchor="middle" style="font-size:7.4px">sandbox+harness</text><text class="d-sub" x="730" y="606" text-anchor="middle" style="font-size:7.4px">same commit</text><text class="d-sub" x="730" y="619" text-anchor="middle" style="font-size:7.4px">spec + protected</text><rect class="d-node" x="772" y="560" width="56" height="76" rx="8"/><text class="d-title" x="800" y="579" text-anchor="middle" style="font-size:8.2px">Architecture</text><text class="d-sub" x="800" y="593" text-anchor="middle" style="font-size:7.4px">sandbox+harness</text><text class="d-sub" x="800" y="606" text-anchor="middle" style="font-size:7.4px">same commit</text><text class="d-sub" x="800" y="619" text-anchor="middle" style="font-size:7.4px">spec + protected</text><path class="d-line" d="M660 636V658" marker-end="url(#fig-ladder-overview-arrow)"/><path class="d-line" d="M730 636V658" marker-end="url(#fig-ladder-overview-arrow)"/><path class="d-line" d="M800 636V658" marker-end="url(#fig-ladder-overview-arrow)"/><rect class="d-decision" x="620" y="658" width="220" height="56" rx="8"/><text class="d-title" x="730" y="679" text-anchor="middle" style="font-size:10px">Decision 2 · join and route</text><text class="d-sub" x="730" y="697" text-anchor="middle" style="font-size:8.2px">wait for all three; route by result</text><text class="d-sub" x="730" y="711" text-anchor="middle" style="font-size:8.2px">pass → human merge review candidate</text><text class="d-label" x="730" y="770" text-anchor="middle" style="font-size:9px">Adds / changes:</text><text class="d-sub" x="730" y="783" text-anchor="middle" style="font-size:8.5px">shape changes to graph</text><text class="d-sub" x="730" y="795" text-anchor="middle" style="font-size:8.5px">ADE + optional gateway</text><text class="d-sub" x="730" y="807" text-anchor="middle" style="font-size:8.5px">Decision 1/2 + three checks</text><text class="d-label" x="730" y="826" text-anchor="middle" style="font-size:8.5px">Not yet:</text><text class="d-sub" x="730" y="837" text-anchor="middle" style="font-size:8px">persistent triage</text><text class="d-sub" x="730" y="847" text-anchor="middle" style="font-size:8px">guardrails/memory gate</text><text class="d-sub" x="730" y="857" text-anchor="middle" style="font-size:8px">light/dark route overlay</text><rect class="d-boundary" x="920" y="94" width="280" height="48" rx="8"/><text class="d-label" x="930" y="112" text-anchor="start" style="font-size:9.5px">Run contract</text><text class="d-sub" x="930" y="126" text-anchor="start" style="font-size:8.4px">goals · budget/cost · recovery/step-down</text><rect class="d-boundary" x="920" y="154" width="280" height="516" rx="10"/><text class="d-label" x="930" y="172" text-anchor="start" style="font-size:9.5px">Software factory — light route</text><text class="d-sub" x="930" y="186" text-anchor="start" style="font-size:8.4px">queue → work → checks → human decision</text><rect class="d-boundary" x="930" y="196" width="260" height="36" rx="8"/><text class="d-label" x="940" y="214" text-anchor="start" style="font-size:9px">ADE dashboard</text><text class="d-sub" x="940" y="228" text-anchor="start" style="font-size:8.2px">triage · dev · verification; routes only</text><rect class="d-node" x="940" y="244" width="240" height="82" rx="8"/><text class="d-title" x="1060" y="263" text-anchor="middle" style="font-size:10.5px">Triage bot (persistent)</text><text class="d-sub" x="1060" y="277" text-anchor="middle" style="font-size:8.4px">goal + memory slice</text><text class="d-sub" x="1060" y="290" text-anchor="middle" style="font-size:8.4px">starts coding sessions</text><text class="d-sub" x="1060" y="303" text-anchor="middle" style="font-size:8.4px">no merge/deploy/contact</text><rect class="d-group" x="950" y="334" width="160" height="42" rx="8"/><text class="d-label" x="958" y="351" text-anchor="start" style="font-size:8.8px">Memory gate</text><text class="d-sub" x="958" y="365" text-anchor="start" style="font-size:8px">quarantine/deny · log</text><rect class="d-node" x="940" y="384" width="240" height="68" rx="8"/><text class="d-title" x="1060" y="405" text-anchor="middle" style="font-size:10.5px">Dev bot (session)</text><text class="d-sub" x="1060" y="423" text-anchor="middle" style="font-size:8.6px">edit → test → rework bounded</text><text class="d-sub" x="1060" y="437" text-anchor="middle" style="font-size:8.6px">own sandbox + harness</text><rect class="d-group" x="930" y="466" width="260" height="140" rx="8"/><text class="d-label" x="938" y="483" text-anchor="start" style="font-size:9px">Verification bots</text><text class="d-sub" x="938" y="497" text-anchor="start" style="font-size:8px">same commit · protected evidence</text><rect class="d-node" x="962" y="512" width="60" height="72" rx="8"/><text class="d-title" x="992" y="531" text-anchor="middle" style="font-size:9px">E2E/test</text><text class="d-sub" x="992" y="545" text-anchor="middle" style="font-size:8px">own sandbox</text><text class="d-sub" x="992" y="558" text-anchor="middle" style="font-size:8px">+ harness</text><text class="d-sub" x="992" y="571" text-anchor="middle" style="font-size:8px">spec results</text><rect class="d-node" x="1030" y="512" width="60" height="72" rx="8"/><text class="d-title" x="1060" y="531" text-anchor="middle" style="font-size:9px">Security</text><text class="d-sub" x="1060" y="545" text-anchor="middle" style="font-size:8px">own sandbox</text><text class="d-sub" x="1060" y="558" text-anchor="middle" style="font-size:8px">+ harness</text><text class="d-sub" x="1060" y="571" text-anchor="middle" style="font-size:8px">spec results</text><rect class="d-node" x="1098" y="512" width="60" height="72" rx="8"/><text class="d-title" x="1128" y="531" text-anchor="middle" style="font-size:9px">Architecture</text><text class="d-sub" x="1128" y="545" text-anchor="middle" style="font-size:8px">own sandbox</text><text class="d-sub" x="1128" y="558" text-anchor="middle" style="font-size:8px">+ harness</text><text class="d-sub" x="1128" y="571" text-anchor="middle" style="font-size:8px">spec results</text><rect class="d-boundary" x="930" y="616" width="260" height="44" rx="10"/><text class="d-label" x="940" y="634" text-anchor="start" style="font-size:8.8px">Guardrails</text><text class="d-sub" x="940" y="648" text-anchor="start" style="font-size:8px">models · tools · data access · merge/deploy</text><rect class="d-node d-node-accent" x="930" y="690" width="260" height="78" rx="8"/><text class="d-title" x="1060" y="709" text-anchor="middle" style="font-size:11px">Person: approver</text><text class="d-sub" x="1060" y="723" text-anchor="middle" style="font-size:8.8px">sets goals; reads plans, exceptions</text><text class="d-sub" x="1060" y="736" text-anchor="middle" style="font-size:8.8px">and final evidence before decision</text><text class="d-sub" x="1060" y="749" text-anchor="middle" style="font-size:8.8px">merge/release stays human</text><text class="d-label" x="1060" y="806" text-anchor="middle" style="font-size:9px">Light route: authorised person decides before merge/release</text><text class="d-label" x="1060" y="828" text-anchor="middle" style="font-size:9px">Adds / changes:</text><text class="d-sub" x="1060" y="841" text-anchor="middle" style="font-size:8.5px">shape changes to persistent factory</text><text class="d-sub" x="1060" y="853" text-anchor="middle" style="font-size:8.5px">triage + memory gate + guardrails</text><text class="d-sub" x="1060" y="865" text-anchor="middle" style="font-size:8.5px">light-route approver</text><text class="d-label" x="1060" y="884" text-anchor="middle" style="font-size:8.5px">Not yet:</text><text class="d-sub" x="1060" y="895" text-anchor="middle" style="font-size:8px">dark route</text><text class="d-sub" x="1060" y="905" text-anchor="middle" style="font-size:8px">monitoring/observer</text><text class="d-sub" x="1060" y="915" text-anchor="middle" style="font-size:8px">rollback surround</text><rect class="d-boundary" x="1270" y="94" width="320" height="50" rx="8"/><text class="d-label" x="1280" y="112" text-anchor="start" style="font-size:9.5px">Run contract</text><text class="d-sub" x="1280" y="126" text-anchor="start" style="font-size:8.4px">authorised change types · monitoring · stop · rollback</text><text class="d-sub" x="1280" y="139" text-anchor="start" style="font-size:8.4px">budget/cost meter</text><rect class="d-boundary" x="1270" y="154" width="320" height="390" rx="10"/><text class="d-label" x="1280" y="172" text-anchor="start" style="font-size:9.5px">Factory floor — same role bots as L4</text><text class="d-sub" x="1280" y="186" text-anchor="start" style="font-size:8.4px">guardrails · memory gate · ADE dashboard</text><rect class="d-node" x="1280" y="204" width="300" height="54" rx="8"/><text class="d-title" x="1430" y="229" text-anchor="middle" style="font-size:10px">Triage bot (persistent)</text><text class="d-sub" x="1430" y="243" text-anchor="middle" style="font-size:8.2px">goal + memory · memory gate · starts sessions; no merge/deploy/contact</text><rect class="d-node" x="1280" y="268" width="300" height="50" rx="8"/><text class="d-title" x="1430" y="291" text-anchor="middle" style="font-size:10px">Dev bot (session)</text><text class="d-sub" x="1430" y="305" text-anchor="middle" style="font-size:8.2px">edit → test → rework bounded · own sandbox + harness · PR + evidence</text><rect class="d-group" x="1280" y="332" width="300" height="140" rx="8"/><text class="d-label" x="1288" y="349" text-anchor="start" style="font-size:9px">Verification bots</text><text class="d-sub" x="1288" y="363" text-anchor="start" style="font-size:8px">same commit · protected evidence</text><rect class="d-node" x="1330" y="372" width="64" height="66" rx="8"/><text class="d-title" x="1362" y="391" text-anchor="middle" style="font-size:9px">E2E/test</text><text class="d-sub" x="1362" y="405" text-anchor="middle" style="font-size:8px">own sandbox</text><text class="d-sub" x="1362" y="418" text-anchor="middle" style="font-size:8px">+ harness</text><text class="d-sub" x="1362" y="431" text-anchor="middle" style="font-size:8px">spec results</text><rect class="d-node" x="1398" y="372" width="64" height="66" rx="8"/><text class="d-title" x="1430" y="391" text-anchor="middle" style="font-size:9px">Security</text><text class="d-sub" x="1430" y="405" text-anchor="middle" style="font-size:8px">own sandbox</text><text class="d-sub" x="1430" y="418" text-anchor="middle" style="font-size:8px">+ harness</text><text class="d-sub" x="1430" y="431" text-anchor="middle" style="font-size:8px">spec results</text><rect class="d-node" x="1466" y="372" width="64" height="66" rx="8"/><text class="d-title" x="1498" y="391" text-anchor="middle" style="font-size:9px">Architecture</text><text class="d-sub" x="1498" y="405" text-anchor="middle" style="font-size:8px">own sandbox</text><text class="d-sub" x="1498" y="418" text-anchor="middle" style="font-size:8px">+ harness</text><text class="d-sub" x="1498" y="431" text-anchor="middle" style="font-size:8px">spec results</text><rect class="d-boundary" x="1280" y="482" width="300" height="44" rx="8"/><text class="d-label" x="1290" y="500" text-anchor="start" style="font-size:8.8px">Guardrails</text><text class="d-sub" x="1290" y="514" text-anchor="start" style="font-size:8px">approved models · allowed tools · data access · merge/deploy</text><rect class="d-node" x="1260" y="560" width="170" height="62" rx="8"/><text class="d-title" x="1345" y="579" text-anchor="middle" style="font-size:9.8px">Authorised low-risk change</text><text class="d-sub" x="1345" y="593" text-anchor="middle" style="font-size:8.2px">authorised change type</text><text class="d-sub" x="1345" y="606" text-anchor="middle" style="font-size:8.2px">checks + policy</text><text class="d-sub" x="1345" y="619" text-anchor="middle" style="font-size:8.2px">dark candidate</text><rect class="d-node" x="1440" y="560" width="150" height="62" rx="8"/><text class="d-title" x="1515" y="579" text-anchor="middle" style="font-size:9.5px">Higher-risk change</text><text class="d-sub" x="1515" y="593" text-anchor="middle" style="font-size:8px">stays light route</text><text class="d-sub" x="1515" y="606" text-anchor="middle" style="font-size:8px">human approver reads evidence</text><text class="d-sub" x="1515" y="619" text-anchor="middle" style="font-size:8px">not dark-route eligible</text><path class="d-line" d="M1345 622V640" marker-end="url(#fig-ladder-overview-arrow)"/><path class="d-line" d="M1515 622V640" marker-end="url(#fig-ladder-overview-arrow)"/><rect class="d-node d-node-accent" x="1260" y="640" width="180" height="62" rx="8"/><text class="d-title" x="1350" y="659" text-anchor="middle" style="font-size:10.5px">Dark route</text><text class="d-sub" x="1350" y="673" text-anchor="middle" style="font-size:8.6px">authorised change type</text><text class="d-sub" x="1350" y="686" text-anchor="middle" style="font-size:8.6px">checks + policy → release</text><text class="d-sub" x="1350" y="699" text-anchor="middle" style="font-size:8.6px">no reader required for this type</text><rect class="d-node" x="1450" y="640" width="130" height="62" rx="8"/><text class="d-title" x="1515" y="661" text-anchor="middle" style="font-size:9.8px">Light route — approver</text><text class="d-sub" x="1515" y="679" text-anchor="middle" style="font-size:8.2px">reads evidence</text><text class="d-sub" x="1515" y="693" text-anchor="middle" style="font-size:8.2px">exceptions / non-authorised</text><path class="d-line" d="M1350 702V720" marker-end="url(#fig-ladder-overview-arrow)"/><path class="d-line" d="M1515 702V720" marker-end="url(#fig-ladder-overview-arrow)"/><rect class="d-node d-node-accent" x="1260" y="720" width="340" height="62" rx="8"/><text class="d-title" x="1430" y="739" text-anchor="middle" style="font-size:11px">Human observer</text><text class="d-sub" x="1430" y="753" text-anchor="middle" style="font-size:8.8px">watches outcomes by exception</text><text class="d-sub" x="1430" y="766" text-anchor="middle" style="font-size:8.8px">can stop the route</text><text class="d-sub" x="1430" y="779" text-anchor="middle" style="font-size:8.8px">feedback → queue/triage</text><rect class="d-boundary" x="1280" y="794" width="300" height="48" rx="8"/><text class="d-label" x="1290" y="812" text-anchor="start" style="font-size:8.8px">Monitoring + rollback</text><text class="d-sub" x="1290" y="826" text-anchor="start" style="font-size:8px">task outcomes · incidents · route health</text><text class="d-sub" x="1290" y="839" text-anchor="start" style="font-size:8px">tested recovery; state limits; step-down restores review</text><text class="d-label" x="1430" y="864" text-anchor="middle" style="font-size:9px">Adds / changes:</text><text class="d-sub" x="1430" y="877" text-anchor="middle" style="font-size:8.5px">same floor as L4</text><text class="d-sub" x="1430" y="889" text-anchor="middle" style="font-size:8.5px">dark route overlay only</text><text class="d-sub" x="1430" y="901" text-anchor="middle" style="font-size:8.5px">no extra bots</text><rect class="d-boundary" x="40" y="960" width="1560" height="96" rx="8"/><text class="d-label" x="52" y="978" text-anchor="start" style="font-size:11px">Delivery system caps every level — all seven DORA capabilities</text><text class="d-sub" x="52" y="996" text-anchor="start" style="font-size:10.5px">clear AI stance · healthy data ecosystems · AI-accessible internal data · user-centric focus · strong version control · small batches · quality internal platforms</text><rect class="d-boundary" x="40" y="1070" width="1560" height="44" rx="8"/><text class="d-label" x="52" y="1088" text-anchor="start" style="font-size:11px">Repository CI + delivery gates</text><text class="d-sub" x="52" y="1106" text-anchor="start" style="font-size:10.5px">Immutable evidence, protected checks and policy routes sit below supervision; candidate for human merge review is a decision, not an agent approval</text></svg>
-            </div>
-            <p class="diagram-key"><strong>Key:</strong> Each column draws only the blocks present at that level; absent capabilities are not pre-drawn. Dashed boundaries are sandboxes, harnesses, factory guardrails or optional envelopes, not extra maturity rungs. Blue decision shapes are gates; accent marks the human oversight role and the L5 dark-route release. The floor changes shape at L3 (graph) and L4 (persistent factory), and the bottom strips name the delivery-system cap and repository CI/delivery gates, not extra maturity rungs.</p>
           </details>
         </figure>
       </section>
       <section id="ladder">
         <h2>The ladder L0 to L5</h2>
-        <p>The levels follow Dan Shapiro's five levels framing<a href="#source-1" aria-label="Source 1: Dan Shapiro, The Five Levels: from Spicy Autocomplete to the Dark Factory">[1]</a>, which already includes L0, and the role names adapt the Knight First Amendment Institute<a href="#source-4" aria-label="Source 4: Knight First Amendment Institute, Levels of Autonomy for AI Agents">[4]</a>. Addy Osmani's levels<a href="#source-2" aria-label="Source 2: Addy Osmani, Agentic Autonomy Levels">[2]</a> describe a different six-level model — Assist, Supervised action, Scoped task delegation, Goal-driven autonomy, Parallel delegation, and Managed-by-exception orchestration — and argue that a single ladder cannot capture both how far one agent goes and how well many agents are coordinated. The level descriptions and role labels are this page’s synthesis, not one-to-one claims about either source. Numbers are not comparable across frameworks. The reading patterns are illustrations, not approval, merge or release policy; apply the authority for the actual change.</p>
+        <p>The ladder below synthesises Dan Shapiro's five-levels framing — which already includes L0 — with human role labels adapted from the Knight First Amendment Institute<a href="#source-1" aria-label="Source 1: Dan Shapiro, The Five Levels: from Spicy Autocomplete to the Dark Factory">[1]</a><a href="#source-4" aria-label="Source 4: Knight First Amendment Institute, Levels of Autonomy for AI Agents">[4]</a>. Treat the levels as a task-by-task dial rather than a comparable industry score: the reading patterns illustrate oversight distance, not your organisation's merge or release policy.</p>
         <div class="table-scroll" tabindex="0" role="region" aria-label="Maturity levels summary; scroll horizontally if needed">
           <table class="compact-table">
-            <caption>Summary of the six levels: agent scope, what the person still reads, and a consideration for further delegation.</caption>
+            <caption>Summary of the six levels: what the bots do, human role and oversight, what changes for you, and what to verify.</caption>
             <thead>
-              <tr><th scope="col">Level</th><th scope="col">Name (role)</th><th scope="col">Agent scope</th><th scope="col">Person still reads</th><th scope="col">Further delegation</th></tr>
+              <tr><th scope="col">Level</th><th scope="col">What the bots do</th><th scope="col">Role &amp; what the person does / reads</th><th scope="col">What changes for you (human payoff)</th><th scope="col">What to verify</th></tr>
             </thead>
             <tbody>
-              <tr><td>L0</td><td>Baseline</td><td>No delegation; autocomplete at most</td><td>Every line, as the author</td><td>Try delegating a bounded chore to an agent on request</td></tr>
-              <tr><td>L1</td><td>Operator</td><td>Agent helps on request inside granted tools</td><td>Every line of small tasks</td><td>Consider delegation across files with suitable test feedback</td></tr>
-              <tr><td>L2</td><td>Collaborator</td><td>Agent edits code, runs tests, reworks within limits</td><td>Every diff before it ships</td><td>Delegate a broader task with credible independent evidence; parallel work is optional</td></tr>
-              <tr><td>L3</td><td>Consultant</td><td>One or more agents work under supervision; parallel work is optional</td><td>Task evidence; code inspection may still be needed</td><td>Broader goal delegation with risk-appropriate evidence and human decisions</td></tr>
-              <tr><td>L4</td><td>Approver</td><td>Agent plans and executes a broader goal within limits; triggers and persistence are optional</td><td>Goals, plans, exceptions, final evidence</td><td>Only consider an authorised unattended route with independent evidence, monitoring and tested recovery</td></tr>
-              <tr><td>L5</td><td>Observer</td><td>Authorised automation can release without a reader</td><td>Outcomes, by exception</td><td>No next level on this page — see the direction-not-target section</td></tr>
+              <tr><td>L0</td><td>No delegation; autocomplete at most.</td><td><strong>Baseline (Author):</strong> Writes, runs, and owns every line.</td><td>Full direct control and mental model; best for novel or high-risk code where drafting is the thinking.</td><td>Your own run and review (plus peer review where risk warrants).</td></tr>
+              <tr><td>L1</td><td>Drafts suggestions on request inside one harness and granted tools.</td><td><strong>Operator:</strong> Prompts, supplies context, and reads every line of small tasks.</td><td>Less blank-page friction and mechanical boilerplate; you stay in line-by-line control.</td><td>Run and inspect every suggested line; apply risk-appropriate security review.</td></tr>
+              <tr><td>L2</td><td>Edits across files, runs tests, and reworks in a bounded loop inside a sandbox.</td><td><strong>Collaborator:</strong> Defines the bounded task, directs rework, and reads every diff before it ships.</td><td>Stops typing routine edits and manually rerunning unit tests; focus shifts to design review via diffs.</td><td>Automated tests in the loop plus your full diff review.</td></tr>
+              <tr><td>L3</td><td>Dev bot builds; independent verification bots check the same commit under ADE supervision (parallel work is optional).</td><td><strong>Consultant:</strong> Supervises work, reads task evidence, and inspects code selectively where risk or gaps warrant.</td><td>Relieves diff-review fatigue on well-tested changes; time shifts from reading every line to weighing evidence and judgment calls.</td><td>Spec-derived expected results and checks/evidence protected from the coding agent.</td></tr>
+              <tr><td>L4</td><td>Plans and executes a broader goal within a run contract and guardrails (triggers and persistent triage are optional).</td><td><strong>Approver:</strong> Sets goals, reviews plans, resolves exceptions, and makes applicable approval, merge, or release decisions.</td><td>Stops micromanaging individual steps; handles broader multi-step outcomes while deciding only exceptions and final sign-off.</td><td>Independent evidence, explicit run-contract limits, and risk-appropriate recovery.</td></tr>
+              <tr><td>L5</td><td>Authorised automation can release a narrow, low-risk change type without a pre-release reader.</td><td><strong>Observer:</strong> Sets policy scope, watches outcomes by exception, and holds the stop control.</td><td>Stops pre-reading routine authorised low-risk changes (or throwaway exploration); attention goes to system health and anomalies.</td><td>Expressly authorised route, passing independent checks + policy, monitoring, and tested stop/rollback.</td></tr>
             </tbody>
           </table>
         </div>
-        <p>These optional component roles are examples, not proof of a level or required purchases. Gateways, memory, sandboxes and skill packs do not guarantee safety: assess data access, identity, network and host controls for the deployment.</p>
+        <details class="tech-scan-detail">
+          <summary>How these levels compare to other frameworks</summary>
+          <p>Addy Osmani's agentic autonomy levels<a href="#source-2" aria-label="Source 2: Addy Osmani, Agentic Autonomy Levels">[2]</a> describe a different six-level model — Assist, Supervised action, Scoped task delegation, Goal-driven autonomy, Parallel delegation, and Managed-by-exception orchestration — and argue that a single ladder cannot capture both how far one agent goes and how well many agents are coordinated. Dan Shapiro's L1 describes delegating discrete tasks (his L0 already includes autocomplete), and his L3 specifically describes reviewing many diffs<a href="#source-1" aria-label="Source 1: Dan Shapiro, The Five Levels: from Spicy Autocomplete to the Dark Factory">[1]</a>; this page draws the L3 boundary at independent verification evidence instead. The level descriptions and role labels adapted from the Knight First Amendment Institute<a href="#source-4" aria-label="Source 4: Knight First Amendment Institute, Levels of Autonomy for AI Agents">[4]</a> are this page's synthesis, not one-to-one claims about any source — numbers are not comparable across frameworks.</p>
+        </details>
+        <aside class="callout" aria-label="Key terms used in the levels">
+          <p><strong>Key terms used in the levels</strong></p>
+          <ul>
+            <li><strong>Run contract:</strong> The brief you give an agent before it starts — goal, scope, non-goals, permissions, stop rule, required evidence, escalation owner, and budget (<a href="#per-task">full checklist below</a>).</li>
+            <li><strong>Agentic Development Environment (ADE):</strong> A workspace/dashboard that supervises one or more agent runs, surfacing status and blockers without granting merge or release authority.</li>
+            <li><strong>Independent verification:</strong> Checks (tests, security, or contract checks) whose expected results come from the spec and cannot be edited by the coding agent (<a href="#verification-gate">why this gates the climb</a>).</li>
+            <li><strong>Light route vs. dark route:</strong> On the <em>light route</em> (L4), an authorised person makes the final merge/release decision; on an expressly authorised <em>dark route</em> (L5), passing independent checks and policy can release a low-risk change without a pre-release reader.</li>
+          </ul>
+        </aside>
+        <p><strong>How to read the level walkthroughs.</strong> Each level below shows what shifts for the human, an illustrative architecture diagram, and a <strong>Possible supporting components</strong> strip. Those components (sandboxes, gateways, memory, skill packs) are optional examples, not proof of a level or guarantees of safety — assess data access, identity, network, and host controls for your actual deployment.</p>
         <h3>L0 — Baseline: you write every line</h3>
-        <p>L0 is the no-agent baseline, included so the ladder has a floor. You write the code; an autocomplete suggestion is the most delegation. For example, try delegating a bounded chore to an agent on request, if appropriate. Concepts that apply here: <a href="concept.html#context-engineering">context engineering</a> (what you paste into the prompt) and <a href="concept.html#verification-engineering">verification engineering</a> (how you check your own work).</p>
+        <p>Every keystroke is yours: L0 is the no-agent baseline, included so the ladder has a floor. You write the change directly — with autocomplete at most — and run your own checks before shipping. Consider trying a bounded chore on request (L1) only when delegation makes sense for the task.</p>
+        <aside class="callout" aria-label="L0: What changes for you">
+          <p><strong>What changes for you</strong></p>
+          <ul>
+            <li><strong>You keep doing:</strong> Writing every line, running checks, and holding the full design in your head.</li>
+            <li><strong>Human payoff:</strong> Zero delegation overhead and complete line-level understanding — still the right setting for novel architecture, ambiguous security-critical changes, or work where writing code is how you discover the design.</li>
+            <li><strong>Trade-off / watch out for:</strong> All mechanical typing, boilerplate, and test-iteration time stays on you.</li>
+          </ul>
+        </aside>
+        <p><strong>Concepts &amp; boundaries:</strong> <a href="concept.html#context-engineering">Context engineering</a> (what you keep in view) and <a href="concept.html#verification-engineering">verification engineering</a> (how you check your own work) start here; autonomy is always chosen per task<a href="#source-1" aria-label="Source 1: Dan Shapiro, The Five Levels: from Spicy Autocomplete to the Dark Factory">[1]</a><a href="#source-2" aria-label="Source 2: Addy Osmani, Agentic Autonomy Levels">[2]</a>.</p>
         <figure class="concept-figure" data-diagram="static" id="fig-level-0">
           <figcaption id="fig-level-0-title-caption">Figure 2. L0 baseline — the person writes and owns every line; the agent is absent or autocomplete-only.</figcaption>
           <details class="figure-reading">
@@ -204,7 +861,17 @@
         </figure>
         <aside aria-label="L0 possible supporting components"><p><strong>Possible supporting components</strong> — An optional <a href="tech-radar.html#models-coding-tools">coding client</a> can offer suggestions; use <a href="tech-radar.html#verification">verification</a> to check the authored change.</p></aside>
         <h3>L1 — Operator: the agent helps when asked</h3>
-        <p>This page calls the L1 role <em>operator</em>: the person prompts, reviews, and remains accountable for every line. Shapiro’s L1 describes delegating discrete tasks; his L0 already includes autocomplete. The Concepts that make this level useful rather than busywork: <a href="concept.html#context-engineering">context engineering</a> and <a href="concept.html#harness-engineering">harness engineering</a> — Osmani sets the ceiling for the level by risk and reversibility<a href="#source-2" aria-label="Source 2: Addy Osmani, Agentic Autonomy Levels">[2]</a>.</p>
+        <p>One assistant, one disciplined harness: at L1 you ask a coding agent to draft small, bounded code changes inside granted tools while you stay in direct control as the <em>operator</em><a href="#source-4" aria-label="Source 4: Knight First Amendment Institute, Levels of Autonomy for AI Agents">[4]</a>. There is no autonomous rework loop yet, so you inspect every suggested line before it enters the codebase.</p>
+        <aside class="callout" aria-label="L1: What changes for you">
+          <p><strong>What changes for you</strong></p>
+          <ul>
+            <li><strong>You stop doing:</strong> Typing repetitive boilerplate, routine syntax lookups, and first-draft scaffolding from scratch.</li>
+            <li><strong>You start doing:</strong> Curating focused context for bounded prompts and inspecting every suggested line before accepting it.</li>
+            <li><strong>Human payoff:</strong> Faster first drafts on small, bounded tasks with lower blank-page friction, while keeping direct line-by-line control over what enters the repo.</li>
+            <li><strong>Watch out for:</strong> Plausible-looking suggestions still introduce real bugs or security flaws; reading every line and testing for risk remain essential.</li>
+          </ul>
+        </aside>
+        <p><strong>Concepts &amp; boundaries:</strong> <a href="concept.html#context-engineering">Context engineering</a> and <a href="concept.html#harness-engineering">harness engineering</a> make L1 useful rather than busywork; Osmani sets the ceiling for the level by risk and reversibility<a href="#source-2" aria-label="Source 2: Addy Osmani, Agentic Autonomy Levels">[2]</a>.</p>
         <figure class="concept-figure" data-diagram="static" id="fig-level-1">
           <figcaption id="fig-level-1-title-caption">Figure 3. L1 operator — one agent in one harness; the person supplies context and reads every line.</figcaption>
           <details class="figure-reading">
@@ -223,7 +890,17 @@
         </figure>
         <aside aria-label="L1 possible supporting components"><p><strong>Possible supporting components (selected)</strong> — A <a href="tech-radar.html#models-llm">model</a> and <a href="tech-radar.html#models-coding-tools">coding client</a> generate and present suggestions; a <a href="tech-radar.html#harness-frameworks">harness</a> bounds tools and carries the context gate, skill-pack version and run records. The person checks the result.</p></aside>
         <h3>L2 — Collaborator: the agent does the typing, you read the diffs</h3>
-        <p>At L2 the agent edits files, runs tests and reworks within agreed limits, and the person reviews every diff before it ships. This page calls the role <em>collaborator</em>. This is where <a href="concept.html#loop-engineering">loop engineering</a> and <a href="concept.html#verification-engineering">verification engineering</a> start to carry weight: the agent's rework loop is only as good as the checks it runs. The <a href="tech-scan-agents.html">coding agents</a> page covers which tools sit here; <a href="tech-scan-harness.html">the harness</a> page covers what keeps the loop bounded.</p>
+        <p>The bot takes the keyboard; you keep the diff. At L2 a coding agent edits across files, runs automated tests, and reworks failures inside an isolated sandbox and bounded loop, while you act as <em>collaborator</em><a href="#source-4" aria-label="Source 4: Knight First Amendment Institute, Levels of Autonomy for AI Agents">[4]</a> and review every diff before it ships.</p>
+        <aside class="callout" aria-label="L2: What changes for you">
+          <p><strong>What changes for you</strong></p>
+          <ul>
+            <li><strong>You stop doing:</strong> Manually applying multi-file mechanical edits and running the edit → fail → fix unit-test cycle by hand.</li>
+            <li><strong>You start doing:</strong> Scoping a bounded task with clear limits (a run contract), reviewing the resulting diff, and directing rework when design or edge cases miss the mark.</li>
+            <li><strong>Human payoff:</strong> Reclaims hands-on keyboard time and tedious test-fix loops so your cognitive load shifts toward verifying intent, edge cases, and maintainability across the diff.</li>
+            <li><strong>Watch out for:</strong> Review load can climb quickly if diffs grow large or arrive faster than you can read carefully — the entry point to reviewer fatigue.</li>
+          </ul>
+        </aside>
+        <p><strong>Concepts &amp; boundaries:</strong> <a href="concept.html#loop-engineering">Loop engineering</a> and <a href="concept.html#verification-engineering">verification engineering</a> carry weight here because the agent's rework loop is only as good as the checks it runs. See <a href="tech-scan-agents.html">coding agents</a> for tools that sit here and <a href="tech-scan-harness.html">the harness</a> for what keeps the loop bounded.</p>
         <figure class="concept-figure" data-diagram="static" id="fig-level-2">
           <figcaption id="fig-level-2-title-caption">Figure 4. L2 collaborator — the loop appears inside a sandbox; the person still reads every diff.</figcaption>
           <details class="figure-reading">
@@ -242,7 +919,17 @@
         </figure>
         <aside aria-label="L2 possible supporting components"><p><strong>Possible supporting components (selected)</strong> — A <a href="tech-radar.html#harness-frameworks">harness</a> constrains the agent and carries the context gate plus skill-pack version; a <a href="tech-radar.html#sandbox">sandbox</a> limits execution exposure; <a href="tech-radar.html#verification">verification</a> checks the change. The person reads every diff.</p></aside>
         <h3>L3 — Consultant: supervise delegated work and review evidence</h3>
-        <p>At L3 this page illustrates a person supervising one or more agents and reviewing evidence; inspecting a diff may still be necessary. Parallel agents and worktrees are optional, not a level criterion. Shapiro’s L3 specifically describes reviewing many diffs<a href="#source-1" aria-label="Source 1: Dan Shapiro, The Five Levels: from Spicy Autocomplete to the Dark Factory">[1]</a>; this page uses a different boundary. Gametime describes its own repository-level assessment<a href="#source-13" aria-label="Source 13: Gametime, How Gametime Engineering Hit Level 3">[13]</a>, not a per-task classification.</p>
+        <p>The graph opens — verification leaves the author's hands. At L3 an Agentic Development Environment (ADE) supervises one or more coding agents while independent verification checks test the same commit in separate sandboxes, letting you shift as <em>consultant</em><a href="#source-4" aria-label="Source 4: Knight First Amendment Institute, Levels of Autonomy for AI Agents">[4]</a> from reading every diff line by line to evaluating task evidence and inspecting code selectively where risk warrants.</p>
+        <aside class="callout" aria-label="L3: What changes for you">
+          <p><strong>What changes for you</strong></p>
+          <ul>
+            <li><strong>You stop doing:</strong> Acting as the sole line-by-line safety net for routine correctness, security, and contract checks on every diff.</li>
+            <li><strong>You start doing:</strong> Supervising delegated tasks, weighing independent verification evidence against the spec, and diving into code selectively where risk, ambiguity, or check gaps require human judgment.</li>
+            <li><strong>Human payoff:</strong> Relieves L2 reviewer fatigue and increases the scope of well-tested changes one engineer can oversee without lowering verification quality — because independent checks test the same commit outside the coding agent's control.</li>
+            <li><strong>Watch out for:</strong> Evidence is only as trustworthy as the checks behind it; weak or incomplete checks create blind spots, and inspecting code directly remains necessary whenever stakes or uncertainty are high.</li>
+          </ul>
+        </aside>
+        <p><strong>Concepts &amp; boundaries:</strong> Parallel agents and worktrees are optional, not a level criterion. See <a href="concept.html#verification-engineering">verification engineering</a> and <a href="tech-scan-verification.html">the verification scan</a> for independent checks, and <a href="tech-scan-agents.html">coding agents</a> for ADE supervision surfaces (cross-framework notes on Shapiro's L3 boundary<a href="#source-1" aria-label="Source 1: Dan Shapiro, The Five Levels: from Spicy Autocomplete to the Dark Factory">[1]</a> sit above under the summary table).</p>
         <figure class="concept-figure" data-diagram="static" id="fig-level-3">
           <figcaption id="fig-level-3-title-caption">Figure 5. L3 consultant — the graph appears: build gate, three independent verification bots on one commit, join and route; the ADE supervises.</figcaption>
           <details class="figure-reading">
@@ -261,7 +948,17 @@
         </figure>
         <aside aria-label="L3 possible supporting components"><p><strong>Possible supporting components (selected)</strong> — An <a href="tech-radar.html#agentic-development-environments">agentic development environment</a> coordinates supervised tasks; each bot has a <a href="tech-radar.html#sandbox">sandbox</a> and <a href="tech-radar.html#harness-frameworks">harness</a>; an optional model/tool <a href="tech-radar.html#gateways">gateway</a> routes approved traffic only and is not a security boundary by itself; <a href="tech-radar.html#verification">verification</a> supplies independent evidence. Worktrees separate working copies; they are not a security boundary.</p></aside>
         <h3>L4 — Approver: delegate a broader goal</h3>
-        <p>At L4 the agent can plan and carry out a broader goal within agreed limits. A persistent agent or event trigger is optional, not a defining feature. People set goals and authorised roles make applicable approval, merge and release decisions. The <a href="tech-scan-workflows-factories.html">workflows and factories</a> and <a href="tech-scan-verification.html">verification</a> pages discuss orchestration and evidence.</p>
+        <p>The factory floor hums; you decide the exceptions. At L4 agents plan and carry out a broader multi-step goal inside a run contract and guardrails on the <em>light route</em>, while you act as <em>approver</em><a href="#source-4" aria-label="Source 4: Knight First Amendment Institute, Levels of Autonomy for AI Agents">[4]</a> — setting goals, resolving exceptions, and making applicable approval, merge, and release decisions.</p>
+        <aside class="callout" aria-label="L4: What changes for you">
+          <p><strong>What changes for you</strong></p>
+          <ul>
+            <li><strong>You stop doing:</strong> Breaking down and babysitting every routine implementation and verification step across a multi-step change.</li>
+            <li><strong>You start doing:</strong> Defining clear goals, boundaries, and budgets upfront (the run contract), resolving exceptions and ambiguous rules, and making final approval, merge, or release decisions.</li>
+            <li><strong>Human payoff:</strong> Frees senior engineering attention from routine coordination so you can focus on product intent, trade-offs, and governance decisions — while keeping an authorised human in charge of what ships.</li>
+            <li><strong>Watch out for:</strong> Poorly specified goals or decaying run contracts turn into expensive rework loops and supervision overhead<a href="#source-11" aria-label="Source 11: Augment Code, Steve Yegge's 8 Levels of AI Development">[11]</a>; step back down if interventions cluster<a href="#source-2" aria-label="Source 2: Addy Osmani, Agentic Autonomy Levels">[2]</a>.</li>
+          </ul>
+        </aside>
+        <p><strong>Concepts &amp; boundaries:</strong> Persistent triage agents and event triggers are optional, not defining criteria; agent approval never substitutes for an authorised person's decision. See <a href="tech-scan-workflows-factories.html">workflows and factories</a> and <a href="tech-scan-verification.html">verification</a> for orchestration and evidence patterns.</p>
         <figure class="concept-figure" data-diagram="static" id="fig-level-4">
           <figcaption id="fig-level-4-title-caption">Figure 6. L4 approver — persistent triage bot, dev session and verification bots inside a light-route factory; authorised people decide.</figcaption>
           <details class="figure-reading">
@@ -280,7 +977,17 @@
         </figure>
         <aside aria-label="L4 possible supporting components"><p><strong>Possible supporting components (selected)</strong> — A <a href="tech-radar.html#software-factories">software factory</a> runs the light route; an <a href="tech-radar.html#agentic-development-environments">ADE</a> shows status; <a href="tech-radar.html#persistent-agents">persistent agents</a> supply role bots with guarded memory writes; <a href="tech-radar.html#context-memory">context and memory</a> enter as selected, checked slices; an optional <a href="tech-radar.html#gateways">gateway</a> routes approved model/tool traffic only; guardrails protect approved models, tools, data and merge/deploy; <a href="tech-radar.html#verification">verification</a> supplies evidence. Authorised people retain applicable approval decisions.</p></aside>
         <h3>L5 — Observer: outcomes by exception</h3>
-        <p>At L5 an authorised automation route can carry a change to release without a person reading it first; the person watches outcomes and intervenes by exception. This page calls the role <em>observer</em>. Shapiro's March 2026 dark factories post describes StrongDM's Attractor — a feedback-loop factory explained by StrongDM's CTO Justin Massa — alongside Trycycle, Shapiro's own minimal skill<a href="#source-9" aria-label="Source 9: Dan Shapiro, Dark Factories: Rise of the Trycycle">[9]</a>; the StrongDM account is a vendor self-description, not an independently verified benchmark. The Oversight Ladder<a href="#source-10" aria-label="Source 10: dominik_ddd, The Oversight Ladder: The Five Levels of AI Coding Autonomy">[10]</a> is explicit that this level suits "exploration and throwaway work, not production a business depends on". Concepts behind it: <a href="concept.html#software-factory">the software factory</a> with light and dark routes, guardrails, and model selection.</p>
+        <p>You watch the skyline; the authorised floor runs itself. At L5 an expressly authorised low-risk change type can pass independent checks and policy onto a <em>dark route</em> without a pre-release reader, while you act as <em>observer</em><a href="#source-4" aria-label="Source 4: Knight First Amendment Institute, Levels of Autonomy for AI Agents">[4]</a> — monitoring outcomes by exception and holding the stop and rollback controls.</p>
+        <aside class="callout" aria-label="L5: What changes for you">
+          <p><strong>What changes for you</strong></p>
+          <ul>
+            <li><strong>You stop doing:</strong> Pre-reading individual changes for a narrowly scoped, expressly authorised low-risk change type (or throwaway exploration).</li>
+            <li><strong>You start doing:</strong> Governing route boundaries, watching outcome telemetry for anomalies, and keeping stop and tested rollback controls ready.</li>
+            <li><strong>Human payoff:</strong> Removes manual pre-release bottlenecks only where risk is tightly bounded and recovery is proven — useful mainly for throwaway prototypes or exploration<a href="#source-10" aria-label="Source 10: dominik_ddd, The Oversight Ladder: The Five Levels of AI Coding Autonomy">[10]</a> or narrow, expressly authorised low-risk maintenance, freeing human review for higher-risk work.</li>
+            <li><strong>Watch out for:</strong> Treating L5 as a production default invites expensive mistakes<a href="#source-10" aria-label="Source 10: dominik_ddd, The Oversight Ladder: The Five Levels of AI Coding Autonomy">[10]</a>, and rollback cannot undo every effect; keep higher-risk changes on the light route and treat L5 as a design direction, not a target.</li>
+          </ul>
+        </aside>
+        <p><strong>Concepts &amp; boundaries:</strong> Behind L5 sit <a href="concept.html#software-factory">the software factory</a> with light and dark routes, guardrails, and model selection. See <a href="#l5-direction">L5: a direction, not a target</a> for the evidence limits and why unattended release stays restricted to narrow, expressly authorised work.</p>
         <figure class="concept-figure" data-diagram="static" id="fig-level-5">
           <figcaption id="fig-level-5-title-caption">Figure 7. L5 observer — the same factory floor takes an authorised dark route for a low-risk change; monitoring, stop and rollback surround it.</figcaption>
           <details class="figure-reading">
@@ -301,7 +1008,13 @@
       </section>
       <section id="verification-gate">
         <h2>Verification is the gate</h2>
-        <p>This page recommends stronger evidence as delegation increases; it does not prescribe a universal gate or attribute fixed thresholds to the <a href="concept.html#verification-engineering">verification concept</a>. A credible independent oracle is an expected result or assessment grounded outside the agent’s own output. Protect the checks, inputs and retained evidence from the authoring agent; protecting a weak check alone does not make it credible. Choose tests, independent review and recovery for the task’s risks. The <a href="tech-scan-verification.html">verification scan</a> discusses methods. These checks have limits and do not guarantee safety.</p>
+        <p>Independent verification is what makes higher autonomy save time instead of creating rework. As you step back from reading every line (L1) to reviewing diffs (L2) to weighing evidence (L3+), checks must catch mistakes the human is no longer inspecting directly. That requires <strong>independent expected results</strong> — tests, security checks, or spec-based assertions grounded outside the authoring agent's own output — with both the checks and retained evidence protected from the agent that wrote the code. Protection alone is not enough: weak or incomplete checks still miss defects and do not guarantee safety, so scale checks, review, and recovery to the task's actual risk rather than applying a fixed universal threshold (see <a href="concept.html#verification-engineering">verification engineering</a> and the <a href="tech-scan-verification.html">verification scan</a>).</p>
+        <p>Addy Osmani frames the same gate as three questions to answer before raising autonomy on a task<a href="#source-2" aria-label="Source 2: Addy Osmani, Agentic Autonomy Levels">[2]</a>:</p>
+        <ul>
+          <li><strong>How quickly will we know we're wrong about what it's doing?</strong> Detection latency sets the ceiling on how much damage an autonomous run can do.</li>
+          <li><strong>How cleanly can we undo what it's doing?</strong> Compare the realistic recovery time and irreversible effects with the task’s risk; rollback alone may not undo all harm.</li>
+          <li><strong>What would prove we're right about what it's doing?</strong> The check must be independent of the agent that produced the work.</li>
+        </ul>
         <div class="table-scroll" tabindex="0" role="region" aria-label="Illustrative verification checks by maturity level; scroll horizontally if needed">
           <table class="compact-table">
             <caption>Illustrative checks to consider at each level, adjusted to the task’s risk.</caption>
@@ -311,31 +1024,36 @@
             <tbody>
               <tr><td>L1</td><td>You can run the code and read what the agent suggests</td><td>Incorrect suggestions can become shipped defects; review and test for the risk</td></tr>
               <tr><td>L2</td><td>Automated tests exist and the agent runs them in its loop</td><td>The agent now types; the person reads diffs, checks can help catch defects that review misses</td></tr>
-              <tr><td>L3</td><td>Independent expected results and protected checks and evidence</td><td>A weak or self-approved check can miss a defect even with one agent</td></tr>
-              <tr><td>L4</td><td>Independent evidence and risk-appropriate recovery</td><td>Broader delegated work needs credible evidence and a way to recover</td></tr>
-              <tr><td>L5</td><td>Authorised route, monitored exceptions, proven stop and rollback</td><td>An authorised release route needs independent evidence and intervention capability</td></tr>
+              <tr><td>L3</td><td>Independent expected results and protected checks and evidence</td><td>If the coding agent writes or edits its own checks, wrong assumptions pass silently; independent evidence is what lets you stop reading every diff line by line</td></tr>
+              <tr><td>L4</td><td>Independent evidence and risk-appropriate recovery</td><td>Multi-step changes widen blast radius; independent evidence narrows human review to exceptions, while recovery limits harm when a blind spot slips through</td></tr>
+              <tr><td>L5</td><td>Authorised route, monitored exceptions, proven stop and rollback</td><td>With no pre-release reader on an authorised low-risk route, fast detection, a working stop control, and tested rollback are the only safety net — and even rollback cannot undo every effect</td></tr>
             </tbody>
           </table>
         </div>
-        <p>Addy Osmani frames the same gate as three questions to answer before raising autonomy on a task<a href="#source-2" aria-label="Source 2: Addy Osmani, Agentic Autonomy Levels">[2]</a>:</p>
-        <ul>
-          <li><strong>How quickly will we know we're wrong about what it's doing?</strong> Detection latency sets the ceiling on how much damage an autonomous run can do.</li>
-          <li><strong>How cleanly can we undo what it's doing?</strong> Compare the realistic recovery time and irreversible effects with the task’s risk; rollback alone may not undo all harm.</li>
-          <li><strong>What would prove we're right about what it's doing?</strong> The check must be independent of the agent that produced the work.</li>
-        </ul>
       </section>
       <section id="plateaus">
         <h2>The two plateaus</h2>
         <p>Both organisational and technical constraints can limit further delegation. Naming them helps teams diagnose a stall instead of blaming the tool.</p>
         <h3>L2 to L3: reviewer fatigue</h3>
-        <p>At L2 the person reads every diff. Parallel work can increase review volume, but is not needed for L3. Skimming is not a substitute for credible independent evidence. Anthropic’s measurement work<a href="#source-8" aria-label="Source 8: Anthropic, Measuring Agent Autonomy">[8]</a> reports longer unattended Claude Code sessions while many sampled tool calls still involved people; it does not establish a safe review threshold.</p>
+        <ul>
+          <li><strong>What it feels like:</strong> Agents generate diffs faster than people can carefully read them; engineers spend their day reviewing machine-written code instead of designing, and fatigue tempts rubber-stamping.</li>
+          <li><strong>Why teams stall:</strong> At L2, human diff reading is the primary safety net. Running agents in parallel can compound review volume, and Anthropic's telemetry shows that even as uninterrupted Claude Code sessions lengthen, people remain involved in a large share of sampled tool calls — oversight load does not vanish on its own<a href="#source-8" aria-label="Source 8: Anthropic, Measuring Agent Autonomy">[8]</a>.</li>
+          <li><strong>What unblocks it:</strong> Moving routine correctness, security, and contract checks into independent, protected verification so humans review evidence and inspect high-risk code selectively rather than skimming every diff. (Parallel agents remain optional.)</li>
+        </ul>
         <h3>L3 to L4: spec quality and supervision</h3>
-        <p>Broader goals require clear scope, expected results and supervision. Steve Yegge’s account, analysed by Augment Code<a href="#source-11" aria-label="Source 11: Augment Code, Steve Yegge’s 8 Levels of AI Development">[11]</a>, describes coordination challenges when agents outnumber supervisors. Triggers and persistent agents are optional; human review or approval of a change can remain necessary at any level. Shapiro’s Trycycle account<a href="#source-9" aria-label="Source 9: Dan Shapiro, Dark Factories: Rise of the Trycycle">[9]</a> describes a plan–implement–check loop.</p>
-        <p>Gametime's published levels show the same pattern at repository scale: web and mobile repos at L3, the backend at high L2 on Shapiro's framework<a href="#source-13" aria-label="Source 13: Gametime, How Gametime Engineering Hit Level 3">[13]</a>. Score per task and per repo, cap by risk, and let different parts of the system sit at different levels.</p>
+        <ul>
+          <li><strong>What it feels like:</strong> Delegating larger goals produces plausible-looking rework loops or coordination overhead where supervising agents takes more effort than doing the work directly.</li>
+          <li><strong>Why teams stall:</strong> Broader goals expose ambiguous specs and unclear stopping rules. Augment Code's analysis of Steve Yegge's progression highlights the coordination breakdown that emerges when agents outnumber supervising humans<a href="#source-11" aria-label="Source 11: Augment Code, Steve Yegge's 8 Levels of AI Development">[11]</a>.</li>
+          <li><strong>What unblocks it:</strong> Tighter run contracts (explicit scope, non-goals, expected results, and escalation rules) and structured plan–implement–check loops (such as Shapiro's Trycycle pattern<a href="#source-9" aria-label="Source 9: Dan Shapiro, Dark Factories: Rise of the Trycycle">[9]</a>), while keeping human approval on decisions that warrant it.</li>
+        </ul>
       </section>
       <section id="per-task">
         <h2>Score per task, cap by risk</h2>
-        <p>A team does not have a level; a task does. The Futurum analysis of Qodo's L1–L4 earned-autonomy framework says the same in Qodo's numbering: "a team can operate at L4 for some workflows while keeping others at L3"<a href="#source-12" aria-label="Source 12: Futurum Group, Qodo Builds the Governance Layer Agentic SDLC Has Been Missing">[12]</a>. The METR study<a href="#source-6" aria-label="Source 6: METR, Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity">[6]</a> of 16 experienced open-source developers on 246 tasks in familiar repositories using early-2025 AI tools adds a setting-specific warning about measurement: developers' own estimates of how much the agent sped them up were far more optimistic than observed completion times — so score tasks on observable behaviours (what the person read, which checks ran, whether rollback was needed), not on self-reported velocity.</p>
+        <p>A team does not have a level; a task does. The Futurum analysis of Qodo's L1–L4 earned-autonomy framework makes the same point in Qodo's numbering: "a team can operate at L4 for some workflows while keeping others at L3"<a href="#source-12" aria-label="Source 12: Futurum Group, Qodo Builds the Governance Layer Agentic SDLC Has Been Missing">[12]</a>. Gametime's published levels show the same split at repository scale — web and mobile repos at L3, the backend at high L2 on Shapiro's framework<a href="#source-13" aria-label="Source 13: Gametime, How Gametime Engineering Hit Level 3">[13]</a>. Score per task and per repo, cap by risk, and let different parts of the system sit at different levels.</p>
+        <aside class="callout" aria-label="Why we score behaviour, not perceived speed">
+          <p><strong>Why we score behaviour, not perceived speed</strong></p>
+          <p>The METR study<a href="#source-6" aria-label="Source 6: METR, Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity">[6]</a> of 16 experienced open-source developers across 246 tasks in familiar repositories using early-2025 AI tools found that developers' own estimates of how much the agent sped them up were far more optimistic than observed completion times. Score tasks on observable behaviours — what the person read, which checks ran, and whether rollback or rework was needed — not on self-reported velocity.</p>
+        </aside>
         <p>Before raising autonomy on a task, write the run contract. Osmani's checklist<a href="#source-2" aria-label="Source 2: Addy Osmani, Agentic Autonomy Levels">[2]</a> covers:</p>
         <ul>
           <li><strong>Goal</strong> — the outcome, in one sentence.</li>
@@ -347,12 +1065,44 @@
           <li><strong>Escalation</strong> — who decides when the agent is unsure.</li>
           <li><strong>Budget</strong> — time, tokens and cost ceiling for the run.</li>
         </ul>
-        <p>Then cap by risk. Osmani's metrics for judging whether autonomy is working<a href="#source-2" aria-label="Source 2: Addy Osmani, Agentic Autonomy Levels">[2]</a>: mean time between interventions, longest successful unattended run with accepted work, defect escape rate, and token cost per accepted change. If interventions cluster, the level is too high for that task; step down.</p>
+        <p>Then cap by risk. Osmani's four metrics for judging whether autonomy is actually working<a href="#source-2" aria-label="Source 2: Addy Osmani, Agentic Autonomy Levels">[2]</a>:</p>
+        <ul>
+          <li><strong>Mean time between interventions</strong> — how often a person has to step in and rescue a run.</li>
+          <li><strong>Longest successful unattended run with accepted work</strong> — how much scope the setup reliably finishes without rework.</li>
+          <li><strong>Defect escape rate</strong> — whether higher delegation is letting more mistakes slip past checks.</li>
+          <li><strong>Token cost per accepted change</strong> — whether automated rework loops are quietly burning budget for low yield.</li>
+        </ul>
+        <p>If interventions cluster, the level is too high for that task; step down.</p>
       </section>
       <section id="delivery-system">
         <h2>What the delivery system needs to support</h2>
-        <p>The organisational axis matters as much as the task axis. The 2025 DORA report<a href="#source-5" aria-label="Source 5: Google Cloud, Announcing the 2025 DORA Report">[5]</a>, based on roughly 5,000 professionals, reported an association between AI adoption and <em>worse</em> delivery stability, and described how surrounding practices influence outcomes — "AI doesn't fix a team; it amplifies what's already there". DORA names seven capabilities that magnify AI's benefits: a clear and communicated AI stance, healthy data ecosystems, AI-accessible internal data, user-centric focus, strong version control, small batches and quality internal platforms<a href="#source-5" aria-label="Source 5: Google Cloud, Introducing DORA’s inaugural AI Capabilities Model">[5]</a>. The <a href="transformation.html">transformation page</a> covers building those capabilities; the short version for this ladder is that <strong>your delivery system caps the level any task can safely reach</strong>. Weak version control or slow feedback can limit the autonomy appropriate to a particular task; DORA’s association does not establish a universal L3 ceiling. The <a href="tech-scan-delivery.html">delivery scan</a> covers the release and rollback side of that cap.</p>
-        <p>The security of the delivery system is part of that cap. Before any task runs at L4, or on an authorised dark route at L5, check three things: that a stolen developer or agent credential cannot change workflow and pipeline files without a person’s approval, that checks on unreviewed changes cannot read deployment secrets, and that nothing releases without the applicable decision. In November 2026, two software companies disclosed attacks that went from one stolen developer credential through source control and automation to production systems<a href="#source-14" aria-label="Source 14: Doist, Security incident in November 2026">[14]</a><a href="#source-15" aria-label="Source 15: 1Password, Update on a security incident involving 1Password’s backend systems">[15]</a>. <a href="concept.html#protect-workflow">Protecting the workflow itself</a> covers the checks behind them.</p>
+        <p>The organisational axis matters as much as the task axis. The 2025 DORA report<a href="#source-5" aria-label="Source 5: Google Cloud, Announcing the 2025 DORA Report">[5]</a>, based on roughly 5,000 professionals, reported an association between AI adoption and <em>worse</em> delivery stability, and described how surrounding practices influence outcomes — "AI doesn't fix a team; it amplifies what's already there". DORA names seven capabilities that magnify AI's benefits: a clear and communicated AI stance, healthy data ecosystems, AI-accessible internal data, user-centric focus, strong version control, small batches and quality internal platforms<a href="#source-5" aria-label="Source 5: Google Cloud, Introducing DORA’s inaugural AI Capabilities Model">[5]</a>.</p>
+        <p>The <a href="transformation.html">transformation page</a> covers building those capabilities; the short version for this ladder is that <strong>your delivery system caps the level any task can safely reach</strong>. Weak version control or slow feedback can limit the autonomy appropriate to a particular task; DORA’s association does not establish a universal L3 ceiling. The <a href="tech-scan-delivery.html">delivery scan</a> covers the release and rollback side of that cap.</p>
+        <p>DORA's model reports survey-level associations rather than guaranteed causal gains<a href="#source-5" aria-label="Source 5: Google Cloud, Introducing DORA’s inaugural AI Capabilities Model">[5]</a>; in day-to-day engineering terms, here is how each capability lowers friction and risk for the people using agents:</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="DORA AI capabilities in developer terms; scroll horizontally if needed">
+          <table>
+            <caption>What each DORA capability gives developers in day-to-day agentic engineering.</caption>
+            <thead>
+              <tr><th scope="col">DORA capability</th><th scope="col">What it looks like for the team</th><th scope="col">Human benefit (why it helps developers)</th><th scope="col">Grounding</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Clear and communicated AI stance</td><td>Explicit guidance on approved tools, data boundaries, and acceptable use per task.</td><td>Stops developers from second-guessing what is allowed or wasting time navigating shadow-tool risk.</td><td>Framed by <a href="#source-5" aria-label="Source 5: Google Cloud, Introducing DORA’s inaugural AI Capabilities Model">[5]</a> + qualitative design intent</td></tr>
+              <tr><td>Healthy data ecosystems</td><td>Accurate, maintained documentation, specs, schemas, and test fixtures.</td><td>Agents produce fewer hallucinated or outdated edits, cutting down human debugging and rework.</td><td>Framed by <a href="#source-5" aria-label="Source 5: Google Cloud, Introducing DORA’s inaugural AI Capabilities Model">[5]</a> + qualitative design intent</td></tr>
+              <tr><td>AI-accessible internal data</td><td>Context (code conventions, architecture notes, issue history) is reachable through controlled context gates rather than locked in silos.</td><td>Less manual copy-pasting of background context into every prompt; more consistent first drafts.</td><td>Framed by <a href="#source-5" aria-label="Source 5: Google Cloud, Introducing DORA’s inaugural AI Capabilities Model">[5]</a> + qualitative design intent</td></tr>
+              <tr><td>User-centric focus</td><td>Clear acceptance criteria tied to real user outcomes rather than ticket churn.</td><td>Gives both humans and verification checks a concrete target, preventing fast generation of the wrong feature.</td><td>Framed by <a href="#source-5" aria-label="Source 5: Google Cloud, Introducing DORA’s inaugural AI Capabilities Model">[5]</a> + qualitative design intent</td></tr>
+              <tr><td>Strong version control</td><td>Clean branching, atomic history, protected main branches, and fast revert paths.</td><td>Lowers the stress of delegating edits — when an autonomous loop misfires, undoing it is routine rather than a rescue mission.</td><td>Framed by <a href="#source-5" aria-label="Source 5: Google Cloud, Introducing DORA’s inaugural AI Capabilities Model">[5]</a> + <a href="#source-2" aria-label="Source 2: Addy Osmani, Agentic Autonomy Levels">[2]</a> (clean undo) + qualitative design intent</td></tr>
+              <tr><td>Small batches</td><td>Scoped, incremental changes instead of sprawling multi-feature PRs.</td><td>Keeps diffs and evidence packs small enough for a human to reason about carefully, fighting L2 reviewer fatigue and limiting blast radius.</td><td>Framed by <a href="#source-5" aria-label="Source 5: Google Cloud, Introducing DORA’s inaugural AI Capabilities Model">[5]</a> + qualitative design intent</td></tr>
+              <tr><td>Quality internal platforms</td><td>Reliable CI, isolated sandboxes, repeatable environments, and guarded deployment pipelines.</td><td>Removes manual environment setup and lets independent checks run automatically, which is what unlocks L3+ delegation safely.</td><td>Framed by <a href="#source-5" aria-label="Source 5: Google Cloud, Introducing DORA’s inaugural AI Capabilities Model">[5]</a> + qualitative design intent</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The security of the delivery system is part of that cap. Before any task runs at L4, or on an authorised dark route at L5, verify three workflow-security controls:</p>
+        <ol>
+          <li><strong>Protected pipeline definitions:</strong> A stolen developer or agent credential cannot modify workflow or CI/CD files without human approval.</li>
+          <li><strong>Secret isolation on unreviewed runs:</strong> Checks running on unreviewed changes cannot read deployment secrets.</li>
+          <li><strong>Enforced release authority:</strong> Nothing reaches production without the applicable human decision or expressly authorised route.</li>
+        </ol>
+        <p>Why this matters: in November 2026, two software companies disclosed attacks that went from one stolen developer credential through source control and automation to production systems<a href="#source-14" aria-label="Source 14: Doist, Security incident in November 2026">[14]</a><a href="#source-15" aria-label="Source 15: 1Password, Update on a security incident involving 1Password’s backend systems">[15]</a>. <a href="concept.html#protect-workflow">Protecting the workflow itself</a> covers the checks behind them.</p>
       </section>
       <section id="l5-direction">
         <h2>L5: a direction, not a target</h2>
@@ -368,29 +1118,30 @@
         <h2>Step back down</h2>
         <p>Maturity is not a ratchet. The <a href="concept.html#software-factory">Concepts page already states the regression rule</a>: "If incidents or undone changes become more common, restore human review." Operationally, that means:</p>
         <ul>
-          <li>Stop or pause the route when evidence is missing, monitoring fails or harm increases; restore the applicable human review and use the tested recovery plan. Track the Osmani metrics per task type; a rising intervention rate or defect escape rate is the signal to lower the setting for that task.</li>
-          <li>Pause automated routes when a credential with repository or pipeline access may be compromised; resume only after it has been revoked and the route’s permissions reviewed.</li>
-          <li>Keep the run contract current — scope, stopping condition and escalation paths decay as the codebase changes.</li>
-          <li>Remember Fowler's caution about maturity models: the true outcome of an assessment "isn't what level you are but the list of things you need to work on to improve"<a href="#source-7" aria-label="Source 7: Martin Fowler, MaturityModel (bliki)">[7]</a>. A level is a diagnostic, not a badge.</li>
+          <li><strong>Stop immediately on harm or missing evidence:</strong> Pause the route when evidence is missing, monitoring fails, or harm increases; restore the applicable human review and run the tested recovery plan.</li>
+          <li><strong>Lower the level when metrics degrade:</strong> Track Osmani's metrics per task type; a rising intervention rate or defect escape rate is the signal to dial down autonomy for that task.</li>
+          <li><strong>Pause on suspected credential compromise:</strong> Halt automated routes whenever a credential with repository or pipeline access may be compromised; resume only after it is revoked and route permissions are reviewed.</li>
+          <li><strong>Keep run contracts current:</strong> Scope, stopping conditions, and escalation paths decay as the codebase changes and need periodic renewal.</li>
         </ul>
+        <p>Remember Martin Fowler's caution about maturity models: the true outcome of an assessment "isn't what level you are but the list of things you need to work on to improve"<a href="#source-7" aria-label="Source 7: Martin Fowler, MaturityModel (bliki)">[7]</a>. Treat a level as a diagnostic for where to invest next, not as a badge to chase.</p>
       </section>
       <section id="sources">
         <h2>Sources</h2>
         <p class="source-check-date">References last checked: <time datetime="2026-12-03">3 December 2026</time></p>
         <ol class="source-list">
           <li id="source-1"><a href="https://www.danshapiro.com/blog/2026/01/the-five-levels-from-spicy-autocomplete-to-the-software-factory/">Dan Shapiro, The Five Levels: from Spicy Autocomplete to the Dark Factory</a> — five-level delegation framing; the ladder names and further-delegation considerations are this page's synthesis. Used in <a href="#start-here">Where are we?</a> and <a href="#ladder">The ladder L0 to L5</a>.</li>
-          <li id="source-2"><a href="https://addyosmani.com/blog/agentic-autonomy-levels/">Addy Osmani, Agentic Autonomy Levels</a> — autonomy as a per-deployment setting, three questions, run-contract checklist, autonomy metrics. Used in <a href="#start-here">Where are we?</a>, <a href="#ladder">The ladder L0 to L5</a>, <a href="#verification-gate">Verification is the gate</a> and <a href="#per-task">Score per task, cap by risk</a>.</li>
+          <li id="source-2"><a href="https://addyosmani.com/blog/agentic-autonomy-levels/">Addy Osmani, Agentic Autonomy Levels</a> — autonomy as a per-deployment setting, three questions, run-contract checklist, autonomy metrics. Used in <a href="#start-here">Where are we?</a>, <a href="#ladder">The ladder L0 to L5</a>, <a href="#verification-gate">Verification is the gate</a>, <a href="#per-task">Score per task, cap by risk</a> and <a href="#delivery-system">What the delivery system needs to support</a>.</li>
           <li id="source-3"><a href="https://codex.danielvaughan.com/2026/04/21/ai-codebase-maturity-model-codex-cli-five-levels-self-sustaining-systems/">Daniel Vaughan, The AI Codebase Maturity Model</a> — levels defined by feedback-loop topology; three-axis assessment (autonomy, controls, governance). Used in <a href="#start-here">Where are we?</a>.</li>
           <li id="source-4"><a href="https://knightcolumbia.org/research/levels-of-autonomy-for-ai-agents">Knight First Amendment Institute, Levels of Autonomy for AI Agents</a> — operator, collaborator, consultant, approver, observer roles. Used in <a href="#start-here">Where are we?</a> and <a href="#ladder">The ladder L0 to L5</a>.</li>
           <li id="source-5"><a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report">Google Cloud, Announcing the 2025 DORA Report</a> — AI amplifies teams and delivery stability findings; <a href="https://cloud.google.com/blog/products/ai-machine-learning/introducing-doras-inaugural-ai-capabilities-model">Google Cloud, Introducing DORA’s inaugural AI Capabilities Model</a> — seven named capabilities. Used in <a href="#delivery-system">What the delivery system needs to support</a>.</li>
           <li id="source-6"><a href="https://arxiv.org/abs/2507.09089">METR, Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity</a> — 16 developers, 246 tasks; self-reports vs observed time. Used in <a href="#per-task">Score per task, cap by risk</a>.</li>
           <li id="source-7"><a href="https://martinfowler.com/bliki/MaturityModel.html">Martin Fowler, MaturityModel (bliki)</a> — maturity models as diagnostics, not badges. Used in <a href="#step-down">Step back down</a>.</li>
           <li id="source-8"><a href="https://www.anthropic.com/research/measuring-agent-autonomy">Anthropic, Measuring Agent Autonomy</a> — human-in-loop share and run lengths over time. Used in <a href="#plateaus">The two plateaus</a>.</li>
-          <li id="source-9"><a href="https://www.danshapiro.com/blog/2026/03/dark-factories-rise-of-the-trycycle/">Dan Shapiro, Dark Factories: Rise of the Trycycle</a> — StrongDM's Attractor (CTO account) and Shapiro's Trycycle skill; vendor self-description. Used in <a href="#ladder">The ladder L0 to L5</a>, <a href="#plateaus">The two plateaus</a> and <a href="#l5-direction">L5: a direction, not a target</a>.</li>
+          <li id="source-9"><a href="https://www.danshapiro.com/blog/2026/03/dark-factories-rise-of-the-trycycle/">Dan Shapiro, Dark Factories: Rise of the Trycycle</a> — StrongDM's Attractor (CTO account) and Shapiro's Trycycle skill; vendor self-description. Used in <a href="#plateaus">The two plateaus</a> and <a href="#l5-direction">L5: a direction, not a target</a>.</li>
           <li id="source-10"><a href="https://dev.to/dominik_ddd/the-oversight-ladder-the-five-levels-of-ai-coding-autonomy-1d94">dominik_ddd, The Oversight Ladder: The Five Levels of AI Coding Autonomy</a> — dial not scoreboard; Level 5 domain limits. Used in <a href="#ladder">The ladder L0 to L5</a> and <a href="#l5-direction">L5: a direction, not a target</a>.</li>
-          <li id="source-11"><a href="https://www.augmentcode.com/guides/steve-yegge-8-levels-ai-assisted-development">Augment Code, Steve Yegge's 8 Levels of AI Development</a> — eight-level progression and coordination problems at the top. Used in <a href="#plateaus">The two plateaus</a> and <a href="#l5-direction">L5: a direction, not a target</a>.</li>
+          <li id="source-11"><a href="https://www.augmentcode.com/guides/steve-yegge-8-levels-ai-assisted-development">Augment Code, Steve Yegge's 8 Levels of AI Development</a> — eight-level progression and coordination problems at the top. Used in <a href="#ladder">The ladder L0 to L5</a>, <a href="#plateaus">The two plateaus</a> and <a href="#l5-direction">L5: a direction, not a target</a>.</li>
           <li id="source-12"><a href="https://futurumgroup.com/insights/qodo-builds-the-governance-layer-agentic-sdlc-has-been-missing/">Futurum Group, Qodo Builds the Governance Layer Agentic SDLC Has Been Missing</a> — Qodo's L1–L4 earned autonomy framework; per-workflow levels. Used in <a href="#start-here">Where are we?</a> and <a href="#per-task">Score per task, cap by risk</a>.</li>
-          <li id="source-13"><a href="https://gametime.co/blog/how-gametime-engineering-hit-level-3-and-why-the-real-work-starts-now/">Gametime, How Gametime Engineering Hit Level 3</a> — published per-repo L2/L3 example. Used in <a href="#ladder">The ladder L0 to L5</a> and <a href="#plateaus">The two plateaus</a>.</li>
+          <li id="source-13"><a href="https://gametime.co/blog/how-gametime-engineering-hit-level-3-and-why-the-real-work-starts-now/">Gametime, How Gametime Engineering Hit Level 3</a> — published per-repo L2/L3 example. Used in <a href="#per-task">Score per task, cap by risk</a>.</li>
           <li id="source-14"><a href="https://www.todoist.com/help/todoist/get-started/security-incident-in-november-2026-cG0EIACNU">Doist, Security incident in November 2026</a> — first-party incident report (last updated 26 November 2026): a stolen credential for the company’s version control system was used to modify automated workflows in three repositories and obtain further credentials; customer records were downloaded and no application-code changes were found. Used in <a href="#delivery-system">What the delivery system needs to support</a>.</li>
           <li id="source-15"><a href="https://1password.com/blog/update-on-nov-2026-security-incident">1Password, Update on a security incident involving 1Password’s backend systems</a> — first-party incident report (25 November 2026): an employee’s corporate GitHub account was used to access source code and push malicious code, and the attacker reached the CI/CD system holding infrastructure secrets; vault contents were not accessed and a root-cause analysis is pending. Used in <a href="#delivery-system">What the delivery system needs to support</a>.</li>
         </ol>
@@ -411,5 +1162,424 @@
 <a href="#sources">Sources</a></nav>
     </aside>
   </div>
+  <script>
+  (function () {
+    function initLadderWalkthrough() {
+      var figure = document.getElementById('fig-ladder-overview');
+      if (!figure) return;
+
+      var scroller = figure.querySelector('.figure-scroll');
+      var svg = figure.querySelector('svg.fig-ladder-svg');
+      var panel = document.getElementById('fig-ladder-walkthrough');
+      var counterEl = figure.querySelector('.ladder-slide-counter');
+      var levelEls = figure.querySelectorAll('.d-level[data-level]');
+      var levelMap = {};
+      for (var i = 0; i < levelEls.length; i++) {
+        var idxAttr = parseInt(levelEls[i].getAttribute('data-level'), 10);
+        if (!isNaN(idxAttr)) levelMap[idxAttr] = levelEls[i];
+      }
+      var levels = [0, 1, 2, 3, 4, 5].map(function (n) { return levelMap[n]; }).filter(Boolean);
+      var buttons = figure.querySelectorAll('.ladder-level-btn[data-level]');
+      var stepBtns = figure.querySelectorAll('.ladder-step-btn[data-dir]');
+      var cards = figure.querySelectorAll('.ladder-caption-card[data-card]');
+      if (levels.length !== 6 || !buttons.length || !cards.length || !scroller || !svg) return;
+
+      var LEVEL_MS = 6000;
+      var HOLD_ALL_MS = 2800;
+      var GLIDE_GUARD_MS = 1400;
+      var timerId = null;
+      var scrollSyncRaf = null;
+      var currentState = 'all';
+      var isInView = false;
+      var hasEnteredView = false;
+      var userInteracted = false;
+      var manualScrollActive = false;
+      var programmaticScrollUntil = 0;
+      var lastProgrammaticTarget = null;
+
+      var reducedMotion = Boolean(
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      );
+      var slideshowEnabled = !reducedMotion;
+
+      function clearTimer() {
+        if (timerId !== null) {
+          clearTimeout(timerId);
+          timerId = null;
+        }
+      }
+
+      function isPaused() {
+        return figure.classList.contains('diagram-paused');
+      }
+
+      function findToolbarButton(pattern) {
+        var btns = figure.querySelectorAll('.figure-toolbar .figure-btn');
+        for (var b = 0; b < btns.length; b++) {
+          if (pattern.test((btns[b].textContent || '').trim())) {
+            return btns[b];
+          }
+        }
+        return null;
+      }
+
+      function pauseViaToolbar() {
+        if (isPaused()) return;
+        var pauseBtn = findToolbarButton(/^pause$/i);
+        if (pauseBtn) {
+          pauseBtn.click();
+        } else {
+          figure.classList.add('diagram-paused');
+          clearTimer();
+        }
+      }
+
+      function updateStickyCap() {
+        if (!slideshowEnabled) {
+          figure.classList.remove('has-scrolled-cap');
+          return;
+        }
+        figure.classList.toggle('has-scrolled-cap', scroller.scrollTop >= 60);
+      }
+
+      function scrollToLevel(index, instant) {
+        if (!slideshowEnabled) return;
+        var target = levels[index];
+        if (!target) return;
+        var sRect = scroller.getBoundingClientRect();
+        var tRect = target.getBoundingClientRect();
+        if (sRect.height <= 0) return;
+        var targetTop = scroller.scrollTop + (tRect.top - sRect.top)
+                      - (sRect.height - tRect.height) / 2;
+        var clamped = Math.max(0, Math.min(targetTop, Math.max(0, scroller.scrollHeight - scroller.clientHeight)));
+        manualScrollActive = false;
+        lastProgrammaticTarget = clamped;
+        programmaticScrollUntil = Date.now() + (instant ? 400 : GLIDE_GUARD_MS);
+        scroller.scrollTo({
+          top: clamped,
+          behavior: instant ? 'auto' : 'smooth'
+        });
+        updateStickyCap();
+      }
+
+      function scrollToRoofCap(instant) {
+        if (!slideshowEnabled) return;
+        manualScrollActive = false;
+        lastProgrammaticTarget = 0;
+        programmaticScrollUntil = Date.now() + (instant ? 400 : GLIDE_GUARD_MS);
+        scroller.scrollTo({
+          top: 0,
+          behavior: instant ? 'auto' : 'smooth'
+        });
+        updateStickyCap();
+      }
+
+      function restartPillProgress(state) {
+        var key = state === 'all' ? 'all' : String(state);
+        var duration = state === 'all' ? HOLD_ALL_MS : LEVEL_MS;
+        for (var b = 0; b < buttons.length; b++) {
+          buttons[b].classList.remove('is-progress-running');
+          buttons[b].style.removeProperty('--slide-duration');
+        }
+        if (!slideshowEnabled || isPaused() || !isInView) return;
+        for (var k = 0; k < buttons.length; k++) {
+          if (buttons[k].getAttribute('data-level') === key) {
+            buttons[k].style.setProperty('--slide-duration', duration + 'ms');
+            void buttons[k].offsetWidth;
+            buttons[k].classList.add('is-progress-running');
+            break;
+          }
+        }
+      }
+
+      function applyState(state, opts) {
+        opts = opts || {};
+        currentState = state;
+        var key = state === 'all' ? 'all' : String(state);
+        var doScroll = opts.scroll !== false;
+        var instant = Boolean(opts.instant);
+        var announce = Boolean(opts.announce);
+
+        if (panel) {
+          panel.setAttribute('aria-live', announce ? 'polite' : 'off');
+        }
+
+        for (var i = 0; i < levels.length; i++) {
+          var isActive = state === 'all' || i === state;
+          if (slideshowEnabled) {
+            levels[i].classList.toggle('is-slide-active', state !== 'all' && i === state);
+            levels[i].classList.toggle('d-level-inactive', !isActive);
+            levels[i].classList.remove('is-static-selected');
+          } else {
+            levels[i].classList.remove('is-slide-active', 'd-level-inactive');
+            levels[i].classList.toggle('is-static-selected', state !== 'all' && i === state);
+          }
+        }
+
+        for (var b = 0; b < buttons.length; b++) {
+          var isCurrent = buttons[b].getAttribute('data-level') === key;
+          if (isCurrent) {
+            buttons[b].setAttribute('aria-current', 'true');
+          } else {
+            buttons[b].removeAttribute('aria-current');
+          }
+        }
+
+        if (counterEl) {
+          counterEl.textContent = state === 'all' ? 'Overview' : ('Slide ' + (state + 1) + ' / 6');
+        }
+
+        for (var c = 0; c < cards.length; c++) {
+          var match = cards[c].getAttribute('data-card') === key;
+          if (match) {
+            cards[c].removeAttribute('hidden');
+            cards[c].classList.add('is-active');
+          } else {
+            cards[c].setAttribute('hidden', '');
+            cards[c].classList.remove('is-active');
+          }
+        }
+
+        if (doScroll && slideshowEnabled) {
+          if (state === 'all') {
+            scrollToRoofCap(instant);
+          } else {
+            scrollToLevel(state, instant);
+          }
+        }
+
+        restartPillProgress(state);
+      }
+
+      function scheduleNext() {
+        clearTimer();
+        if (!slideshowEnabled || isPaused() || !isInView) return;
+        restartPillProgress(currentState);
+        var delay = currentState === 'all' ? HOLD_ALL_MS : LEVEL_MS;
+        timerId = setTimeout(function () {
+          timerId = null;
+          if (!slideshowEnabled || isPaused() || !isInView) return;
+          if (currentState === 'all') {
+            applyState(0, { scroll: true, instant: false, announce: false });
+          } else if (currentState < 5) {
+            applyState(currentState + 1, { scroll: true, instant: false, announce: false });
+          } else {
+            applyState('all', { scroll: true, instant: false, announce: false });
+          }
+          scheduleNext();
+        }, delay);
+      }
+
+      function selectByUser(state) {
+        userInteracted = true;
+        applyState(state, { scroll: true, instant: false, announce: true });
+        if (slideshowEnabled && !isPaused() && isInView) {
+          scheduleNext();
+        }
+      }
+
+      for (var j = 0; j < buttons.length; j++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            var val = btn.getAttribute('data-level');
+            if (val === 'all') {
+              selectByUser('all');
+              return;
+            }
+            var idx = parseInt(val, 10);
+            if (isNaN(idx) || idx < 0 || idx > 5) return;
+            selectByUser(idx);
+          });
+        })(buttons[j]);
+      }
+
+      for (var s = 0; s < stepBtns.length; s++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            var dir = btn.getAttribute('data-dir');
+            var next;
+            if (dir === 'prev') {
+              next = currentState === 'all' ? 5 : (currentState > 0 ? currentState - 1 : 5);
+            } else {
+              next = currentState === 'all' ? 0 : (currentState < 5 ? currentState + 1 : 0);
+            }
+            selectByUser(next);
+          });
+        })(stepBtns[s]);
+      }
+
+      for (var lv = 0; lv < levels.length; lv++) {
+        (function (el, idx) {
+          el.addEventListener('click', function () {
+            selectByUser(idx);
+          });
+        })(levels[lv], lv);
+      }
+
+      function syncCardToCenteredFloor() {
+        if (!slideshowEnabled) return;
+        var sRect = scroller.getBoundingClientRect();
+        if (sRect.height <= 0) return;
+        var midY = sRect.top + sRect.height / 2;
+        var bestIdx = 0;
+        var bestDist = Infinity;
+        for (var k = 0; k < levels.length; k++) {
+          var r = levels[k].getBoundingClientRect();
+          var center = r.top + r.height / 2;
+          var dist = Math.abs(center - midY);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestIdx = k;
+          }
+        }
+        if (bestIdx !== currentState) {
+          applyState(bestIdx, { scroll: false, announce: false });
+        }
+      }
+
+      function handleManualScrollIntent() {
+        if (!slideshowEnabled) return;
+        userInteracted = true;
+        manualScrollActive = true;
+        lastProgrammaticTarget = null;
+        programmaticScrollUntil = 0;
+        pauseViaToolbar();
+      }
+
+      scroller.addEventListener('wheel', handleManualScrollIntent, { passive: true });
+      scroller.addEventListener('touchstart', handleManualScrollIntent, { passive: true });
+      scroller.addEventListener('pointerdown', function (ev) {
+        // Clicking the scrollbar thumb or dragging inside the scroll region
+        if (ev.target === scroller) {
+          handleManualScrollIntent();
+        }
+      }, { passive: true });
+      scroller.addEventListener('keydown', function (ev) {
+        var keys = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '];
+        if (keys.indexOf(ev.key) !== -1) {
+          handleManualScrollIntent();
+        }
+      });
+
+      scroller.addEventListener('scroll', function () {
+        updateStickyCap();
+        if (!slideshowEnabled) return;
+        if (!manualScrollActive && (!isPaused() || Date.now() < programmaticScrollUntil)) {
+          return;
+        }
+        if (manualScrollActive && !isPaused()) {
+          pauseViaToolbar();
+        }
+        if (scrollSyncRaf === null) {
+          scrollSyncRaf = requestAnimationFrame(function () {
+            scrollSyncRaf = null;
+            syncCardToCenteredFloor();
+          });
+        }
+      }, { passive: true });
+
+      // Coordinate with site.js Step through button & .d-step-active mutations
+      var stepThroughBtn = findToolbarButton(/step through/i);
+      if (stepThroughBtn) {
+        stepThroughBtn.addEventListener('click', function () {
+          userInteracted = true;
+          pauseViaToolbar();
+        });
+      }
+
+      if (typeof MutationObserver === 'function') {
+        var wasPaused = isPaused();
+        var figureObserver = new MutationObserver(function () {
+          var nowPaused = isPaused();
+          if (nowPaused === wasPaused) return;
+          wasPaused = nowPaused;
+          if (nowPaused) {
+            clearTimer();
+          } else {
+            if (currentState === 'all') {
+              applyState(0, { scroll: true, instant: false, announce: false });
+            }
+            if (isInView) {
+              scheduleNext();
+            }
+          }
+        });
+        figureObserver.observe(figure, { attributes: true, attributeFilter: ['class'] });
+
+        var stepObserver = new MutationObserver(function (mutations) {
+          for (var m = 0; m < mutations.length; m++) {
+            var target = mutations[m].target;
+            if (target && target.classList && target.classList.contains('d-step-active')) {
+              if (!isPaused()) pauseViaToolbar();
+              var parentLevel = target.closest ? target.closest('.d-level[data-level]') : null;
+              if (parentLevel) {
+                var lvlIdx = parseInt(parentLevel.getAttribute('data-level'), 10);
+                if (!isNaN(lvlIdx) && lvlIdx !== currentState) {
+                  applyState(lvlIdx, { scroll: true, instant: false, announce: false });
+                }
+              }
+              break;
+            }
+          }
+        });
+        stepObserver.observe(svg, { subtree: true, attributes: true, attributeFilter: ['class'] });
+      }
+
+      if (!slideshowEnabled) {
+        if (!isPaused()) {
+          figure.classList.add('diagram-paused');
+        }
+        applyState('all', { scroll: false, instant: true, announce: false });
+        return;
+      }
+
+      // Enable vertical slideshow viewport
+      figure.classList.add('is-slideshow-active');
+
+      // Initial landing state at L0 (container-only scroll after layout settles)
+      applyState(0, { scroll: false, instant: true, announce: false });
+      requestAnimationFrame(function () {
+        scrollToLevel(0, true);
+      });
+
+      if (typeof IntersectionObserver === 'function') {
+        var io = new IntersectionObserver(function (entries) {
+          for (var e = 0; e < entries.length; e++) {
+            var visible = entries[e].isIntersecting && entries[e].intersectionRatio >= 0.25;
+            if (visible === isInView) continue;
+            isInView = visible;
+            if (isInView) {
+              if (!hasEnteredView) {
+                hasEnteredView = true;
+                if (!userInteracted) {
+                  applyState(0, { scroll: true, instant: true, announce: false });
+                }
+              }
+              if (!isPaused()) {
+                scheduleNext();
+              }
+            } else {
+              clearTimer();
+            }
+          }
+        }, { threshold: [0, 0.25] });
+        io.observe(figure);
+      } else {
+        isInView = true;
+        hasEnteredView = true;
+        if (!isPaused()) {
+          scheduleNext();
+        }
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initLadderWalkthrough, { once: true });
+    } else {
+      initLadderWalkthrough();
+    }
+  })();
+  </script>
 </body>
 </html>
