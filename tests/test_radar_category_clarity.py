@@ -60,7 +60,9 @@ TABLE_DIGESTS = {
     # Orchestrator, Traycer, OpenChamber, Kepler) on 25 November 2026.
     # Moved again when the Orca, Paradev, Paseo, OpenChamber and Kepler
     # version cells were refreshed (issue-radar-refresh, 1 December 2026).
-    'agentic-development-environments': 'ddab7b41de7de00408628f6def9163e7d3827b8f617daccb1f07a16365fe7071',
+    # Moved again when the issue #227 fix corrected the Paradev
+    # cloud-workspaces condition (4 December 2026).
+    'agentic-development-environments': '4c6986c83e5679e132cbf5e143ab4a55bb5bc281180bdd39c6a21d7b55e9711a',
     # Moved when the SonarQube Server row was added (issue #199, 30 November 2026).
     # Moved again when the Cisco MCP Scanner and Apache DevLake version cells
     # were refreshed (issue-radar-refresh, 1 December 2026).
@@ -68,7 +70,10 @@ TABLE_DIGESTS = {
     # Moved when the Azure Container Apps Sandboxes and Dynamic Sessions row
     # was added (issue #199, 30 November 2026). Moved again when the E2B and
     # Modal version cells were refreshed (issue-radar-refresh, 1 December 2026).
-    'sandbox': '3906a85c7b141a318903308fe68410618db76951cab21b8d4284c52de3f95ca2',
+    # Moved again when the issue #227 fix changed the Azure Container Apps
+    # Sandboxes and Dynamic Sessions status from Emerging to Available
+    # (4 December 2026).
+    'sandbox': 'f09da56e7c3098ca9597cf469ff946f6c6b075207b4c90cadad6ac61aa775f04',
     # Moved when the issue #189 conditions were added to Claude Code GitHub
     # Action, GitHub Agentic Workflows and Claude Ship (29 November 2026).
     # Moved again when the Atlassian Jira Coding Agent row was added

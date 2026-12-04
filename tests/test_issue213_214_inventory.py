@@ -75,8 +75,10 @@ class FollowupInventoryTests(unittest.TestCase):
         # 2 December 2026 (page-wide checked_on advance only), and again by
         # the targeted issue #218 source refresh on 3 December 2026, and
         # again by the daily reference check on 3 December 2026 (page-wide
-        # checked_on advance only).
-        self.assertEqual(digest(prior), 'e49cb45f1d2775c00b5270dcc70acf82fd3eaeb2ac629410ab1d990352eedd91')
+        # checked_on advance only), and again by the issue #227 Tech Radar
+        # fix on 4 December 2026 (Codex CLI 0.173.0 date corrected
+        # 1 December to 2 December 2026 in the recorded claim).
+        self.assertEqual(digest(prior), '45190664c607a9dd9207d891d70dcb29243513e179e9520637609c6019a6e469')
         self.assertEqual(digest(inv['history']), '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab')
         p = inv['page_passes'][PAGE]
         self.assertEqual(p['checked_on'], '2026-12-03')
