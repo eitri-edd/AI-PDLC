@@ -44,8 +44,11 @@ def inherited_records_valid(inventory):
     # eleven superseded or moved citations entered uncited_replacements and
     # replacement records joined the current inventory; history is unchanged.
     # Re-pinned again by the daily reference check on 3 December 2026
-    # (page-wide checked_on advance only).
-    return (digest(old) == 'ce77e70c3642e61d5f0a676437ecc1c651c1cfd2fdfa883b7c51910e210e0dad'
+    # (page-wide checked_on advance only). Re-pinned again by the issue #227
+    # Tech Radar fix on 4 December 2026: the Codex CLI 0.173.0 date in the
+    # recorded claim was corrected from 1 December to 2 December 2026
+    # (scope and evidence_summary); history and uncited_replacements unchanged.
+    return (digest(old) == '23d93b7b707ad5bceff27f2bc8186737854eb359dc5c5534820ec813b432c542'
             and digest(inventory['history']) == '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab'
             and digest(inventory['uncited_replacements']) == '86b97ae469c3355bf20d8231080bddd1e1012ba5a817773c5e02b7ad438b6251')
 
