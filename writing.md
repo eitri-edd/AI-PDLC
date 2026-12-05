@@ -218,7 +218,7 @@ Label additional fictional planning figures where they enter an established case
 
 ## Separate topic explanations from learning examples
 
-Use the handbook's existing blue diagram theme to explain a topic, mechanism, method or general process. Its labels show the actions, roles, decisions and relationships the reader needs to understand. The explanation should make sense without knowing the fictional application used elsewhere on the page.
+Use the handbook's existing blue diagram theme to explain a topic, mechanism, method or general process. Its labels show the actions, roles, decisions and relationships the reader needs to understand. The explanation should make sense without knowing the fictional application used elsewhere on the page. Topic diagrams authored with the shared SVG classes in [design.md](design.md#diagrams-icons-and-purposeful-motion) are rendered in both `2D` and `3D` isometric views and full-screen zoom by the shared script (`site.js`), including `data-diagram="static"` figures and `.agent-flow`. Keep node titles concise and inside their parent node bounds so callout pills, captions and text equivalents stay legible and consistent in both views.
 
 Place fictional applications, worked journeys, simulated results and example-specific evidence in clearly labelled learning-example sections. Use the shared **Method first** treatment in [design.md](design.md#topic-diagrams-and-fictional-learning-examples) on every page. Apply the same treatment to related text panels, tables and diagrams. Keep a continuous example across the relevant chapters and link its descriptive records; give a topic explanation and its application their own visual boundaries.
 
@@ -433,7 +433,7 @@ Display dates as “27 September 2026”. Store machine-readable dates as `2026-
 - [ ] Terms are explained in context and used consistently; different source definitions are mapped without changing meanings mid-procedure.
 - [ ] References use descriptive names rather than invented pointer codes; traceability is retained through links and technical records.
 - [ ] Topic diagrams explain general content in the blue theme; fictional application diagrams and related panels use the shared lavender Method first treatment specified in `design.md`.
-- [ ] Actual rendered diagram connectors, directions, labels and optional paths agree with the caption and text equivalent; checks do not rely only on relationship metadata.
+- [ ] Actual rendered diagram connectors, directions, labels and optional paths agree with the caption and text equivalent across both `2D` and `3D` views (and in full-screen zoom); checks do not rely only on relationship metadata.
 - [ ] Worked-example headers use the shared label and book mark on every page; standalone and main journey headers state a concrete learning benefit, and collapsed supplementary groups preview their subjects.
 - [ ] The overview explains the lifecycle, while the continuous learning example stays in the product chapters; supplied premises and illustrative findings remain distinguishable.
 - [ ] Ambiguous terms have a clear scope; house definitions and named external methodologies remain distinguishable.

@@ -1,11 +1,11 @@
 # Design system proposal
 
 For EDS’s AI-Software Development Lifecycle knowledge site
-Status: Proposed visual system · Version: 0.8 · Updated: 7 November 2026
+Status: Proposed visual system · Version: 0.9 · Updated: 5 December 2026
 
 ## Design direction
 
-Build a sleek, polished, white-based enterprise knowledge site ("Editorial Enterprise Light", futuristic refresh) with pure white reading surfaces, whisper-quiet cool-alabaster panels, precision royal-blue accents extended by a sky-cyan secondary (`#0EA5E9`) and indigo, a subtle ambient sky wash behind the canvas, gradient accent hairlines on headings, cards and active navigation, crisp typographic hierarchy with a geometric display face (Space Grotesk) for titles and system labels, and generous whitespace. The experience should feel like an authoritative, modern engineering and product handbook—effortless to scan, comfortable for long-form reading, and crystal clear when presenting complex multi-agent workflows, human decision gates and delivery status.
+Build a sleek, futuristic enterprise engineering handbook ("Holographic Obsidian-Cobalt & Ice-Glass HUD") with a deep obsidian-cobalt translucent glass command header (`rgba(7, 20, 43, 0.92)`), a luminous electric-cyan (`#00D2FF`) reading-progress telemetry beam, a cool atmospheric ice-blue canvas (`#ECF3FF`) layered with subtle dual-scale architectural coordinate gridlines (`24px` and `120px`), frosted translucent reading panels, holographic article headers with an animated cobalt-to-cyan scanner top border and corner reticle accent, deep-navy gradient table headers (`#07142B` → `#153573`) with crisp ice-white typography (`#E0F2FE`), cursor-tracking cyan sheen on interactive cards, and geometric display typography (`Space Grotesk`) paired with `Inter` and `JetBrains Mono`. The experience should feel like a precision engineering console—effortless to scan, comfortable for long-form reading, and crystal clear when presenting complex multi-agent workflows, human decision gates and delivery status.
 
 This is a proposed project design system, not an official EDS brand standard. Confirm approved identity assets and corporate requirements before launch. Use the project title and icon mark until an approved corporate logo is available.
 
@@ -25,38 +25,42 @@ Use semantic tokens in components so the palette remains consistent across pages
 
 | Token | Value | Intended use |
 | --- | --- | --- |
-| `background` | `#FFFFFF` | Main reading canvas, article surface, table interior and diagram card shell |
-| `surface-canvas` | `#FCFDFF` | Ultra-clean background for technical diagram grids and elevated cards |
-| `surface-subtle` | `#F8FAFC` | Sidebar rail, table headers, figure headers and secondary panels |
-| `surface-muted` | `#F1F5F9` | Code pills, neutral badges and subtle hover states |
-| `surface-selected` | `#EFF6FF` | Selected navigation, note callouts and highlighted diagram nodes |
-| `surface-accent-subtle` | `#F5F8FF` | Subtle tinted backgrounds for callouts and next-step banners; page maps remain transparent |
+| `background` | `#ECF3FF` | Atmospheric ice-blue reading canvas with dual-scale coordinate gridlines and radial cyan/cobalt washes |
+| `surface-card` | `rgba(255, 255, 255, 0.82)` | Translucent frosted reading surfaces, hero panels and elevated cards |
+| `surface-canvas` | `#F3F8FF` | Ultra-clean background for technical 2D diagram grids and elevated panels |
+| `surface-subtle` | `#E7F0FF` | Secondary panels, figure headers and subtle containers |
+| `surface-muted` | `#DCE9FE` | Neutral badges and subtle hover states |
+| `surface-selected` | `#DBEAFE` | Selected navigation, note callouts and highlighted diagram nodes |
+| `surface-accent-subtle` | `#E6F0FF` | Subtle tinted backgrounds for callouts and next-step banners; page maps remain transparent |
+| `hud-navy` / `hud-navy-mid` | `#07142B` / `#0F2552` | Obsidian-cobalt sticky command header, deep-navy table headers, dark eyebrow/figure pills and full-screen lightbox chrome |
+| `hud-cyan` | `#00D2FF` | Luminous electric-cyan reading-progress beam, live telemetry dots, plasma accents and cursor spotlight sheen |
 | `surface-example` | `#F7F4FC` | Alias of `example-surface`; the shared lavender worked-example surface on every page |
-| `text-primary` | `#0F172A` | Headings, primary labels and diagram node titles |
-| `text-body` | `#1E293B` | Long-form article body text for comfortable contrast |
-| `text-secondary` | `#475569` | Metadata, captions, table cells and supporting descriptions |
-| `text-muted` | `#64748B` | De-emphasised hints, breadcrumb dividers and secondary labels |
-| `border-subtle` | `#E2E8F0` | Hairline separators, table row borders and card outlines |
-| `border-strong` | `#CBD5E1` | Emphasised card borders, diagram frames and input outlines |
-| `border-control` | `#64748B` | High-contrast diagram connectors and form controls |
+| `text-primary` | `#061229` | Headings, primary labels and diagram node titles |
+| `text-body` | `#14223D` | Long-form article body text for high-contrast reading |
+| `text-secondary` | `#344C6E` | Metadata, captions, table cells and supporting descriptions |
+| `text-muted` | `#506A91` | De-emphasised hints, breadcrumb dividers and secondary labels |
+| `border-subtle` | `rgba(112, 156, 224, 0.36)` | Hairline separators, table row borders and card outlines |
+| `border-strong` | `rgba(74, 130, 219, 0.52)` | Emphasised card borders, diagram frames and input outlines |
+| `border-control` | `#4A6B9A` | High-contrast diagram connectors and form controls |
 | `accent` | `#1D4ED8` | Links, primary actions, active indicators and HITL decision highlights |
-| `accent-2` | `#0EA5E9` | Sky-cyan secondary accent for gradient hairlines, glows and highlight dots |
+| `accent-2` / `accent-cyan` | `#0EA5E9` / `#38BDF8` | Sky-cyan secondary accents for gradient hairlines, glows and highlight rings |
 | `accent-hover` | `#1E40AF` | Hovered links and interactive controls |
 | `accent-pressed` | `#1E3A8A` | Pressed primary controls |
 | `accent-soft` | `#DBEAFE` | Soft accent badge fill and diagram pulse rings |
-| `accent-2-soft` | `#E0F2FE` | Soft sky fill for highlight rings and tinted gradients |
-| `accent-border` | `#93C5FD` | Border for highlighted callouts, active cards and HITL nodes |
-| `gradient-accent` | `linear-gradient(90deg, #1D4ED8, #0EA5E9 55%, #6366F1)` | Gradient hairlines on headings, card top rules, active nav bars and figure accents |
-| `glow-accent` | `0 10px 30px -12px rgba(29, 78, 216, 0.3)` | Restrained accent glow on primary panels such as next-step cards |
+| `accent-2-soft` | `#E0F2FE` | Soft sky fill for highlight rings and light-on-dark HUD header text |
+| `accent-border` | `rgba(56, 189, 248, 0.65)` | Border for highlighted callouts, active cards and HUD panels |
+| `gradient-accent` | `linear-gradient(90deg, #1D4ED8 0%, #0EA5E9 48%, #00D2FF 100%)` | Gradient hairlines on headings, card top rules, active nav bars and figure accents |
+| `gradient-hud` | `linear-gradient(135deg, #07142B 0%, #102A5C 55%, #1D4ED8 100%)` | Obsidian-cobalt HUD headers, table header bands and key-pointer badges |
+| `glow-accent` | `0 12px 36px -8px rgba(29, 78, 216, 0.38), 0 0 0 1px rgba(0, 210, 255, 0.28)` | Restrained luminous elevation on primary panels such as next-step cards |
 | `indigo` / `indigo-soft` | `#4338CA` / `#EEF2FF` | One-time setup pills and secondary accents in the main theme |
-| `focus` | `#2563EB` | Keyboard focus outline |
+| `focus` | `#0284C7` | Keyboard focus outline |
 | `success-text` / `success-bg` | `#166534` / `#F0FDF4` | Confirmed completion or passing checks |
 | `warning-text` / `warning-bg` | `#92400E` / `#FFFBEB` | Planned status, rework paths or conditions needing attention |
 | `danger-text` / `danger-bg` | `#991B1B` / `#FEF2F2` | Errors, blockers or failed checks |
 
-Use white text on solid accent buttons. Use primary, body or secondary text on white and neutral surfaces. Pair semantic status colours only with their designated light backgrounds and borders. Always include a text status label; colour alone does not convey meaning.
+Use white or `#E0F2FE` text on solid obsidian-cobalt and accent surfaces (including deep-navy `thead th` headers and column 1). Use primary, body or secondary ink on light/ice-glass surfaces. Pair semantic status colours only with their designated light backgrounds and borders. Always include a text status label; colour alone does not convey meaning.
 
-Keep blue purposeful. Avoid dark-mode neon glows, heavy full-bleed gradients or decorative AI stock art.
+Keep blue purposeful and maintain high legibility across every surface. Preserve the distinct lavender worked-example treatment and teal AI-help panels without letting HUD dark headers override worked-example table headers.
 
 ## Topic diagrams and fictional learning examples
 
@@ -182,7 +186,7 @@ Centre the site within a maximum width of `1440px` (`90rem`), including outer pa
 | `1100–1399px` | Collapsible `232px` (`14.5rem`) left sidebar plus flexible article; move "On this page" above the article body in a compact disclosure card. |
 | Below `1100px` | Single column; navigation opens from a labelled disclosure bar at the top; "On this page" stays above the article body. |
 
-Use a `64px` sticky translucent white header (`rgba(255, 255, 255, 0.94)` with `backdrop-filter: blur(12px)`) and a subtle `2px` royal-blue to indigo top border accent containing the project identity mark and organisation badge.
+Use a `64px` sticky translucent obsidian-cobalt command header (`rgba(7, 20, 43, 0.92)` with `backdrop-filter: blur(22px) saturate(1.85)`), a `2px` cobalt-to-cyan top border accent, a glowing cyan-cobalt identity emblem, a pulsing cyan EDS telemetry pill, and a dynamic `2.5px` reading-progress telemetry bar (`.reading-progress`) along its bottom edge.
 
 ## Information architecture and page templates
 
@@ -211,8 +215,8 @@ Every page across the handbook follows a unified, predictable visual order:
 | Applied example figure (`.concept-figure--example`) | Shared accessible figure structure with the scoped example palette; flat nodes/canvas, descriptive labels and static default presentation. Keep the application caption and illustrative status visible, with sufficient connector contrast. |
 | Sources (`#sources`, `.source-list`) | One final visible numbered list. Keep each work's attribution, adaptation, caveats and links to supported sections inside its canonical entry, not in a separate panel or bibliography. Place the single `.source-check-date` immediately after the Sources heading. Follow [the source-listing standard](writing.md#standardise-source-listings). |
 | Status badge (`.status`) | Pill badge (`999px` radius) with `1px` semantic border and subtle fill: `Core` (slate dark), `HITL` (royal blue), `Planned` (amber), `Optional · Recommended` (dashed blue-slate), `One-time setup` (indigo), `Available` (emerald green). |
-| Table (`.table-scroll`) | Wrapped in a rounded `12px` white card with `1px` border and `--shadow-sm`. Features a generous first-column width system (`13.5rem`–`17.5rem` minimum widths depending on content, `white-space: nowrap` for code slugs/stage badges, `overflow-wrap: break-word`), `#F8FAFC` uppercase header row, and subtle row hover highlighting. |
-| Code token (`code`) | Monospace font on `--surface-muted` (`#F1F5F9`) with `1px solid var(--border-subtle)` and `5px` radius. |
+| Table (`.table-scroll`) | Wrapped in a rounded translucent white-glass card (`0.85rem` radius) with cyan-tinted hairline border and `--shadow-sm`. Features a generous first-column width system (`13.5rem`–`17.5rem` minimum widths depending on content, `white-space: nowrap` for code slugs/stage badges, `overflow-wrap: break-word`), a deep-navy gradient header band (`#07142B` → `#153573`) with `#E0F2FE` uppercase text (including `thead th:first-child`) and `2px` `#0EA5E9` bottom rule, and soft blue row hover highlighting. Worked-example tables inside `.learning-example` override the header band back to lavender (`--example-canvas` / `--example-ink`). |
+| Code token (`code`) | Monospace font on cyan-tinted glass (`rgba(219, 234, 254, 0.55)`) with `#0B2454` ink, `1px solid rgba(56, 189, 248, 0.45)` border and `0.35rem` radius. |
 | Next-step panel (`.next-step`) | Rounded call-to-action card with a soft blue-tinted surface, `1px solid var(--accent-border)`, subtle shadow and clear action links. |
 
 ## Diagrams, icons and purposeful motion
@@ -233,15 +237,29 @@ A diagram earns its place by making the topic easier to understand. Choose a cle
      - `.d-label` and `.d-label-accent`: `12.5px–13px` semi-bold/bold (`#1E293B` / `#1D4ED8`) with a `5px` pure white (`#FFFFFF`) stroke halo (`paint-order: stroke fill`) so connector lines never cut through label text.
    - **Diagram legend footer (`.diagram-key`)**: Explain the line styles, symbols and decision highlights actually used in the figure. Keep the legend concise; do not add decorative keys for relationships the diagram does not contain.
 
-2. **Purposeful animation and interactivity for topic diagrams**:
-   - Use motion only when it helps explain sequence, direction, feedback or a decision. Static explanatory figures are valid; do not animate merely to decorate the page. The following effects are available for topic diagrams, not requirements for every figure or for examples.
-   - **Animated flow signals (`.d-flow-pulse`)**: Forward connectors (`.d-line`, `.d-line-accent`) display a smooth, continuous directional flow pulse along the path (`stroke-dashoffset` animation) so readers can trace how work and evidence move through a loop or pipeline.
-   - **Animated rework / feedback paths (`.d-dash`)**: Dashed feedback arrows animate gently in the direction of rework or learning feedback.
-   - **Decision gate pulse**: Highlighted decision/HITL nodes (`.d-node-accent`, `.d-decision`) feature a gentle, non-distracting breathing glow.
-   - **Interactive node focus & Step-through**: Hovering over any diagram node lifts the node and highlights it; clicking **Step through** in the figure toolbar highlights each node and connector in sequence.
-   - **User control & Accessibility**: Every animated diagram includes a **Pause / Play** control. Pause animations when `prefers-reduced-motion: reduce` is enabled or when printing. Do not show playback controls on a still figure that has no animation.
+2. **2D and 3D Isometric Architecture View (`2D` | `3D` switch)**:
+   - Every topic diagram (`.concept-figure` and `.agent-flow`, including `data-diagram="static"` figures) provides a segmented **`2D` | `3D`** view switch in its `.figure-toolbar`.
+   - **`2D` view**: Preserves the exact, untouched original 2D SVG diagram for clean flat reading and print parity.
+   - **`3D` view**: Dynamically generates a true 2:1 isometric architecture SVG (`.iso-3d-svg`) on an isometric diamond grid floor (`#iso-grid-pattern`):
+     - Enclosing zones (`.d-group`, `.d-boundary`, `.frame`) project flat onto the isometric floor with dashed borders, translucent tints and corner zone labels.
+     - Process nodes (`.d-node`, `.node`) render as Painter's-algorithm depth-sorted shaded 3D rectangular prisms; highlighted/human blocks (`.d-node-accent`, `.node-human`) rise higher in royal cobalt and sky cyan; decision gates (`.d-decision`) render as chamfered 8-sided 3D octagonal prisms.
+     - Connectors (`.d-line`, `.route`) project onto the isometric floor plane and snap cleanly to prism footprint edges.
+     - Node labels render in upright horizontal white callout cards with dotted vertical leader pins inside the top SVG layer so text stays unskewed and never sits behind a neighbouring prism.
+   - **Defaults and static contract**: Animated topic diagrams default to `3D` (unless `prefers-reduced-motion: reduce` is enabled or the figure is an ultra-wide matrix such as `.fig-ladder-svg`, which defaults to `2D`). Figures marked `data-diagram="static"` receive the `2D | 3D` switch and `Full screen` without forced flow pulses or `Step through` playback. Worked-example figures (`.concept-figure--example`) retain their static flat lavender/plum presentation.
 
-3. **Readable labels and references**:
+3. **Full-Screen Zoom & Pan Lightbox (`.diagram-lightbox`)**:
+   - Every topic diagram toolbar includes a **`Full screen`** button (and double-clicking the diagram canvas opens the same viewer).
+   - The obsidian-cobalt HUD modal provides a synced **`2D` | `3D`** toggle, **`−` / `+`** zoom buttons, live percentage readout, **`Reset`** button, and a dedicated **`Close ✕`** button (plus `Esc` keyboard dismissal).
+   - **Dynamic HiDPI vector zoom (`50%`–`400%`)**: Zooming resizes the cloned `<svg>` vector width and height directly (`shape-rendering: geometricPrecision`, `text-rendering: geometricPrecision`) rather than using CSS `transform: scale()`, keeping text and prism edges razor-sharp at every zoom level.
+   - **Non-interfering pan**: Click-and-drag pans smoothly via 1:1 `translate(...)` across the stage; clicking or dragging on the canvas or backdrop never closes the modal—only the dedicated `Close ✕` button or `Esc` closes it.
+
+4. **Purposeful animation and interactivity for topic diagrams**:
+   - Use motion only when it helps explain sequence, direction, feedback or a decision. Static explanatory figures (`data-diagram="static"`) and worked examples remain calm without automatic playback.
+   - **Animated flow signals (`.d-flow-pulse`, `.iso-flow-pulse`, `.iso-signal-orb`)**: Forward connectors on animated diagrams display directional flow pulses and travelling signal orbs in `3D` mode.
+   - **Interactive node focus & Step-through**: Hovering or clicking a node highlights it (lifting the 3D prism and callout card); clicking **Step through** steps through nodes and connectors in sequence with a live progress pill (`Step N/M · Label`).
+   - **User control & Accessibility**: Animated diagrams include a **Pause / Play** control (pausing both CSS animations and SVG `animateMotion`). Pause animations and default to `2D` when `prefers-reduced-motion: reduce` is enabled; print always renders the crisp `2D` diagram and hides the lightbox and toolbars.
+
+5. **Readable labels and references**:
    - Describe actions, decisions and evidence in words. A node reading “Check yearly workflow retries” is understandable without a legend of pointer codes.
    - Apply the same names in the text equivalent, legend, caption, tables and links. Keep machine identifiers in anchors or linked technical records; do not expose them as the diagram's main vocabulary.
    - Retain meaningful step/figure numbers for navigation. Define established method/document abbreviations before using them; shorten or wrap descriptive labels before reducing text size.
@@ -259,12 +277,17 @@ Target WCAG 2.2 Level AA:
 ```css
 :root {
   color-scheme: light;
-  --background: #ffffff;
-  --surface-canvas: #fcfdff;
-  --surface-subtle: #f8fafc;
-  --surface-muted: #f1f5f9;
-  --surface-selected: #eff6ff;
-  --surface-accent-subtle: #f5f8ff;
+  --background: #ecf3ff;
+  --surface-card: rgba(255, 255, 255, 0.82);
+  --surface-canvas: #f3f8ff;
+  --surface-subtle: #e7f0ff;
+  --surface-muted: #dce9fe;
+  --surface-selected: #dbeafe;
+  --surface-accent-subtle: #e6f0ff;
+  --hud-navy: #07142b;
+  --hud-navy-mid: #0f2552;
+  --hud-cyan: #00d2ff;
+  --hud-cyan-soft: rgba(0, 210, 255, 0.16);
   --example-surface: #f7f4fc;
   --example-canvas: #f0eaf8;
   --example-card: #ffffff;
@@ -275,35 +298,39 @@ Target WCAG 2.2 Level AA:
   --example-rule: #8056a4;
   --example-line: #786785;
   --surface-example: var(--example-surface);
-  --text-primary: #0f172a;
-  --text-body: #1e293b;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --border-subtle: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --border-control: #64748b;
+  --text-primary: #061229;
+  --text-body: #14223d;
+  --text-secondary: #344c6e;
+  --text-muted: #506a91;
+  --border-subtle: rgba(112, 156, 224, 0.36);
+  --border-strong: rgba(74, 130, 219, 0.52);
+  --border-control: #4a6b9a;
   --accent: #1d4ed8;
   --accent-hover: #1e40af;
   --accent-pressed: #1e3a8a;
   --accent-2: #0ea5e9;
+  --accent-cyan: #38bdf8;
   --accent-soft: #dbeafe;
   --accent-2-soft: #e0f2fe;
-  --accent-border: #93c5fd;
-  --gradient-accent: linear-gradient(90deg, #1d4ed8 0%, #0ea5e9 55%, #6366f1 100%);
-  --glow-accent: 0 10px 30px -12px rgba(29, 78, 216, 0.3);
+  --accent-border: rgba(56, 189, 248, 0.65);
+  --gradient-accent: linear-gradient(90deg, #1d4ed8 0%, #0ea5e9 48%, #00d2ff 100%);
+  --gradient-hud: linear-gradient(135deg, #07142b 0%, #102a5c 55%, #1d4ed8 100%);
+  --glow-accent: 0 12px 36px -8px rgba(29, 78, 216, 0.38), 0 0 0 1px rgba(0, 210, 255, 0.28);
+  --glow-cyan: 0 0 22px -4px rgba(14, 165, 233, 0.45);
   --indigo: #4338ca;
   --indigo-soft: #eef2ff;
   --indigo-border: #c7d2fe;
-  --focus: #2563eb;
+  --focus: #0284c7;
   --success-text: #166534;
   --success-bg: #f0fdf4;
   --warning-text: #92400e;
   --warning-bg: #fffbeb;
   --danger-text: #991b1b;
   --danger-bg: #fef2f2;
-  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.03), 0 1px 1px rgba(15, 23, 42, 0.02);
-  --shadow-sm: 0 4px 12px -2px rgba(15, 23, 42, 0.06), 0 1px 3px -1px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 12px 28px -6px rgba(15, 23, 42, 0.09), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+  --shadow-xs: 0 1px 3px rgba(7, 20, 43, 0.06), 0 1px 1px rgba(14, 165, 233, 0.06);
+  --shadow-sm: 0 8px 24px -6px rgba(7, 20, 43, 0.12), 0 2px 8px -2px rgba(14, 165, 233, 0.12);
+  --shadow-md: 0 18px 42px -10px rgba(7, 20, 43, 0.18), 0 4px 16px -4px rgba(14, 165, 233, 0.22);
+  --shadow-3d: 0 26px 56px -14px rgba(7, 20, 43, 0.24), 0 8px 24px -6px rgba(0, 210, 255, 0.22);
 }
 ```
 
@@ -323,4 +350,7 @@ Use this checklist for each changed page; mark items only after verification.
 - [ ] SVG content is unclipped, has an accurate text equivalent and explains connector/decision meanings where needed.
 - [ ] Motion serves explanation, has controls where used, honours reduced motion and prints cleanly; learning examples are still by default.
 - [ ] The diagram enhancer respects example scope rather than reapplying blueprint effects.
+- [ ] The futuristic obsidian-cobalt header, dual-scale grid canvas, holographic hero panels and deep-navy table headers (including `thead th:first-child`) meet WCAG 2.2 AA contrast without overriding worked-example lavender tables.
+- [ ] Topic diagrams support clean `2D` (untouched original SVG) and `3D` isometric views via the `2D | 3D` switch; `data-diagram="static"` figures stay non-animated, and `.concept-figure--example` figures keep their static lavender presentation.
+- [ ] Full-screen diagram lightbox zooms crisply (`50%`–`400%` via dynamic vector sizing), pans smoothly without accidentally closing on click/drag, syncs `2D | 3D`, and closes cleanly via `Close ✕` or `Esc`.
 - [ ] Examples remain distinguishable without colour, without JavaScript and in print; direct links reveal hidden targets with JavaScript, and printing restores disclosure states afterwards.
