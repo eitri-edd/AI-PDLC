@@ -1232,6 +1232,31 @@ if (!reducedMotionQuery.matches && 'IntersectionObserver' in window) {
   }
 }
 
+// Holographic cursor-tracking light sheen on interactive cards (fine pointers only).
+if (!reducedMotionQuery.matches && window.matchMedia('(pointer: fine)').matches) {
+  document
+    .querySelectorAll('.task-entry li, .discovery-path-card, .implementation-path-card')
+    .forEach((card) => {
+      let raf = 0;
+      card.addEventListener('pointermove', (event) => {
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+        if (raf) cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          card.style.setProperty('--mx', `${x.toFixed(1)}px`);
+          card.style.setProperty('--my', `${y.toFixed(1)}px`);
+        });
+      });
+      card.addEventListener('pointerleave', () => {
+        if (raf) cancelAnimationFrame(raf);
+        card.style.removeProperty('--mx');
+        card.style.removeProperty('--my');
+      });
+    });
+}
+
 // Keep the complete text equivalent available in printed copies.
 let printDetails = [];
 window.addEventListener('beforeprint', () => {
