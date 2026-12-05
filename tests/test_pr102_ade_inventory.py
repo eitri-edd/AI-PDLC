@@ -159,6 +159,12 @@ class ADEInventoryTests(unittest.TestCase):
         new_urls |= {
             'https://arxiv.org/abs/2611.33519',
         }
+        # Issue 230: the two AWS Greenlight sources on the AI-SDLC page are
+        # targeted additions; inherited records remain pinned.
+        new_urls |= {
+            'https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates',
+            'https://builder.aws.com/content/3MuNtz03mAm1nJTjE8ZNtcQapfv/aws-greenlight-iam-for-agents-aws-context-breaking-down-swamis-reinvent-keynote',
+        }
         # Issue 185: the Entire CLI release-tag citation moved to v0.13.5;
         # the v0.13.4 record moved to uncited_replacements.
         new_urls |= {

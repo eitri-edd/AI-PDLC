@@ -3,14 +3,14 @@
   "scope": "Daily maintenance verification on 2026-12-03 found 728 distinct external hrefs and no broken destination",
   "reviewed_base": "cc4fa64ebbe14523379ed67d7981ab06625ce6e6",
   "original_unique_urls": 100,
-  "current_unique_urls": 733,
-  "current_unique_hrefs": 739,
+  "current_unique_urls": 735,
+  "current_unique_hrefs": 741,
   "counts": {
     "dynamic_page_no_text": 5,
     "expected_login_redirect": 1,
     "expected_preconnect_root_response": 2,
     "partial_reader_recovery": 10,
-    "retrieved": 709,
+    "retrieved": 711,
     "retrieved_pdf_text": 3,
     "verification_challenge": 3
   },
@@ -27297,7 +27297,9 @@
     {"url":"https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-license.html","files":["tech-radar.html"],"hrefs":["https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-license.html"],"checked_on":"2026-12-03","targeted_checked_on":"2026-12-03","result":"retrieved","http_status":200,"method":"AWS licence text","claim_reviews":[{"file":"tech-radar.html","outcome":"supported","scope":"Custom open-weights licence terms."}],"source_entries":[{"file":"tech-radar.html","id":"source-283"}]},
     {"url":"https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/","files":["tech-radar.html"],"hrefs":["https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/"],"checked_on":"2026-12-03","targeted_checked_on":"2026-12-03","result":"retrieved","http_status":200,"method":"AWS announcement","claim_reviews":[{"file":"tech-radar.html","outcome":"supported","scope":"Gateway controls, external providers and gated preview."}],"source_entries":[{"file":"tech-radar.html","id":"source-284"}]},
     {"url":"https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-limitations.html","files":["tech-radar.html"],"hrefs":["https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-limitations.html"],"checked_on":"2026-12-03","targeted_checked_on":"2026-12-03","result":"retrieved","http_status":200,"method":"AWS documentation","claim_reviews":[{"file":"tech-radar.html","outcome":"supported","scope":"Preview Regions and limitations."}],"source_entries":[{"file":"tech-radar.html","id":"source-285"}]},
-    {"url":"https://grok.com/news/cursor-is-now-grok-build","files":["tech-radar.html"],"hrefs":["https://grok.com/news/cursor-is-now-grok-build"],"checked_on":"2026-12-03","targeted_checked_on":"2026-12-03","result":"retrieved","http_status":200,"method":"vendor announcement via web fetch","claim_reviews":[{"file":"tech-radar.html","outcome":"supported","scope":"Product rename, CLI compatibility and mention change."}],"source_entries":[{"file":"tech-radar.html","id":"source-286"}]}
+    {"url":"https://grok.com/news/cursor-is-now-grok-build","files":["tech-radar.html"],"hrefs":["https://grok.com/news/cursor-is-now-grok-build"],"checked_on":"2026-12-03","targeted_checked_on":"2026-12-03","result":"retrieved","http_status":200,"method":"vendor announcement via web fetch","claim_reviews":[{"file":"tech-radar.html","outcome":"supported","scope":"Product rename, CLI compatibility and mention change."}],"source_entries":[{"file":"tech-radar.html","id":"source-286"}]},
+    {"url":"https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates","files":["ai-pdlc.html"],"hrefs":["https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates"],"checked_on":"2026-12-05","targeted_checked_on":"2026-12-05","result":"retrieved","http_status":200,"final_url":"https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates","method":"direct HTTP GET","claim_reviews":[{"file":"ai-pdlc.html","outcome":"supported","scope":"AWS Greenlight in preview, announced at re:Invent on 1 December 2026: an automated reasoning service that turns natural-language rules into deterministic checks enforced outside the agent; the page adapts the external-enforcement practice and names Greenlight as one implementation.","evidence_summary":"Amazon re:Invent news briefing (retrieved 5 December 2026, HTTP 200): 'AWS Greenlight in preview, a first-of-its-kind automated reasoning service that keeps agents within bounds and on task'; 'Organizations define the rules their agents must follow using natural language, and AWS Greenlight uses automated reasoning to turn them into deterministic rules that get followed every time.'","limitation":"Preview status and availability are as announced; no general availability date or pricing announced. 'Deterministic rules that get followed every time' is AWS's claim for rules within the service's scope.","followup":"issue230"}],"source_entries":[{"file":"ai-pdlc.html","source":9}]},
+    {"url":"https://builder.aws.com/content/3MuNtz03mAm1nJTjE8ZNtcQapfv/aws-greenlight-iam-for-agents-aws-context-breaking-down-swamis-reinvent-keynote","files":["ai-pdlc.html"],"hrefs":["https://builder.aws.com/content/3MuNtz03mAm1nJTjE8ZNtcQapfv/aws-greenlight-iam-for-agents-aws-context-breaking-down-swamis-reinvent-keynote"],"checked_on":"2026-12-05","targeted_checked_on":"2026-12-05","result":"retrieved","http_status":200,"final_url":"https://builder.aws.com/content/3MuNtz03mAm1nJTjE8ZNtcQapfv/aws-greenlight-iam-for-agents-aws-context-breaking-down-swamis-reinvent-keynote","method":"direct HTTP GET","claim_reviews":[{"file":"ai-pdlc.html","outcome":"supported","scope":"Corroboration for the Greenlight source [9]: automated reasoning applied outside the language model runtime, verifying proposed tool executions before downstream APIs run.","evidence_summary":"AWS Builder Center article (retrieved 5 December 2026, HTTP 200): 'applies automated mathematical reasoning outside the language model runtime... verifies proposed tool executions before downstream APIs ever run'; 'never let the reasoning engine act as its own policy enforcer'.","limitation":"Secondary explainer of the keynote announcement, not the announcement itself.","followup":"issue230"}],"source_entries":[{"file":"ai-pdlc.html","source":9}]}
   ],
   "evidence_policy": "Portable source URLs, page-specific scope, limitations, supporting paraphrases and evidence hashes are retained here. Copyrighted full-source captures remain outside the published repository. Historical records are preserved without relabelling their dates.",
   "maintenance_record": "tech-scan-refinement-review-2026-11-12.md",
@@ -39708,5 +39710,14 @@
       "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
       "https://developers.openai.com/api/docs/models/gpt-6.2-sol"
     ]
+  },
+  "issue230_targeted_followup": {
+    "checked_on": "2026-12-05",
+    "pages": [
+      "ai-pdlc.html"
+    ],
+    "scope": "Approved issue #230 addition: AWS Greenlight external-enforcement row and two paragraphs in 'Use AI across the lifecycle', plus source [9]. Page-wide pass date remains 3 December 2026.",
+    "new_external_sources": 2,
+    "limits": "Greenlight is in preview, announced 1 December 2026, with no general availability date or pricing announced. 'Deterministic rules that get followed every time' is AWS's claim for rules within the service's scope; automated reasoning proves the rules as written, not that the rules are complete. No representative-reader session."
   }
 }

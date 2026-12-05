@@ -82,8 +82,11 @@ class FollowupInventoryTests(unittest.TestCase):
         # versioned release URLs refreshed in place: google-adk, Promptfoo,
         # Entire CLI, Claude Code), and again for the same review (Codex
         # claim advanced from 0.173.0 to rust-v0.174.0, 4 December 2026,
-        # GPT-6.2 Astra and Sol clause retained).
-        self.assertEqual(digest(prior), 'fc704f196cc4a6d41669985241df776cb08b21d65e3b361fea3e99b9cd6711d0')
+        # GPT-6.2 Astra and Sol clause retained), and again
+        # for the issue #230 addition on 5 December 2026 (two Greenlight
+        # source records joined the current inventory for the AI-SDLC
+        # overview, external enforcement).
+        self.assertEqual(digest(prior), '216251ea03cd400423dd0af3a99e8514904c19794b45eb380fad7996ba4dd63a')
         self.assertEqual(digest(inv['history']), '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab')
         p = inv['page_passes'][PAGE]
         self.assertEqual(p['checked_on'], '2026-12-03')

@@ -477,15 +477,18 @@ a:hover {
 .status, .badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  padding: 0.125rem 0.625rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  max-width: 100%;
+  padding: 0.125rem 0.6rem;
   border: 1px solid var(--success-border);
   border-radius: 999px;
   background: var(--success-bg);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.01em;
-  line-height: 1.5;
+  line-height: 1.45;
   color: var(--success-text);
   white-space: nowrap;
   box-shadow: 0 1px 1px rgba(15, 23, 42, 0.02);
@@ -2208,51 +2211,73 @@ th[scope="row"] a {
   color: var(--accent);
 }
 
-/* 2. Responsive minimum widths for tables by column density to prevent squishing */
+/* 2. Responsive minimum widths for tables by column density to fit reading width without clipping */
 table:has(thead th:nth-child(3):last-child),
 table:has(tbody tr:first-child td:nth-child(3):last-child) {
-  min-width: 46rem;
+  min-width: 100%;
 }
 table:has(thead th:nth-child(4):last-child),
 table:has(tbody tr:first-child td:nth-child(4):last-child) {
-  min-width: 54rem;
+  min-width: 44rem;
 }
 table:has(thead th:nth-child(5):last-child),
 table:has(tbody tr:first-child td:nth-child(5):last-child) {
-  min-width: 62rem;
+  min-width: 54rem;
 }
 
 .wide-table {
-  min-width: 50rem;
+  min-width: 100%;
 }
 .competency-table {
-  min-width: 58rem;
+  min-width: 46rem;
 }
 
-/* Tech Radar product tables: the second column ("What it does") carries the
-   long-form description. Automatic table layout was dividing the row after
-   the wide first column and leaving that description narrower than its prose,
-   so use fixed layout to give it a dependable share. The width hints sit on
-   the header cells, so the stacked narrow-container layout (hidden thead,
-   block cells) keeps its own width: auto handling unchanged. */
+/* Tech Radar product tables: fit all 6 columns cleanly within the reading column on
+   desktop so Status pills, Version, and Evidence never clip or overflow. */
 .tech-radar-article .reference-table {
-  min-width: 56rem;
+  width: 100%;
+  min-width: 0;
   table-layout: fixed;
 }
-.tech-radar-article .reference-table thead th:nth-child(1) { width: 19%; }
-.tech-radar-article .reference-table thead th:nth-child(2) { width: 36%; }
-.tech-radar-article .reference-table thead th:nth-child(3) { width: 12%; }
-.tech-radar-article .reference-table thead th:nth-child(4) { width: 11%; }
-.tech-radar-article .reference-table thead th:nth-child(5) { width: 12%; }
-.tech-radar-article .reference-table thead th:nth-child(6) { width: 10%; }
+.tech-radar-article .reference-table th,
+.tech-radar-article .reference-table td {
+  padding: 0.75rem 0.65rem;
+  font-size: 0.875rem;
+}
+.tech-radar-article .reference-table th:first-child,
+.tech-radar-article .reference-table td:first-child,
+.tech-radar-article .reference-table th[scope="row"] {
+  min-width: 0 !important;
+  width: auto;
+}
+.tech-radar-article .reference-table thead th:nth-child(1) { width: 15%; }
+.tech-radar-article .reference-table thead th:nth-child(2) { width: 30%; }
+.tech-radar-article .reference-table thead th:nth-child(3) { width: 13%; }
+.tech-radar-article .reference-table thead th:nth-child(4) { width: 18%; }
+.tech-radar-article .reference-table thead th:nth-child(5) { width: 13%; }
+.tech-radar-article .reference-table thead th:nth-child(6) { width: 11%; }
+.tech-radar-article .reference-table td:nth-child(3),
+.tech-radar-article .reference-table td:nth-child(5) {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
 
-/* Fixed layout narrows the status column below the nowrap badge width, so let
-   radar badges wrap inside their pill instead of spilling into Version. */
+/* Keep radar status pills cleanly inside their column on a single line. */
 .tech-radar-article .reference-table .status,
 .tech-radar-article .reference-table .badge {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  justify-content: center;
   max-width: 100%;
-  white-space: normal;
+  padding: 0.125rem 0.46rem;
+  font-size: 0.71rem;
+  line-height: 1.35;
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
   text-align: center;
+  margin-bottom: 0.22rem;
 }
 
 /* 3. Specialized first column widths for specific table types */
