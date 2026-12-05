@@ -1866,7 +1866,7 @@ body.lightbox-open {
   cursor: grabbing;
 }
 .diagram-lightbox-canvas {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 1.25rem;
@@ -1876,17 +1876,17 @@ body.lightbox-open {
   box-shadow:
     0 24px 70px -16px rgba(0, 0, 0, 0.65),
     0 0 36px -10px rgba(0, 210, 255, 0.35);
-  transform-origin: center center;
-  will-change: transform;
-  max-width: 92vw;
-  max-height: 82vh;
+  flex: 0 0 auto;
 }
 .diagram-lightbox-canvas svg {
   display: block;
-  width: min(86vw, 1280px);
-  max-height: 76vh;
+  width: auto;
   height: auto;
+  max-width: none;
+  max-height: none;
   overflow: visible;
+  shape-rendering: geometricPrecision;
+  text-rendering: geometricPrecision;
 }
 
 .diagram-lightbox-hint {

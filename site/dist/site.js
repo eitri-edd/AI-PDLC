@@ -845,11 +845,41 @@ function getDiagramLightbox() {
   let zoom = 1;
   let tx = 0;
   let ty = 0;
+  let baseW = 960;
+  let baseH = 600;
+  let activeClone = null;
   let activeContext = null;
   let returnFocusEl = null;
 
+  const computeBaseDimensions = (svgEl) => {
+    const stageRect = stage.getBoundingClientRect();
+    const maxW = Math.max(320, (stageRect.width || window.innerWidth) - 88);
+    const maxH = Math.max(240, (stageRect.height || window.innerHeight - 120) - 88);
+    let ratio = 16 / 10;
+    const vb = svgEl.getAttribute('viewBox');
+    if (vb) {
+      const parts = vb.trim().split(/[\s,]+/).map(Number);
+      if (parts.length === 4 && parts[2] > 0 && parts[3] > 0) {
+        ratio = parts[2] / parts[3];
+      }
+    }
+    if (maxW / maxH > ratio) {
+      baseH = maxH;
+      baseW = maxH * ratio;
+    } else {
+      baseW = maxW;
+      baseH = maxW / ratio;
+    }
+  };
+
   const applyTransform = () => {
-    canvas.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${zoom.toFixed(3)})`;
+    // Re-size the SVG vector dimensions directly (no CSS scale()) so the browser
+    // re-rasterizes at full native HiDPI resolution at every zoom level.
+    if (activeClone) {
+      activeClone.style.width = `${(baseW * zoom).toFixed(1)}px`;
+      activeClone.style.height = `${(baseH * zoom).toFixed(1)}px`;
+    }
+    canvas.style.transform = `translate(${Math.round(tx)}px, ${Math.round(ty)}px)`;
     readout.textContent = `${Math.round(zoom * 100)}%`;
   };
 
@@ -861,10 +891,17 @@ function getDiagramLightbox() {
   };
 
   const setZoom = (nextZoom) => {
-    zoom = Math.min(3.5, Math.max(0.5, nextZoom));
-    if (zoom <= 1) {
-      tx = 0;
-      ty = 0;
+    const clamped = Math.min(4, Math.max(0.5, nextZoom));
+    if (clamped !== zoom) {
+      const factor = clamped / zoom;
+      zoom = clamped;
+      if (zoom <= 1) {
+        tx = 0;
+        ty = 0;
+      } else {
+        tx *= factor;
+        ty *= factor;
+      }
     }
     applyTransform();
   };
@@ -881,22 +918,33 @@ function getDiagramLightbox() {
     }
     const sourceSvg = getActiveSvg();
     canvas.innerHTML = '';
+    activeClone = null;
     if (sourceSvg) {
       const clone = sourceSvg.cloneNode(true);
       clone.removeAttribute('id');
       clone.style.display = 'block';
       clone.style.minWidth = '0';
       canvas.appendChild(clone);
+      activeClone = clone;
+      computeBaseDimensions(clone);
+      applyTransform();
     }
-    // Keep reference to setMode
     activeContext.setMode = setMode;
   };
+
+  window.addEventListener('resize', () => {
+    if (!dialog.hidden && activeClone) {
+      computeBaseDimensions(activeClone);
+      applyTransform();
+    }
+  });
 
   const close = () => {
     if (dialog.hidden) return;
     dialog.hidden = true;
     document.body.classList.remove('lightbox-open');
     canvas.innerHTML = '';
+    activeClone = null;
     activeContext = null;
     if (returnFocusEl && typeof returnFocusEl.focus === 'function') {
       returnFocusEl.focus();
@@ -908,10 +956,12 @@ function getDiagramLightbox() {
     activeContext = ctx;
     returnFocusEl = triggerEl || document.activeElement;
     titleEl.textContent = ctx.title || 'Diagram';
-    resetTransform();
-    renderSvgInCanvas();
     dialog.hidden = false;
     document.body.classList.add('lightbox-open');
+    zoom = 1;
+    tx = 0;
+    ty = 0;
+    renderSvgInCanvas();
     closeBtn.focus();
   };
 
