@@ -75,7 +75,7 @@ function ensureSharedDiagramDefs() {
   if (!defs.querySelector('#arrow')) {
     defs.insertAdjacentHTML(
       'beforeend',
-      `<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#64748b"/></marker>
+      `<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#475569"/></marker>
       <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#1d4ed8"/></marker>`
     );
   }
@@ -140,15 +140,10 @@ function ensureSharedDiagramDefs() {
         <stop offset="0%" stop-color="#2563eb"/>
         <stop offset="100%" stop-color="#1d4ed8"/>
       </linearGradient>
-      <marker id="iso-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
-        <path d="M0 1 9 5 0 9Z" fill="#1e293b"/>
-      </marker>
-      <marker id="iso-arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
-        <path d="M0 1 9 5 0 9Z" fill="#1d4ed8"/>
-      </marker>
-      <pattern id="iso-grid-pattern" width="48" height="27.7128" patternUnits="userSpaceOnUse">
-        <path d="M24 0 L48 13.8564 L24 27.7128 L0 13.8564 Z" fill="none" stroke="rgba(99, 128, 198, 0.22)" stroke-width="0.9"/>
-      </pattern>`
+      <linearGradient id="iso-floor-grad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="100%" stop-color="#eef4ff"/>
+      </linearGradient>`
     );
   }
 }
@@ -158,6 +153,20 @@ const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
 
 const ISO_COS = 0.8660254;
 const ISO_SIN = 0.5;
+
+// Node treatments that become isometric prisms, in 2D source order. Accent blocks can
+// appear without the base node class, so they are listed explicitly.
+const DIAGRAM_NODE_SELECTOR = '.d-node, .d-node-accent, .d-decision, .d-planned, .node';
+
+// Smallest 2D label size, in rendered pixels, that still reads comfortably. A figure whose
+// smallest text would fall below it gets a minimum width, so a dense diagram scrolls inside
+// its own frame instead of shrinking its labels. The scale is capped so an overview matrix
+// stays a matrix rather than becoming a very wide strip.
+const LEGIBLE_TEXT_PX = 12;
+const MAX_LEGIBLE_SCALE = 1.6;
+
+// Each isometric view owns a floor-grid pattern aligned to its own plate corner.
+let isoGridSeq = 0;
 
 function isoProject(x, y, z = 0) {
   return [(x - y) * ISO_COS, (x + y) * ISO_SIN - z];
@@ -306,6 +315,26 @@ function parseSvgPathToPoints(d) {
   return pts;
 }
 
+// Zone titles can be long; wrap them to at most two lines so the isometric plate stays compact.
+function wrapZoneLabel(text, maxChars = 42) {
+  if (text.length <= maxChars) return [text];
+  const lines = [];
+  let current = '';
+  text.split(/\s+/).forEach((word) => {
+    if (!current) {
+      current = word;
+    } else if ((current + ' ' + word).length <= maxChars) {
+      current += ' ' + word;
+    } else {
+      lines.push(current);
+      current = word;
+    }
+  });
+  if (current) lines.push(current);
+  if (lines.length <= 2) return lines;
+  return [lines[0], `${lines[1]}…`];
+}
+
 function pointsAttr(pts) {
   return pts.map(([px, py]) => `${px.toFixed(1)},${py.toFixed(1)}`).join(' ');
 }
@@ -347,16 +376,29 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
   };
   const trackPts = (pts) => pts.forEach(([px, py]) => track(px, py));
 
-  const gridBg = document.createElementNS(svgNS, 'rect');
-  gridBg.setAttribute('fill', 'url(#iso-grid-pattern)');
-  gridBg.setAttribute('aria-hidden', 'true');
-  isoSvg.appendChild(gridBg);
+  const floorLayer = document.createElementNS(svgNS, 'g');
+  floorLayer.setAttribute('class', 'iso-floor');
+  floorLayer.setAttribute('aria-hidden', 'true');
 
   const zonesLayer = document.createElementNS(svgNS, 'g');
   const connectorsLayer = document.createElementNS(svgNS, 'g');
   const prismsLayer = document.createElementNS(svgNS, 'g');
+  const arrowsLayer = document.createElementNS(svgNS, 'g');
   const labelsLayer = document.createElementNS(svgNS, 'g');
-  isoSvg.append(zonesLayer, connectorsLayer, prismsLayer, labelsLayer);
+  isoSvg.append(floorLayer, zonesLayer, connectorsLayer, prismsLayer, arrowsLayer, labelsLayer);
+
+  // Source-space bounds of everything that lands on the isometric floor, so the plate
+  // frames the model instead of a grid filling the whole viewBox.
+  let srcMinX = Infinity;
+  let srcMinY = Infinity;
+  let srcMaxX = -Infinity;
+  let srcMaxY = -Infinity;
+  const trackSrc = (px, py) => {
+    if (px < srcMinX) srcMinX = px;
+    if (py < srcMinY) srcMinY = py;
+    if (px > srcMaxX) srcMaxX = px;
+    if (py > srcMaxY) srcMaxY = py;
+  };
 
   // Collect all text elements from source SVG so we can attach them to nodes/zones cleanly
   const sourceTexts = [...sourceSvg.querySelectorAll('text')].map((el) => ({
@@ -375,11 +417,13 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
   }));
 
   // 1. Collect node descriptors first so connectors can snap cleanly to 3D prism edges
-  const sourceNodes = [...sourceSvg.querySelectorAll('.d-node, .d-decision, .d-planned, .node')];
+  const sourceNodes = [...sourceSvg.querySelectorAll(DIAGRAM_NODE_SELECTOR)];
   const prismSpecs = sourceNodes
     .map((node, origIndex) => {
       const box = getShapeBox(node);
       if (!box || box.w <= 0 || box.h <= 0) return null;
+      trackSrc(box.x, box.y);
+      trackSrc(box.x + box.w, box.y + box.h);
 
       const pad = 6;
       const insideTexts = sourceTexts.filter(
@@ -427,6 +471,18 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
     })
     .filter(Boolean);
 
+  // Dense figures get proportionally smaller labels so cards can stay next to their blocks.
+  const topCentres = prismSpecs.map((s) => isoProject(s.box.cx, s.box.cy, 24));
+  let minGap = Infinity;
+  for (let i = 0; i < topCentres.length; i += 1) {
+    for (let j = i + 1; j < topCentres.length; j += 1) {
+      const gap = Math.hypot(topCentres[i][0] - topCentres[j][0], topCentres[i][1] - topCentres[j][1]);
+      if (gap < minGap) minGap = gap;
+    }
+  }
+  const typeScale = Number.isFinite(minGap) ? Math.max(0.72, Math.min(1, minGap / 95)) : 1;
+  isoSvg.style.setProperty('--iso-type', typeScale.toFixed(3));
+
   // Snap a connector endpoint from the 2D node's outer edge inward to the 3D prism's footprint edge
   const snapEndpointToPrism = (pt) => {
     const [px, py] = pt;
@@ -445,6 +501,8 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
   sourceSvg.querySelectorAll('.d-group, .d-boundary, .frame').forEach((zone) => {
     const box = getShapeBox(zone);
     if (!box || box.w <= 0 || box.h <= 0) return;
+    trackSrc(box.x, box.y);
+    trackSrc(box.x + box.w, box.y + box.h);
     const polyPts = [
       isoProject(box.x, box.y, 0),
       isoProject(box.x + box.w, box.y, 0),
@@ -475,20 +533,30 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
     if (zoneTitle) {
       zoneTitle.used = true;
       const [zx, zy] = isoProject(box.x + box.w, box.y + box.h + 18, 0);
-      track(zx - 60, zy - 10);
-      track(zx + 60, zy + 10);
+      const lines = wrapZoneLabel(zoneTitle.text);
+      const lineH = 19 * typeScale;
+      const half = Math.max(60, Math.max(...lines.map((line) => line.length)) * 4.7 * typeScale);
+      track(zx - half, zy - (lines.length - 1) * lineH - 18 * typeScale);
+      track(zx + half, zy + 6 * typeScale);
       const zLbl = document.createElementNS(svgNS, 'text');
       zLbl.setAttribute('x', zx.toFixed(1));
-      zLbl.setAttribute('y', zy.toFixed(1));
+      zLbl.setAttribute('y', (zy - (lines.length - 1) * lineH).toFixed(1));
       zLbl.setAttribute('text-anchor', 'middle');
       zLbl.setAttribute('class', 'iso-zone-label');
-      zLbl.textContent = zoneTitle.text;
+      lines.forEach((line, index) => {
+        const tspan = document.createElementNS(svgNS, 'tspan');
+        tspan.setAttribute('x', zx.toFixed(1));
+        if (index > 0) tspan.setAttribute('dy', String(lineH));
+        tspan.textContent = line;
+        zLbl.appendChild(tspan);
+      });
       zonesLayer.appendChild(zLbl);
     }
   });
 
   // 3. Project forward and feedback connectors onto the isometric floor plane (snapped to prism edges)
   const isoLines = [];
+  const isoArrows = [];
   const sourceLines = [...sourceSvg.querySelectorAll('path.d-line, path.route')];
   sourceLines.forEach((line, index) => {
     if (line.getAttribute('style')?.includes('fill:')) return;
@@ -497,14 +565,66 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
     const pts2d = rawPts.map((p) => [p[0], p[1]]);
     pts2d[0] = snapEndpointToPrism(pts2d[0]);
     pts2d[pts2d.length - 1] = snapEndpointToPrism(pts2d[pts2d.length - 1]);
+    pts2d.forEach(([px, py]) => trackSrc(px, py));
     const ptsIso = pts2d.map(([px, py]) => isoProject(px, py, 2));
+
+    const isDash = line.classList.contains('d-dash') || line.hasAttribute('stroke-dasharray');
+    const isAccent = line.classList.contains('d-line-accent');
+    const hasEndArrow = Boolean(line.getAttribute('marker-end') || line.classList.contains('route'));
+    const hasStartArrow = Boolean(line.getAttribute('marker-start'));
+
+    // Arrowheads are their own polygons above the prisms: a floor-level marker vanishes
+    // behind any block that a route arrives at from behind.
+    const buildArrow = (tip, from) => {
+      const len = Math.hypot(tip[0] - from[0], tip[1] - from[1]);
+      if (len < 0.5) return null;
+      const ux = (tip[0] - from[0]) / len;
+      const uy = (tip[1] - from[1]) / len;
+      const back = Math.min(10 * typeScale, len * 0.6);
+      const base = [tip[0] - ux * back, tip[1] - uy * back];
+      const half = 5.6 * typeScale;
+      const tri = [tip, [base[0] - uy * half, base[1] + ux * half], [base[0] + uy * half, base[1] - ux * half]];
+      trackPts(tri);
+      const el = document.createElementNS(svgNS, 'polygon');
+      el.setAttribute('points', pointsAttr(tri));
+      el.setAttribute('class', isAccent ? 'iso-arrowhead iso-arrowhead-accent' : 'iso-arrowhead');
+      arrowsLayer.appendChild(el);
+      return base;
+    };
+
+    const distinctNeighbour = (fromIndex, step) => {
+      let i = fromIndex + step;
+      while (i >= 0 && i < ptsIso.length) {
+        if (Math.hypot(ptsIso[fromIndex][0] - ptsIso[i][0], ptsIso[fromIndex][1] - ptsIso[i][1]) >= 0.5) return i;
+        i += step;
+      }
+      return -1;
+    };
+
+    let arrowEl = null;
+    if (hasEndArrow) {
+      const prev = distinctNeighbour(ptsIso.length - 1, -1);
+      if (prev >= 0) {
+        const base = buildArrow(ptsIso[ptsIso.length - 1], ptsIso[prev]);
+        if (base) {
+          ptsIso[ptsIso.length - 1] = base;
+          arrowEl = arrowsLayer.lastElementChild;
+        }
+      }
+    }
+    if (hasStartArrow) {
+      const next = distinctNeighbour(0, 1);
+      if (next >= 0) {
+        const base = buildArrow(ptsIso[0], ptsIso[next]);
+        if (base) ptsIso[0] = base;
+      }
+    }
+
     trackPts(ptsIso);
     const dIso = ptsIso
       .map(([px, py], i) => `${i === 0 ? 'M' : 'L'}${px.toFixed(1)} ${py.toFixed(1)}`)
       .join(' ');
 
-    const isDash = line.classList.contains('d-dash') || line.hasAttribute('stroke-dasharray');
-    const isAccent = line.classList.contains('d-line-accent');
     const pathEl = document.createElementNS(svgNS, 'path');
     pathEl.setAttribute('d', dIso);
     const cls = [
@@ -515,11 +635,9 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
       .filter(Boolean)
       .join(' ');
     pathEl.setAttribute('class', cls);
-    if (line.getAttribute('marker-end') || line.classList.contains('route')) {
-      pathEl.setAttribute('marker-end', isAccent ? 'url(#iso-arrow-accent)' : 'url(#iso-arrow)');
-    }
     connectorsLayer.appendChild(pathEl);
     isoLines.push(pathEl);
+    isoArrows.push(arrowEl);
 
     if (!isDash && !isStatic) {
       const pulse = document.createElementNS(svgNS, 'path');
@@ -548,13 +666,25 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
   const isoNodeGroups = new Array(sourceNodes.length);
   const isoCalloutGroups = new Array(sourceNodes.length);
   const occupiedLabelBoxes = [];
+  const overlapsAny = (x1, y1, x2, y2) =>
+    occupiedLabelBoxes.some(
+      (b) => x1 < b.x2 + 6 && x2 > b.x1 - 6 && y1 < b.y2 + 5 && y2 > b.y1 - 5
+    );
 
   // Register zone label positions so edge pills avoid them too
   zonesLayer.querySelectorAll('.iso-zone-label').forEach((zLbl) => {
     const zx = parseFloat(zLbl.getAttribute('x') || '0');
     const zy = parseFloat(zLbl.getAttribute('y') || '0');
-    const zw = Math.max(60, zLbl.textContent.length * 6.5);
-    occupiedLabelBoxes.push({ x1: zx - zw / 2, y1: zy - 12, x2: zx + zw / 2, y2: zy + 4 });
+    const spans = [...zLbl.querySelectorAll('tspan')];
+    const lineCount = spans.length || 1;
+    const longest = Math.max(...spans.map((t) => t.textContent.length), zLbl.textContent.length / lineCount);
+    const zw = Math.max(60, longest * 9.4 * typeScale);
+    occupiedLabelBoxes.push({
+      x1: zx - zw / 2,
+      y1: zy - 18 * typeScale,
+      x2: zx + zw / 2,
+      y2: zy + (lineCount - 1) * 19 * typeScale + 6 * typeScale,
+    });
   });
 
   sortedPrisms.forEach((spec) => {
@@ -655,37 +785,98 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
     const [topCx, topCy] = isoProject(box.cx, box.cy, height);
     const badge = document.createElementNS(svgNS, 'text');
     badge.setAttribute('x', topCx.toFixed(1));
-    badge.setAttribute('y', (topCy + 3.5).toFixed(1));
+    badge.setAttribute('y', (topCy + 5.5 * typeScale).toFixed(1));
     badge.setAttribute('text-anchor', 'middle');
     badge.setAttribute('class', 'iso-node-badge');
     badge.textContent = String(origIndex + 1).padStart(2, '0');
     g.appendChild(badge);
 
     // Floating horizontal white callout card in top labelsLayer so no prism ever overlaps a label
-    const labelY = topCy - 24;
-    const titleShort = title.length > 30 ? `${title.slice(0, 28)}…` : title;
-    const subShort = sub.length > 34 ? `${sub.slice(0, 32)}…` : sub;
+    const labelY = topCy - 34 * typeScale;
+    const titleShort = title.length > 26 ? `${title.slice(0, 25)}…` : title;
+    const subShort = sub.length > 26 ? `${sub.slice(0, 25)}…` : sub;
     const cardW = Math.max(
-      80,
-      Math.min(204, Math.max(titleShort.length * 7.2, subShort.length * 5.9) + 22)
+      116 * typeScale,
+      Math.min(
+        330 * typeScale,
+        Math.max(titleShort.length * 11.1, subShort.length * 8.3) * typeScale + 30 * typeScale
+      )
     );
-    const cardH = subShort ? 36 : 25;
-    const cardX = topCx - cardW / 2;
-    const cardY = labelY - cardH;
+    const cardH = (subShort ? 54 : 38) * typeScale;
+    // Keep the card beside its own block: above first, then level with the block on
+    // either side, then below, so labels never scatter across the diagram.
+    const baseCardX = topCx - cardW / 2;
+    const baseCardY = labelY - cardH;
+    const stepY = cardH + 7 * typeScale;
+    const [baseCx, baseCy] = isoProject(x1, y1, 0);
+    const belowY = baseCy + 14 * typeScale;
+    const sideGap = 18 * typeScale;
+    const slots = [];
+    [0, 0.5, -0.5, 1, -1].forEach((dx) => {
+      [0, -1, -2].forEach((dy) => {
+        slots.push({ x: baseCardX + dx * cardW, y: baseCardY + dy * stepY, side: 0, below: false });
+      });
+    });
+    [-1, 1].forEach((dir) => {
+      [0, -1, 1].forEach((dy) => {
+        slots.push({
+          x: dir < 0 ? topCx - sideGap - cardW : topCx + sideGap,
+          y: topCy - cardH / 2 + dy * stepY,
+          side: dir,
+          below: false,
+        });
+      });
+    });
+    [0, 0.5, -0.5].forEach((dx) => {
+      [0, 1].forEach((dy) => {
+        slots.push({ x: baseCardX + dx * cardW, y: belowY + dy * stepY, side: 0, below: true });
+      });
+    });
+    const slotCost = (slot) =>
+      Math.abs(slot.x - baseCardX) / cardW +
+      (Math.abs(slot.y - baseCardY) / stepY) * 1.25 +
+      (slot.below ? 2.5 : 0) +
+      (slot.side ? 0.6 : 0);
+    slots.sort((a, b) => slotCost(a) - slotCost(b));
+    let cardX = baseCardX;
+    let cardY = baseCardY;
+    let cardBelow = false;
+    let cardSide = 0;
+    for (const slot of slots) {
+      if (!overlapsAny(slot.x, slot.y, slot.x + cardW, slot.y + cardH)) {
+        cardX = slot.x;
+        cardY = slot.y;
+        cardBelow = slot.below;
+        cardSide = slot.side;
+        break;
+      }
+    }
 
     track(cardX, cardY);
     track(cardX + cardW, cardY + cardH);
     occupiedLabelBoxes.push({ x1: cardX, y1: cardY, x2: cardX + cardW, y2: cardY + cardH });
 
+    const cardCx = cardX + cardW / 2;
     const calloutG = document.createElementNS(svgNS, 'g');
     calloutG.setAttribute('class', 'iso-callout-group');
     calloutG.dataset.stepIndex = String(origIndex);
 
     const leader = document.createElementNS(svgNS, 'line');
-    leader.setAttribute('x1', topCx.toFixed(1));
-    leader.setAttribute('y1', (topCy - 6).toFixed(1));
-    leader.setAttribute('x2', topCx.toFixed(1));
-    leader.setAttribute('y2', (cardY + cardH).toFixed(1));
+    if (cardSide) {
+      // Horizontal pin to a card sitting beside the block.
+      const edgeX = cardSide < 0 ? cardX + cardW : cardX;
+      const edgeY = Math.max(cardY + 8 * typeScale, Math.min(cardY + cardH - 8 * typeScale, topCy));
+      leader.setAttribute('x1', (topCx + cardSide * 6).toFixed(1));
+      leader.setAttribute('y1', topCy.toFixed(1));
+      leader.setAttribute('x2', edgeX.toFixed(1));
+      leader.setAttribute('y2', edgeY.toFixed(1));
+    } else {
+      const leaderX = Math.max(cardX + 10 * typeScale, Math.min(cardX + cardW - 10 * typeScale, topCx));
+      leader.setAttribute('x1', (cardBelow ? baseCx : topCx).toFixed(1));
+      leader.setAttribute('y1', (cardBelow ? baseCy + 2 : topCy - 6 * typeScale).toFixed(1));
+      leader.setAttribute('x2', leaderX.toFixed(1));
+      leader.setAttribute('y2', (cardBelow ? cardY : cardY + cardH).toFixed(1));
+    }
     leader.setAttribute('class', 'iso-leader');
     calloutG.appendChild(leader);
 
@@ -694,13 +885,13 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
     cardRect.setAttribute('y', cardY.toFixed(1));
     cardRect.setAttribute('width', cardW.toFixed(1));
     cardRect.setAttribute('height', cardH.toFixed(1));
-    cardRect.setAttribute('rx', '6');
+    cardRect.setAttribute('rx', (8 * typeScale).toFixed(1));
     cardRect.setAttribute('class', 'iso-callout-box');
     calloutG.appendChild(cardRect);
 
     const titleText = document.createElementNS(svgNS, 'text');
-    titleText.setAttribute('x', topCx.toFixed(1));
-    titleText.setAttribute('y', (cardY + (subShort ? 15 : 16.5)).toFixed(1));
+    titleText.setAttribute('x', cardCx.toFixed(1));
+    titleText.setAttribute('y', (cardY + (subShort ? 21 : 24) * typeScale).toFixed(1));
     titleText.setAttribute('text-anchor', 'middle');
     titleText.setAttribute('class', 'iso-callout-title');
     titleText.textContent = titleShort;
@@ -708,8 +899,8 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
 
     if (subShort) {
       const subText = document.createElementNS(svgNS, 'text');
-      subText.setAttribute('x', topCx.toFixed(1));
-      subText.setAttribute('y', (cardY + 29).toFixed(1));
+      subText.setAttribute('x', cardCx.toFixed(1));
+      subText.setAttribute('y', (cardY + 43 * typeScale).toFixed(1));
       subText.setAttribute('text-anchor', 'middle');
       subText.setAttribute('class', 'iso-callout-sub');
       subText.textContent = subShort;
@@ -724,24 +915,19 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
 
   // 4. Project connector edge labels (.d-label, .d-label-accent) as compact horizontal pills
   // with collision avoidance so edge pills never obscure node callout cards.
-  const overlapsAny = (x1, y1, x2, y2) =>
-    occupiedLabelBoxes.some(
-      (b) => x1 < b.x2 + 6 && x2 > b.x1 - 6 && y1 < b.y2 + 5 && y2 > b.y1 - 5
-    );
-
   sourceTexts
     .filter((t) => !t.used && t.isLabel && t.text)
     .forEach((t) => {
       const [baseLx, baseLy] = isoProject(t.x, t.y, 10);
-      const shortTxt = t.text.length > 34 ? `${t.text.slice(0, 32)}…` : t.text;
-      const pw = Math.max(44, shortTxt.length * 5.8 + 14);
-      const ph = 18;
+      const shortTxt = t.text.length > 30 ? `${t.text.slice(0, 29)}…` : t.text;
+      const pw = Math.max(60 * typeScale, shortTxt.length * 8.1 * typeScale + 20 * typeScale);
+      const ph = 26 * typeScale;
 
       let lx = baseLx;
       let ly = baseLy;
       if (overlapsAny(lx - pw / 2, ly - ph / 2, lx + pw / 2, ly + ph / 2)) {
         let placed = false;
-        const radii = [20, 36, 52, 70, 90, 112];
+        const radii = [26, 44, 62, 82, 104, 128].map((r) => r * typeScale);
         const angles = [
           [0, 1], [0, -1], [1, 0], [-1, 0],
           [0.85, 0.65], [-0.85, 0.65], [0.85, -0.65], [-0.85, -0.65],
@@ -775,13 +961,13 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
       pill.setAttribute('y', (ly - ph / 2).toFixed(1));
       pill.setAttribute('width', pw.toFixed(1));
       pill.setAttribute('height', String(ph));
-      pill.setAttribute('rx', '9');
+      pill.setAttribute('rx', (12 * typeScale).toFixed(1));
       pill.setAttribute('class', 'iso-edge-pill');
       labelsLayer.appendChild(pill);
 
       const lbl = document.createElementNS(svgNS, 'text');
       lbl.setAttribute('x', lx.toFixed(1));
-      lbl.setAttribute('y', (ly + 3.5).toFixed(1));
+      lbl.setAttribute('y', (ly + 5.5 * typeScale).toFixed(1));
       lbl.setAttribute('text-anchor', 'middle');
       lbl.setAttribute(
         'class',
@@ -791,24 +977,156 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
       labelsLayer.appendChild(lbl);
     });
 
-  // 5. Auto-fit viewBox cleanly around all isometric geometry + grid background
+  // 5. Isometric floor plate: the figure's own footprint, so the model sits on a stage
+  //    instead of floating on a grid that fills the whole viewBox.
+  if (Number.isFinite(srcMinX)) {
+    const margin = 18;
+    const corners = [
+      isoProject(srcMinX - margin, srcMinY - margin, 0),
+      isoProject(srcMaxX + margin, srcMinY - margin, 0),
+      isoProject(srcMaxX + margin, srcMaxY + margin, 0),
+      isoProject(srcMinX - margin, srcMaxY + margin, 0),
+    ];
+    trackPts(corners);
+
+    const plateW = Math.abs(corners[1][0] - corners[0][0]);
+    const tileW = Math.max(44, Math.min(120, plateW / 9));
+    const tileH = tileW * 0.57735;
+    isoGridSeq += 1;
+    const gridId = `iso-grid-${isoGridSeq}`;
+    const defs = document.createElementNS(svgNS, 'defs');
+    defs.insertAdjacentHTML(
+      'beforeend',
+      `<pattern id="${gridId}" width="${tileW.toFixed(2)}" height="${tileH.toFixed(2)}" patternUnits="userSpaceOnUse" patternTransform="translate(${corners[0][0].toFixed(1)} ${corners[0][1].toFixed(1)})"><path d="M${(tileW / 2).toFixed(2)} 0 L${tileW.toFixed(2)} ${(tileH / 2).toFixed(2)} L${(tileW / 2).toFixed(2)} ${tileH.toFixed(2)} L0 ${(tileH / 2).toFixed(2)} Z" fill="none" stroke="rgba(100, 116, 139, 0.2)" stroke-width="0.9"/></pattern>`
+    );
+    isoSvg.appendChild(defs);
+
+    const plateShadow = document.createElementNS(svgNS, 'polygon');
+    plateShadow.setAttribute('points', pointsAttr(corners.map(([px, py]) => [px, py + 9])));
+    plateShadow.setAttribute('class', 'iso-floor-shadow');
+    const plate = document.createElementNS(svgNS, 'polygon');
+    plate.setAttribute('points', pointsAttr(corners));
+    plate.setAttribute('class', 'iso-floor-plate');
+    const grid = document.createElementNS(svgNS, 'polygon');
+    grid.setAttribute('points', pointsAttr(corners));
+    grid.setAttribute('class', 'iso-floor-grid');
+    grid.setAttribute('fill', `url(#${gridId})`);
+    floorLayer.append(plateShadow, plate, grid);
+  }
+
+  // 6. Compact legend naming only the treatments this figure actually uses, so the
+  //    isometric view never relies on colour alone.
+  const legendItems = [];
+  if (prismSpecs.some((s) => !s.isAccent && !s.isDecision && !s.isPlanned)) {
+    legendItems.push({ kind: 'box', cls: 'iso-legend-swatch-step', label: 'Step' });
+  }
+  if (prismSpecs.some((s) => s.isAccent)) {
+    legendItems.push({ kind: 'box', cls: 'iso-legend-swatch-accent', label: 'Highlighted step' });
+  }
+  if (prismSpecs.some((s) => s.isDecision)) {
+    legendItems.push({ kind: 'box', cls: 'iso-legend-swatch-decision', label: 'Decision gate' });
+  }
+  if (prismSpecs.some((s) => s.isPlanned)) {
+    legendItems.push({ kind: 'box', cls: 'iso-legend-swatch-planned', label: 'Planned step' });
+  }
+  if (isoLines.some((l) => l.classList.contains('iso-connector-dash'))) {
+    legendItems.push({ kind: 'line', cls: 'iso-legend-line-dash', label: 'Dashed route' });
+  }
+
+  if (legendItems.length && Number.isFinite(minX)) {
+    const swatch = 18;
+    const itemGap = 26;
+    const padX = 18;
+    const padY = 13;
+    const rowH = 30;
+    const titleW = 50;
+    const contentW = Math.max(240, maxX - minX);
+    const rows = [[]];
+    let rowW = titleW;
+    legendItems.forEach((item) => {
+      const w = swatch + 11 + item.label.length * 9.4;
+      if (rowW + w + itemGap > contentW && rows[rows.length - 1].length) {
+        rows.push([]);
+        rowW = 0;
+      }
+      rows[rows.length - 1].push({ ...item, w, x: rowW });
+      rowW += w + itemGap;
+    });
+    const boxW =
+      Math.max(...rows.map((r) => (r.length ? r[r.length - 1].x + r[r.length - 1].w : titleW))) + padX * 2;
+    const boxH = rows.length * rowH + padY * 2 - 4;
+    const boxX = minX;
+    const boxY = maxY + 18;
+
+    const legendG = document.createElementNS(svgNS, 'g');
+    legendG.setAttribute('class', 'iso-legend');
+    const box = document.createElementNS(svgNS, 'rect');
+    box.setAttribute('x', boxX.toFixed(1));
+    box.setAttribute('y', boxY.toFixed(1));
+    box.setAttribute('width', boxW.toFixed(1));
+    box.setAttribute('height', boxH.toFixed(1));
+    box.setAttribute('rx', '8');
+    box.setAttribute('class', 'iso-legend-box');
+    legendG.appendChild(box);
+
+    rows.forEach((row, rowIndex) => {
+      const baseline = boxY + padY + rowIndex * rowH + 20;
+      if (rowIndex === 0) {
+        const titleEl = document.createElementNS(svgNS, 'text');
+        titleEl.setAttribute('x', (boxX + padX).toFixed(1));
+        titleEl.setAttribute('y', baseline.toFixed(1));
+        titleEl.setAttribute('class', 'iso-legend-title');
+        titleEl.textContent = 'KEY';
+        legendG.appendChild(titleEl);
+      }
+      row.forEach((item) => {
+        const x = boxX + padX + item.x;
+        if (item.kind === 'line') {
+          const line = document.createElementNS(svgNS, 'line');
+          line.setAttribute('x1', x.toFixed(1));
+          line.setAttribute('y1', (baseline - 5.5).toFixed(1));
+          line.setAttribute('x2', (x + swatch).toFixed(1));
+          line.setAttribute('y2', (baseline - 5.5).toFixed(1));
+          line.setAttribute('class', item.cls);
+          legendG.appendChild(line);
+        } else {
+          const sw = document.createElementNS(svgNS, 'rect');
+          sw.setAttribute('x', x.toFixed(1));
+          sw.setAttribute('y', (baseline - 15.5).toFixed(1));
+          sw.setAttribute('width', String(swatch));
+          sw.setAttribute('height', String(swatch));
+          sw.setAttribute('rx', '3');
+          sw.setAttribute('class', `iso-legend-swatch ${item.cls}`);
+          legendG.appendChild(sw);
+        }
+        const lbl = document.createElementNS(svgNS, 'text');
+        lbl.setAttribute('x', (x + swatch + 11).toFixed(1));
+        lbl.setAttribute('y', baseline.toFixed(1));
+        lbl.setAttribute('class', 'iso-legend-label');
+        lbl.textContent = item.label;
+        legendG.appendChild(lbl);
+      });
+    });
+
+    labelsLayer.appendChild(legendG);
+    track(boxX, boxY);
+    track(boxX + boxW, boxY + boxH);
+  }
+
+  // 7. Auto-fit viewBox cleanly around the plate, labels and legend
   if (!Number.isFinite(minX)) {
     minX = 0;
     minY = 0;
     maxX = 640;
     maxY = 360;
   }
-  const padX = 44;
-  const padY = 34;
+  const padX = 22;
+  const padY = 20;
   const vbX = minX - padX;
   const vbY = minY - padY;
   const vbW = maxX - minX + padX * 2;
   const vbH = maxY - minY + padY * 2;
   isoSvg.setAttribute('viewBox', `${vbX.toFixed(1)} ${vbY.toFixed(1)} ${vbW.toFixed(1)} ${vbH.toFixed(1)}`);
-  gridBg.setAttribute('x', vbX.toFixed(1));
-  gridBg.setAttribute('y', vbY.toFixed(1));
-  gridBg.setAttribute('width', vbW.toFixed(1));
-  gridBg.setAttribute('height', vbH.toFixed(1));
 
   // Click-to-focus on isometric nodes & callouts (synced)
   const validPairs = isoNodeGroups
@@ -846,6 +1164,7 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
     isoNodeGroups: validPairs.map((p) => p.group),
     isoCalloutGroups: validPairs.map((p) => p.callout),
     isoLines,
+    isoArrows,
   };
 }
 
@@ -1088,6 +1407,25 @@ function getDiagramLightbox() {
   return lightboxApi;
 }
 
+// Keep the untouched 2D SVG readable at any container width. SVG text scales with the
+// drawing, so the width that keeps the smallest label legible is a property of the figure,
+// not of the viewport: measure once and publish it for the stylesheet.
+function applyLegibleWidth(svg) {
+  const vb = svg.viewBox && svg.viewBox.baseVal;
+  if (!vb || !vb.width) return;
+  const texts = svg.querySelectorAll('text');
+  if (!texts.length) return;
+  let smallest = Infinity;
+  texts.forEach((text) => {
+    const size = parseFloat(window.getComputedStyle(text).fontSize);
+    if (size > 0 && size < smallest) smallest = size;
+  });
+  if (!Number.isFinite(smallest)) return;
+  const scale = Math.min(LEGIBLE_TEXT_PX / smallest, MAX_LEGIBLE_SCALE);
+  svg.style.setProperty('--figure-legible-width', Math.round(vb.width * scale) + 'px');
+  svg.classList.add('has-legible-width');
+}
+
 function enhanceDiagrams() {
   ensureSharedDiagramDefs();
   const svgNS = 'http://www.w3.org/2000/svg';
@@ -1097,6 +1435,10 @@ function enhanceDiagrams() {
     if (!svg || svg.dataset.enhanced === 'true') return;
     svg.dataset.enhanced = 'true';
 
+    // Measure before any early return, so worked-example figures get the same legible
+    // width as topic figures without changing their static presentation.
+    applyLegibleWidth(svg);
+
     // Worked application diagrams retain their static matte presentation.
     if (figure.matches('.concept-figure--example') || figure.closest('.learning-example, .example, .worked-example')) {
       figure.classList.add('concept-figure--example');
@@ -1105,7 +1447,7 @@ function enhanceDiagrams() {
 
     const isStatic = figure.dataset.diagram === 'static';
     const isAgentFlow = figure.classList.contains('agent-flow');
-    const hasNodes = Boolean(svg.querySelector('.d-node, .d-decision, .d-planned, .node'));
+    const hasNodes = Boolean(svg.querySelector(DIAGRAM_NODE_SELECTOR));
     if (!hasNodes) return;
 
     // Pad 2D viewBox slightly on non-static concept figures so borders/shadows never clip
@@ -1141,7 +1483,7 @@ function enhanceDiagrams() {
       return isoData;
     };
 
-    const nodes = [...svg.querySelectorAll('.d-node, .d-decision, .d-planned, .node')];
+    const nodes = [...svg.querySelectorAll(DIAGRAM_NODE_SELECTOR)];
     const lines = [...svg.querySelectorAll('path.d-line, path.route')];
 
     if (!isStatic) {
@@ -1321,6 +1663,7 @@ function enhanceDiagrams() {
         stepTimers.forEach((id) => clearTimeout(id));
         stepTimers = [];
         const is3D = figure.classList.contains('view-3d') && isoData;
+        figure.classList.add('is-stepping');
         const activeNodes = is3D ? isoData.isoNodeGroups : nodes;
         const activeLines = is3D ? isoData.isoLines : lines;
 
@@ -1330,6 +1673,7 @@ function enhanceDiagrams() {
           isoData.isoNodeGroups.forEach((n) => n.classList.remove('d-step-active', 'd-node-focused'));
           isoData.isoCalloutGroups.forEach((c) => c?.classList.remove('d-step-active', 'd-node-focused'));
           isoData.isoLines.forEach((l) => l.classList.remove('d-line-active'));
+          isoData.isoArrows.forEach((a) => a?.classList.remove('d-line-active'));
           isoData.isoSvg.classList.remove('has-focus-node');
         }
 
@@ -1338,9 +1682,11 @@ function enhanceDiagrams() {
             activeNodes.forEach((n) => n.classList.remove('d-step-active'));
             if (is3D) isoData.isoCalloutGroups.forEach((c) => c?.classList.remove('d-step-active'));
             activeLines.forEach((l) => l.classList.remove('d-line-active'));
+            if (is3D) isoData.isoArrows.forEach((a) => a?.classList.remove('d-line-active'));
             node.classList.add('d-step-active');
             if (is3D) isoData.isoCalloutGroups[idx]?.classList.add('d-step-active');
             if (activeLines[idx]) activeLines[idx].classList.add('d-line-active');
+            if (is3D) isoData.isoArrows[idx]?.classList.add('d-line-active');
             const label = is3D
               ? isoData.isoCalloutGroups[idx]?.querySelector('.iso-callout-title')?.textContent?.trim() || ''
               : getNodeLabel(svg, node);
@@ -1353,9 +1699,11 @@ function enhanceDiagrams() {
         });
 
         const clearTimer = setTimeout(() => {
+          figure.classList.remove('is-stepping');
           activeNodes.forEach((n) => n.classList.remove('d-step-active'));
           if (is3D) isoData.isoCalloutGroups.forEach((c) => c?.classList.remove('d-step-active'));
           activeLines.forEach((l) => l.classList.remove('d-line-active'));
+          if (is3D) isoData.isoArrows.forEach((a) => a?.classList.remove('d-line-active'));
           stepPill.hidden = true;
         }, activeNodes.length * 520 + 750);
         stepTimers.push(clearTimer);
