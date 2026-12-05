@@ -22,7 +22,7 @@ disagree, follow the standard and correct this file.
 - **Authoritative writing standard:** `writing.md` (452 lines on main
   `eba535b`). Read it in full before drafting or reviewing. Other
   summaries must not override it.
-- **Authoritative presentation standard:** `design.md` (v0.9,
+- **Authoritative presentation standard:** `design.md` (v1.0,
   5 December 2026). Content clarity takes priority over decoration.
 - **Curation and maintenance:** `site/dist/about.html` and
   `site/README.md`. Every content change requires human approval
