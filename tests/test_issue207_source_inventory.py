@@ -56,7 +56,11 @@ def inherited_records_valid(inventory):
     # advanced from 0.173.0 (2 December) to rust-v0.174.0 (4 December 2026),
     # keeping the GPT-6.2 Astra and Sol clause; history and
     # uncited_replacements unchanged.
-    return (digest(old) == '44933b76a1e573cdc9127c00a38c8cb82eb4c182fb8257f6064311d0d2a723f5'
+    # Re-pinned again for the issue #230 addition on 5 December 2026:
+    # two Greenlight source records joined the current inventory for the
+    # AI-SDLC overview (external enforcement); history and
+    # uncited_replacements unchanged.
+    return (digest(old) == '79ee7454c3547fb404416a9dbe1ad0bee3a9ba3ad801b8722a5adbb4e70817ba'
             and digest(inventory['history']) == '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab'
             and digest(inventory['uncited_replacements']) == 'c7c463bc9affa97fcc5584945e31995cc94df35ca018c8546ef40aaec1ad766d')
 
