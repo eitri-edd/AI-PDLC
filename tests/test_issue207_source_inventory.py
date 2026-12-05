@@ -59,8 +59,10 @@ def inherited_records_valid(inventory):
     # Re-pinned again for the issue #230 addition on 5 December 2026:
     # two Greenlight source records joined the current inventory for the
     # AI-SDLC overview (external enforcement); history and
-    # uncited_replacements unchanged.
-    return (digest(old) == '79ee7454c3547fb404416a9dbe1ad0bee3a9ba3ad801b8722a5adbb4e70817ba'
+    # uncited_replacements unchanged. Re-pinned again by the daily
+    # reference check on 5 December 2026 (page-wide checked_on
+    # advance only).
+    return (digest(old) == '544fafca2fda71dfba63584554fe6ff346fb4b836c3a88f78e8c3da1cb143d88'
             and digest(inventory['history']) == '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab'
             and digest(inventory['uncited_replacements']) == 'c7c463bc9affa97fcc5584945e31995cc94df35ca018c8546ef40aaec1ad766d')
 
@@ -90,7 +92,7 @@ class Issue207InventoryTests(unittest.TestCase):
 
     def test_targeted_not_pagewide_review_and_counts(self):
         p = self.inventory['page_passes'][PAGE]
-        self.assertEqual(p['checked_on'], '2026-12-03')
+        self.assertEqual(p['checked_on'], '2026-12-05')
         self.assertEqual(p['source_entries'], 25)
         self.assertEqual(p['unique_fetch_destinations'], 28)
         followup = self.inventory['issue207_targeted_followup']

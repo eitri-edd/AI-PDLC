@@ -27,7 +27,8 @@ URLS = [
 def issue207_projection_valid(inventory):
     # Projection digest re-pinned by the daily reference check on
     # 2 December 2026 (page-wide checked_on advance only), and again
-    # on 3 December 2026 for the same reason.
+    # on 3 December 2026 for the same reason, and again
+    # on 5 December 2026 for the same reason.
     records = []
     for r in inventory['references']:
         if r['url'] not in SOURCES.values():
@@ -38,7 +39,7 @@ def issue207_projection_valid(inventory):
         r['source_entries'] = [v for v in r['source_entries'] if v.get('file') != PAGE]
         records.append(r)
     digest = hashlib.sha256(json.dumps(records, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
-    return digest == '60c32d349f63472f8deccff7e6bff9a73e4adef5963ece1e7fba755788edffac'
+    return digest == '9f7e121464e637fbab2b6bf67d7f2ae0b8b857dcd65f3e954b3e3818ac3f721e'
 
 
 class Issue210InventoryTests(unittest.TestCase):
@@ -72,7 +73,7 @@ class Issue210InventoryTests(unittest.TestCase):
 
     def test_pass_date_and_exact_external_census(self):
         p = self.inventory['page_passes'][PAGE]
-        self.assertEqual(p['checked_on'], '2026-12-03')
+        self.assertEqual(p['checked_on'], '2026-12-05')
         self.assertEqual(p['source_entries'], len(URLS) + 6)
         external = {urldefrag(node.attrs[attr])[0]
                     for node in self.doc.root.elements() for attr in ('href', 'src')
@@ -89,7 +90,7 @@ class Issue210InventoryTests(unittest.TestCase):
     def test_prior_source_history_projection_and_mutations(self):
         self.assertTrue(inherited_records_valid(self.inventory))
         self.assertTrue(issue207_projection_valid(self.inventory))
-        self.assertEqual(self.inventory['page_passes']['agentic-development.html']['checked_on'], '2026-12-03')
+        self.assertEqual(self.inventory['page_passes']['agentic-development.html']['checked_on'], '2026-12-05')
         altered = copy.deepcopy(self.inventory)
         r = next(r for r in altered['references'] if r['url'] == URLS[0])
         r['source_entries'].remove({'file': 'agentic-development.html', 'id': 'source-22'})
