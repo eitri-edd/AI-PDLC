@@ -802,6 +802,201 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
   };
 }
 
+// Shared Full-Screen Diagram Lightbox (Zoom, Pan, and synced 2D/3D view toggle)
+let lightboxApi = null;
+
+function getDiagramLightbox() {
+  if (lightboxApi) return lightboxApi;
+
+  const dialog = document.createElement('div');
+  dialog.className = 'diagram-lightbox';
+  dialog.setAttribute('role', 'dialog');
+  dialog.setAttribute('aria-modal', 'true');
+  dialog.setAttribute('aria-labelledby', 'diagram-lightbox-title');
+  dialog.hidden = true;
+  dialog.innerHTML = `
+    <div class="diagram-lightbox-bar">
+      <p id="diagram-lightbox-title" class="diagram-lightbox-title"></p>
+      <div class="diagram-lightbox-controls">
+        <button type="button" class="diagram-lightbox-btn" data-lb-mode="2d" aria-label="Show 2D diagram">2D</button>
+        <button type="button" class="diagram-lightbox-btn" data-lb-mode="3d" aria-label="Show 3D isometric diagram">3D</button>
+        <button type="button" class="diagram-lightbox-btn" data-lb-action="zoom-out" aria-label="Zoom out">−</button>
+        <span class="diagram-lightbox-zoom-readout" aria-live="polite">100%</span>
+        <button type="button" class="diagram-lightbox-btn" data-lb-action="zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" class="diagram-lightbox-btn" data-lb-action="reset" aria-label="Reset zoom and position">Reset</button>
+        <button type="button" class="diagram-lightbox-btn diagram-lightbox-btn-close" data-lb-action="close" aria-label="Close full-screen diagram">Close ✕</button>
+      </div>
+    </div>
+    <div class="diagram-lightbox-stage">
+      <div class="diagram-lightbox-canvas"></div>
+    </div>
+    <p class="diagram-lightbox-hint">Scroll to zoom · Drag to pan · Press + / − / 0 to adjust zoom · Esc to close</p>
+  `;
+  document.body.appendChild(dialog);
+
+  const titleEl = dialog.querySelector('#diagram-lightbox-title');
+  const stage = dialog.querySelector('.diagram-lightbox-stage');
+  const canvas = dialog.querySelector('.diagram-lightbox-canvas');
+  const readout = dialog.querySelector('.diagram-lightbox-zoom-readout');
+  const btn2D = dialog.querySelector('[data-lb-mode="2d"]');
+  const btn3D = dialog.querySelector('[data-lb-mode="3d"]');
+  const closeBtn = dialog.querySelector('[data-lb-action="close"]');
+
+  let zoom = 1;
+  let tx = 0;
+  let ty = 0;
+  let activeContext = null;
+  let returnFocusEl = null;
+
+  const applyTransform = () => {
+    canvas.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${zoom.toFixed(3)})`;
+    readout.textContent = `${Math.round(zoom * 100)}%`;
+  };
+
+  const resetTransform = () => {
+    zoom = 1;
+    tx = 0;
+    ty = 0;
+    applyTransform();
+  };
+
+  const setZoom = (nextZoom) => {
+    zoom = Math.min(3.5, Math.max(0.5, nextZoom));
+    if (zoom <= 1) {
+      tx = 0;
+      ty = 0;
+    }
+    applyTransform();
+  };
+
+  const renderSvgInCanvas = () => {
+    if (!activeContext) return;
+    const { figure, getActiveSvg, has3D, setMode } = activeContext;
+    const is3D = has3D && figure.classList.contains('view-3d');
+    btn2D.hidden = !has3D;
+    btn3D.hidden = !has3D;
+    if (has3D) {
+      btn2D.setAttribute('aria-pressed', String(!is3D));
+      btn3D.setAttribute('aria-pressed', String(is3D));
+    }
+    const sourceSvg = getActiveSvg();
+    canvas.innerHTML = '';
+    if (sourceSvg) {
+      const clone = sourceSvg.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.style.display = 'block';
+      clone.style.minWidth = '0';
+      canvas.appendChild(clone);
+    }
+    // Keep reference to setMode
+    activeContext.setMode = setMode;
+  };
+
+  const close = () => {
+    if (dialog.hidden) return;
+    dialog.hidden = true;
+    document.body.classList.remove('lightbox-open');
+    canvas.innerHTML = '';
+    activeContext = null;
+    if (returnFocusEl && typeof returnFocusEl.focus === 'function') {
+      returnFocusEl.focus();
+    }
+    returnFocusEl = null;
+  };
+
+  const open = (ctx, triggerEl) => {
+    activeContext = ctx;
+    returnFocusEl = triggerEl || document.activeElement;
+    titleEl.textContent = ctx.title || 'Diagram';
+    resetTransform();
+    renderSvgInCanvas();
+    dialog.hidden = false;
+    document.body.classList.add('lightbox-open');
+    closeBtn.focus();
+  };
+
+  dialog.addEventListener('click', (event) => {
+    const btn = event.target.closest('button');
+    if (btn) {
+      const action = btn.dataset.lbAction;
+      const mode = btn.dataset.lbMode;
+      if (action === 'zoom-in') setZoom(zoom + 0.25);
+      else if (action === 'zoom-out') setZoom(zoom - 0.25);
+      else if (action === 'reset') resetTransform();
+      else if (action === 'close') close();
+      else if (mode && activeContext?.setMode) {
+        activeContext.setMode(mode);
+        resetTransform();
+        renderSvgInCanvas();
+      }
+      return;
+    }
+    if (event.target === stage) {
+      close();
+    }
+  });
+
+  stage.addEventListener(
+    'wheel',
+    (event) => {
+      if (dialog.hidden) return;
+      event.preventDefault();
+      const delta = event.deltaY < 0 ? 0.16 : -0.16;
+      setZoom(zoom + delta);
+    },
+    { passive: false }
+  );
+
+  let dragging = false;
+  let startX = 0;
+  let startY = 0;
+  let originTx = 0;
+  let originTy = 0;
+  stage.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return;
+    if (!event.target.closest('.diagram-lightbox-canvas')) return;
+    dragging = true;
+    startX = event.clientX;
+    startY = event.clientY;
+    originTx = tx;
+    originTy = ty;
+    stage.classList.add('is-dragging');
+    stage.setPointerCapture(event.pointerId);
+  });
+  stage.addEventListener('pointermove', (event) => {
+    if (!dragging) return;
+    tx = originTx + (event.clientX - startX);
+    ty = originTy + (event.clientY - startY);
+    applyTransform();
+  });
+  const endDrag = () => {
+    dragging = false;
+    stage.classList.remove('is-dragging');
+  };
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+
+  window.addEventListener('keydown', (event) => {
+    if (dialog.hidden) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      close();
+    } else if (event.key === '+' || event.key === '=') {
+      event.preventDefault();
+      setZoom(zoom + 0.25);
+    } else if (event.key === '-' || event.key === '_') {
+      event.preventDefault();
+      setZoom(zoom - 0.25);
+    } else if (event.key === '0') {
+      event.preventDefault();
+      resetTransform();
+    }
+  });
+
+  lightboxApi = { open, close };
+  return lightboxApi;
+}
+
 function enhanceDiagrams() {
   ensureSharedDiagramDefs();
   const svgNS = 'http://www.w3.org/2000/svg';
@@ -947,8 +1142,44 @@ function enhanceDiagrams() {
         svg.classList.contains('fig-ladder-svg');
       setViewMode(defaultTo2D ? '2d' : '3d');
 
+      const openFullScreen = (triggerEl) => {
+        const captionNode = caption.querySelector('.figure-caption-text');
+        let title = caption.textContent.trim();
+        if (captionNode) {
+          const numEl = captionNode.querySelector('.figure-number');
+          if (numEl) {
+            const numText = numEl.textContent.trim();
+            const restText = captionNode.textContent.slice(numEl.textContent.length).trim();
+            title = restText ? `${numText}. ${restText}` : numText;
+          } else {
+            title = captionNode.textContent.trim();
+          }
+        }
+        getDiagramLightbox().open(
+          {
+            figure,
+            title,
+            has3D: true,
+            setMode: setViewMode,
+            getActiveSvg: () => (figure.classList.contains('view-3d') && isoData ? isoData.isoSvg : svg),
+          },
+          triggerEl
+        );
+      };
+
+      const expandBtn = document.createElement('button');
+      expandBtn.type = 'button';
+      expandBtn.className = 'figure-btn figure-btn-expand';
+      expandBtn.textContent = 'Full screen';
+      expandBtn.setAttribute('aria-label', 'View diagram in full screen with zoom');
+      expandBtn.addEventListener('click', () => openFullScreen(expandBtn));
+
+      // Double-click diagram stage to open full screen with zoom
+      const stageTarget = figure.querySelector('.figure-scroll') || figure;
+      stageTarget.addEventListener('dblclick', () => openFullScreen(expandBtn));
+
       if (isStatic || isAgentFlow) {
-        toolbar.append(viewSwitch);
+        toolbar.append(viewSwitch, expandBtn);
         caption.appendChild(toolbar);
         return;
       }
@@ -1039,7 +1270,7 @@ function enhanceDiagrams() {
         stepTimers.push(clearTimer);
       });
 
-      toolbar.append(stepPill, badge, viewSwitch, replayBtn, toggleBtn);
+      toolbar.append(stepPill, badge, viewSwitch, replayBtn, toggleBtn, expandBtn);
       caption.appendChild(toolbar);
     }
   });
