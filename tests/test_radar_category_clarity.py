@@ -65,7 +65,9 @@ TABLE_DIGESTS = {
     # version cells were refreshed (issue-radar-refresh, 1 December 2026).
     # Moved again when the issue #227 fix corrected the Paradev
     # cloud-workspaces condition (4 December 2026).
-    'agentic-development-environments': 'ac5bd9a12c6fff030db2d0efd7ccb2919be8ac21abd6b2b47d36da78928e8bdc',
+    # Moved again when the issue #233 fix corrected the Paradev
+    # cloud-workspaces GA date from 19 Nov to 8 Nov 2026 (5 December 2026).
+    'agentic-development-environments': 'fad1d573a8a46e469e54b2174c2495c496bed2456ad2abc23e855e276ffbc0b3',
     # Moved when the SonarQube Server row was added (issue #199, 30 November 2026).
     # Moved again when the Cisco MCP Scanner and Apache DevLake version cells
     # were refreshed (issue-radar-refresh, 1 December 2026).
