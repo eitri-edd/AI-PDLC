@@ -547,6 +547,15 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
   const sortedPrisms = [...prismSpecs].sort((a, b) => a.depth - b.depth);
   const isoNodeGroups = new Array(sourceNodes.length);
   const isoCalloutGroups = new Array(sourceNodes.length);
+  const occupiedLabelBoxes = [];
+
+  // Register zone label positions so edge pills avoid them too
+  zonesLayer.querySelectorAll('.iso-zone-label').forEach((zLbl) => {
+    const zx = parseFloat(zLbl.getAttribute('x') || '0');
+    const zy = parseFloat(zLbl.getAttribute('y') || '0');
+    const zw = Math.max(60, zLbl.textContent.length * 6.5);
+    occupiedLabelBoxes.push({ x1: zx - zw / 2, y1: zy - 12, x2: zx + zw / 2, y2: zy + 4 });
+  });
 
   sortedPrisms.forEach((spec) => {
     const { box, pw, ph, x0, y0, x1, y1, title, sub, isAccent, isDecision, isPlanned, origIndex } = spec;
@@ -666,6 +675,7 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
 
     track(cardX, cardY);
     track(cardX + cardW, cardY + cardH);
+    occupiedLabelBoxes.push({ x1: cardX, y1: cardY, x2: cardX + cardW, y2: cardY + cardH });
 
     const calloutG = document.createElementNS(svgNS, 'g');
     calloutG.setAttribute('class', 'iso-callout-group');
@@ -713,13 +723,50 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
   });
 
   // 4. Project connector edge labels (.d-label, .d-label-accent) as compact horizontal pills
+  // with collision avoidance so edge pills never obscure node callout cards.
+  const overlapsAny = (x1, y1, x2, y2) =>
+    occupiedLabelBoxes.some(
+      (b) => x1 < b.x2 + 6 && x2 > b.x1 - 6 && y1 < b.y2 + 5 && y2 > b.y1 - 5
+    );
+
   sourceTexts
     .filter((t) => !t.used && t.isLabel && t.text)
     .forEach((t) => {
-      const [lx, ly] = isoProject(t.x, t.y, 10);
+      const [baseLx, baseLy] = isoProject(t.x, t.y, 10);
       const shortTxt = t.text.length > 34 ? `${t.text.slice(0, 32)}…` : t.text;
       const pw = Math.max(44, shortTxt.length * 5.8 + 14);
       const ph = 18;
+
+      let lx = baseLx;
+      let ly = baseLy;
+      if (overlapsAny(lx - pw / 2, ly - ph / 2, lx + pw / 2, ly + ph / 2)) {
+        let placed = false;
+        const radii = [20, 36, 52, 70, 90, 112];
+        const angles = [
+          [0, 1], [0, -1], [1, 0], [-1, 0],
+          [0.85, 0.65], [-0.85, 0.65], [0.85, -0.65], [-0.85, -0.65],
+        ];
+        for (const r of radii) {
+          for (const [ax, ay] of angles) {
+            const cx = baseLx + ax * r;
+            const cy = baseLy + ay * r;
+            if (!overlapsAny(cx - pw / 2, cy - ph / 2, cx + pw / 2, cy + ph / 2)) {
+              lx = cx;
+              ly = cy;
+              placed = true;
+              break;
+            }
+          }
+          if (placed) break;
+        }
+      }
+
+      occupiedLabelBoxes.push({
+        x1: lx - pw / 2,
+        y1: ly - ph / 2,
+        x2: lx + pw / 2,
+        y2: ly + ph / 2,
+      });
       track(lx - pw / 2, ly - ph / 2);
       track(lx + pw / 2, ly + ph / 2);
 
@@ -1481,29 +1528,43 @@ if (sections.length || progressBar) {
 }
 
 // Purposeful progressive-enhancement scroll-reveal using IntersectionObserver.
+// Only animate compact leaf cards (never entire <section> containers, so hash jumps
+// and long sections like #models-access or #sources are always immediately visible).
 if (!reducedMotionQuery.matches && 'IntersectionObserver' in window) {
   const revealTargets = [
     ...document.querySelectorAll(
-      'main section, .concept-figure:not(.concept-figure--example), .task-entry li, .callout, .next-step, .discovery-path-card, .implementation-path-card'
+      '.task-entry li, .callout, .next-step, .discovery-path-card, .implementation-path-card'
     ),
   ];
+  const revealPassed = () => {
+    const thresholdY = (window.innerHeight || 900) * 1.15;
+    revealTargets.forEach((el) => {
+      if (!el.classList.contains('reveal-ready') || el.classList.contains('is-visible')) return;
+      if (el.getBoundingClientRect().top <= thresholdY) {
+        el.classList.add('is-visible');
+      }
+    });
+  };
   const viewportH = window.innerHeight || 900;
-  const belowFold = revealTargets.filter((el) => el.getBoundingClientRect().top > viewportH * 0.95);
+  const belowFold = revealTargets.filter((el) => el.getBoundingClientRect().top > viewportH * 0.98);
   belowFold.forEach((el) => el.classList.add('reveal-ready'));
 
   if (belowFold.length) {
     const revealObserver = new IntersectionObserver(
       (entries, observer) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.top <= (window.innerHeight || 900)) {
             entry.target.classList.add('is-visible');
             observer.unobserve(entry.target);
           }
         });
       },
-      { rootMargin: '0px 0px -6% 0px', threshold: 0.04 }
+      { rootMargin: '140px 0px 80px 0px', threshold: 0 }
     );
     belowFold.forEach((el) => revealObserver.observe(el));
+    window.addEventListener('hashchange', () => requestAnimationFrame(revealPassed));
+    window.addEventListener('scroll', revealPassed, { passive: true });
+    requestAnimationFrame(revealPassed);
   }
 }
 
