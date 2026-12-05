@@ -55,7 +55,7 @@ function updateContents() {
 function ensureSharedDiagramDefs() {
   const svgNS = 'http://www.w3.org/2000/svg';
   let defsSvg = document.querySelector('.diagram-defs');
-  if (!defsSvg && document.querySelector('.concept-figure svg')) {
+  if (!defsSvg && document.querySelector('.concept-figure svg, .agent-flow svg')) {
     defsSvg = document.createElementNS(svgNS, 'svg');
     defsSvg.setAttribute('class', 'diagram-defs');
     defsSvg.setAttribute('width', '0');
@@ -101,22 +101,954 @@ function ensureSharedDiagramDefs() {
       </linearGradient>`
     );
   }
+  if (!defs.querySelector('#iso-grad-top')) {
+    defs.insertAdjacentHTML(
+      'beforeend',
+      `<linearGradient id="iso-grad-top" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="100%" stop-color="#eaf2ff"/>
+      </linearGradient>
+      <linearGradient id="iso-grad-left" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#dce8fc"/>
+        <stop offset="100%" stop-color="#c3d9f8"/>
+      </linearGradient>
+      <linearGradient id="iso-grad-right" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#acc8f1"/>
+        <stop offset="100%" stop-color="#8eb2e6"/>
+      </linearGradient>
+      <linearGradient id="iso-grad-accent-top" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#38bdf8"/>
+        <stop offset="100%" stop-color="#2563eb"/>
+      </linearGradient>
+      <linearGradient id="iso-grad-accent-left" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#2563eb"/>
+        <stop offset="100%" stop-color="#1d4ed8"/>
+      </linearGradient>
+      <linearGradient id="iso-grad-accent-right" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1e40af"/>
+        <stop offset="100%" stop-color="#172554"/>
+      </linearGradient>
+      <linearGradient id="iso-grad-decision-top" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#e0f2fe"/>
+        <stop offset="100%" stop-color="#bae6fd"/>
+      </linearGradient>
+      <linearGradient id="iso-grad-decision-left" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#60a5fa"/>
+        <stop offset="100%" stop-color="#3b82f6"/>
+      </linearGradient>
+      <linearGradient id="iso-grad-decision-right" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#2563eb"/>
+        <stop offset="100%" stop-color="#1d4ed8"/>
+      </linearGradient>
+      <marker id="iso-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+        <path d="M0 1 9 5 0 9Z" fill="#1e293b"/>
+      </marker>
+      <marker id="iso-arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+        <path d="M0 1 9 5 0 9Z" fill="#1d4ed8"/>
+      </marker>
+      <pattern id="iso-grid-pattern" width="48" height="27.7128" patternUnits="userSpaceOnUse">
+        <path d="M24 0 L48 13.8564 L24 27.7128 L0 13.8564 Z" fill="none" stroke="rgba(99, 128, 198, 0.22)" stroke-width="0.9"/>
+      </pattern>`
+    );
+  }
 }
 
-// Enhance diagrams with animated flow pulses, interactive node focus, and accessible Replay/Pause controls.
+// Enhance diagrams with clean 2D View (original) + Isoflow-style isometric 3D View, plus Replay/Pause controls.
 const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+const ISO_COS = 0.8660254;
+const ISO_SIN = 0.5;
+
+function isoProject(x, y, z = 0) {
+  return [(x - y) * ISO_COS, (x + y) * ISO_SIN - z];
+}
+
+function parsePolygonPoints(pointsStr) {
+  if (!pointsStr) return [];
+  const nums = pointsStr
+    .trim()
+    .split(/[\s,]+/)
+    .map(Number)
+    .filter((n) => !Number.isNaN(n));
+  const pts = [];
+  for (let i = 0; i + 1 < nums.length; i += 2) {
+    pts.push([nums[i], nums[i + 1]]);
+  }
+  return pts;
+}
+
+function getShapeBox(el) {
+  const tag = el.tagName.toLowerCase();
+  if (tag === 'rect') {
+    const x = parseFloat(el.getAttribute('x') || '0');
+    const y = parseFloat(el.getAttribute('y') || '0');
+    const w = parseFloat(el.getAttribute('width') || '0');
+    const h = parseFloat(el.getAttribute('height') || '0');
+    return { x, y, w, h, cx: x + w / 2, cy: y + h / 2 };
+  }
+  if (tag === 'polygon') {
+    const pts = parsePolygonPoints(el.getAttribute('points'));
+    if (!pts.length) return null;
+    const xs = pts.map((p) => p[0]);
+    const ys = pts.map((p) => p[1]);
+    const minX = Math.min(...xs);
+    const maxX = Math.max(...xs);
+    const minY = Math.min(...ys);
+    const maxY = Math.max(...ys);
+    return {
+      x: minX,
+      y: minY,
+      w: maxX - minX,
+      h: maxY - minY,
+      cx: (minX + maxX) / 2,
+      cy: (minY + maxY) / 2,
+      pts,
+    };
+  }
+  return null;
+}
+
+function parseSvgPathToPoints(d) {
+  if (!d) return [];
+  const tokens = d.match(/[a-zA-Z]|-?\d*\.?\d+(?:e[-+]?\d+)?/g);
+  if (!tokens) return [];
+  const pts = [];
+  let cmd = '';
+  let x = 0;
+  let y = 0;
+  let sx = 0;
+  let sy = 0;
+  let i = 0;
+  const num = () => parseFloat(tokens[i++]);
+
+  while (i < tokens.length) {
+    if (/^[a-zA-Z]$/.test(tokens[i])) {
+      cmd = tokens[i++];
+    }
+    switch (cmd) {
+      case 'M':
+        x = num();
+        y = num();
+        sx = x;
+        sy = y;
+        pts.push([x, y]);
+        cmd = 'L';
+        break;
+      case 'm':
+        x += num();
+        y += num();
+        sx = x;
+        sy = y;
+        pts.push([x, y]);
+        cmd = 'l';
+        break;
+      case 'L':
+        x = num();
+        y = num();
+        pts.push([x, y]);
+        break;
+      case 'l':
+        x += num();
+        y += num();
+        pts.push([x, y]);
+        break;
+      case 'H':
+        x = num();
+        pts.push([x, y]);
+        break;
+      case 'h':
+        x += num();
+        pts.push([x, y]);
+        break;
+      case 'V':
+        y = num();
+        pts.push([x, y]);
+        break;
+      case 'v':
+        y += num();
+        pts.push([x, y]);
+        break;
+      case 'Q': {
+        const cx = num();
+        const cy = num();
+        const nx = num();
+        const ny = num();
+        pts.push([(x + 2 * cx + nx) / 4, (y + 2 * cy + ny) / 4]);
+        x = nx;
+        y = ny;
+        pts.push([x, y]);
+        break;
+      }
+      case 'C': {
+        const c1x = num();
+        const c1y = num();
+        const c2x = num();
+        const c2y = num();
+        const nx = num();
+        const ny = num();
+        pts.push([(x + 3 * c1x + 3 * c2x + nx) / 8, (y + 3 * c1y + 3 * c2y + ny) / 8]);
+        x = nx;
+        y = ny;
+        pts.push([x, y]);
+        break;
+      }
+      case 'Z':
+      case 'z':
+        pts.push([sx, sy]);
+        x = sx;
+        y = sy;
+        break;
+      default:
+        i++;
+        break;
+    }
+  }
+  return pts;
+}
+
+function pointsAttr(pts) {
+  return pts.map(([px, py]) => `${px.toFixed(1)},${py.toFixed(1)}`).join(' ');
+}
+
+function getNodeLabel(svg, node) {
+  let sibling = node.nextElementSibling;
+  let hops = 0;
+  while (sibling && hops < 4) {
+    if (sibling.classList?.contains('d-title')) {
+      return sibling.textContent.trim();
+    }
+    sibling = sibling.nextElementSibling;
+    hops++;
+  }
+  return '';
+}
+
+function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
+  const { isStatic = false } = options;
+  const isoSvg = document.createElementNS(svgNS, 'svg');
+  isoSvg.setAttribute('class', 'iso-3d-svg');
+  isoSvg.setAttribute('role', 'img');
+  const titleEl = sourceSvg.querySelector('title');
+  if (titleEl) {
+    const t = document.createElementNS(svgNS, 'title');
+    t.textContent = `${titleEl.textContent} (3D isometric view)`;
+    isoSvg.appendChild(t);
+  }
+
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  const track = (px, py) => {
+    if (px < minX) minX = px;
+    if (py < minY) minY = py;
+    if (px > maxX) maxX = px;
+    if (py > maxY) maxY = py;
+  };
+  const trackPts = (pts) => pts.forEach(([px, py]) => track(px, py));
+
+  const gridBg = document.createElementNS(svgNS, 'rect');
+  gridBg.setAttribute('fill', 'url(#iso-grid-pattern)');
+  gridBg.setAttribute('aria-hidden', 'true');
+  isoSvg.appendChild(gridBg);
+
+  const zonesLayer = document.createElementNS(svgNS, 'g');
+  const connectorsLayer = document.createElementNS(svgNS, 'g');
+  const prismsLayer = document.createElementNS(svgNS, 'g');
+  const labelsLayer = document.createElementNS(svgNS, 'g');
+  isoSvg.append(zonesLayer, connectorsLayer, prismsLayer, labelsLayer);
+
+  // Collect all text elements from source SVG so we can attach them to nodes/zones cleanly
+  const sourceTexts = [...sourceSvg.querySelectorAll('text')].map((el) => ({
+    el,
+    x: parseFloat(el.getAttribute('x') || '0'),
+    y: parseFloat(el.getAttribute('y') || '0'),
+    text: el.textContent.trim(),
+    isTitle: el.classList.contains('d-title') || el.classList.contains('label'),
+    isSub:
+      el.classList.contains('d-sub') ||
+      el.classList.contains('small') ||
+      (!el.classList.length && el.textContent.trim().length > 0),
+    isLabel: el.classList.contains('d-label') || el.classList.contains('d-label-accent'),
+    isAccentLabel: el.classList.contains('d-label-accent'),
+    used: false,
+  }));
+
+  // 1. Collect node descriptors first so connectors can snap cleanly to 3D prism edges
+  const sourceNodes = [...sourceSvg.querySelectorAll('.d-node, .d-decision, .d-planned, .node')];
+  const prismSpecs = sourceNodes
+    .map((node, origIndex) => {
+      const box = getShapeBox(node);
+      if (!box || box.w <= 0 || box.h <= 0) return null;
+
+      const pad = 6;
+      const insideTexts = sourceTexts.filter(
+        (t) =>
+          !t.used &&
+          !t.isLabel &&
+          t.x >= box.x - pad &&
+          t.x <= box.x + box.w + pad &&
+          t.y >= box.y - pad &&
+          t.y <= box.y + box.h + pad
+      );
+      insideTexts.forEach((t) => {
+        t.used = true;
+      });
+
+      const title =
+        insideTexts.find((t) => t.isTitle)?.text ||
+        insideTexts[0]?.text ||
+        getNodeLabel(sourceSvg, node) ||
+        `Step ${origIndex + 1}`;
+      const sub = insideTexts.find((t) => t.isSub && t.text !== title)?.text || '';
+
+      const isAccent = node.classList.contains('d-node-accent') || node.classList.contains('node-human');
+      const isDecision = node.classList.contains('d-decision');
+      const isPlanned = node.classList.contains('d-planned');
+      const pw = Math.max(40, Math.min(76, box.w * 0.48));
+      const ph = Math.max(36, Math.min(60, box.h * 0.62));
+
+      return {
+        origIndex,
+        box,
+        pw,
+        ph,
+        x0: box.cx - pw / 2,
+        y0: box.cy - ph / 2,
+        x1: box.cx + pw / 2,
+        y1: box.cy + ph / 2,
+        title,
+        sub,
+        isAccent,
+        isDecision,
+        isPlanned,
+        depth: box.cx + box.cy,
+      };
+    })
+    .filter(Boolean);
+
+  // Snap a connector endpoint from the 2D node's outer edge inward to the 3D prism's footprint edge
+  const snapEndpointToPrism = (pt) => {
+    const [px, py] = pt;
+    for (const s of prismSpecs) {
+      const b = s.box;
+      if (px >= b.x - 14 && px <= b.x + b.w + 14 && py >= b.y - 14 && py <= b.y + b.h + 14) {
+        const clampedX = Math.max(s.x0, Math.min(s.x1, px));
+        const clampedY = Math.max(s.y0, Math.min(s.y1, py));
+        return [clampedX, clampedY];
+      }
+    }
+    return pt;
+  };
+
+  // 2. Project enclosing zones (.d-group, .d-boundary, .frame) flat onto the isometric floor + zone header labels
+  sourceSvg.querySelectorAll('.d-group, .d-boundary, .frame').forEach((zone) => {
+    const box = getShapeBox(zone);
+    if (!box || box.w <= 0 || box.h <= 0) return;
+    const polyPts = [
+      isoProject(box.x, box.y, 0),
+      isoProject(box.x + box.w, box.y, 0),
+      isoProject(box.x + box.w, box.y + box.h, 0),
+      isoProject(box.x, box.y + box.h, 0),
+    ];
+    trackPts(polyPts);
+    const poly = document.createElementNS(svgNS, 'polygon');
+    poly.setAttribute('points', pointsAttr(polyPts));
+    poly.setAttribute(
+      'class',
+      zone.classList.contains('d-boundary') || zone.classList.contains('frame')
+        ? 'iso-zone-boundary'
+        : 'iso-zone-fill'
+    );
+    zonesLayer.appendChild(poly);
+
+    // Find any unused zone title text near the top of this zone and render it cleanly along the zone corner
+    const zoneTitle = sourceTexts.find(
+      (t) =>
+        !t.used &&
+        (t.isTitle || t.isLabel) &&
+        t.x >= box.x &&
+        t.x <= box.x + box.w &&
+        t.y >= box.y &&
+        t.y <= box.y + 44
+    );
+    if (zoneTitle) {
+      zoneTitle.used = true;
+      const [zx, zy] = isoProject(box.x + box.w, box.y + box.h + 18, 0);
+      track(zx - 60, zy - 10);
+      track(zx + 60, zy + 10);
+      const zLbl = document.createElementNS(svgNS, 'text');
+      zLbl.setAttribute('x', zx.toFixed(1));
+      zLbl.setAttribute('y', zy.toFixed(1));
+      zLbl.setAttribute('text-anchor', 'middle');
+      zLbl.setAttribute('class', 'iso-zone-label');
+      zLbl.textContent = zoneTitle.text;
+      zonesLayer.appendChild(zLbl);
+    }
+  });
+
+  // 3. Project forward and feedback connectors onto the isometric floor plane (snapped to prism edges)
+  const isoLines = [];
+  const sourceLines = [...sourceSvg.querySelectorAll('path.d-line, path.route')];
+  sourceLines.forEach((line, index) => {
+    if (line.getAttribute('style')?.includes('fill:')) return;
+    const rawPts = parseSvgPathToPoints(line.getAttribute('d'));
+    if (rawPts.length < 2) return;
+    const pts2d = rawPts.map((p) => [p[0], p[1]]);
+    pts2d[0] = snapEndpointToPrism(pts2d[0]);
+    pts2d[pts2d.length - 1] = snapEndpointToPrism(pts2d[pts2d.length - 1]);
+    const ptsIso = pts2d.map(([px, py]) => isoProject(px, py, 2));
+    trackPts(ptsIso);
+    const dIso = ptsIso
+      .map(([px, py], i) => `${i === 0 ? 'M' : 'L'}${px.toFixed(1)} ${py.toFixed(1)}`)
+      .join(' ');
+
+    const isDash = line.classList.contains('d-dash') || line.hasAttribute('stroke-dasharray');
+    const isAccent = line.classList.contains('d-line-accent');
+    const pathEl = document.createElementNS(svgNS, 'path');
+    pathEl.setAttribute('d', dIso);
+    const cls = [
+      'iso-connector',
+      isAccent ? 'iso-connector-accent' : '',
+      isDash ? 'iso-connector-dash' : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+    pathEl.setAttribute('class', cls);
+    if (line.getAttribute('marker-end') || line.classList.contains('route')) {
+      pathEl.setAttribute('marker-end', isAccent ? 'url(#iso-arrow-accent)' : 'url(#iso-arrow)');
+    }
+    connectorsLayer.appendChild(pathEl);
+    isoLines.push(pathEl);
+
+    if (!isDash && !isStatic) {
+      const pulse = document.createElementNS(svgNS, 'path');
+      pulse.setAttribute('d', dIso);
+      pulse.setAttribute('class', 'iso-flow-pulse');
+      pulse.setAttribute('aria-hidden', 'true');
+      pulse.style.animationDelay = `${(index * 0.22).toFixed(2)}s`;
+      connectorsLayer.appendChild(pulse);
+
+      const orb = document.createElementNS(svgNS, 'circle');
+      orb.setAttribute('r', isAccent ? '3.8' : '3.1');
+      orb.setAttribute('aria-hidden', 'true');
+      orb.setAttribute('class', isAccent ? 'iso-signal-orb iso-signal-orb-accent' : 'iso-signal-orb');
+      const motion = document.createElementNS(svgNS, 'animateMotion');
+      motion.setAttribute('dur', isAccent ? '2.4s' : '2.9s');
+      motion.setAttribute('begin', `${(index * 0.28).toFixed(2)}s`);
+      motion.setAttribute('repeatCount', 'indefinite');
+      motion.setAttribute('path', dIso);
+      orb.appendChild(motion);
+      connectorsLayer.appendChild(orb);
+    }
+  });
+
+  // 4. Sort back-to-front (Painter's algorithm) for true 3D occlusion
+  const sortedPrisms = [...prismSpecs].sort((a, b) => a.depth - b.depth);
+  const isoNodeGroups = new Array(sourceNodes.length);
+  const isoCalloutGroups = new Array(sourceNodes.length);
+
+  sortedPrisms.forEach((spec) => {
+    const { box, pw, ph, x0, y0, x1, y1, title, sub, isAccent, isDecision, isPlanned, origIndex } = spec;
+    const g = document.createElementNS(svgNS, 'g');
+    const cls = [
+      'iso-node-group',
+      isAccent ? 'iso-node-accent' : '',
+      isDecision ? 'iso-node-decision' : '',
+      isPlanned ? 'iso-node-planned' : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+    g.setAttribute('class', cls);
+    g.dataset.stepIndex = String(origIndex);
+
+    const height = isAccent ? 34 : isDecision ? 31 : 24;
+
+    if (isDecision) {
+      // Chamfered 8-sided isometric prism for Decision Gates
+      const c = Math.min(pw, ph) * 0.24;
+      const base2d = [
+        [x0 + c, y0],
+        [x1 - c, y0],
+        [x1, y0 + c],
+        [x1, y1 - c],
+        [x1 - c, y1],
+        [x0 + c, y1],
+        [x0, y1 - c],
+        [x0, y0 + c],
+      ];
+      const botIso = base2d.map(([px, py]) => isoProject(px, py, 0));
+      const topIso = base2d.map(([px, py]) => isoProject(px, py, height));
+      const shdIso = base2d.map(([px, py]) => {
+        const [sx, sy] = isoProject(px, py, 0);
+        return [sx + 4, sy + 7];
+      });
+      trackPts([...botIso, ...topIso, ...shdIso]);
+
+      const shadow = document.createElementNS(svgNS, 'polygon');
+      shadow.setAttribute('points', pointsAttr(shdIso));
+      shadow.setAttribute('class', 'iso-shadow');
+      g.appendChild(shadow);
+
+      // Draw front-facing vertical faces (indices 2..6 in isometric view)
+      const frontFaces = [
+        [2, 3, 'iso-face-right'],
+        [3, 4, 'iso-face-right'],
+        [4, 5, 'iso-face-left'],
+        [5, 6, 'iso-face-left'],
+      ];
+      frontFaces.forEach(([a, b, fCls]) => {
+        const face = document.createElementNS(svgNS, 'polygon');
+        face.setAttribute('points', pointsAttr([topIso[a], topIso[b], botIso[b], botIso[a]]));
+        face.setAttribute('class', fCls);
+        g.appendChild(face);
+      });
+
+      const topFace = document.createElementNS(svgNS, 'polygon');
+      topFace.setAttribute('points', pointsAttr(topIso));
+      topFace.setAttribute('class', 'iso-face-top');
+      g.appendChild(topFace);
+    } else {
+      // Crisp 3D Rectangular Isometric Prism
+      const b0 = isoProject(x0, y0, 0);
+      const b1 = isoProject(x1, y0, 0);
+      const b2 = isoProject(x1, y1, 0);
+      const b3 = isoProject(x0, y1, 0);
+      const t0 = isoProject(x0, y0, height);
+      const t1 = isoProject(x1, y0, height);
+      const t2 = isoProject(x1, y1, height);
+      const t3 = isoProject(x0, y1, height);
+      const shd = [b0, b1, b2, b3].map(([sx, sy]) => [sx + 5, sy + 7]);
+      trackPts([b0, b1, b2, b3, t0, t1, t2, t3, ...shd]);
+
+      const shadow = document.createElementNS(svgNS, 'polygon');
+      shadow.setAttribute('points', pointsAttr(shd));
+      shadow.setAttribute('class', 'iso-shadow');
+      g.appendChild(shadow);
+
+      const leftFace = document.createElementNS(svgNS, 'polygon');
+      leftFace.setAttribute('points', pointsAttr([t3, t2, b2, b3]));
+      leftFace.setAttribute('class', 'iso-face-left');
+      g.appendChild(leftFace);
+
+      const rightFace = document.createElementNS(svgNS, 'polygon');
+      rightFace.setAttribute('points', pointsAttr([t2, t1, b1, b2]));
+      rightFace.setAttribute('class', 'iso-face-right');
+      g.appendChild(rightFace);
+
+      const topFace = document.createElementNS(svgNS, 'polygon');
+      topFace.setAttribute('points', pointsAttr([t0, t1, t2, t3]));
+      topFace.setAttribute('class', 'iso-face-top');
+      g.appendChild(topFace);
+    }
+
+    // Subtle step number monogram on the top face of the 3D block
+    const [topCx, topCy] = isoProject(box.cx, box.cy, height);
+    const badge = document.createElementNS(svgNS, 'text');
+    badge.setAttribute('x', topCx.toFixed(1));
+    badge.setAttribute('y', (topCy + 3.5).toFixed(1));
+    badge.setAttribute('text-anchor', 'middle');
+    badge.setAttribute('class', 'iso-node-badge');
+    badge.textContent = String(origIndex + 1).padStart(2, '0');
+    g.appendChild(badge);
+
+    // Floating horizontal white callout card in top labelsLayer so no prism ever overlaps a label
+    const labelY = topCy - 24;
+    const titleShort = title.length > 30 ? `${title.slice(0, 28)}…` : title;
+    const subShort = sub.length > 34 ? `${sub.slice(0, 32)}…` : sub;
+    const cardW = Math.max(
+      80,
+      Math.min(204, Math.max(titleShort.length * 7.2, subShort.length * 5.9) + 22)
+    );
+    const cardH = subShort ? 36 : 25;
+    const cardX = topCx - cardW / 2;
+    const cardY = labelY - cardH;
+
+    track(cardX, cardY);
+    track(cardX + cardW, cardY + cardH);
+
+    const calloutG = document.createElementNS(svgNS, 'g');
+    calloutG.setAttribute('class', 'iso-callout-group');
+    calloutG.dataset.stepIndex = String(origIndex);
+
+    const leader = document.createElementNS(svgNS, 'line');
+    leader.setAttribute('x1', topCx.toFixed(1));
+    leader.setAttribute('y1', (topCy - 6).toFixed(1));
+    leader.setAttribute('x2', topCx.toFixed(1));
+    leader.setAttribute('y2', (cardY + cardH).toFixed(1));
+    leader.setAttribute('class', 'iso-leader');
+    calloutG.appendChild(leader);
+
+    const cardRect = document.createElementNS(svgNS, 'rect');
+    cardRect.setAttribute('x', cardX.toFixed(1));
+    cardRect.setAttribute('y', cardY.toFixed(1));
+    cardRect.setAttribute('width', cardW.toFixed(1));
+    cardRect.setAttribute('height', cardH.toFixed(1));
+    cardRect.setAttribute('rx', '6');
+    cardRect.setAttribute('class', 'iso-callout-box');
+    calloutG.appendChild(cardRect);
+
+    const titleText = document.createElementNS(svgNS, 'text');
+    titleText.setAttribute('x', topCx.toFixed(1));
+    titleText.setAttribute('y', (cardY + (subShort ? 15 : 16.5)).toFixed(1));
+    titleText.setAttribute('text-anchor', 'middle');
+    titleText.setAttribute('class', 'iso-callout-title');
+    titleText.textContent = titleShort;
+    calloutG.appendChild(titleText);
+
+    if (subShort) {
+      const subText = document.createElementNS(svgNS, 'text');
+      subText.setAttribute('x', topCx.toFixed(1));
+      subText.setAttribute('y', (cardY + 29).toFixed(1));
+      subText.setAttribute('text-anchor', 'middle');
+      subText.setAttribute('class', 'iso-callout-sub');
+      subText.textContent = subShort;
+      calloutG.appendChild(subText);
+    }
+
+    prismsLayer.appendChild(g);
+    labelsLayer.appendChild(calloutG);
+    isoNodeGroups[origIndex] = g;
+    isoCalloutGroups[origIndex] = calloutG;
+  });
+
+  // 4. Project connector edge labels (.d-label, .d-label-accent) as compact horizontal pills
+  sourceTexts
+    .filter((t) => !t.used && t.isLabel && t.text)
+    .forEach((t) => {
+      const [lx, ly] = isoProject(t.x, t.y, 10);
+      const shortTxt = t.text.length > 34 ? `${t.text.slice(0, 32)}…` : t.text;
+      const pw = Math.max(44, shortTxt.length * 5.8 + 14);
+      const ph = 18;
+      track(lx - pw / 2, ly - ph / 2);
+      track(lx + pw / 2, ly + ph / 2);
+
+      const pill = document.createElementNS(svgNS, 'rect');
+      pill.setAttribute('x', (lx - pw / 2).toFixed(1));
+      pill.setAttribute('y', (ly - ph / 2).toFixed(1));
+      pill.setAttribute('width', pw.toFixed(1));
+      pill.setAttribute('height', String(ph));
+      pill.setAttribute('rx', '9');
+      pill.setAttribute('class', 'iso-edge-pill');
+      labelsLayer.appendChild(pill);
+
+      const lbl = document.createElementNS(svgNS, 'text');
+      lbl.setAttribute('x', lx.toFixed(1));
+      lbl.setAttribute('y', (ly + 3.5).toFixed(1));
+      lbl.setAttribute('text-anchor', 'middle');
+      lbl.setAttribute(
+        'class',
+        t.isAccentLabel ? 'iso-edge-label iso-edge-label-accent' : 'iso-edge-label'
+      );
+      lbl.textContent = shortTxt;
+      labelsLayer.appendChild(lbl);
+    });
+
+  // 5. Auto-fit viewBox cleanly around all isometric geometry + grid background
+  if (!Number.isFinite(minX)) {
+    minX = 0;
+    minY = 0;
+    maxX = 640;
+    maxY = 360;
+  }
+  const padX = 44;
+  const padY = 34;
+  const vbX = minX - padX;
+  const vbY = minY - padY;
+  const vbW = maxX - minX + padX * 2;
+  const vbH = maxY - minY + padY * 2;
+  isoSvg.setAttribute('viewBox', `${vbX.toFixed(1)} ${vbY.toFixed(1)} ${vbW.toFixed(1)} ${vbH.toFixed(1)}`);
+  gridBg.setAttribute('x', vbX.toFixed(1));
+  gridBg.setAttribute('y', vbY.toFixed(1));
+  gridBg.setAttribute('width', vbW.toFixed(1));
+  gridBg.setAttribute('height', vbH.toFixed(1));
+
+  // Click-to-focus on isometric nodes & callouts (synced)
+  const validPairs = isoNodeGroups
+    .map((group, idx) => (group ? { group, callout: isoCalloutGroups[idx] } : null))
+    .filter(Boolean);
+  validPairs.forEach(({ group, callout }) => {
+    const toggleFocus = (event) => {
+      event.stopPropagation();
+      const already = group.classList.contains('d-node-focused');
+      validPairs.forEach((p) => {
+        p.group.classList.remove('d-node-focused');
+        p.callout?.classList.remove('d-node-focused');
+      });
+      if (already) {
+        isoSvg.classList.remove('has-focus-node');
+      } else {
+        group.classList.add('d-node-focused');
+        callout?.classList.add('d-node-focused');
+        isoSvg.classList.add('has-focus-node');
+      }
+    };
+    group.addEventListener('click', toggleFocus);
+    callout?.addEventListener('click', toggleFocus);
+  });
+  isoSvg.addEventListener('click', () => {
+    validPairs.forEach((p) => {
+      p.group.classList.remove('d-node-focused');
+      p.callout?.classList.remove('d-node-focused');
+    });
+    isoSvg.classList.remove('has-focus-node');
+  });
+
+  return {
+    isoSvg,
+    isoNodeGroups: validPairs.map((p) => p.group),
+    isoCalloutGroups: validPairs.map((p) => p.callout),
+    isoLines,
+  };
+}
+
+// Shared Full-Screen Diagram Lightbox (Zoom, Pan, and synced 2D/3D view toggle)
+let lightboxApi = null;
+
+function getDiagramLightbox() {
+  if (lightboxApi) return lightboxApi;
+
+  const dialog = document.createElement('div');
+  dialog.className = 'diagram-lightbox';
+  dialog.setAttribute('role', 'dialog');
+  dialog.setAttribute('aria-modal', 'true');
+  dialog.setAttribute('aria-labelledby', 'diagram-lightbox-title');
+  dialog.hidden = true;
+  dialog.innerHTML = `
+    <div class="diagram-lightbox-bar">
+      <p id="diagram-lightbox-title" class="diagram-lightbox-title"></p>
+      <div class="diagram-lightbox-controls">
+        <button type="button" class="diagram-lightbox-btn" data-lb-mode="2d" aria-label="Show 2D diagram">2D</button>
+        <button type="button" class="diagram-lightbox-btn" data-lb-mode="3d" aria-label="Show 3D isometric diagram">3D</button>
+        <button type="button" class="diagram-lightbox-btn" data-lb-action="zoom-out" aria-label="Zoom out">−</button>
+        <span class="diagram-lightbox-zoom-readout" aria-live="polite">100%</span>
+        <button type="button" class="diagram-lightbox-btn" data-lb-action="zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" class="diagram-lightbox-btn" data-lb-action="reset" aria-label="Reset zoom and position">Reset</button>
+        <button type="button" class="diagram-lightbox-btn diagram-lightbox-btn-close" data-lb-action="close" aria-label="Close full-screen diagram">Close ✕</button>
+      </div>
+    </div>
+    <div class="diagram-lightbox-stage">
+      <div class="diagram-lightbox-canvas"></div>
+    </div>
+    <p class="diagram-lightbox-hint">Scroll to zoom · Drag to pan · Press + / − / 0 to adjust zoom · Esc to close</p>
+  `;
+  document.body.appendChild(dialog);
+
+  const titleEl = dialog.querySelector('#diagram-lightbox-title');
+  const stage = dialog.querySelector('.diagram-lightbox-stage');
+  const canvas = dialog.querySelector('.diagram-lightbox-canvas');
+  const readout = dialog.querySelector('.diagram-lightbox-zoom-readout');
+  const btn2D = dialog.querySelector('[data-lb-mode="2d"]');
+  const btn3D = dialog.querySelector('[data-lb-mode="3d"]');
+  const closeBtn = dialog.querySelector('[data-lb-action="close"]');
+
+  let zoom = 1;
+  let tx = 0;
+  let ty = 0;
+  let baseW = 960;
+  let baseH = 600;
+  let activeClone = null;
+  let activeContext = null;
+  let returnFocusEl = null;
+
+  const computeBaseDimensions = (svgEl) => {
+    const stageRect = stage.getBoundingClientRect();
+    const maxW = Math.max(320, (stageRect.width || window.innerWidth) - 88);
+    const maxH = Math.max(240, (stageRect.height || window.innerHeight - 120) - 88);
+    let ratio = 16 / 10;
+    const vb = svgEl.getAttribute('viewBox');
+    if (vb) {
+      const parts = vb.trim().split(/[\s,]+/).map(Number);
+      if (parts.length === 4 && parts[2] > 0 && parts[3] > 0) {
+        ratio = parts[2] / parts[3];
+      }
+    }
+    if (maxW / maxH > ratio) {
+      baseH = maxH;
+      baseW = maxH * ratio;
+    } else {
+      baseW = maxW;
+      baseH = maxW / ratio;
+    }
+  };
+
+  const applyTransform = () => {
+    // Re-size the SVG vector dimensions directly (no CSS scale()) so the browser
+    // re-rasterizes at full native HiDPI resolution at every zoom level.
+    if (activeClone) {
+      activeClone.style.width = `${(baseW * zoom).toFixed(1)}px`;
+      activeClone.style.height = `${(baseH * zoom).toFixed(1)}px`;
+    }
+    canvas.style.transform = `translate(${Math.round(tx)}px, ${Math.round(ty)}px)`;
+    readout.textContent = `${Math.round(zoom * 100)}%`;
+  };
+
+  const resetTransform = () => {
+    zoom = 1;
+    tx = 0;
+    ty = 0;
+    applyTransform();
+  };
+
+  const setZoom = (nextZoom) => {
+    const clamped = Math.min(4, Math.max(0.5, nextZoom));
+    if (clamped !== zoom) {
+      const factor = clamped / zoom;
+      zoom = clamped;
+      if (zoom <= 1) {
+        tx = 0;
+        ty = 0;
+      } else {
+        tx *= factor;
+        ty *= factor;
+      }
+    }
+    applyTransform();
+  };
+
+  const renderSvgInCanvas = () => {
+    if (!activeContext) return;
+    const { figure, getActiveSvg, has3D, setMode } = activeContext;
+    const is3D = has3D && figure.classList.contains('view-3d');
+    btn2D.hidden = !has3D;
+    btn3D.hidden = !has3D;
+    if (has3D) {
+      btn2D.setAttribute('aria-pressed', String(!is3D));
+      btn3D.setAttribute('aria-pressed', String(is3D));
+    }
+    const sourceSvg = getActiveSvg();
+    canvas.innerHTML = '';
+    activeClone = null;
+    if (sourceSvg) {
+      const clone = sourceSvg.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.style.display = 'block';
+      clone.style.minWidth = '0';
+      canvas.appendChild(clone);
+      activeClone = clone;
+      computeBaseDimensions(clone);
+      applyTransform();
+    }
+    activeContext.setMode = setMode;
+  };
+
+  window.addEventListener('resize', () => {
+    if (!dialog.hidden && activeClone) {
+      computeBaseDimensions(activeClone);
+      applyTransform();
+    }
+  });
+
+  const close = () => {
+    if (dialog.hidden) return;
+    dialog.hidden = true;
+    document.body.classList.remove('lightbox-open');
+    canvas.innerHTML = '';
+    activeClone = null;
+    activeContext = null;
+    if (returnFocusEl && typeof returnFocusEl.focus === 'function') {
+      returnFocusEl.focus();
+    }
+    returnFocusEl = null;
+  };
+
+  const open = (ctx, triggerEl) => {
+    activeContext = ctx;
+    returnFocusEl = triggerEl || document.activeElement;
+    titleEl.textContent = ctx.title || 'Diagram';
+    dialog.hidden = false;
+    document.body.classList.add('lightbox-open');
+    zoom = 1;
+    tx = 0;
+    ty = 0;
+    renderSvgInCanvas();
+    closeBtn.focus();
+  };
+
+  dialog.addEventListener('click', (event) => {
+    const btn = event.target.closest('button');
+    if (!btn) return;
+    const action = btn.dataset.lbAction;
+    const mode = btn.dataset.lbMode;
+    if (action === 'zoom-in') setZoom(zoom + 0.25);
+    else if (action === 'zoom-out') setZoom(zoom - 0.25);
+    else if (action === 'reset') resetTransform();
+    else if (action === 'close') close();
+    else if (mode && activeContext?.setMode) {
+      activeContext.setMode(mode);
+      resetTransform();
+      renderSvgInCanvas();
+    }
+  });
+
+  stage.addEventListener(
+    'wheel',
+    (event) => {
+      if (dialog.hidden) return;
+      event.preventDefault();
+      const delta = event.deltaY < 0 ? 0.16 : -0.16;
+      setZoom(zoom + delta);
+    },
+    { passive: false }
+  );
+
+  let dragging = false;
+  let startX = 0;
+  let startY = 0;
+  let originTx = 0;
+  let originTy = 0;
+  stage.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return;
+    dragging = true;
+    startX = event.clientX;
+    startY = event.clientY;
+    originTx = tx;
+    originTy = ty;
+    stage.classList.add('is-dragging');
+    stage.setPointerCapture(event.pointerId);
+  });
+  stage.addEventListener('pointermove', (event) => {
+    if (!dragging) return;
+    tx = originTx + (event.clientX - startX);
+    ty = originTy + (event.clientY - startY);
+    applyTransform();
+  });
+  const endDrag = () => {
+    dragging = false;
+    stage.classList.remove('is-dragging');
+  };
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+
+  window.addEventListener('keydown', (event) => {
+    if (dialog.hidden) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      close();
+    } else if (event.key === '+' || event.key === '=') {
+      event.preventDefault();
+      setZoom(zoom + 0.25);
+    } else if (event.key === '-' || event.key === '_') {
+      event.preventDefault();
+      setZoom(zoom - 0.25);
+    } else if (event.key === '0') {
+      event.preventDefault();
+      resetTransform();
+    }
+  });
+
+  lightboxApi = { open, close };
+  return lightboxApi;
+}
 
 function enhanceDiagrams() {
   ensureSharedDiagramDefs();
   const svgNS = 'http://www.w3.org/2000/svg';
 
-  document.querySelectorAll('.concept-figure').forEach((figure) => {
+  document.querySelectorAll('.concept-figure, .agent-flow').forEach((figure) => {
     const svg = figure.querySelector('svg');
     if (!svg || svg.dataset.enhanced === 'true') return;
     svg.dataset.enhanced = 'true';
-
-    // Relationship maps have no playback order; retain native SVG links and text.
-    if (figure.dataset.diagram === 'static') return;
 
     // Worked application diagrams retain their static matte presentation.
     if (figure.matches('.concept-figure--example') || figure.closest('.learning-example, .example, .worked-example')) {
@@ -124,18 +1056,25 @@ function enhanceDiagrams() {
       return;
     }
 
-    // Pad viewBox slightly so node borders and drop-shadows at x=0/1 or y=0/1 are never clipped
-    const vbAttr = svg.getAttribute('viewBox');
-    if (vbAttr) {
-      const parts = vbAttr.trim().split(/[\s,]+/).map(Number);
-      if (parts.length === 4 && parts.every((n) => !Number.isNaN(n))) {
-        const [minX, minY, width, height] = parts;
-        const padX = 8;
-        const padY = 6;
-        svg.setAttribute(
-          'viewBox',
-          `${minX - padX} ${minY - padY} ${width + padX * 2} ${height + padY * 2}`
-        );
+    const isStatic = figure.dataset.diagram === 'static';
+    const isAgentFlow = figure.classList.contains('agent-flow');
+    const hasNodes = Boolean(svg.querySelector('.d-node, .d-decision, .d-planned, .node'));
+    if (!hasNodes) return;
+
+    // Pad 2D viewBox slightly on non-static concept figures so borders/shadows never clip
+    if (!isStatic) {
+      const vbAttr = svg.getAttribute('viewBox');
+      if (vbAttr) {
+        const parts = vbAttr.trim().split(/[\s,]+/).map(Number);
+        if (parts.length === 4 && parts.every((n) => !Number.isNaN(n))) {
+          const [minX, minY, width, height] = parts;
+          const padX = 8;
+          const padY = 6;
+          svg.setAttribute(
+            'viewBox',
+            `${minX - padX} ${minY - padY} ${width + padX * 2} ${height + padY * 2}`
+          );
+        }
       }
     }
 
@@ -143,37 +1082,51 @@ function enhanceDiagrams() {
     const detail = figure.querySelector('.diagram-detail');
     if (detail) detail.open = true;
 
-    // Upgrade node rectangles & polygons for smoother corners and interactive hover
-    const nodes = [...svg.querySelectorAll('.d-node, .d-decision, .d-planned')];
-    nodes.forEach((node) => {
-      node.classList.add('d-node-interactive');
-      if (node.tagName.toLowerCase() === 'rect') {
-        const rx = parseFloat(node.getAttribute('rx') || '0');
-        if (rx > 0 && rx < 8) node.setAttribute('rx', '8');
+    // Build the Isoflow-style 3D isometric SVG alongside the untouched 2D SVG
+    let isoData = null;
+    const ensureIsoSvg = () => {
+      if (isoData) return isoData;
+      isoData = buildIsometric3DSvg(svg, svgNS, { isStatic });
+      svg.insertAdjacentElement('afterend', isoData.isoSvg);
+      if (figure.classList.contains('diagram-paused') && typeof isoData.isoSvg.pauseAnimations === 'function') {
+        isoData.isoSvg.pauseAnimations();
       }
-    });
+      return isoData;
+    };
 
-    // Create animated flow overlay pulses along forward connector lines
-    const lines = [...svg.querySelectorAll('path.d-line')];
-    lines.forEach((line, index) => {
-      if (line.classList.contains('d-dash')) return;
-      // Skip filled shapes (like the widening scope band on path-to-production)
-      if (line.getAttribute('style')?.includes('fill:')) return;
+    const nodes = [...svg.querySelectorAll('.d-node, .d-decision, .d-planned, .node')];
+    const lines = [...svg.querySelectorAll('path.d-line, path.route')];
 
-      const pulse = document.createElementNS(svgNS, 'path');
-      pulse.setAttribute('d', line.getAttribute('d'));
-      pulse.setAttribute('aria-hidden', 'true');
-      pulse.setAttribute(
-        'class',
-        line.classList.contains('d-line-accent')
-          ? 'd-flow-pulse d-flow-pulse-accent'
-          : 'd-flow-pulse'
-      );
-      pulse.style.animationDelay = `${(index * 0.22).toFixed(2)}s`;
-      line.insertAdjacentElement('afterend', pulse);
-    });
+    if (!isStatic) {
+      // Upgrade 2D node rectangles & polygons for clean interactive hover (original 2D behaviour)
+      nodes.forEach((node) => {
+        node.classList.add('d-node-interactive');
+        if (node.tagName.toLowerCase() === 'rect') {
+          const rx = parseFloat(node.getAttribute('rx') || '0');
+          if (rx > 0 && rx < 8) node.setAttribute('rx', '8');
+        }
+      });
 
-    // Add interactive toolbar and figure number badge to figcaption
+      // Original 2D animated flow overlay pulses along forward connector lines
+      lines.forEach((line, index) => {
+        if (line.classList.contains('d-dash') || line.hasAttribute('stroke-dasharray')) return;
+        if (line.getAttribute('style')?.includes('fill:')) return;
+
+        const pulse = document.createElementNS(svgNS, 'path');
+        pulse.setAttribute('d', line.getAttribute('d'));
+        pulse.setAttribute('aria-hidden', 'true');
+        pulse.setAttribute(
+          'class',
+          line.classList.contains('d-line-accent')
+            ? 'd-flow-pulse d-flow-pulse-accent'
+            : 'd-flow-pulse'
+        );
+        pulse.style.animationDelay = `${(index * 0.22).toFixed(2)}s`;
+        line.insertAdjacentElement('afterend', pulse);
+      });
+    }
+
+    // Add interactive toolbar with 2D | 3D segmented toggle (+ Step through / Pause on animated diagrams)
     const caption = figure.querySelector('figcaption');
     if (caption && !caption.querySelector('.figure-toolbar')) {
       const captionText = document.createElement('span');
@@ -181,7 +1134,6 @@ function enhanceDiagrams() {
       while (caption.firstChild) {
         captionText.appendChild(caption.firstChild);
       }
-      // Wrap leading "Figure N." in a sleek pill badge
       const firstNode = captionText.firstChild;
       if (firstNode && firstNode.nodeType === Node.TEXT_NODE) {
         const match = firstNode.textContent.match(/^\s*(Figure\s+\d+)\.\s*(.*)$/s);
@@ -198,6 +1150,89 @@ function enhanceDiagrams() {
       const toolbar = document.createElement('span');
       toolbar.className = 'figure-toolbar';
 
+      // Segmented 2D / 3D View switch (available on ALL topic figures, including static & agent-flow)
+      const viewSwitch = document.createElement('span');
+      viewSwitch.className = 'figure-view-switch';
+      viewSwitch.setAttribute('role', 'group');
+      viewSwitch.setAttribute('aria-label', 'Diagram dimension view');
+
+      const btn2D = document.createElement('button');
+      btn2D.type = 'button';
+      btn2D.className = 'figure-view-btn';
+      btn2D.textContent = '2D';
+      btn2D.setAttribute('aria-label', 'Switch to 2D diagram view');
+
+      const btn3D = document.createElement('button');
+      btn3D.type = 'button';
+      btn3D.className = 'figure-view-btn';
+      btn3D.textContent = '3D';
+      btn3D.setAttribute('aria-label', 'Switch to 3D isometric diagram view');
+
+      const setViewMode = (mode) => {
+        const is3D = mode === '3d';
+        if (is3D) ensureIsoSvg();
+        figure.classList.toggle('view-3d', is3D);
+        btn2D.setAttribute('aria-pressed', String(!is3D));
+        btn3D.setAttribute('aria-pressed', String(is3D));
+      };
+
+      btn2D.addEventListener('click', () => setViewMode('2d'));
+      btn3D.addEventListener('click', () => setViewMode('3d'));
+      viewSwitch.append(btn2D, btn3D);
+
+      // Default to 3D isometric (except reduced motion or ultra-wide 6-column maturity overview matrix)
+      const defaultTo2D =
+        reducedMotionQuery.matches ||
+        svg.classList.contains('fig-ladder-svg');
+      setViewMode(defaultTo2D ? '2d' : '3d');
+
+      const openFullScreen = (triggerEl) => {
+        const captionNode = caption.querySelector('.figure-caption-text');
+        let title = caption.textContent.trim();
+        if (captionNode) {
+          const numEl = captionNode.querySelector('.figure-number');
+          if (numEl) {
+            const numText = numEl.textContent.trim();
+            const restText = captionNode.textContent.slice(numEl.textContent.length).trim();
+            title = restText ? `${numText}. ${restText}` : numText;
+          } else {
+            title = captionNode.textContent.trim();
+          }
+        }
+        getDiagramLightbox().open(
+          {
+            figure,
+            title,
+            has3D: true,
+            setMode: setViewMode,
+            getActiveSvg: () => (figure.classList.contains('view-3d') && isoData ? isoData.isoSvg : svg),
+          },
+          triggerEl
+        );
+      };
+
+      const expandBtn = document.createElement('button');
+      expandBtn.type = 'button';
+      expandBtn.className = 'figure-btn figure-btn-expand';
+      expandBtn.textContent = 'Full screen';
+      expandBtn.setAttribute('aria-label', 'View diagram in full screen with zoom');
+      expandBtn.addEventListener('click', () => openFullScreen(expandBtn));
+
+      // Double-click diagram stage to open full screen with zoom
+      const stageTarget = figure.querySelector('.figure-scroll') || figure;
+      stageTarget.addEventListener('dblclick', () => openFullScreen(expandBtn));
+
+      if (isStatic || isAgentFlow) {
+        toolbar.append(viewSwitch, expandBtn);
+        caption.appendChild(toolbar);
+        return;
+      }
+
+      const stepPill = document.createElement('span');
+      stepPill.className = 'figure-step-pill';
+      stepPill.hidden = true;
+      stepPill.setAttribute('aria-live', 'polite');
+
       const badge = document.createElement('span');
       badge.className = 'figure-badge';
       badge.innerHTML = '<span class="figure-badge-dot" aria-hidden="true"></span><span class="figure-badge-text">Animated flow</span>';
@@ -212,7 +1247,12 @@ function enhanceDiagrams() {
       toggleBtn.type = 'button';
       toggleBtn.className = 'figure-btn';
       const startPaused = reducedMotionQuery.matches;
-      if (startPaused) figure.classList.add('diagram-paused');
+      if (startPaused) {
+        figure.classList.add('diagram-paused');
+        if (isoData && typeof isoData.isoSvg.pauseAnimations === 'function') {
+          isoData.isoSvg.pauseAnimations();
+        }
+      }
       toggleBtn.setAttribute('aria-pressed', String(!startPaused));
       toggleBtn.textContent = startPaused ? 'Play' : 'Pause';
       const badgeLabel = badge.querySelector('.figure-badge-text');
@@ -223,32 +1263,58 @@ function enhanceDiagrams() {
         toggleBtn.setAttribute('aria-pressed', String(!paused));
         toggleBtn.textContent = paused ? 'Play' : 'Pause';
         if (badgeLabel) badgeLabel.textContent = paused ? 'Flow paused' : 'Animated flow';
+        if (isoData) {
+          if (paused && typeof isoData.isoSvg.pauseAnimations === 'function') isoData.isoSvg.pauseAnimations();
+          if (!paused && typeof isoData.isoSvg.unpauseAnimations === 'function') isoData.isoSvg.unpauseAnimations();
+        }
       });
 
       let stepTimers = [];
       replayBtn.addEventListener('click', () => {
         stepTimers.forEach((id) => clearTimeout(id));
         stepTimers = [];
+        const is3D = figure.classList.contains('view-3d') && isoData;
+        const activeNodes = is3D ? isoData.isoNodeGroups : nodes;
+        const activeLines = is3D ? isoData.isoLines : lines;
+
         nodes.forEach((n) => n.classList.remove('d-step-active'));
         lines.forEach((l) => l.classList.remove('d-line-active'));
+        if (isoData) {
+          isoData.isoNodeGroups.forEach((n) => n.classList.remove('d-step-active', 'd-node-focused'));
+          isoData.isoCalloutGroups.forEach((c) => c?.classList.remove('d-step-active', 'd-node-focused'));
+          isoData.isoLines.forEach((l) => l.classList.remove('d-line-active'));
+          isoData.isoSvg.classList.remove('has-focus-node');
+        }
 
-        nodes.forEach((node, idx) => {
+        activeNodes.forEach((node, idx) => {
           const t1 = setTimeout(() => {
-            nodes.forEach((n) => n.classList.remove('d-step-active'));
+            activeNodes.forEach((n) => n.classList.remove('d-step-active'));
+            if (is3D) isoData.isoCalloutGroups.forEach((c) => c?.classList.remove('d-step-active'));
+            activeLines.forEach((l) => l.classList.remove('d-line-active'));
             node.classList.add('d-step-active');
-            if (lines[idx]) lines[idx].classList.add('d-line-active');
-          }, idx * 360);
+            if (is3D) isoData.isoCalloutGroups[idx]?.classList.add('d-step-active');
+            if (activeLines[idx]) activeLines[idx].classList.add('d-line-active');
+            const label = is3D
+              ? isoData.isoCalloutGroups[idx]?.querySelector('.iso-callout-title')?.textContent?.trim() || ''
+              : getNodeLabel(svg, node);
+            stepPill.textContent = label
+              ? `Step ${idx + 1}/${activeNodes.length} · ${label}`
+              : `Step ${idx + 1}/${activeNodes.length}`;
+            stepPill.hidden = false;
+          }, idx * 520);
           stepTimers.push(t1);
         });
 
         const clearTimer = setTimeout(() => {
-          nodes.forEach((n) => n.classList.remove('d-step-active'));
-          lines.forEach((l) => l.classList.remove('d-line-active'));
-        }, nodes.length * 360 + 600);
+          activeNodes.forEach((n) => n.classList.remove('d-step-active'));
+          if (is3D) isoData.isoCalloutGroups.forEach((c) => c?.classList.remove('d-step-active'));
+          activeLines.forEach((l) => l.classList.remove('d-line-active'));
+          stepPill.hidden = true;
+        }, activeNodes.length * 520 + 750);
         stepTimers.push(clearTimer);
       });
 
-      toolbar.append(badge, replayBtn, toggleBtn);
+      toolbar.append(stepPill, badge, viewSwitch, replayBtn, toggleBtn, expandBtn);
       caption.appendChild(toolbar);
     }
   });
@@ -260,16 +1326,19 @@ enhanceDiagrams();
 // Keep the visual diagram open on all viewports so readers can always see it.
 let printing = false;
 const diagramObserver = new ResizeObserver((entries) => {
-  for (const { target, contentRect } of entries) {
-    if (printing) continue;
-    const wide = contentRect.width >= 712;
-    if (target.dataset.wide === String(wide)) continue;
-    target.dataset.wide = String(wide);
-    const detail = target.querySelector('.diagram-detail');
-    const reading = target.querySelector('.figure-reading');
-    if (detail) detail.open = true;
-    if (reading) reading.open = !wide;
-  }
+  if (printing) return;
+  requestAnimationFrame(() => {
+    for (const { target, contentRect } of entries) {
+      if (printing) continue;
+      const wide = contentRect.width >= 712;
+      if (target.dataset.wide === String(wide)) continue;
+      target.dataset.wide = String(wide);
+      const detail = target.querySelector('.diagram-detail');
+      const reading = target.querySelector('.figure-reading');
+      if (detail) detail.open = true;
+      if (reading) reading.open = !wide;
+    }
+  });
 });
 document.querySelectorAll('.concept-figure').forEach((figure) => diagramObserver.observe(figure));
 
@@ -371,7 +1440,24 @@ if (skillForm) {
   revealLinkedSkill();
 }
 
-if (sections.length) {
+// Top reading-progress telemetry bar inside the sticky header.
+const siteHeader = document.querySelector('.site-header');
+let progressBar = null;
+if (siteHeader && !reducedMotionQuery.matches) {
+  progressBar = document.createElement('div');
+  progressBar.className = 'reading-progress';
+  progressBar.setAttribute('aria-hidden', 'true');
+  siteHeader.appendChild(progressBar);
+}
+
+function updateReadingProgress() {
+  if (!progressBar) return;
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+  progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+}
+
+if (sections.length || progressBar) {
   let scheduled = false;
   window.addEventListener(
     'scroll',
@@ -379,14 +1465,71 @@ if (sections.length) {
       if (scheduled) return;
       scheduled = true;
       requestAnimationFrame(() => {
-        updateContents();
+        if (sections.length) updateContents();
+        updateReadingProgress();
         scheduled = false;
       });
     },
     { passive: true }
   );
-  window.addEventListener('resize', updateContents);
-  updateContents();
+  window.addEventListener('resize', () => {
+    if (sections.length) updateContents();
+    updateReadingProgress();
+  });
+  if (sections.length) updateContents();
+  updateReadingProgress();
+}
+
+// Purposeful progressive-enhancement scroll-reveal using IntersectionObserver.
+if (!reducedMotionQuery.matches && 'IntersectionObserver' in window) {
+  const revealTargets = [
+    ...document.querySelectorAll(
+      'main section, .concept-figure:not(.concept-figure--example), .task-entry li, .callout, .next-step, .discovery-path-card, .implementation-path-card'
+    ),
+  ];
+  const viewportH = window.innerHeight || 900;
+  const belowFold = revealTargets.filter((el) => el.getBoundingClientRect().top > viewportH * 0.95);
+  belowFold.forEach((el) => el.classList.add('reveal-ready'));
+
+  if (belowFold.length) {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.04 }
+    );
+    belowFold.forEach((el) => revealObserver.observe(el));
+  }
+}
+
+// Holographic cursor-tracking light sheen on interactive cards (fine pointers only).
+if (!reducedMotionQuery.matches && window.matchMedia('(pointer: fine)').matches) {
+  document
+    .querySelectorAll('.task-entry li, .discovery-path-card, .implementation-path-card')
+    .forEach((card) => {
+      let raf = 0;
+      card.addEventListener('pointermove', (event) => {
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+        if (raf) cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          card.style.setProperty('--mx', `${x.toFixed(1)}px`);
+          card.style.setProperty('--my', `${y.toFixed(1)}px`);
+        });
+      });
+      card.addEventListener('pointerleave', () => {
+        if (raf) cancelAnimationFrame(raf);
+        card.style.removeProperty('--mx');
+        card.style.removeProperty('--my');
+      });
+    });
 }
 
 // Keep the complete text equivalent available in printed copies.

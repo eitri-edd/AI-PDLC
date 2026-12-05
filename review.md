@@ -22,8 +22,8 @@ disagree, follow the standard and correct this file.
 - **Authoritative writing standard:** `writing.md` (452 lines on main
   `eba535b`). Read it in full before drafting or reviewing. Other
   summaries must not override it.
-- **Authoritative presentation standard:** `design.md` (v0.8,
-  7 November 2026). Content clarity takes priority over decoration.
+- **Authoritative presentation standard:** `design.md` (v0.9,
+  5 December 2026). Content clarity takes priority over decoration.
 - **Curation and maintenance:** `site/dist/about.html` and
   `site/README.md`. Every content change requires human approval
   before it is merged and published; agent checks and scores support
@@ -538,16 +538,25 @@ for the pages it touches. Mark an item only after verification.
    Do not mark a procedure or review activity complete while
    readers still have to invent the checking method or infer what
    to record.
-2. **`design.md` Design acceptance checklist** (13 items): blue
-   theme for topic explanations, shared lavender Method first
-   treatment for worked examples with visible label and learning
-   benefit, page maps link to their destinations, diagrams have
-   text equivalents and descriptive labels, reading remains legible
-   on desktop, tablet, mobile and enlarged text, motion serves
-   explanation and honours reduced motion, examples remain
-   distinguishable without colour, without JavaScript and in print.
-   Accessibility target: WCAG 2.2 Level AA (4.5:1 normal text,
-   3:1 large text and non-text indicators).
+2. **`design.md` Design acceptance checklist** (16 items): obsidian-cobalt
+   HUD header, dual-scale grid canvas, holographic hero panels and
+   deep-navy table headers (including `thead th:first-child`) meet
+   WCAG 2.2 AA contrast without overriding worked-example lavender
+   tables; blue theme for topic explanations with clean `2D`
+   (untouched original SVG) and `3D` isometric views via the `2D | 3D`
+   switch (`data-diagram="static"` figures stay non-animated,
+   `.concept-figure--example` stays lavender and static); full-screen
+   diagram lightbox zooms crisply (`50%`–`400%` via dynamic vector
+   sizing), pans smoothly without closing on click/drag, and closes
+   only via `Close ✕` or `Esc`; shared lavender Method first treatment
+   for worked examples with visible label and learning benefit; page
+   maps link to their destinations; diagrams have text equivalents and
+   descriptive labels; reading remains legible on desktop, tablet,
+   mobile and enlarged text; motion serves explanation and honours
+   reduced motion; examples remain distinguishable without colour,
+   without JavaScript and in print. Accessibility target: WCAG 2.2
+   Level AA (4.5:1 normal text, 3:1 large text and non-text
+   indicators).
 3. **Repo tests:** `python3 -m unittest discover -s tests -v`
    from the repository root. The source-list regression checks
    cover the single heading/list/date, citation numbering,
@@ -645,6 +654,15 @@ for the pages it touches. Mark an item only after verification.
   Radar key. LiteLLM, Unkey and Automated Reasoning became
   Available with the flag; ub-mode became Emerging with the flag;
   Portkey and Aider stay on Hold.
+- 5 December 2026 (checked against dev `5912a60`, base main `6c01b8e`):
+  updated `design.md` (to v0.9), `writing.md` and `review.md`
+  (Acceptance gates item 2 and Sources) to document the futuristic
+  obsidian-cobalt & holographic HUD blue theme, the `2D | 3D`
+  isometric diagram view (covering topic `.concept-figure`,
+  `data-diagram="static"` and `.agent-flow` diagrams while keeping
+  `.concept-figure--example` static lavender), and the full-screen
+  dynamic-vector zoom/pan lightbox (dedicated `Close ✕` / `Esc`
+  dismissal).
 - When a review corrects content, consider whether the standards
   also need refinement — and file that as a separate proposal,
   not as a side effect of the content fix.
@@ -661,7 +679,7 @@ for the pages it touches. Mark an item only after verification.
 References last checked: not recorded.
 
 1. `writing.md` — authoritative writing standard, main `eba535b`.
-2. `design.md` — design system proposal v0.8, 7 November 2026.
+2. `design.md` — design system proposal v0.9, 5 December 2026.
 3. `site/README.md` — site structure, deployment (`main` → production, `dev` → `/dev/`), and local verification.
 4. `site/dist/about.html` — curation loop, shared standards, reference maintenance, peer review.
 5. `site/reference-checks.json` — reference inventory, per-source check history and evidence policy.
