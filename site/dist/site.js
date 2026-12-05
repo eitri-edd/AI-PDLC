@@ -917,22 +917,17 @@ function getDiagramLightbox() {
 
   dialog.addEventListener('click', (event) => {
     const btn = event.target.closest('button');
-    if (btn) {
-      const action = btn.dataset.lbAction;
-      const mode = btn.dataset.lbMode;
-      if (action === 'zoom-in') setZoom(zoom + 0.25);
-      else if (action === 'zoom-out') setZoom(zoom - 0.25);
-      else if (action === 'reset') resetTransform();
-      else if (action === 'close') close();
-      else if (mode && activeContext?.setMode) {
-        activeContext.setMode(mode);
-        resetTransform();
-        renderSvgInCanvas();
-      }
-      return;
-    }
-    if (event.target === stage) {
-      close();
+    if (!btn) return;
+    const action = btn.dataset.lbAction;
+    const mode = btn.dataset.lbMode;
+    if (action === 'zoom-in') setZoom(zoom + 0.25);
+    else if (action === 'zoom-out') setZoom(zoom - 0.25);
+    else if (action === 'reset') resetTransform();
+    else if (action === 'close') close();
+    else if (mode && activeContext?.setMode) {
+      activeContext.setMode(mode);
+      resetTransform();
+      renderSvgInCanvas();
     }
   });
 
@@ -954,7 +949,6 @@ function getDiagramLightbox() {
   let originTy = 0;
   stage.addEventListener('pointerdown', (event) => {
     if (event.button !== 0) return;
-    if (!event.target.closest('.diagram-lightbox-canvas')) return;
     dragging = true;
     startX = event.clientX;
     startY = event.clientY;
