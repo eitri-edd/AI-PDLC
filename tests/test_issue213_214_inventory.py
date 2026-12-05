@@ -77,8 +77,13 @@ class FollowupInventoryTests(unittest.TestCase):
         # again by the daily reference check on 3 December 2026 (page-wide
         # checked_on advance only), and again by the issue #227 Tech Radar
         # fix on 4 December 2026 (Codex CLI 0.173.0 date corrected
-        # 1 December to 2 December 2026 in the recorded claim).
-        self.assertEqual(digest(prior), '45190664c607a9dd9207d891d70dcb29243513e179e9520637609c6019a6e469')
+        # 1 December to 2 December 2026 in the recorded claim), and again
+        # for the 4 December 2026 weekly Tech Radar status review (four
+        # versioned release URLs refreshed in place: google-adk, Promptfoo,
+        # Entire CLI, Claude Code), and again for the same review (Codex
+        # claim advanced from 0.173.0 to rust-v0.174.0, 4 December 2026,
+        # GPT-6.2 Astra and Sol clause retained).
+        self.assertEqual(digest(prior), 'fc704f196cc4a6d41669985241df776cb08b21d65e3b361fea3e99b9cd6711d0')
         self.assertEqual(digest(inv['history']), '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab')
         p = inv['page_passes'][PAGE]
         self.assertEqual(p['checked_on'], '2026-12-03')

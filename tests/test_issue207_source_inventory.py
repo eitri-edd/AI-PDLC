@@ -48,9 +48,17 @@ def inherited_records_valid(inventory):
     # Tech Radar fix on 4 December 2026: the Codex CLI 0.173.0 date in the
     # recorded claim was corrected from 1 December to 2 December 2026
     # (scope and evidence_summary); history and uncited_replacements unchanged.
-    return (digest(old) == '23d93b7b707ad5bceff27f2bc8186737854eb359dc5c5534820ec813b432c542'
+    # Re-pinned again for the 4 December 2026 weekly Tech Radar status review:
+    # four versioned release URLs refreshed in place (google-adk, Promptfoo,
+    # Entire CLI, Claude Code) and four superseded records moved to
+    # uncited_replacements; history is unchanged.
+    # Re-pinned again for the same review: the Codex inventory claim was
+    # advanced from 0.173.0 (2 December) to rust-v0.174.0 (4 December 2026),
+    # keeping the GPT-6.2 Astra and Sol clause; history and
+    # uncited_replacements unchanged.
+    return (digest(old) == '44933b76a1e573cdc9127c00a38c8cb82eb4c182fb8257f6064311d0d2a723f5'
             and digest(inventory['history']) == '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab'
-            and digest(inventory['uncited_replacements']) == '86b97ae469c3355bf20d8231080bddd1e1012ba5a817773c5e02b7ad438b6251')
+            and digest(inventory['uncited_replacements']) == 'c7c463bc9affa97fcc5584945e31995cc94df35ca018c8546ef40aaec1ad766d')
 
 
 class Issue207InventoryTests(unittest.TestCase):

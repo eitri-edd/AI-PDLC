@@ -15663,24 +15663,24 @@
       ]
     },
     {
-      "url": "https://pypi.org/project/google-adk/2.15.1/",
+      "url": "https://pypi.org/project/google-adk/2.16.0/",
       "files": [
         "tech-radar.html"
       ],
       "hrefs": [
-        "https://pypi.org/project/google-adk/2.15.1/"
+        "https://pypi.org/project/google-adk/2.16.0/"
       ],
-      "checked_on": "2026-12-03",
+      "checked_on": "2026-12-04",
       "result": "retrieved",
       "http_status": 200,
-      "final_url": "https://pypi.org/project/google-adk/2.15.1/",
+      "final_url": "https://pypi.org/project/google-adk/2.16.0/",
       "method": "direct HTTP GET",
       "claim_reviews": [
         {
           "file": "tech-radar.html",
           "outcome": "supported",
-          "scope": "google-adk 2.15.1 was uploaded to PyPI on 25 November 2026.",
-          "evidence_summary": "The PyPI JSON API returned version 2.15.1 with upload time 2026-11-25T01:45:19.",
+          "scope": "Google ADK 2.16.0 was released on 3 December 2026.",
+          "evidence_summary": "The PyPI JSON API returned version 2.16.0 with upload time 2026-12-03T23:00:56.",
           "limitation": "HTML shell was a client challenge; the version and upload time come from the PyPI JSON API."
         }
       ],
@@ -15690,7 +15690,7 @@
           "id": "source-35"
         }
       ],
-      "targeted_checked_on": "2026-11-27"
+      "targeted_checked_on": "2026-12-04"
     },
     {
       "url": "https://developers.openai.com/codex/cloud",
@@ -20248,8 +20248,8 @@
       "hrefs": [
         "https://developers.openai.com/codex/changelog/"
       ],
-      "checked_on": "2026-12-03",
-      "targeted_checked_on": "2026-12-03",
+      "checked_on": "2026-12-04",
+      "targeted_checked_on": "2026-12-04",
       "result": "retrieved",
       "http_status": 200,
       "final_url": "https://learn.chatgpt.com/docs/changelog",
@@ -20258,24 +20258,17 @@
         {
           "file": "tech-radar.html",
           "outcome": "limited",
-          "scope": "Codex CLI 0.173.0 is the latest stable release, listed 2 December 2026, adding GPT-6.2 Astra and Sol.",
-          "evidence_summary": "The cited URL redirects to https://learn.chatgpt.com/docs/changelog and returned 200; the changelog records CLI 0.173.0 on 2 December 2026, matching the GitHub release published 2 December 2026.",
-          "checked_on": "2026-12-03",
+          "scope": "Codex CLI rust-v0.174.0 is the latest stable release, listed 4 December 2026 (0.173.0 on 2 December added GPT-6.2 Astra and Sol).",
+          "evidence_summary": "The cited URL redirects to https://learn.chatgpt.com/docs/changelog and returned 200; the changelog records CLI 0.174.0 on 4 December 2026, matching the GitHub release rust-v0.174.0.",
+          "checked_on": "2026-12-04",
           "followup": "issue218",
-          "limitation": "Targeted issue #218 pass verified the cited claim against the live page, release record or machine-readable source on 3 December 2026; fast-moving version details should be reconfirmed before adoption."
+          "limitation": "Verified against the live changelog and the GitHub release rust-v0.174.0 on 4 December 2026; fast-moving version details should be reconfirmed before adoption."
         }
       ],
       "source_entries": [
         {
           "file": "tech-radar.html",
           "id": "source-152"
-        }
-      ],
-      "evidence_digests": [
-        {
-          "sha256": "aa25c2454f97134d1191689d6141d0a07b88a2906cde2c721586d37f8ff12b7b",
-          "format": "direct HTTP response",
-          "source_url": "https://developers.openai.com/codex/changelog/"
         }
       ]
     },
@@ -22523,24 +22516,24 @@
       ]
     },
     {
-      "url": "https://github.com/promptfoo/promptfoo/releases/tag/0.126.0",
+      "url": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0",
       "files": [
         "tech-radar.html"
       ],
       "hrefs": [
-        "https://github.com/promptfoo/promptfoo/releases/tag/0.126.0"
+        "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0"
       ],
-      "checked_on": "2026-12-03",
-      "targeted_checked_on": "2026-12-03",
+      "checked_on": "2026-12-04",
+      "targeted_checked_on": "2026-12-04",
       "result": "retrieved",
       "method": "direct HTTP GET",
       "claim_reviews": [
         {
           "file": "tech-radar.html",
-          "outcome": "limited",
-          "scope": "Promptfoo current release.",
-          "evidence_summary": "Direct GET returned 200 on 25 November 2026; page title: 'Release 0.126.0 \u00b7 promptfoo/promptfoo \u00b7 GitHub'.",
-          "limitation": "Targeted issue #166 pass verified the claim against the live page or release record on 25 November 2026; fast-moving version details should be reconfirmed before adoption."
+          "outcome": "supported",
+          "scope": "Promptfoo 0.127.0 is the latest release, published 2\u20133 December 2026.",
+          "evidence_summary": "Git tag refs/tags/0.127.0 confirmed via git ls-remote on 2026-12-04; the 4 Dec 2026 status review read the release record live.",
+          "limitation": "Targeted 4 Dec 2026 pass verified the cited claim against the live page, release record or machine-readable source on 4 December 2026; fast-moving version details should be reconfirmed before adoption."
         }
       ],
       "source_entries": [
@@ -22550,14 +22543,7 @@
         }
       ],
       "http_status": 200,
-      "final_url": "https://github.com/promptfoo/promptfoo/releases/tag/0.126.0",
-      "evidence_digests": [
-        {
-          "sha256": "232d00c0fef2f83124571b0c5b3f11b50e6de575be960df05c3a5698020e086e",
-          "format": "direct HTTP response",
-          "source_url": "https://github.com/promptfoo/promptfoo/releases/tag/0.126.0"
-        }
-      ]
+      "final_url": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0"
     },
     {
       "url": "https://inspect.aisi.org.uk/CHANGELOG.html",
@@ -22895,24 +22881,24 @@
       ]
     },
     {
-      "url": "https://github.com/entireio/cli/releases/tag/v0.13.5",
+      "url": "https://github.com/entireio/cli/releases/tag/v0.13.6",
       "files": [
         "tech-radar.html"
       ],
       "hrefs": [
-        "https://github.com/entireio/cli/releases/tag/v0.13.5"
+        "https://github.com/entireio/cli/releases/tag/v0.13.6"
       ],
-      "checked_on": "2026-12-03",
-      "targeted_checked_on": "2026-12-03",
+      "checked_on": "2026-12-04",
+      "targeted_checked_on": "2026-12-04",
       "result": "retrieved",
       "method": "direct HTTP GET",
       "claim_reviews": [
         {
           "file": "tech-radar.html",
           "outcome": "supported",
-          "scope": "Entire CLI v0.13.5 is the latest release, published 27 November 2026.",
-          "evidence_summary": "The GitHub releases API returned tag v0.13.5 published 2026-11-27T18:49Z on 28 November 2026; the cited release page returned HTTP 200.",
-          "limitation": "Targeted issue #185 pass verified the cited claim against the live page, release record or machine-readable source on 28 November 2026; fast-moving version details should be reconfirmed before adoption."
+          "scope": "Entire CLI v0.13.6 is the latest release, published 2 December 2026.",
+          "evidence_summary": "Git tag refs/tags/v0.13.6 confirmed via git ls-remote on 2026-12-04; the 4 Dec 2026 status review read the release record live.",
+          "limitation": "Targeted 4 Dec 2026 pass verified the cited claim against the live page, release record or machine-readable source on 4 December 2026; fast-moving version details should be reconfirmed before adoption."
         }
       ],
       "source_entries": [
@@ -22922,14 +22908,7 @@
         }
       ],
       "http_status": 200,
-      "final_url": "https://github.com/entireio/cli/releases/tag/v0.13.5",
-      "evidence_digests": [
-        {
-          "sha256": "5585a9e52b3a5690cd5518c7fdb134b9bbe5f8e0ea571f301960c0b92c66cc21",
-          "format": "direct HTTP response",
-          "source_url": "https://github.com/entireio/cli/releases/tag/v0.13.5"
-        }
-      ]
+      "final_url": "https://github.com/entireio/cli/releases/tag/v0.13.6"
     },
     {
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/moonshot-ai-kimi-k3-1-pro-on-amazon-bedrock/",
@@ -26888,41 +26867,33 @@
       ]
     },
     {
-      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336",
       "files": [
         "tech-radar.html"
       ],
       "hrefs": [
-        "https://github.com/anthropics/claude-code/releases/tag/v2.1.335"
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.336"
       ],
-      "checked_on": "2026-12-03",
-      "targeted_checked_on": "2026-12-03",
+      "checked_on": "2026-12-04",
+      "targeted_checked_on": "2026-12-04",
       "result": "retrieved",
       "http_status": 200,
-      "final_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
+      "final_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336",
       "method": "direct HTTP GET plus registry or release API verification",
       "claim_reviews": [
         {
           "file": "tech-radar.html",
           "outcome": "supported",
-          "scope": "Claude Code v2.1.335 release date.",
-          "evidence_summary": "GitHub release page returned 200 for Claude Code v2.1.335; the releases API records it published 2026-12-03T00:17Z.",
-          "limitation": "Targeted issue #218 pass verified the replacement citation against the live page, release record or machine-readable source on 3 December 2026; fast-moving version details should be reconfirmed before adoption.",
-          "checked_on": "2026-12-03",
-          "followup": "issue218"
+          "scope": "Claude Code v2.1.336 release date.",
+          "evidence_summary": "Git tag refs/tags/v2.1.336 confirmed via git ls-remote on 2026-12-04; the 4 Dec 2026 status review read the release record live.",
+          "limitation": "Targeted 4 Dec 2026 pass verified the cited claim against the live page, release record or machine-readable source on 4 December 2026; fast-moving version details should be reconfirmed before adoption.",
+          "checked_on": "2026-12-04"
         }
       ],
       "source_entries": [
         {
           "file": "tech-radar.html",
           "id": "source-247"
-        }
-      ],
-      "evidence_digests": [
-        {
-          "sha256": "15751147f98262ac79274c57dec144977afd8b8aef4d8d79dae06107efd78705",
-          "format": "direct HTTP response",
-          "source_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335"
         }
       ]
     },
@@ -28677,6 +28648,181 @@
             "sha256": "46f6d3c37fe52dc167dee57fe4bffda108580258d87e6f156ff78ab8f4668f84",
             "format": "direct HTTP response",
             "source_url": "https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/"
+          }
+        ]
+      }
+    },
+    {
+      "removed_on": "2026-12-04",
+      "reason": "Superseded on tech-radar.html by the google-adk 2.16.0 release. The 2.15.1 page is no longer cited.",
+      "replaced_by": "https://pypi.org/project/google-adk/2.16.0/",
+      "no_longer_cited_from": [
+        "tech-radar.html"
+      ],
+      "record": {
+        "url": "https://pypi.org/project/google-adk/2.15.1/",
+        "files": [
+          "tech-radar.html"
+        ],
+        "hrefs": [
+          "https://pypi.org/project/google-adk/2.15.1/"
+        ],
+        "checked_on": "2026-12-03",
+        "result": "retrieved",
+        "http_status": 200,
+        "final_url": "https://pypi.org/project/google-adk/2.15.1/",
+        "method": "direct HTTP GET",
+        "claim_reviews": [
+          {
+            "file": "tech-radar.html",
+            "outcome": "supported",
+            "scope": "google-adk 2.15.1 was uploaded to PyPI on 25 November 2026.",
+            "evidence_summary": "The PyPI JSON API returned version 2.15.1 with upload time 2026-11-25T01:45:19.",
+            "limitation": "HTML shell was a client challenge; the version and upload time come from the PyPI JSON API."
+          }
+        ],
+        "source_entries": [
+          {
+            "file": "tech-radar.html",
+            "id": "source-35"
+          }
+        ],
+        "targeted_checked_on": "2026-11-27"
+      }
+    },
+    {
+      "removed_on": "2026-12-04",
+      "reason": "Superseded on tech-radar.html by the Promptfoo 0.127.0 release. The 0.126.0 page is no longer cited.",
+      "replaced_by": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0",
+      "no_longer_cited_from": [
+        "tech-radar.html"
+      ],
+      "record": {
+        "url": "https://github.com/promptfoo/promptfoo/releases/tag/0.126.0",
+        "files": [
+          "tech-radar.html"
+        ],
+        "hrefs": [
+          "https://github.com/promptfoo/promptfoo/releases/tag/0.126.0"
+        ],
+        "checked_on": "2026-12-03",
+        "targeted_checked_on": "2026-12-03",
+        "result": "retrieved",
+        "method": "direct HTTP GET",
+        "claim_reviews": [
+          {
+            "file": "tech-radar.html",
+            "outcome": "limited",
+            "scope": "Promptfoo current release.",
+            "evidence_summary": "Direct GET returned 200 on 25 November 2026; page title: 'Release 0.126.0 \u00b7 promptfoo/promptfoo \u00b7 GitHub'.",
+            "limitation": "Targeted issue #166 pass verified the claim against the live page or release record on 25 November 2026; fast-moving version details should be reconfirmed before adoption."
+          }
+        ],
+        "source_entries": [
+          {
+            "file": "tech-radar.html",
+            "id": "source-198"
+          }
+        ],
+        "http_status": 200,
+        "final_url": "https://github.com/promptfoo/promptfoo/releases/tag/0.126.0",
+        "evidence_digests": [
+          {
+            "sha256": "232d00c0fef2f83124571b0c5b3f11b50e6de575be960df05c3a5698020e086e",
+            "format": "direct HTTP response",
+            "source_url": "https://github.com/promptfoo/promptfoo/releases/tag/0.126.0"
+          }
+        ]
+      }
+    },
+    {
+      "removed_on": "2026-12-04",
+      "reason": "Superseded on tech-radar.html by the Entire CLI v0.13.6 release. The v0.13.5 page is no longer cited.",
+      "replaced_by": "https://github.com/entireio/cli/releases/tag/v0.13.6",
+      "no_longer_cited_from": [
+        "tech-radar.html"
+      ],
+      "record": {
+        "url": "https://github.com/entireio/cli/releases/tag/v0.13.5",
+        "files": [
+          "tech-radar.html"
+        ],
+        "hrefs": [
+          "https://github.com/entireio/cli/releases/tag/v0.13.5"
+        ],
+        "checked_on": "2026-12-03",
+        "targeted_checked_on": "2026-12-03",
+        "result": "retrieved",
+        "method": "direct HTTP GET",
+        "claim_reviews": [
+          {
+            "file": "tech-radar.html",
+            "outcome": "supported",
+            "scope": "Entire CLI v0.13.5 is the latest release, published 27 November 2026.",
+            "evidence_summary": "The GitHub releases API returned tag v0.13.5 published 2026-11-27T18:49Z on 28 November 2026; the cited release page returned HTTP 200.",
+            "limitation": "Targeted issue #185 pass verified the cited claim against the live page, release record or machine-readable source on 28 November 2026; fast-moving version details should be reconfirmed before adoption."
+          }
+        ],
+        "source_entries": [
+          {
+            "file": "tech-radar.html",
+            "id": "source-209"
+          }
+        ],
+        "http_status": 200,
+        "final_url": "https://github.com/entireio/cli/releases/tag/v0.13.5",
+        "evidence_digests": [
+          {
+            "sha256": "5585a9e52b3a5690cd5518c7fdb134b9bbe5f8e0ea571f301960c0b92c66cc21",
+            "format": "direct HTTP response",
+            "source_url": "https://github.com/entireio/cli/releases/tag/v0.13.5"
+          }
+        ]
+      }
+    },
+    {
+      "removed_on": "2026-12-04",
+      "reason": "Superseded on tech-radar.html by the Claude Code v2.1.336 release. The v2.1.335 page is no longer cited.",
+      "replaced_by": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336",
+      "no_longer_cited_from": [
+        "tech-radar.html"
+      ],
+      "record": {
+        "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
+        "files": [
+          "tech-radar.html"
+        ],
+        "hrefs": [
+          "https://github.com/anthropics/claude-code/releases/tag/v2.1.335"
+        ],
+        "checked_on": "2026-12-03",
+        "targeted_checked_on": "2026-12-03",
+        "result": "retrieved",
+        "http_status": 200,
+        "final_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
+        "method": "direct HTTP GET plus registry or release API verification",
+        "claim_reviews": [
+          {
+            "file": "tech-radar.html",
+            "outcome": "supported",
+            "scope": "Claude Code v2.1.335 release date.",
+            "evidence_summary": "GitHub release page returned 200 for Claude Code v2.1.335; the releases API records it published 2026-12-03T00:17Z.",
+            "limitation": "Targeted issue #218 pass verified the replacement citation against the live page, release record or machine-readable source on 3 December 2026; fast-moving version details should be reconfirmed before adoption.",
+            "checked_on": "2026-12-03",
+            "followup": "issue218"
+          }
+        ],
+        "source_entries": [
+          {
+            "file": "tech-radar.html",
+            "id": "source-247"
+          }
+        ],
+        "evidence_digests": [
+          {
+            "sha256": "15751147f98262ac79274c57dec144977afd8b8aef4d8d79dae06107efd78705",
+            "format": "direct HTTP response",
+            "source_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335"
           }
         ]
       }
