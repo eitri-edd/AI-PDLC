@@ -160,6 +160,11 @@ a:hover {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
     0 10px 28px -18px rgba(15, 35, 75, 0.28);
+  transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+.header-theme-decor {
+  display: none;
+  pointer-events: none;
 }
 .reading-progress {
   position: absolute;
@@ -247,6 +252,26 @@ a:hover {
 .identity span,
 .organisation span {
   color: inherit;
+  white-space: nowrap;
+}
+.header-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex-shrink: 0;
+  min-width: 0;
+}
+.header-festive-tag {
+  display: none;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.24rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: "Space Grotesk", "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   white-space: nowrap;
 }
 
@@ -2990,6 +3015,12 @@ summary {
   .key-pointers > li::before { width: 1.875rem; height: 1.875rem; font-size: 0.75rem; }
 }
 
+@media (max-width: 960px) {
+  .header-festive-tag {
+    display: none !important;
+  }
+}
+
 @media (max-width: 700px) {
   .header-inner {
     flex-wrap: nowrap;
@@ -3001,6 +3032,9 @@ summary {
   }
   .identity-full { display: none; }
   .identity-short { display: inline; }
+  .header-controls {
+    gap: 0.45rem;
+  }
 }
 
 @media (max-width: 420px) {

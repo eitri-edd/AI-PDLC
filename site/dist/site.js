@@ -1845,6 +1845,121 @@ if (siteHeader && !reducedMotionQuery.matches) {
   siteHeader.appendChild(progressBar);
 }
 
+// Festive top-header theme loader (scoped strictly to .site-header).
+// Switched by admins via the `activeTheme` flag in `themes/themes.js`.
+(function initHeaderThemeSystem() {
+  if (!siteHeader) return;
+  const headerInner = siteHeader.querySelector('.header-inner');
+  if (!headerInner) return;
+
+  const STYLESHEET_ID = 'header-theme-stylesheet';
+  const scriptEl = document.querySelector('script[src*="site.js"]');
+  const assetBase = scriptEl ? scriptEl.src : window.location.href;
+  const resolveAsset = (relativePath) => new URL(relativePath, assetBase).href;
+
+  const fallbackDeck = {
+    activeTheme: 'main',
+    themes: [
+      {
+        id: 'main',
+        label: 'Main',
+        stylesheet: 'themes/main.css',
+        greeting: '',
+      },
+    ],
+  };
+
+  function setupWithDeck(rawDeck) {
+    const deck =
+      rawDeck && Array.isArray(rawDeck.themes) && rawDeck.themes.length
+        ? rawDeck
+        : fallbackDeck;
+    const themeMap = new Map(deck.themes.map((t) => [t.id, t]));
+    const configuredId = deck.activeTheme || deck.defaultTheme;
+    const activeId = themeMap.has(configuredId)
+      ? configuredId
+      : deck.themes[0].id;
+
+    // Decorative backdrop layer confined to .site-header
+    let decorEl = siteHeader.querySelector('.header-theme-decor');
+    if (!decorEl) {
+      decorEl = document.createElement('div');
+      decorEl.className = 'header-theme-decor';
+      decorEl.setAttribute('aria-hidden', 'true');
+      const accentEl = document.createElement('div');
+      accentEl.className = 'header-theme-accent';
+      accentEl.setAttribute('aria-hidden', 'true');
+      decorEl.appendChild(accentEl);
+      siteHeader.prepend(decorEl);
+    }
+
+    // Group right-side header pills without altering existing HTML files
+    let controlsEl = headerInner.querySelector('.header-controls');
+    if (!controlsEl) {
+      controlsEl = document.createElement('div');
+      controlsEl.className = 'header-controls';
+      const orgEl = headerInner.querySelector('.organisation');
+      if (orgEl) {
+        headerInner.insertBefore(controlsEl, orgEl);
+        controlsEl.appendChild(orgEl);
+      } else {
+        headerInner.appendChild(controlsEl);
+      }
+    }
+
+    let festiveTagEl = controlsEl.querySelector('.header-festive-tag');
+    if (!festiveTagEl) {
+      festiveTagEl = document.createElement('span');
+      festiveTagEl.className = 'header-festive-tag';
+      festiveTagEl.setAttribute('aria-hidden', 'true');
+      controlsEl.prepend(festiveTagEl);
+    }
+
+    function applyTheme(themeId) {
+      const theme = themeMap.get(themeId) || themeMap.get(activeId);
+      if (!theme) return;
+
+      siteHeader.setAttribute('data-header-theme', theme.id);
+      if (festiveTagEl) {
+        festiveTagEl.textContent = theme.greeting || '';
+      }
+
+      if (theme.stylesheet) {
+        const href = resolveAsset(theme.stylesheet);
+        let linkEl = document.getElementById(STYLESHEET_ID);
+        if (!linkEl) {
+          linkEl = document.createElement('link');
+          linkEl.id = STYLESHEET_ID;
+          linkEl.rel = 'stylesheet';
+          document.head.appendChild(linkEl);
+        }
+        if (linkEl.href !== href) {
+          linkEl.href = href;
+        }
+      }
+    }
+
+    // Allow optional `?theme=<id>` query override for admin previewing before flipping `activeTheme`
+    const params = new URLSearchParams(window.location.search);
+    const previewTheme = params.get('theme');
+    const resolvedTheme =
+      (previewTheme && themeMap.has(previewTheme) && previewTheme) || activeId;
+
+    applyTheme(resolvedTheme);
+  }
+
+  if (window.AISDLC_HEADER_THEMES) {
+    setupWithDeck(window.AISDLC_HEADER_THEMES);
+    return;
+  }
+
+  const deckScript = document.createElement('script');
+  deckScript.src = resolveAsset('themes/themes.js');
+  deckScript.onload = () => setupWithDeck(window.AISDLC_HEADER_THEMES);
+  deckScript.onerror = () => setupWithDeck(fallbackDeck);
+  document.head.appendChild(deckScript);
+})();
+
 function updateReadingProgress() {
   if (!progressBar) return;
   const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
