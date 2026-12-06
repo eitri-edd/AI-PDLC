@@ -62,8 +62,12 @@ def inherited_records_valid(inventory):
     # uncited_replacements unchanged. Re-pinned again by the daily
     # reference check on 5 December 2026 (page-wide checked_on
     # advance only). Re-pinned again by the daily reference check on
-    # 6 December 2026 (page-wide checked_on advance only).
-    return (digest(old) == '8fd373dc23e2bd07fa6675f7f8a11dc53423bf7a10b8ace1d6489b01e316baf5'
+    # 6 December 2026 (page-wide checked_on advance only). Re-pinned again
+    # for the issue #239 Tech Radar pass on 6 December 2026 (32 primary
+    # source records appended for red flags R1-R2, category review,
+    # candidates C1-C13 and row updates R3-R6; inherited records, history
+    # and uncited_replacements unchanged).
+    return (digest(old) == '466f2714cc3557cc4db85909bc9bdaa59744fe22fafb12f170fe7906d2395aef'
             and digest(inventory['history']) == '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab'
             and digest(inventory['uncited_replacements']) == 'c7c463bc9affa97fcc5584945e31995cc94df35ca018c8546ef40aaec1ad766d')
 

@@ -7,17 +7,18 @@ import unittest
 
 PAGE = Path(__file__).resolve().parents[1] / 'site/dist/tech-radar.html'
 CATEGORIES = {
-    'models-access': ('Models and model access', 47),
-    'gateways': ('AI gateways and routing', 15),
-    'context-memory': ('Context and memory', 9),
+    'models-access': ('Models and model access', 49),
+    'gateways': ('AI gateways and routing', 16),
+    'context-memory': ('Context and memory', 10),
     'harness-frameworks': ('Harness and agent frameworks', 16),
+    'observability': ('Observability', 3),
     'agentic-development-environments': ('Agentic development environments', 9),
     'persistent-agents': ('Persistent agents', 10),
-    'verification': ('Verification', 12),
-    'sandbox': ('Sandbox and execution', 12),
+    'verification': ('Verification', 13),
+    'sandbox': ('Sandbox and execution', 13),
     'software-factories': ('Software factories', 16),
-    'delivery': ('Delivery', 6),
-    'skill-packs': ('AI workflow skill packs', 12),
+    'delivery': ('Delivery and operations', 8),
+    'skill-packs': ('AI workflow skill packs', 14),
 }
 
 # Snapshot parsed tables separately from the changing introductory prose.
@@ -32,13 +33,19 @@ CATEGORIES = {
 # All eleven categories moved again when the 4 December 2026 weekly Tech Radar
 # status review applied 1 status change, 13 version corrections and 25 version
 # refreshes.
+# Issue #239 (6 December 2026) updated ten existing categories (leaving
+# agentic-development-environments untouched) and split Observability out of
+# Harness and agent frameworks: red flags R1 (LiteLLM GHSA-mr5r-2ffj-28wp) and
+# R2 (MIOU MCP server sourcing), AI code review sub-group under Verification,
+# widened Delivery and operations, candidates C1-C13, and row updates R3-R6.
 TABLE_DIGESTS = {
     # Moved when the Hermes Agent release date was corrected 23 Nov to
     # 24 Nov 2026 (issue #179, 27 November 2026). Moved again when the
     # OpenClaw version cell was refreshed (issue #192, 29 November 2026).
     # Moved again when the full product refresh updated the OpenClaw
     # version cell to v2026.11.13 (issue-radar-refresh, 1 December 2026).
-    'persistent-agents': '613a9254488fa304fe4233438137c5457bd2afa45d33ffd036a3985ffde300f9',
+    # Moved again for issue #239 (Devin Security Bot update R5, 6 Dec 2026).
+    'persistent-agents': 'a76cebb1602e480f205385c090699b17553cfb8ab9220e12f68c867db7aa871b',
     # Moved when Models and model access split into LLM model, coding tool,
     # provider and decision-model tables (20 November 2026).
     # Moved again when the Antigravity Carbon tier was corrected from
@@ -46,19 +53,29 @@ TABLE_DIGESTS = {
     # 27 November 2026). Moved again when the full product refresh updated
     # the Claude Code, Kiro CLI, Droid and Copilot CLI version cells
     # (issue-radar-refresh, 1 December 2026).
-    'models-access': '7af13101ba5832e5c77ffb27c12cb3f8f6e6c2ce5b39137f7a1d347a1f53baa5',
+    # Moved again for issue #239 (C1 AWS AI Factories, C5 Pydantic Pax, 6 Dec 2026).
+    'models-access': 'df99c69758bbf147d9cbd2d5965576976910230fd39470335a6efee2064ef82d',
     # Moved when Teleport Machine & Workload Identity and Google Cloud Model
     # Armor rows were added (issue #199, 30 November 2026). Moved again when
     # the agentgateway version cell was refreshed to v1.8.0
     # (issue-radar-refresh, 1 December 2026).
-    'gateways': 'de49786524461ad310d468c7492efd040e2e1c9fe138de5d6f532ea91f79f457',
+    # Moved again for issue #239 (R1 LiteLLM GHSA-mr5r-2ffj-28wp, R2 Docker MCP
+    # Gateway sourcing condition, C9 Microsoft MCP Gateway, 6 Dec 2026).
+    'gateways': '916026509f1eba6540954318669aa8027ea9d4487f794418a1446a5e6af0859c',
     # Moved when the Context7 version cell was refreshed to 4.9.2
     # (issue-radar-refresh, 1 December 2026).
-    'context-memory': 'dc228c846cb7f735a77bcdbc2cb23e78bda3ff312002016901c02ba0a925e1a3',
+    # Moved again for issue #239 (C11 Redis Iris Context Gateway and Agent Memory, 6 Dec 2026).
+    'context-memory': 'ec55ecb69982856603c0211bbcaacf16fa3a4144d56dc181cc39270997ab7791',
     # Moved when the Microsoft Agent Framework row gained its pin condition (issue #133).
     # Moved again when the AI SDK, OpenAI Agents SDK, CrewAI and Claude Agent
     # SDK version cells were refreshed (issue-radar-refresh, 1 December 2026).
-    'harness-frameworks': '9ae15329bff678a91c6d54513f58eb44daadcd4f2de042113fbf26f097ea1422',
+    # Moved again for issue #239 (Langfuse/Phoenix split to Observability, R3 OpenAI
+    # Agents SDK 1.0 alpha, R4 Pydantic AI Harness condition, C3 Anthropic Terraform
+    # provider, C4 Mistral Managed Agents, 6 Dec 2026).
+    'harness-frameworks': '8bffd0746c640af7d6bdfc9bfb5a4d9e5eca8c3359dea43cc6641d0e021a1abb',
+    # Added for issue #239 (6 December 2026): split out of Harness and agent
+    # frameworks with Langfuse, Arize Phoenix and C6 Grafana agento11y.
+    'observability': 'ff919aa7f4a4f2a263efed8aa78a91b5ae15bf73a10d915f0603318cdeef1884',
     # Moved when eight ADE products were added (Orca, T3 Code, Paradev, Paseo,
     # Orchestrator, Traycer, OpenChamber, Kepler) on 25 November 2026.
     # Moved again when the Orca, Paradev, Paseo, OpenChamber and Kepler
@@ -71,27 +88,36 @@ TABLE_DIGESTS = {
     # Moved when the SonarQube Server row was added (issue #199, 30 November 2026).
     # Moved again when the Cisco MCP Scanner and Apache DevLake version cells
     # were refreshed (issue-radar-refresh, 1 December 2026).
-    'verification': '7246da48c00d1cec06e194e9d86e7159cd8f2df64ff9a2cedcff00492a90c312',
+    # Moved again for issue #239 (AI code review sub-group with C2 GitHub Copilot
+    # code review, 6 Dec 2026).
+    'verification': '6dfb56d7913c3ea794699010619d105ac7b2a53447919515f8d315a700a7bd17',
     # Moved when the Azure Container Apps Sandboxes and Dynamic Sessions row
     # was added (issue #199, 30 November 2026). Moved again when the E2B and
     # Modal version cells were refreshed (issue-radar-refresh, 1 December 2026).
     # Moved again when the issue #227 fix changed the Azure Container Apps
     # Sandboxes and Dynamic Sessions status from Emerging to Available
     # (4 December 2026).
-    'sandbox': 'ca593af59766730eb9b7382a7a059e90c6c65ead69d2dff0238ce845359e8063',
+    # Moved again for issue #239 (C10 OpenShell, 6 Dec 2026).
+    'sandbox': '74db9eb8e431a41f47288cc29f7d45f26abb615749ac5cc487cd4865e82e188e',
     # Moved when the issue #189 conditions were added to Claude Code GitHub
     # Action, GitHub Agentic Workflows and Claude Ship (29 November 2026).
     # Moved again when the Atlassian Jira Coding Agent row was added
     # (issue #199, 30 November 2026). Moved again when the Claude Code
     # GitHub Action, pstack and gstack version cells were refreshed
     # (issue-radar-refresh, 1 December 2026).
-    'software-factories': 'ece90bc68890f9b38ec542a53798bce3e2847592cd2d4fe83f094cf90a572c96',
+    # Moved again for issue #239 (R6 Copilot cloud agent untrusted-input condition
+    # and Claude Ship cross-reference to AI code review, 6 Dec 2026).
+    'software-factories': '86c0b2d60f93998a98e772cfcb12d5425286506a95383045692c28549449b87d',
     # Moved when the Git AI version cell was refreshed to v1.7.7
     # (issue-radar-refresh, 1 December 2026).
-    'delivery': '40c3cac86b1dc77a5798b72b251bc83c5968ca6be68d6ad12f1c690e7e675f64',
+    # Moved again for issue #239 (widened to Delivery and operations with C7
+    # Honeycomb Goal Agents and Personal Agents and C8 Traversal Workers, 6 Dec 2026).
+    'delivery': '79ac5cc38d7f66d6df1483fa868671e799d640617697695743d62add514046ac',
     # Moved when the Agent Package Manager version cell was refreshed to
     # v0.39.2 (issue-radar-refresh, 1 December 2026).
-    'skill-packs': 'df4dcd1f5c87b9d0f286f8aa6778fdf09fc974dd461baf8db6a0ff8fde123ca0',
+    # Moved again for issue #239 (R2 Skills over MCP sourcing condition, C12 NVIDIA
+    # SkillEvaluator, C13 Vercel Labs skills CLI, 6 Dec 2026).
+    'skill-packs': '4559ee9760ac4179152ce8e1d6e2379029eea29391db62344ac110a9d24d58d3',
 }
 
 
@@ -215,6 +241,10 @@ class RadarCategoryClarityTests(unittest.TestCase):
     def test_harness_explains_model_tool_loop(self):
         self.assert_concepts('harness-frameworks', r'\b(loop|orchestrat\w*)\b',
                              r'\bmodel\b', r'\btools?\b')
+
+    def test_observability_separates_local_and_hosted_telemetry(self):
+        self.assert_concepts('observability', r'\b(traces?|telemetry)\b',
+                             r'\blocal\b', r'\bresidency\b')
 
     def test_development_environment_distinguishes_worktrees_from_sandboxes(self):
         self.assert_concepts('agentic-development-environments',
