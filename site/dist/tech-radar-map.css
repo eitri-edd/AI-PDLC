@@ -1,0 +1,405 @@
+/* ==========================================================================
+   Tech Radar Visual Wave Map (Popup Modal + Per-Table Trigger Button)
+   Loaded only on tech-radar.html; reuses the handbook's white-based tokens.
+   ========================================================================== */
+
+.radar-map-trigger-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0.75rem 0 0.625rem;
+}
+
+.radar-map-trigger-meta {
+  font-size: 0.84375rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.radar-map-open-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.85rem;
+  min-height: 2.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--accent-border);
+  background: linear-gradient(180deg, #ffffff 0%, var(--surface-accent-subtle) 100%);
+  color: var(--accent);
+  font-family: "Space Grotesk", "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.radar-map-open-btn:hover {
+  background: var(--surface-selected);
+  border-color: var(--accent);
+  color: var(--accent-hover);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+.radar-map-open-btn:active {
+  transform: translateY(0);
+}
+
+.radar-map-open-btn svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+/* Full-screen popup modal */
+.radar-map-modal[hidden] {
+  display: none;
+}
+
+.radar-map-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: rgba(248, 250, 254, 0.96);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  color: var(--text-primary);
+}
+
+.radar-map-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.75rem 1.25rem;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-xs);
+}
+
+.radar-map-heading-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.radar-map-title {
+  margin: 0;
+  font-family: "Space Grotesk", "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.radar-map-switcher {
+  padding: 0.34rem 0.65rem;
+  border-radius: 0.45rem;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--text-primary);
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  max-width: 18rem;
+}
+
+.radar-map-controls {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.radar-map-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.15rem;
+  min-height: 2.15rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.45rem;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--text-primary);
+  font-family: "Space Grotesk", "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.radar-map-btn:hover {
+  background: var(--surface-selected);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.radar-map-btn-close {
+  margin-left: 0.35rem;
+  background: var(--surface-subtle);
+  border-color: var(--border-strong);
+}
+
+.radar-map-btn-close:hover {
+  background: var(--danger-bg);
+  border-color: rgba(153, 27, 27, 0.35);
+  color: var(--danger-text);
+}
+
+.radar-map-zoom-readout {
+  min-width: 3.1rem;
+  text-align: center;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.78125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Interactive zoom & pan stage */
+.radar-map-stage {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  background-image:
+    radial-gradient(rgba(100, 116, 139, 0.14) 0.85px, transparent 0.85px);
+  background-size: 20px 20px;
+}
+
+.radar-map-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.radar-map-canvas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  padding: 1rem;
+}
+
+.radar-wave-svg {
+  display: block;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-top: 2.5px solid transparent;
+  background-image:
+    linear-gradient(180deg, #ffffff, #ffffff),
+    var(--gradient-accent);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  border-radius: 1rem;
+  box-shadow: var(--shadow-md);
+  max-width: none;
+  height: auto;
+}
+
+.radar-wave-band-label {
+  font-family: "Space Grotesk", "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  fill: #0a1630;
+}
+
+.radar-wave-axis-label {
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  fill: #3d5070;
+}
+
+.radar-wave-footnote {
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 10.75px;
+  font-weight: 500;
+  fill: #5c6f8f;
+}
+
+.radar-wave-node {
+  cursor: pointer;
+}
+
+.radar-wave-node .radar-node-dot {
+  transition: transform 140ms ease, stroke-width 140ms ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.radar-wave-node:hover .radar-node-dot,
+.radar-wave-node:focus-visible .radar-node-dot,
+.radar-wave-node.is-selected .radar-node-dot {
+  transform: scale(1.22);
+  stroke-width: 2.5px;
+}
+
+.radar-wave-node .radar-node-label {
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  fill: #0a1630;
+  paint-order: stroke fill;
+  stroke: rgba(255, 255, 255, 0.94);
+  stroke-width: 2.6px;
+  stroke-linejoin: round;
+}
+
+.radar-wave-node.is-selected .radar-node-label {
+  font-weight: 700;
+  fill: #1d4ed8;
+}
+
+/* Footer: legend + selected product inspector */
+.radar-map-footer {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.7rem 1.25rem 0.85rem;
+  background: #ffffff;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.radar-map-inspector {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  min-height: 2.25rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.55rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.84375rem;
+  color: var(--text-body);
+}
+
+.radar-map-inspector-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.radar-map-inspector-summary {
+  color: var(--text-secondary);
+}
+
+.radar-map-jump-btn {
+  flex-shrink: 0;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--accent-border);
+  background: #ffffff;
+  color: var(--accent);
+  font-size: 0.78125rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.radar-map-jump-btn:hover {
+  background: var(--surface-selected);
+  border-color: var(--accent);
+}
+
+.radar-map-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  font-size: 0.78125rem;
+  color: var(--text-muted);
+}
+
+.radar-map-legend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.radar-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.radar-legend-swatch {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2px solid #0f172a;
+}
+
+.radar-legend-swatch--conditions {
+  box-shadow: 0 0 0 1.5px #ffffff, 0 0 0 3.5px #b45309;
+}
+
+.radar-legend-swatch--hold {
+  background: #f3f6fb;
+  border-color: #4a5c7c;
+  border-style: dashed;
+}
+
+.radar-legend-swatch--dnu {
+  border-color: #991b1b;
+  box-shadow: inset 0 0 0 2px #ffffff, inset 0 0 0 4px #991b1b;
+}
+
+.radar-row-highlight {
+  animation: radar-row-flash 2.2s ease;
+}
+
+@keyframes radar-row-flash {
+  0%, 25% {
+    background-color: rgba(56, 189, 248, 0.22);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@media (max-width: 700px) {
+  .radar-map-bar {
+    padding: 0.65rem 0.85rem;
+  }
+  .radar-map-footer {
+    padding: 0.6rem 0.85rem 0.75rem;
+  }
+  .radar-map-hint {
+    display: none;
+  }
+}
+
+@media (any-pointer: coarse) {
+  .radar-map-open-btn,
+  .radar-map-btn {
+    min-height: 2.75rem;
+  }
+}
+
+@media print {
+  .radar-map-trigger-bar,
+  .radar-map-modal {
+    display: none !important;
+  }
+}
