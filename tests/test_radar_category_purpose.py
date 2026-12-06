@@ -26,6 +26,7 @@ SECTION_SOURCES = {
     'gateways': (64, 65, 66, 67, 61, 27, 75, 29, 62, 63, 30),
     'context-memory': (56, 17, 21),
     'harness-frameworks': (18, 34, 70, 73),
+    'observability': (181, 182, 308, 309),
     'agentic-development-environments': tuple(range(154, 162)),
     'verification': (14, 15, 16),
     'sandbox': (12, 22, 57, 59, 58, 23, 68),
@@ -94,7 +95,7 @@ class RadarCategoryPurposeTests(unittest.TestCase):
         # Locate the smallest matching elements, so a hidden paragraph cannot be
         # masked by visible text in the surrounding section or table.
         checks = {
-            'gateways': (r'1\.82\.7.*1\.82\.8.*1\.107\.0.*malicious', r'GHSA-mgwh-j6v5-5mf8', r'FSL-1\.1-ALv2'),
+            'gateways': (r'1\.82\.7.*1\.82\.8.*1\.107\.0.*malicious', r'GHSA-mr5r-2ffj-28wp', r'GHSA-mgwh-j6v5-5mf8', r'FSL-1\.1-ALv2'),
             'context-memory': (r'Zep Community Edition.*(?:retired|deprecated|do not use)',),
             'verification': (r'(?:detect.only|not to block|does not block)', r'closed to new customers'),
             'software-factories': (r'(?:read.only|winds down)', r'new (?:installs|installations).*stop', r'closed to new customers'),

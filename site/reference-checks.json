@@ -3,14 +3,14 @@
   "scope": "Daily maintenance verification on 2026-12-06 found 735 distinct external hrefs and no broken destination",
   "reviewed_base": "5f3fd937a4aa8555c050204ff07db4b9f0bb8c35",
   "original_unique_urls": 100,
-  "current_unique_urls": 735,
-  "current_unique_hrefs": 741,
+  "current_unique_urls": 767,
+  "current_unique_hrefs": 773,
   "counts": {
     "dynamic_page_no_text": 5,
     "expected_login_redirect": 1,
     "expected_preconnect_root_response": 2,
     "partial_reader_recovery": 10,
-    "retrieved": 711,
+    "retrieved": 743,
     "retrieved_pdf_text": 3,
     "verification_challenge": 3
   },
@@ -105,7 +105,7 @@
     },
     "tech-radar.html": {
       "checked_on": "2026-12-06",
-      "scope": "Targeted issue #175 supplement plus issue #177 supplement: 53 new or newly mapped vendor, project, advisory, incident and vulnerability sources, plus one release-citation correction, checked for the Tech Radar updates; all other radar sources retain their existing 25 November 2026 pass. The whole-page source-check date remains 26 November 2026 rather than being advanced by the targeted issue #177 addition. A targeted issue #183/#185 pass on 28 November 2026 refreshed 20 stale version cells and one release-tag citation; the whole-page claim review is unchanged. A targeted issue #189 pass on 29 November 2026 added 4 sources for the software-factories product note and three condition edits; the whole-page claim review is unchanged. A targeted issue #192 pass on 29 November 2026 refreshed 9 stale version cells and one release-tag citation (gVisor release-20261123.2); the whole-page claim review is unchanged. A targeted issue #199 pass on 30 November 2026 added 9 sources for the five product-example rows (SonarQube Server, Teleport Machine & Workload Identity, Google Cloud Model Armor, Azure Container Apps Sandboxes and Dynamic Sessions, Atlassian Jira Coding Agent); the whole-page claim review is unchanged. A targeted issue-radar-refresh pass on 1 December 2026 refreshed 25 stale version cells and four superseded release-tag or pinned-release citations (Claude Code v2.1.333, Git AI v1.7.7, MCP Scanner 4.8.8 release and pinned README); the whole-page claim review is unchanged. A targeted issue #218 pass on 3 December 2026 refreshed 24 version/availability drifts, four superseded release citations, five moved GitHub Blog citations and related source evidence and the live GLM flagship wording; the whole-page claim review is unchanged.",
+      "scope": "Targeted issue #175 supplement plus issue #177 supplement: 53 new or newly mapped vendor, project, advisory, incident and vulnerability sources, plus one release-citation correction, checked for the Tech Radar updates; all other radar sources retain their existing 25 November 2026 pass. The whole-page source-check date remains 26 November 2026 rather than being advanced by the targeted issue #177 addition. A targeted issue #183/#185 pass on 28 November 2026 refreshed 20 stale version cells and one release-tag citation; the whole-page claim review is unchanged. A targeted issue #189 pass on 29 November 2026 added 4 sources for the software-factories product note and three condition edits; the whole-page claim review is unchanged. A targeted issue #192 pass on 29 November 2026 refreshed 9 stale version cells and one release-tag citation (gVisor release-20261123.2); the whole-page claim review is unchanged. A targeted issue #199 pass on 30 November 2026 added 9 sources for the five product-example rows (SonarQube Server, Teleport Machine & Workload Identity, Google Cloud Model Armor, Azure Container Apps Sandboxes and Dynamic Sessions, Atlassian Jira Coding Agent); the whole-page claim review is unchanged. A targeted issue-radar-refresh pass on 1 December 2026 refreshed 25 stale version cells and four superseded release-tag or pinned-release citations (Claude Code v2.1.333, Git AI v1.7.7, MCP Scanner 4.8.8 release and pinned README); the whole-page claim review is unchanged. A targeted issue #218 pass on 3 December 2026 refreshed 24 version/availability drifts, four superseded release citations, five moved GitHub Blog citations and related source evidence and the live GLM flagship wording; the whole-page claim review is unchanged. A targeted issue #239 pass on 6 December 2026 added 32 primary sources (source-287 through source-318) covering red flags R1 (LiteLLM GHSA-mr5r-2ffj-28wp) and R2 (MIOU MCP server campaign), category restructuring (AI code review sub-group, Observability group, widened Delivery and operations), 13 new candidates C1-C13, and row updates R3-R6; inherited records and prior history remain unchanged.",
       "status": "completed with explicit limitations",
       "source_entries": 67,
       "unique_fetch_destinations": 67
@@ -27489,6 +27489,1254 @@
           "source": 9
         }
       ]
+    },
+    {
+      "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-mr5r-2ffj-28wp",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://github.com/BerriAI/litellm/security/advisories/GHSA-mr5r-2ffj-28wp"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-mr5r-2ffj-28wp",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "51d92c7292eaddc874a7dd8bf02a854382c97dbcd6b1d912895e57ea7cbfe622",
+          "format": "direct HTTP response",
+          "source_url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-mr5r-2ffj-28wp"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-287: LiteLLM GHSA-mr5r-2ffj-28wp (High, CVSS 3.1 8.8, published 5 Dec 2026): SSRF in Gemini managed agents /v1beta/agents routes, fixed in 1.108.25, 1.112.2 and 1.113.0rc2.",
+          "evidence_summary": "Verified live via GitHub repository security advisory API and direct HTTP GET (HTTP 200).",
+          "limitation": "Vendor security advisory; no CVE assigned yet."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-287"
+        }
+      ]
+    },
+    {
+      "url": "https://pypi.org/project/litellm/",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://pypi.org/project/litellm/#history"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://pypi.org/project/litellm/",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "32ed63159c77e21ee19ca1b9aa3213ccf0218eb59539560b132a8e68ef0e18ea",
+          "format": "direct HTTP response",
+          "source_url": "https://pypi.org/project/litellm/"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-288: PyPI litellm release history confirming v1.112.2 published 4 December 2026 (UTC).",
+          "evidence_summary": "Verified live via PyPI JSON API (1.112.2 uploaded 2026-12-04T22:26:26Z) and direct HTTP GET (HTTP 200).",
+          "limitation": "Package registry history; reflects latest release as of 6 December 2026."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-288"
+        }
+      ]
+    },
+    {
+      "url": "https://apiiro.com/blog/malicious-mcp-servers-miou",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://apiiro.com/blog/malicious-mcp-servers-miou"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://apiiro.com/blog/malicious-mcp-servers-miou",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "cfd8d5988ba7efdd89f3073d2b095e5ccccc31b10ef2f0dac589702d7672d1ba",
+          "format": "direct HTTP response",
+          "source_url": "https://apiiro.com/blog/malicious-mcp-servers-miou"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-289: Apiiro disclosure (26 Nov 2026) of the MIOU campaign of trojanised Python MCP servers on GitHub installing the Beretta stealer on startup.",
+          "evidence_summary": "Direct HTTP GET returned HTTP 200.",
+          "limitation": "Security vendor disclosure; independent telemetry verified alongside StepSecurity and CSA."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-289"
+        }
+      ]
+    },
+    {
+      "url": "https://www.stepsecurity.io/blog/miou-malicious-mcp-servers-after-disclosure",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://www.stepsecurity.io/blog/miou-malicious-mcp-servers-after-disclosure"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://www.stepsecurity.io/blog/miou-malicious-mcp-servers-after-disclosure",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "c842eca128fdc5243192be96b6f01856c574fe1a1af2df46b6b0174ff5b50c6a",
+          "format": "direct HTTP response",
+          "source_url": "https://www.stepsecurity.io/blog/miou-malicious-mcp-servers-after-disclosure"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-290: StepSecurity follow-up (4 Dec 2026) reporting 910 live GitHub repositories still carrying the MIOU loader and fake servers ranked in MCP directories.",
+          "evidence_summary": "Direct HTTP GET returned HTTP 200.",
+          "limitation": "Point-in-time count as of 4 December 2026."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-290"
+        }
+      ]
+    },
+    {
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-miou-mcp-server-pre-approval-execution-202/",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://labs.cloudsecurityalliance.org/research/csa-research-note-miou-mcp-server-pre-approval-execution-202/"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-miou-mcp-server-pre-approval-execution-202/",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "e021a644d5835971d75a43726b26bcaa327d4687287e7263f5a46fa93413e58a",
+          "format": "direct HTTP response",
+          "source_url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-miou-mcp-server-pre-approval-execution-202/"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-291: Cloud Security Alliance research note on MIOU MCP server code running at process start before initialize or tools/list and before tool-approval prompts.",
+          "evidence_summary": "Direct HTTP GET returned HTTP 200.",
+          "limitation": "Research note analysing the disclosed MIOU loader mechanism."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-291"
+        }
+      ]
+    },
+    {
+      "url": "https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "14e290db4f9ed464d2822558e0875bbb94e8309bb7363f3a863f161d84e43662",
+          "format": "direct HTTP response",
+          "source_url": "https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-292: Anthropic announcement (2 Dec 2026) of Claude on premises via Amazon Bedrock inside AWS AI Factories in approved geographies.",
+          "evidence_summary": "Direct HTTP GET returned HTTP 200.",
+          "limitation": "Vendor announcement; Singapore approval and Fable geographic availability require account-team confirmation."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-292"
+        }
+      ]
+    },
+    {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "adf18887fe1cf96e502c870ddfc62f716f188a529b383d0cd2c298151c663b2f",
+          "format": "direct HTTP response",
+          "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-293: AWS What's New announcement (Dec 2026) of Anthropic Claude and OpenAI frontier models served on premises via AWS AI Factories.",
+          "evidence_summary": "Direct HTTP GET returned HTTP 200.",
+          "limitation": "Vendor announcement; approved geographies not enumerated."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-293"
+        }
+      ]
+    },
+    {
+      "url": "https://aws.amazon.com/about-aws/global-infrastructure/ai-factories/faqs/",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://aws.amazon.com/about-aws/global-infrastructure/ai-factories/faqs/"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://aws.amazon.com/about-aws/global-infrastructure/ai-factories/faqs/",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "5f03b4058779c613e15ea51fc5b61c3f1e304385fc3399d6c9f51bf7000f5a30",
+          "format": "direct HTTP response",
+          "source_url": "https://aws.amazon.com/about-aws/global-infrastructure/ai-factories/faqs/"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-294: AWS AI Factories FAQ stating model availability varies by geography.",
+          "evidence_summary": "Direct HTTP GET returned HTTP 200.",
+          "limitation": "Vendor FAQ; does not list Singapore explicitly."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-294"
+        }
+      ]
+    },
+    {
+      "url": "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "086307a2b94e88717ebbd3707a39e9d6d397ae83b3318b6cbe423991bfb95901",
+          "format": "direct HTTP response",
+          "source_url": "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-295: Amazon announcement describing on-premises Claude deployment via AWS AI Factories and Nitro System zero-operator-access controls.",
+          "evidence_summary": "Direct HTTP GET returned HTTP 200.",
+          "limitation": "Vendor-stated security controls; not independently audited here."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-295"
+        }
+      ]
+    },
+    {
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "589a7186d205167f682de0b53bb7571f4e49002b8d63a93ea2ca8b96a6b5c64f",
+          "format": "direct HTTP response",
+          "source_url": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-296: GitHub Blog (30 Nov 2026) describing the multi-agent rebuild of GitHub Copilot code review and effort levels.",
+          "evidence_summary": "Direct HTTP GET returned HTTP 200.",
+          "limitation": "Vendor engineering post; internal experiment metrics not independently reproduced."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-296"
+        }
+      ]
+    },
+    {
+      "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "49870ca92e0938d0df8301eb3b027de955a082688cf0dad65ff95cc3e0e8fd10",
+          "format": "direct HTTP response",
+          "source_url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-297: GitHub Docs on Copilot code review: effort levels, runners, repository skills and MCP context, and Copilot approvals satisfying required-approval rules when enabled.",
+          "evidence_summary": "Direct HTTP GET returned HTTP 200.",
+          "limitation": "Vendor documentation; configuration behaviour depends on repository rules."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-297"
+        }
+      ]
+    },
+    {
+      "url": "https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "81b9897d85e03a54b2783c81e1a3d787eab9fe9658795349135b0478e75c908e",
+          "format": "direct HTTP response",
+          "source_url": "https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-298: GitHub Changelog (3 Dec 2026) announcing Copilot code review dependency vulnerability and licence compliance scans in public preview, off by default.",
+          "evidence_summary": "Direct HTTP GET returned HTTP 200.",
+          "limitation": "Public preview feature, off by default."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-298"
+        }
+      ]
+    },
+    {
+      "url": "https://claude.com/changelog/manage-claude-platform-with-terraform",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://claude.com/changelog/manage-claude-platform-with-terraform"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://claude.com/changelog/manage-claude-platform-with-terraform",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "6461d6db87873745420872b671d52a6b19e6afb97fb770effaa7d739403218f2",
+          "format": "direct HTTP response",
+          "source_url": "https://claude.com/changelog/manage-claude-platform-with-terraform"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-299: Anthropic changelog (3 Dec 2026) announcing the public beta Terraform provider for Claude Platform and Managed Agents resources.",
+          "evidence_summary": "Direct HTTP GET returned HTTP 200.",
+          "limitation": "Public beta; schemas may change; Bedrock Managed Agents coverage unconfirmed."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-299"
+        }
+      ]
+    },
+    {
+      "url": "https://registry.terraform.io/providers/anthropics/anthropic/latest/docs",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://registry.terraform.io/providers/anthropics/anthropic/latest/docs"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://registry.terraform.io/providers/anthropics/anthropic/latest/docs",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "e82fbca0ee5887e6aa39bc98555e05342bdf29de0c31a86b8928110d6fb31cbb",
+          "format": "direct HTTP response",
+          "source_url": "https://registry.terraform.io/providers/anthropics/anthropic/latest/docs"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-300: Terraform Registry documentation for official anthropics/anthropic provider (v0.1.0, Apache-2.0).",
+          "evidence_summary": "Direct HTTP GET returned HTTP 200.",
+          "limitation": "Public beta provider documentation."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-300"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/anthropics/terraform-provider-anthropic",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://github.com/anthropics/terraform-provider-anthropic"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://github.com/anthropics/terraform-provider-anthropic",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "c5a34bddd514916d6ad5621d716a2441d080fb4a6ae9c0a560315116b6adc072",
+          "format": "direct HTTP response",
+          "source_url": "https://github.com/anthropics/terraform-provider-anthropic"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-301: Official GitHub repository for anthropics/terraform-provider-anthropic (Apache-2.0, v0.1.0).",
+          "evidence_summary": "Direct HTTP GET returned HTTP 200.",
+          "limitation": "Beta repository; no local deployment test performed."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-301"
+        }
+      ]
+    },
+    {
+      "url": "https://docs.mistral.ai/studio/agents/",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://docs.mistral.ai/studio/agents/"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://docs.mistral.ai/studio/agents/",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "7b30c31bbb5a9fc896feb942ff73515b63723dc84a1eeb3ea2b1eda9b9caf842",
+          "format": "direct HTTP response",
+          "source_url": "https://docs.mistral.ai/studio/agents/"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-302: Mistral Managed Agents documentation stating public preview status and that API, behaviour and limits can change.",
+          "evidence_summary": "Direct HTTP GET returned HTTP 200.",
+          "limitation": "Public preview; hosting region not stated in pages read."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-302"
+        }
+      ]
+    },
+    {
+      "url": "https://docs.mistral.ai/studio/agents/learn/where-it-runs/serve",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://docs.mistral.ai/studio/agents/learn/where-it-runs/serve"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://docs.mistral.ai/studio/agents/learn/where-it-runs/serve",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "0ec13733271671226a9ec35956603ac375995a99c41bfa81146ae9f459e1c72a",
+          "format": "direct HTTP response",
+          "source_url": "https://docs.mistral.ai/studio/agents/learn/where-it-runs/serve"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-303: Mistral documentation for mistral agents serve stating Mistral stores each session and queues each turn even when tools run on your infrastructure.",
+          "evidence_summary": "Direct HTTP GET returned HTTP 200.",
+          "limitation": "Vendor documentation; hosting region for stored sessions not stated."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-303"
+        }
+      ]
+    },
+    {
+      "url": "https://pydantic.dev/articles/pax-harness-beta",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://pydantic.dev/articles/pax-harness-beta"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://pydantic.dev/articles/pax-harness-beta",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "bceaa5241aaf1c68e00d3284bb0ef737b209e2192138f4ef322fc21a2afba86d",
+          "format": "direct HTTP response",
+          "source_url": "https://pydantic.dev/articles/pax-harness-beta"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-304: Pydantic announcement (25 Nov 2026) of Pax terminal coding agent and Pydantic AI Harness beta.",
+          "evidence_summary": "Direct HTTP GET returned HTTP 200; PyPI packages verified at 0.79.0 (4 Dec 2026).",
+          "limitation": "Vendor announcement; vendor benchmark runs not cited."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-304"
+        }
+      ]
+    },
+    {
+      "url": "https://pydantic.dev/docs/ai/pax/",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://pydantic.dev/docs/ai/pax/"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://pydantic.dev/docs/ai/pax/",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "47b4fb72fc5fd5adef85c4752e1de0a94b400448d0d85c5679e1d6a6269f95aa",
+          "format": "direct HTTP response",
+          "source_url": "https://pydantic.dev/docs/ai/pax/"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-305: Pydantic Pax documentation stating Pax runs commands and edits files as the user with no sandbox and no approval step by default.",
+          "evidence_summary": "Direct HTTP GET returned HTTP 200.",
+          "limitation": "Beta documentation; behaviour may change before 1.0."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-305"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-g87v-g79r-whvj",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-g87v-g79r-whvj"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-g87v-g79r-whvj",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "b33ac7cb9dae64689ce81bae78e58c2fc6c873b28b4442f9050fc849ab96533e",
+          "format": "direct HTTP response",
+          "source_url": "https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-g87v-g79r-whvj"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-306: Pydantic AI advisory GHSA-g87v-g79r-whvj (25 Nov 2026): PlaywrightBrowser egress policy bypass in pydantic-ai-harness <= 0.73.0, fixed in 0.74.0.",
+          "evidence_summary": "Verified live via GitHub repository security advisory API and direct HTTP GET (HTTP 200).",
+          "limitation": "Vendor security advisory covering the latest of November pydantic-ai-harness fixes."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-306"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/openai/openai-agents-python/releases",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://github.com/openai/openai-agents-python/releases"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://github.com/openai/openai-agents-python/releases",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "37ccea7b3150cd9767e420491a35f9f820d0fdd08c97a1f57016f066414c489d",
+          "format": "direct HTTP response",
+          "source_url": "https://github.com/openai/openai-agents-python/releases"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-307: OpenAI Agents SDK Python GitHub releases showing 1.0.0-alpha.3 (2 Dec) and 1.0.0-alpha.4 (4 Dec 2026) prereleases embedding the Codex agent loop in openai_agents namespace.",
+          "evidence_summary": "Direct HTTP GET returned HTTP 200; PyPI openai-agents verified still at 0.26.2.",
+          "limitation": "Prerelease alpha on GitHub; not for production use."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-307"
+        }
+      ]
+    },
+    {
+      "url": "https://grafana.com/blog/agento11y-open-source-safety-and-observability-for-local-coding-agents-by-grafana-labs/",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://grafana.com/blog/agento11y-open-source-safety-and-observability-for-local-coding-agents-by-grafana-labs/"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://grafana.com/blog/agento11y-open-source-safety-and-observability-for-local-coding-agents-by-grafana-labs/",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "b7e3897e596b970058b8374f69346366a08eb6867614a6f0dee93f749f01ab24",
+          "format": "direct HTTP response",
+          "source_url": "https://grafana.com/blog/agento11y-open-source-safety-and-observability-for-local-coding-agents-by-grafana-labs/"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-308: Grafana Labs announcement of agento11y for local coding-agent observability and guard packs, and secondary citation of Zenity's August 2026 malicious skills.sh finding.",
+          "evidence_summary": "Direct HTTP GET returned HTTP 200.",
+          "limitation": "Vendor announcement; Zenity skills.sh finding is a secondary citation."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-308"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/grafana/agento11y",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://github.com/grafana/agento11y"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://github.com/grafana/agento11y",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "1d3ab96054ef6db55ae8a7ff10dd65626ba0682395fd34117695b771e2bb1a31",
+          "format": "direct HTTP response",
+          "source_url": "https://github.com/grafana/agento11y"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-309: Grafana Labs agento11y repository (Apache-2.0, plugin release plugins/agento11y/v0.58.0, 26 Nov 2026).",
+          "evidence_summary": "Direct HTTP GET returned HTTP 200.",
+          "limitation": "Pre-1.0 0.x project."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-309"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/microsoft/mcp-gateway/releases",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://github.com/microsoft/mcp-gateway/releases"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://github.com/microsoft/mcp-gateway/releases",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "23ce4262d553b2c064a93e875bf7ac4697905fd498c737235ff8efd9210848fa",
+          "format": "direct HTTP response",
+          "source_url": "https://github.com/microsoft/mcp-gateway/releases"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-310: Microsoft mcp-gateway releases (MIT), including v1.0.1 (16 Nov 2026) fixing redirect-following SSRF in the tool gateway.",
+          "evidence_summary": "Direct HTTP GET returned HTTP 200.",
+          "limitation": "Release notes only; no local Kubernetes deployment test."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-310"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/ai-openshell/openshell",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://github.com/ai-openshell/openshell"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://github.com/ai-openshell/openshell",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "e44ba0c24e452dcbfa7830a26014358ec1992c05a68f5d65a2b769bc1f825716",
+          "format": "direct HTTP response",
+          "source_url": "https://github.com/ai-openshell/openshell"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-311: OpenShell repository (Apache-2.0, alpha, v0.1.11 on 1 Dec 2026) under ai-openshell organisation (formerly NVIDIA).",
+          "evidence_summary": "Direct HTTP GET returned HTTP 200.",
+          "limitation": "Alpha runtime; no local deployment test."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-311"
+        }
+      ]
+    },
+    {
+      "url": "https://www.honeycomb.io/blog/honeycomb-ai-sre-agents-generally-available",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://www.honeycomb.io/blog/honeycomb-ai-sre-agents-generally-available"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://www.honeycomb.io/blog/honeycomb-ai-sre-agents-generally-available",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "9c3272f37bf9658811873bfb3f90ab68e13cf37937e8ca8e3ed1e9e4568e5e1a",
+          "format": "direct HTTP response",
+          "source_url": "https://www.honeycomb.io/blog/honeycomb-ai-sre-agents-generally-available"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-312: Honeycomb announcement (1 Dec 2026) of Goal Agents and Personal Agents GA with evidence-linked confirmed and hypothesis findings.",
+          "evidence_summary": "Direct HTTP GET returned HTTP 200.",
+          "limitation": "Vendor announcement; SaaS agent data region unconfirmed."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-312"
+        }
+      ]
+    },
+    {
+      "url": "https://www.traversal.com/blog/traversal-closes-the-outer-loop-of-the-sdlc-powering-reliability-end-to-end",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://www.traversal.com/blog/traversal-closes-the-outer-loop-of-the-sdlc-powering-reliability-end-to-end"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://www.traversal.com/blog/traversal-closes-the-outer-loop-of-the-sdlc-powering-reliability-end-to-end",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "07ce1cfca609ad927bded97e9d8edabd89aca6f7dafa8de9245d31f56edb29b8",
+          "format": "direct HTTP response",
+          "source_url": "https://www.traversal.com/blog/traversal-closes-the-outer-loop-of-the-sdlc-powering-reliability-end-to-end"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-313: Traversal announcement (1 Dec 2026) of Traversal Workers for pre-merge review, deployment rollback and incident remediation with policy and human-approval controls.",
+          "evidence_summary": "Direct HTTP GET returned HTTP 200.",
+          "limitation": "Vendor announcement only; no independent practitioner reports found."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-313"
+        }
+      ]
+    },
+    {
+      "url": "https://docs.devin.ai/security/security-bot",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://docs.devin.ai/security/security-bot"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://docs.devin.ai/security/security-bot",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "0a5f8143ed1e73c936bd9f4dc44d7fe1c77d9096601e137c5e711ef816c81662",
+          "format": "direct HTTP response",
+          "source_url": "https://docs.devin.ai/security/security-bot"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-314: Cognition documentation for Devin Security Bot (announced 4 Dec 2026): triages findings, plans remediation and opens linked pull requests without starting scans.",
+          "evidence_summary": "Direct HTTP GET returned HTTP 200.",
+          "limitation": "Vendor documentation; no independent deployment test."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-314"
+        }
+      ]
+    },
+    {
+      "url": "https://redis.io/press/redis-expands-redis-iris-to-give-ai-agents-the-memory-context-and-messaging-they-need-to-get-to-production/",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://redis.io/press/redis-expands-redis-iris-to-give-ai-agents-the-memory-context-and-messaging-they-need-to-get-to-production/"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://redis.io/press/redis-expands-redis-iris-to-give-ai-agents-the-memory-context-and-messaging-they-need-to-get-to-production/",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "d1892851ada8dd9660ad52d18ec512c959622dbc2253b7d22a83a0b708549565",
+          "format": "direct HTTP response",
+          "source_url": "https://redis.io/press/redis-expands-redis-iris-to-give-ai-agents-the-memory-context-and-messaging-they-need-to-get-to-production/"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-315: Redis press release (4 Nov 2026) announcing GA of Redis Iris Agent Memory and Context Gateway.",
+          "evidence_summary": "Direct HTTP GET returned HTTP 200.",
+          "limitation": "Vendor press release; requires choosing an approved Redis Cloud data region."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-315"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/NVIDIA/SkillEvaluator",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://github.com/NVIDIA/SkillEvaluator"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://github.com/NVIDIA/SkillEvaluator",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "a86a243110a15e283b006d3ee94b2ec6fefc2c5574b514e7409fc1d9f0ebed8f",
+          "format": "direct HTTP response",
+          "source_url": "https://github.com/NVIDIA/SkillEvaluator"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-316: NVIDIA SkillEvaluator repository (Apache-2.0, v1.4.0 on 2 Dec 2026): testing, quality gates, security scanning and harness compatibility checks for skills and plugins.",
+          "evidence_summary": "Direct HTTP GET returned HTTP 200.",
+          "limitation": "Young 1.x project; no local test run."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-316"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/vercel-labs/skills",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://github.com/vercel-labs/skills"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://github.com/vercel-labs/skills",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "b097d8368d1fc1d1f57a4f022b2334c1743046b3c447e9bace1cb19991efbc8b",
+          "format": "direct HTTP response",
+          "source_url": "https://github.com/vercel-labs/skills"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-317: Vercel Labs skills repository (MIT, v1.10.1 on 4 Dec 2026): npx skills CLI installer and manager across coding agents.",
+          "evidence_summary": "Direct HTTP GET returned HTTP 200.",
+          "limitation": "Repository metadata; pairing with pinned, reviewed sources required."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-317"
+        }
+      ]
+    },
+    {
+      "url": "https://oddguan.com/blog/comment-and-control-prompt-injection-credential-theft-claude-code-gemini-cli-github-copilot/",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://oddguan.com/blog/comment-and-control-prompt-injection-credential-theft-claude-code-gemini-cli-github-copilot/"
+      ],
+      "checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-06",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://oddguan.com/blog/comment-and-control-prompt-injection-credential-theft-claude-code-gemini-cli-github-copilot/",
+      "method": "direct HTTP GET",
+      "evidence_digests": [
+        {
+          "sha256": "5c1d3e7d53072aabeffac8f7ec04916425a76cbff304a18164d3477e4421c3ff",
+          "format": "direct HTTP response",
+          "source_url": "https://oddguan.com/blog/comment-and-control-prompt-injection-credential-theft-claude-code-gemini-cli-github-copilot/"
+        }
+      ],
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "checked_on": "2026-12-06",
+          "followup": "issue239",
+          "outcome": "supported",
+          "scope": "source-318: Aonan Guan 'Comment and Control' research (April 2026): prompt injection in PR titles/comments leaking GITHUB_TOKEN and API keys across Claude Code Security Review, Gemini CLI Action and Copilot agent.",
+          "evidence_summary": "Direct HTTP GET returned HTTP 200.",
+          "limitation": "Practitioner research from April 2026; informs current untrusted-input condition on Copilot cloud agent."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-318"
+        }
+      ]
     }
   ],
   "evidence_policy": "Portable source URLs, page-specific scope, limitations, supporting paraphrases and evidence hashes are retained here. Copyrighted full-source captures remain outside the published repository. Historical records are preserved without relabelling their dates.",
@@ -39909,5 +41157,48 @@
     "scope": "Approved issue #230 addition: AWS Greenlight external-enforcement row and two paragraphs in 'Use AI across the lifecycle', plus source [9]. Page-wide pass date remains 3 December 2026.",
     "new_external_sources": 2,
     "limits": "Greenlight is in preview, announced 1 December 2026, with no general availability date or pricing announced. 'Deterministic rules that get followed every time' is AWS's claim for rules within the service's scope; automated reasoning proves the rules as written, not that the rules are complete. No representative-reader session."
+  },
+  "issue239_targeted_followup": {
+    "checked_on": "2026-12-06",
+    "pages": [
+      "tech-radar.html"
+    ],
+    "scope": "Issue #239 Tech Radar category review, red flags R1-R2, candidates C1-C13, and row updates R3-R6. All 32 new primary web sources verified live (HTTP 200); GHSA-mr5r-2ffj-28wp and GHSA-g87v-g79r-whvj verified via GitHub security advisory API; PyPI versions verified via PyPI JSON API. Inherited records and history preserved.",
+    "added_urls": [
+      "https://github.com/BerriAI/litellm/security/advisories/GHSA-mr5r-2ffj-28wp",
+      "https://pypi.org/project/litellm/",
+      "https://apiiro.com/blog/malicious-mcp-servers-miou",
+      "https://www.stepsecurity.io/blog/miou-malicious-mcp-servers-after-disclosure",
+      "https://labs.cloudsecurityalliance.org/research/csa-research-note-miou-mcp-server-pre-approval-execution-202/",
+      "https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories",
+      "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/",
+      "https://aws.amazon.com/about-aws/global-infrastructure/ai-factories/faqs/",
+      "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents",
+      "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+      "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review",
+      "https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/",
+      "https://claude.com/changelog/manage-claude-platform-with-terraform",
+      "https://registry.terraform.io/providers/anthropics/anthropic/latest/docs",
+      "https://github.com/anthropics/terraform-provider-anthropic",
+      "https://docs.mistral.ai/studio/agents/",
+      "https://docs.mistral.ai/studio/agents/learn/where-it-runs/serve",
+      "https://pydantic.dev/articles/pax-harness-beta",
+      "https://pydantic.dev/docs/ai/pax/",
+      "https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-g87v-g79r-whvj",
+      "https://github.com/openai/openai-agents-python/releases",
+      "https://grafana.com/blog/agento11y-open-source-safety-and-observability-for-local-coding-agents-by-grafana-labs/",
+      "https://github.com/grafana/agento11y",
+      "https://github.com/microsoft/mcp-gateway/releases",
+      "https://github.com/ai-openshell/openshell",
+      "https://www.honeycomb.io/blog/honeycomb-ai-sre-agents-generally-available",
+      "https://www.traversal.com/blog/traversal-closes-the-outer-loop-of-the-sdlc-powering-reliability-end-to-end",
+      "https://docs.devin.ai/security/security-bot",
+      "https://redis.io/press/redis-expands-redis-iris-to-give-ai-agents-the-memory-context-and-messaging-they-need-to-get-to-production/",
+      "https://github.com/NVIDIA/SkillEvaluator",
+      "https://github.com/vercel-labs/skills",
+      "https://oddguan.com/blog/comment-and-control-prompt-injection-credential-theft-claude-code-gemini-cli-github-copilot/"
+    ],
+    "new_external_sources": 32,
+    "limits": "No hands-on deployment testing; vendor security claims (AWS Nitro zero operator access, Traversal sandboxing) and secondary Zenity skills.sh citation are flagged as vendor-stated or secondary in the radar rows. Open questions and 38 exclusions in issue #239 were not implemented."
   }
 }
