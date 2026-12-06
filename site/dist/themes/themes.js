@@ -1,0 +1,70 @@
+/**
+ * Festive Header Theme Deck
+ *
+ * Each theme is a separate CSS reference stored in this `themes/` folder and
+ * scoped strictly to `.site-header` so the rest of the handbook stays unchanged.
+ *
+ * ADMIN SWITCH:
+ * Change `activeTheme` below to switch the site-wide header theme across all
+ * pages (e.g. 'main' -> 'christmas').
+ *
+ * To add a new festive theme (for example: chinese-new-year, hari-raya,
+ * national-day, deepavali):
+ *   1. Create `themes/<id>.css` with all rules scoped under
+ *      `.site-header[data-header-theme="<id>"]`.
+ *   2. Register its entry in `themes` below pointing to `themes/<id>.css`.
+ *   3. Set `activeTheme` to `<id>` when ready to activate it.
+ */
+(function registerHeaderThemeDeck(global) {
+  global.AISDLC_HEADER_THEMES = {
+    activeTheme: 'main',
+    themes: [
+      {
+        id: 'main',
+        label: 'Main',
+        stylesheet: 'themes/main.css',
+        greeting: '',
+        description: 'Default white-glass cobalt-to-cyan engineering header.',
+      },
+      {
+        id: 'christmas',
+        label: 'White Christmas',
+        stylesheet: 'themes/christmas.css',
+        greeting: "Season's Greetings",
+        description: 'Frosted snow-white glass header with silver-ice snowflakes, crimson holly, champagne gold and evergreen accents.',
+      },
+      /*
+       * Future festive deck examples (uncomment after adding themes/<id>.css):
+       *
+       * {
+       *   id: 'chinese-new-year',
+       *   label: 'Chinese New Year',
+       *   stylesheet: 'themes/chinese-new-year.css',
+       *   greeting: 'Gong Xi Fa Cai',
+       *   description: 'Crisp white-and-crimson header with warm gold lantern accents.',
+       * },
+       * {
+       *   id: 'hari-raya',
+       *   label: 'Hari Raya',
+       *   stylesheet: 'themes/hari-raya.css',
+       *   greeting: 'Selamat Hari Raya',
+       *   description: 'White glass header with emerald and antique gold songket accents.',
+       * },
+       * {
+       *   id: 'national-day',
+       *   label: 'Singapore National Day',
+       *   stylesheet: 'themes/national-day.css',
+       *   greeting: 'Happy National Day',
+       *   description: 'Crisp white header with Singapore red accents and subtle starbursts.',
+       * },
+       * {
+       *   id: 'deepavali',
+       *   label: 'Deepavali',
+       *   stylesheet: 'themes/deepavali.css',
+       *   greeting: 'Happy Deepavali',
+       *   description: 'White glass header with royal indigo and marigold gold diya glow.',
+       * },
+       */
+    ],
+  };
+})(window);

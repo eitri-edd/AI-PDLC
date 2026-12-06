@@ -346,6 +346,30 @@ Target WCAG 2.2 Level AA:
 }
 ```
 
+## Festive header themes
+
+To celebrate seasonal and cultural occasions (such as Christmas, Chinese New Year, Hari Raya, Singapore National Day and Deepavali) without disturbing long-form reading or diagram legibility, the handbook supports a modular **header-only theme deck** stored in `site/dist/themes/`.
+
+### Isolation rule
+
+Every festive theme **must only affect `.site-header` and its descendants** (`.header-theme-decor`, `.header-inner`, `.identity`, `.identity-icon`, `.header-festive-tag`, `.organisation`, `.reading-progress`). Theme stylesheets must never override `:root`, `body`, `main`, `.sidebar`, `.page-layout`, cards, tables, diagrams or worked examples.
+
+### Folder structure and separate references
+
+Each theme lives as its own separate CSS reference inside `site/dist/themes/`, registered in `site/dist/themes/themes.js`:
+
+| File | Role |
+| --- | --- |
+| `site/dist/themes/themes.js` | Theme deck manifest defining the admin `activeTheme` flag and the list of available themes (`id`, `label`, `stylesheet`, `greeting`). |
+| `site/dist/themes/main.css` | Default white-glass cobalt-to-cyan header theme (`data-header-theme="main"`). |
+| `site/dist/themes/christmas.css` | White Christmas festive header theme (`data-header-theme="christmas"`): frosted snow-white glass harmonised with the cool cobalt body using ice-blue/liquid-silver snowflakes, berry-crimson (`#BE123C`) identity emblem and `Season's Greetings` pill, champagne-gold (`#D4AF37`) accents on the EDS pill and top/progress rules, and an animated Santa sleigh and winter-slate reindeer accent. |
+
+### Switching and adding themes
+
+1. **Admin code flag switch:** Change `activeTheme` in `site/dist/themes/themes.js` (for example, `'main'` → `'christmas'`). All handbook pages pick it up automatically via `site.js` without editing HTML files or showing any theme selector UI to readers.
+2. **Admin URL preview:** Before flipping `activeTheme`, admins can preview any registered theme on any page via `?theme=<id>` (for example, `?theme=christmas`).
+3. **Adding a new festive theme:** Create `site/dist/themes/<id>.css` with every selector scoped under `.site-header[data-header-theme="<id>"]` (honouring `prefers-reduced-motion: reduce` for any decorative motion), then register it in `site/dist/themes/themes.js`.
+
 ## Design acceptance checklist
 
 Use this checklist for each changed page; mark items only after verification.
