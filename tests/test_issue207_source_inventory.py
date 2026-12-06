@@ -61,8 +61,9 @@ def inherited_records_valid(inventory):
     # AI-SDLC overview (external enforcement); history and
     # uncited_replacements unchanged. Re-pinned again by the daily
     # reference check on 5 December 2026 (page-wide checked_on
-    # advance only).
-    return (digest(old) == '544fafca2fda71dfba63584554fe6ff346fb4b836c3a88f78e8c3da1cb143d88'
+    # advance only). Re-pinned again by the daily reference check on
+    # 6 December 2026 (page-wide checked_on advance only).
+    return (digest(old) == '8fd373dc23e2bd07fa6675f7f8a11dc53423bf7a10b8ace1d6489b01e316baf5'
             and digest(inventory['history']) == '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab'
             and digest(inventory['uncited_replacements']) == 'c7c463bc9affa97fcc5584945e31995cc94df35ca018c8546ef40aaec1ad766d')
 
@@ -92,7 +93,7 @@ class Issue207InventoryTests(unittest.TestCase):
 
     def test_targeted_not_pagewide_review_and_counts(self):
         p = self.inventory['page_passes'][PAGE]
-        self.assertEqual(p['checked_on'], '2026-12-05')
+        self.assertEqual(p['checked_on'], '2026-12-06')
         self.assertEqual(p['source_entries'], 25)
         self.assertEqual(p['unique_fetch_destinations'], 28)
         followup = self.inventory['issue207_targeted_followup']

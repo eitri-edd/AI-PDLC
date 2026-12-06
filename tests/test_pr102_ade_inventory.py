@@ -258,7 +258,8 @@ class ADEInventoryTests(unittest.TestCase):
         # on 30 November 2026 with the daily reference check, and again on
         # 2 December 2026 with the daily reference check, and again on
         # 3 December 2026 with the daily reference check, and again on
-        # 5 December 2026 with the daily reference check.
+        # 5 December 2026 with the daily reference check, and again on
+        # 6 December 2026 with the daily reference check.
         # Issue 133 review: targeted market-research additions advance the
         # inherited digests for gateway, harness, agents, workflows and sandbox sources.
         # Issue 131 review: targeted discovery-evidence additions advance the
@@ -295,7 +296,7 @@ class ADEInventoryTests(unittest.TestCase):
         # this digest; the page-wide checked_on date remains the 2 December
         # full check, and replacement URLs are excluded above rather than
         # merged into the inherited review baseline.
-        self.assertEqual(digest, '8e1e810743bb204cb212e7aa73bbbd60bdd962d04ab2536e7d86441494fb196c')
+        self.assertEqual(digest, 'f02d8aaba3a723eda36856c82b9a3962f1af3a4f84d811bfc13474d6ff47e2de')
         # Compare inherited retrieval metadata and source mappings to a digest
         # of the PR's original inventory. New page mappings are excluded only
         # from the one inherited URL to which this follow-up adds entries.
@@ -341,12 +342,13 @@ class ADEInventoryTests(unittest.TestCase):
         # again on 30 November 2026 with the daily reference check, and
         # again on 2 December 2026 with the daily reference check, and
         # again on 3 December 2026 with the daily reference check, and
-        # again on 5 December 2026 with the daily reference check.
+        # again on 5 December 2026 with the daily reference check, and again on
+        # 6 December 2026 with the daily reference check.
         # Issues 217/218 pass on 3 December 2026: the two inherited OpenAI model
         # documentation URLs moved to uncited_replacements when the Concepts
         # examples advanced to GPT-6.2, so this metadata digest advances. The
         # new replacement URLs are excluded above.
-        self.assertEqual(actual, '08f8538907de99601ffb2ad2b84dabdb225673393927f4a3ae6cf4c16179ba02')
+        self.assertEqual(actual, 'cccb8faf3c944268a63b79cfd8ffabab0a3d12c9c0de120dae5cc640785c7e77')
 
     def test_misidentified_issue101_review_scopes_match_source_entries(self):
         for url, source_id in [('https://x.com/aparnadhinak/status/2109040646627721384', 'source-41'), ('https://claude.com/resources/articles/auto-mode-default-in-claude-code', 'source-42')]:
