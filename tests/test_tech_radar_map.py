@@ -34,7 +34,7 @@ class TechRadarVisualMapTests(unittest.TestCase):
         ):
             self.assertIn(token, js)
 
-    def test_tech_radar_has_fourteen_product_tables(self):
+    def test_tech_radar_has_sixteen_product_tables(self):
         html = (DIST / "tech-radar.html").read_text(encoding="utf-8")
         sections = re.findall(r'<section id="([^"]+)">(.*?)</section>', html, re.S)
         table_count = sum(
@@ -42,7 +42,7 @@ class TechRadarVisualMapTests(unittest.TestCase):
             for sid, body in sections
             if sid not in ("how-to-read", "sources")
         )
-        self.assertEqual(table_count, 14)
+        self.assertEqual(table_count, 16)
 
 
 if __name__ == "__main__":
