@@ -188,12 +188,16 @@
       const r = radii[ringIdx];
       const [tStart, tEnd] = angleBoundsForRadius(r);
       const count = bucket.length;
+      const span = tEnd - tStart;
       bucket.forEach((item, i) => {
-        const frac = count === 1 ? 0.5 : (i + 0.5) / count;
-        // Slight deterministic radial offset between neighbours for visual variety
-        const rJitter = count > 3 ? (i % 2 === 0 ? -9 : 9) : 0;
+        // Slightly stagger alternating sub-rings so dots sit in diagonal pockets
+        const baseFrac = count === 1 ? 0.5 : (i + 0.5) / count;
+        const stagger = count > 2 && ringIdx % 2 === 1 ? (0.12 / count) * (i % 2 === 0 ? 1 : -1) : 0;
+        const frac = Math.max(0.04, Math.min(0.96, baseFrac + stagger));
+        // Larger deterministic radial stagger on dense arcs so adjacent labels clear each other
+        const rJitter = count > 5 ? (i % 2 === 0 ? -13 : 13) : count > 3 ? (i % 2 === 0 ? -9 : 9) : 0;
         const rr = r + rJitter;
-        const t = tStart + frac * (tEnd - tStart);
+        const t = tStart + frac * span;
         const x = ORIGIN.cx + rr * Math.cos(t);
         const y = ORIGIN.cy + rr * Math.sin(t);
         placed.push({ item, x, y, r: rr, t });
@@ -215,23 +219,35 @@
 
     let availPlaced = [];
     if (availUncond.length && availCond.length) {
-      const innerRadii = availUncond.length > 5 ? [112, 186] : [152];
-      const outerRadii = availCond.length > 6 ? [246, 304] : [278];
+      const innerRadii = availUncond.length > 8
+        ? [92, 148, 202]
+        : availUncond.length > 4
+          ? [108, 182]
+          : [148];
+      const outerRadii = availCond.length > 8
+        ? [242, 282, 318]
+        : availCond.length > 5
+          ? [244, 304]
+          : [276];
       availPlaced = [
         ...distributeOnRings(availUncond, innerRadii),
         ...distributeOnRings(availCond, outerRadii),
       ];
-    } else if (available.length > 10) {
-      availPlaced = distributeOnRings(available, [118, 206, 294]);
+    } else if (available.length > 12) {
+      availPlaced = distributeOnRings(available, [96, 162, 232, 302]);
+    } else if (available.length > 8) {
+      availPlaced = distributeOnRings(available, [112, 204, 294]);
     } else if (available.length > 4) {
-      availPlaced = distributeOnRings(available, [158, 272]);
+      availPlaced = distributeOnRings(available, [156, 272]);
     } else {
       availPlaced = distributeOnRings(available, [215]);
     }
 
     let emergingPlaced = [];
-    if (emerging.length > 6) {
-      emergingPlaced = distributeOnRings(emerging, [398, 486]);
+    if (emerging.length > 10) {
+      emergingPlaced = distributeOnRings(emerging, [384, 442, 502]);
+    } else if (emerging.length > 5) {
+      emergingPlaced = distributeOnRings(emerging, [396, 486]);
     } else {
       emergingPlaced = distributeOnRings(emerging, [442]);
     }
@@ -245,52 +261,60 @@
 
     const all = [...availPlaced, ...emergingPlaced, ...outerPlaced];
 
-    // Greedy collision-free label placement
-    const occupied = all.map((p) => ({
-      x1: p.x - 11,
-      y1: p.y - 11,
-      x2: p.x + 11,
-      y2: p.y + 11,
+    // Separate dot footprints from placed labels for weighted collision scoring
+    const dotBoxes = all.map((p) => ({
+      x1: p.x - 12,
+      y1: p.y - 12,
+      x2: p.x + 12,
+      y2: p.y + 12,
     }));
+    const labelBoxes = [];
 
-    function intersects(a, b) {
-      return !(a.x2 < b.x1 || a.x1 > b.x2 || a.y2 < b.y1 || a.y1 > b.y2);
+    function intersects(a, b, pad = 2) {
+      return !(a.x2 + pad < b.x1 || a.x1 - pad > b.x2 || a.y2 + pad < b.y1 || a.y1 - pad > b.y2);
     }
 
     function insidePlot(box) {
       return (
         box.x1 >= PLOT.x + 6 &&
         box.x2 <= PLOT.x + PLOT.w - 6 &&
-        box.y1 >= PLOT.y + 6 &&
+        box.y1 >= PLOT.y + 8 &&
         box.y2 <= PLOT.y + PLOT.h - 6
       );
     }
 
     all.forEach((node) => {
-      const label = node.item.name.length > 26
-        ? `${node.item.name.slice(0, 24)}…`
+      const label = node.item.name.length > 30
+        ? `${node.item.name.slice(0, 28)}…`
         : node.item.name;
       node.displayName = label;
-      const w = Math.max(44, label.length * 7.3 + 16);
+      const w = Math.max(44, label.length * 7.2 + 16);
 
       const candidates = [
-        { anchor: 'start', lx: node.x + 14, ly: node.y + 4, box: { x1: node.x + 11, y1: node.y - 11, x2: node.x + 11 + w, y2: node.y + 11 } },
-        { anchor: 'end', lx: node.x - 14, ly: node.y + 4, box: { x1: node.x - 11 - w, y1: node.y - 11, x2: node.x - 11, y2: node.y + 11 } },
-        { anchor: 'middle', lx: node.x, ly: node.y - 14, box: { x1: node.x - w / 2, y1: node.y - 29, x2: node.x + w / 2, y2: node.y - 7 } },
-        { anchor: 'middle', lx: node.x, ly: node.y + 23, box: { x1: node.x - w / 2, y1: node.y + 8, x2: node.x + w / 2, y2: node.y + 30 } },
-        { anchor: 'start', lx: node.x + 14, ly: node.y - 13, box: { x1: node.x + 11, y1: node.y - 28, x2: node.x + 11 + w, y2: node.y - 6 } },
-        { anchor: 'start', lx: node.x + 14, ly: node.y + 20, box: { x1: node.x + 11, y1: node.y + 5, x2: node.x + 11 + w, y2: node.y + 27 } },
-        { anchor: 'end', lx: node.x - 14, ly: node.y - 13, box: { x1: node.x - 11 - w, y1: node.y - 28, x2: node.x - 11, y2: node.y - 6 } },
-        { anchor: 'end', lx: node.x - 14, ly: node.y + 20, box: { x1: node.x - 11 - w, y1: node.y + 5, x2: node.x - 11, y2: node.y + 27 } },
+        { anchor: 'start', lx: node.x + 14, ly: node.y + 4, box: { x1: node.x + 11, y1: node.y - 10, x2: node.x + 11 + w, y2: node.y + 10 } },
+        { anchor: 'end', lx: node.x - 14, ly: node.y + 4, box: { x1: node.x - 11 - w, y1: node.y - 10, x2: node.x - 11, y2: node.y + 10 } },
+        { anchor: 'middle', lx: node.x, ly: node.y - 15, box: { x1: node.x - w / 2, y1: node.y - 29, x2: node.x + w / 2, y2: node.y - 9 } },
+        { anchor: 'middle', lx: node.x, ly: node.y + 24, box: { x1: node.x - w / 2, y1: node.y + 10, x2: node.x + w / 2, y2: node.y + 30 } },
+        { anchor: 'start', lx: node.x + 14, ly: node.y - 14, box: { x1: node.x + 11, y1: node.y - 28, x2: node.x + 11 + w, y2: node.y - 8 } },
+        { anchor: 'start', lx: node.x + 14, ly: node.y + 21, box: { x1: node.x + 11, y1: node.y + 7, x2: node.x + 11 + w, y2: node.y + 27 } },
+        { anchor: 'end', lx: node.x - 14, ly: node.y - 14, box: { x1: node.x - 11 - w, y1: node.y - 28, x2: node.x - 11, y2: node.y - 8 } },
+        { anchor: 'end', lx: node.x - 14, ly: node.y + 21, box: { x1: node.x - 11 - w, y1: node.y + 7, x2: node.x - 11, y2: node.y + 27 } },
+        { anchor: 'start', lx: node.x + 18, ly: node.y - 24, box: { x1: node.x + 15, y1: node.y - 38, x2: node.x + 15 + w, y2: node.y - 18 } },
+        { anchor: 'end', lx: node.x - 18, ly: node.y - 24, box: { x1: node.x - 15 - w, y1: node.y - 38, x2: node.x - 15, y2: node.y - 18 } },
+        { anchor: 'start', lx: node.x + 18, ly: node.y + 30, box: { x1: node.x + 15, y1: node.y + 16, x2: node.x + 15 + w, y2: node.y + 36 } },
+        { anchor: 'end', lx: node.x - 18, ly: node.y + 30, box: { x1: node.x - 15 - w, y1: node.y + 16, x2: node.x - 15, y2: node.y + 36 } },
       ];
 
       let best = candidates[0];
       let bestPenalty = Infinity;
 
-      candidates.forEach((cand) => {
-        let penalty = insidePlot(cand.box) ? 0 : 1000;
-        occupied.forEach((occ) => {
-          if (intersects(cand.box, occ)) penalty += 100;
+      candidates.forEach((cand, candIdx) => {
+        let penalty = (insidePlot(cand.box) ? 0 : 1200) + candIdx * 2;
+        dotBoxes.forEach((dot) => {
+          if (intersects(cand.box, dot, 2)) penalty += 420;
+        });
+        labelBoxes.forEach((lbl) => {
+          if (intersects(cand.box, lbl, 3)) penalty += 260;
         });
         if (penalty < bestPenalty) {
           bestPenalty = penalty;
@@ -302,29 +326,49 @@
       node.lx = best.lx;
       node.ly = best.ly;
       node.box = { ...best.box };
-      occupied.push(node.box);
+      labelBoxes.push(node.box);
     });
 
-    // Final vertical de-collision pass so dense bands never overlap labels
-    for (let iter = 0; iter < 12; iter++) {
+    // Iterative label-vs-label and label-vs-dot de-collision pass
+    for (let iter = 0; iter < 18; iter++) {
       let moved = false;
       for (let i = 0; i < all.length; i++) {
+        const a = all[i];
+        // Push away from other labels
         for (let j = i + 1; j < all.length; j++) {
-          const a = all[i];
           const b = all[j];
-          if (intersects(a.box, b.box)) {
+          if (intersects(a.box, b.box, 2)) {
             const overlapY = Math.min(a.box.y2, b.box.y2) - Math.max(a.box.y1, b.box.y1);
-            const push = Math.max(3, overlapY / 2 + 2);
+            const push = Math.max(3, overlapY / 2 + 2.5);
             const dir = a.ly <= b.ly ? -1 : 1;
-            a.ly = Math.max(PLOT.y + 18, Math.min(PLOT.y + PLOT.h - 10, a.ly + dir * push));
-            b.ly = Math.max(PLOT.y + 18, Math.min(PLOT.y + PLOT.h - 10, b.ly - dir * push));
-            const ah = (a.box.y2 - a.box.y1) / 2;
-            const bh = (b.box.y2 - b.box.y1) / 2;
-            a.box.y1 = a.ly - ah - 4;
-            a.box.y2 = a.ly + ah - 4;
-            b.box.y1 = b.ly - bh - 4;
-            b.box.y2 = b.ly + bh - 4;
+            const nextAy = Math.max(PLOT.y + 18, Math.min(PLOT.y + PLOT.h - 10, a.ly + dir * push));
+            const nextBy = Math.max(PLOT.y + 18, Math.min(PLOT.y + PLOT.h - 10, b.ly - dir * push));
+            const dyA = nextAy - a.ly;
+            const dyB = nextBy - b.ly;
+            a.ly = nextAy;
+            a.box.y1 += dyA;
+            a.box.y2 += dyA;
+            b.ly = nextBy;
+            b.box.y1 += dyB;
+            b.box.y2 += dyB;
             moved = true;
+          }
+        }
+        // Push away from any dot footprint it overlaps
+        for (let k = 0; k < dotBoxes.length; k++) {
+          const dot = dotBoxes[k];
+          if (intersects(a.box, dot, 1)) {
+            const dotCy = (dot.y1 + dot.y2) / 2;
+            const lblCy = (a.box.y1 + a.box.y2) / 2;
+            const dir = lblCy <= dotCy ? -1 : 1;
+            const nextAy = Math.max(PLOT.y + 18, Math.min(PLOT.y + PLOT.h - 10, a.ly + dir * 5));
+            const dyA = nextAy - a.ly;
+            if (Math.abs(dyA) > 0.1) {
+              a.ly = nextAy;
+              a.box.y1 += dyA;
+              a.box.y2 += dyA;
+              moved = true;
+            }
           }
         }
       }
@@ -334,7 +378,8 @@
     return all;
   }
 
-  function buildWaveSvg(dataset, onSelectProduct) {
+  function buildWaveSvg(dataset, handlers) {
+    const { onHoverProduct, onLockProduct } = handlers;
     const svg = svgEl('svg', {
       class: 'radar-wave-svg',
       viewBox: `0 0 ${VIEW_W} ${VIEW_H}`,
@@ -582,13 +627,13 @@
         event.stopPropagation();
         nodeGroups.forEach((el) => el.classList.remove('is-selected'));
         g.classList.add('is-selected');
-        onSelectProduct(node.item);
+        onLockProduct(node.item);
       };
 
       g.addEventListener('click', select);
       g.addEventListener('mouseenter', () => {
         if (activePointers.size > 0 || performance.now() < suppressClickUntil) return;
-        onSelectProduct(node.item);
+        onHoverProduct(node.item);
       });
       g.addEventListener('keydown', (event) => {
         if (event.key === 'Enter' || event.key === ' ') {
@@ -671,6 +716,7 @@
 
   let currentDataset = null;
   let activeSvg = null;
+  let selectedProduct = null;
   let baseWidth = VIEW_W;
   let baseHeight = VIEW_H;
   let scale = 1;
@@ -711,6 +757,25 @@
     const maxPanY = Math.max(0, (baseHeight * scale) / 2 + r.height / 2 - 48);
     panX = Math.max(-maxPanX, Math.min(maxPanX, panX));
     panY = Math.max(-maxPanY, Math.min(maxPanY, panY));
+  }
+
+  function clearSelection() {
+    selectedProduct = null;
+    if (activeSvg) {
+      activeSvg.querySelectorAll('.radar-wave-node.is-selected').forEach((el) => {
+        el.classList.remove('is-selected');
+      });
+    }
+    renderInspector(null);
+  }
+
+  function getFocusableInModal() {
+    const selector = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+    return [...modal.querySelectorAll(selector)].filter((el) => {
+      if (el.disabled || el.hidden || el.getAttribute('aria-hidden') === 'true') return false;
+      const style = window.getComputedStyle(el);
+      return style.display !== 'none' && style.visibility !== 'hidden';
+    });
   }
 
   function applyTransform() {
@@ -853,7 +918,8 @@
     jumpBtn.textContent = 'Jump to row →';
     jumpBtn.addEventListener('click', () => {
       closeModal();
-      product.rowEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      product.rowEl.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
       product.rowEl.classList.remove('radar-row-highlight');
       void product.rowEl.offsetWidth;
       product.rowEl.classList.add('radar-row-highlight');
@@ -867,11 +933,20 @@
     clearPointers();
     lastTap.t = 0;
     currentDataset = dataset;
+    selectedProduct = null;
     titleEl.textContent = dataset.title;
     switcherEl.value = dataset.id;
     renderInspector(null);
     canvas.innerHTML = '';
-    activeSvg = buildWaveSvg(dataset, renderInspector);
+    activeSvg = buildWaveSvg(dataset, {
+      onHoverProduct: (item) => {
+        if (!selectedProduct) renderInspector(item);
+      },
+      onLockProduct: (item) => {
+        selectedProduct = item;
+        renderInspector(item);
+      },
+    });
     canvas.appendChild(activeSvg);
     resetView();
   }
@@ -915,6 +990,7 @@
       clearPointers();
       zoomAt(scale / 1.25);
     } else if (action === 'reset') {
+      clearSelection();
       resetView();
     } else if (action === 'close') {
       closeModal();
@@ -1086,6 +1162,16 @@
         lastTap.t = 0;
       }
 
+      if (
+        event.type === 'pointerup' &&
+        !wasMultiTouch &&
+        !movedBeyondSlop &&
+        !downTargetNode &&
+        selectedProduct
+      ) {
+        clearSelection();
+      }
+
       downTargetNode = null;
       movedBeyondSlop = false;
       wasMultiTouch = false;
@@ -1112,10 +1198,29 @@
 
   window.addEventListener('keydown', (event) => {
     if (modal.hidden) return;
+    if (event.key === 'Tab') {
+      const focusables = getFocusableInModal();
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey) {
+        if (document.activeElement === first || !modal.contains(document.activeElement)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (document.activeElement === last || !modal.contains(document.activeElement)) {
+        event.preventDefault();
+        first.focus();
+      }
+      return;
+    }
     if (event.key === 'Escape') {
       event.preventDefault();
       closeModal();
-    } else if (event.key === '+' || event.key === '=') {
+      return;
+    }
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === '+' || event.key === '=') {
       event.preventDefault();
       clearPointers();
       zoomAt(scale * 1.25);
@@ -1124,7 +1229,9 @@
       clearPointers();
       zoomAt(scale / 1.25);
     } else if (event.key === '0') {
+      if (event.target && event.target.tagName === 'SELECT') return;
       event.preventDefault();
+      clearSelection();
       resetView();
     }
   });

@@ -25,7 +25,3 @@ function revealImplementationJourney() {
 revealImplementationJourney();
 window.addEventListener('load', revealImplementationJourney);
 window.addEventListener('hashchange', revealImplementationJourney);
-
-let casePrintDetails=[];
-window.addEventListener('beforeprint',()=>{casePrintDetails=[...document.querySelectorAll('.implementation-case-extras,.implementation-case-supplement')].filter(d=>!d.open);casePrintDetails.forEach(d=>{d.open=true;});});
-window.addEventListener('afterprint',()=>{casePrintDetails.forEach(d=>{d.open=false;});casePrintDetails=[];});

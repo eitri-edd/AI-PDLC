@@ -228,6 +228,8 @@
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
+  shape-rendering: geometricPrecision;
+  text-rendering: geometricPrecision;
 }
 
 .radar-wave-band-label {
@@ -274,14 +276,16 @@
   font-weight: 600;
   fill: #0a1630;
   paint-order: stroke fill;
-  stroke: rgba(255, 255, 255, 0.94);
-  stroke-width: 2.6px;
+  stroke: #ffffff;
+  stroke-width: 4.8px;
   stroke-linejoin: round;
 }
 
 .radar-wave-node.is-selected .radar-node-label {
   font-weight: 700;
-  fill: #1d4ed8;
+  fill: #0a1630;
+  stroke: #ffffff;
+  stroke-width: 5px;
 }
 
 /* Footer: legend + selected product inspector */
@@ -405,6 +409,9 @@
   .radar-map-bar {
     padding: 0.65rem 0.85rem;
   }
+  .radar-map-canvas {
+    padding: 0.5rem;
+  }
   .radar-map-footer {
     padding: 0.6rem 0.85rem 0.75rem;
   }
@@ -456,6 +463,7 @@
 }
 
 @media (any-pointer: coarse) {
+<<<<<<< Updated upstream
   .radar-map-btn {
     min-width: 2.75rem;
     min-height: 2.75rem;
@@ -463,6 +471,11 @@
   .radar-map-switcher,
   .radar-map-jump-btn,
   .radar-map-open-btn {
+=======
+  .radar-map-open-btn,
+  .radar-map-btn,
+  .radar-map-jump-btn {
+>>>>>>> Stashed changes
     min-height: 2.75rem;
   }
 }
