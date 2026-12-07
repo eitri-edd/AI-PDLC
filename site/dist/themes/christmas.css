@@ -1,12 +1,12 @@
 /* ==========================================================================
-   Header Theme: Nordic Pine Christmas
+   Header Theme: White Snowy Landscape Christmas
    Scope: Strictly `.site-header[data-header-theme="christmas"]` and
-   descendants. Unified deep Nordic pine-evergreen winter sky (#113128 ->
-   #173f33) with crisp white typography, gentle falling snow, a snowman on a
-   clean snowdrift, and Santa's sleigh gliding through the open centre gutter.
-   Visually cohesive (no competing glass layers) and unmistakably distinct
-   from Main (white/cobalt) and New Year 2027 (pearl-white/champagne-gold).
-   The rest of the handbook page remains completely unchanged.
+   descendants. Crisp snowy-white winter landscape (#ffffff -> #f8fafc ->
+   #eef4fb) with soft ice-blue shadow accents, layered snowdrift silhouettes
+   along the bottom edge, dark slate-navy ink typography, light blue-grey
+   falling snow, a snowman on a snowdrift, and Santa's sleigh gliding through
+   the open centre gutter. Distinct from Main (white/cobalt) and New Year 2027
+   (pearl-white/champagne-gold). The rest of the handbook page stays unchanged.
    ========================================================================== */
 
 @keyframes xmas-snow-fall {
@@ -49,22 +49,23 @@
 
 .site-header[data-header-theme="christmas"] {
   border-top: 2px solid transparent;
-  background-color: #113128;
+  background-color: #f8fafc;
   background-image:
-    radial-gradient(32rem 7rem at 50% 0%, rgba(52, 211, 153, 0.14), transparent 72%),
-    linear-gradient(180deg, #102d25 0%, #173f33 100%),
-    linear-gradient(90deg, #be123c 0%, #f59e0b 28%, #fde68a 50%, #f59e0b 72%, #be123c 100%);
+    radial-gradient(36rem 7rem at 50% 0%, rgba(255, 255, 255, 0.96), transparent 72%),
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 48%, #eef4fb 100%),
+    linear-gradient(90deg, #be123c 0%, #94a3b8 28%, #bfdbfe 50%, #94a3b8 72%, #047857 100%);
   background-origin: padding-box, padding-box, border-box;
   background-clip: padding-box, padding-box, border-box;
-  border-bottom: 1px solid rgba(253, 230, 138, 0.28);
+  border-bottom: 1px solid #cbd9ea;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 10px 26px -14px rgba(10, 30, 24, 0.55);
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -8px 16px -12px rgba(148, 179, 214, 0.55),
+    0 10px 26px -16px rgba(30, 58, 95, 0.2);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
 
-/* Single calm, harmonious snow layer drifting gently down-right */
+/* Single calm, harmonious snow layer drifting gently down-right (blue-grey flakes visible on white) */
 .site-header[data-header-theme="christmas"] .header-theme-decor {
   display: block;
   position: absolute;
@@ -74,35 +75,54 @@
   z-index: 0;
   background-repeat: repeat;
   background-size: 240px 128px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='128' viewBox='0 0 240 128' fill='none'%3E%3Cg stroke='%23ffffff' stroke-opacity='0.28' stroke-width='1.15' stroke-linecap='round'%3E%3Cpath d='M36 16v12M30.8 19l10.4 6M41.2 19l-10.4 6'/%3E%3Cpath d='M162 52v14M155.9 55.5l12.2 7M168.1 55.5l-12.2 7'/%3E%3Cpath d='M98 96v10M93.7 98.5l8.6 5M102.3 98.5l-8.6 5'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='14' cy='28' r='1.4' fill-opacity='0.45'/%3E%3Ccircle cx='78' cy='22' r='1.7' fill-opacity='0.38'/%3E%3Ccircle cx='128' cy='40' r='1.3' fill-opacity='0.42'/%3E%3Ccircle cx='206' cy='24' r='1.6' fill-opacity='0.4'/%3E%3Ccircle cx='52' cy='82' r='1.5' fill-opacity='0.36'/%3E%3Ccircle cx='188' cy='92' r='1.4' fill-opacity='0.38'/%3E%3Ccircle cx='226' cy='66' r='1.2' fill-opacity='0.35'/%3E%3C/g%3E%3Ccircle cx='116' cy='16' r='1.3' fill='%23fde68a' fill-opacity='0.55'/%3E%3Ccircle cx='212' cy='102' r='1.2' fill='%23fde68a' fill-opacity='0.45'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='128' viewBox='0 0 240 128' fill='none'%3E%3Cg stroke='%2364748b' stroke-opacity='0.36' stroke-width='1.15' stroke-linecap='round'%3E%3Cpath d='M36 16v12M30.8 19l10.4 6M41.2 19l-10.4 6'/%3E%3Cpath d='M162 52v14M155.9 55.5l12.2 7M168.1 55.5l-12.2 7'/%3E%3Cpath d='M98 96v10M93.7 98.5l8.6 5M102.3 98.5l-8.6 5'/%3E%3C/g%3E%3Cg fill='%237d9ab8'%3E%3Ccircle cx='14' cy='28' r='1.4' fill-opacity='0.5'/%3E%3Ccircle cx='78' cy='22' r='1.7' fill-opacity='0.44'/%3E%3Ccircle cx='128' cy='40' r='1.3' fill-opacity='0.48'/%3E%3Ccircle cx='206' cy='24' r='1.6' fill-opacity='0.45'/%3E%3Ccircle cx='52' cy='82' r='1.5' fill-opacity='0.42'/%3E%3Ccircle cx='188' cy='92' r='1.4' fill-opacity='0.44'/%3E%3Ccircle cx='226' cy='66' r='1.2' fill-opacity='0.4'/%3E%3C/g%3E%3Ccircle cx='116' cy='16' r='1.35' fill='%2360a5fa' fill-opacity='0.45'/%3E%3Ccircle cx='212' cy='102' r='1.25' fill='%2360a5fa' fill-opacity='0.38'/%3E%3C/svg%3E");
   animation: xmas-snow-fall 18s linear infinite;
 }
 
-/* Soft snowdrift horizon line along the bottom of the header */
+/* Distant rolling ice-blue snowdrift silhouette along the lower horizon */
+.site-header[data-header-theme="christmas"] .header-theme-decor::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22px;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-size: 420px 22px;
+  background-position: bottom center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='22' viewBox='0 0 420 22' fill='none'%3E%3Cpath d='M0 22V13.5C58 4 128 3.5 210 12.5C286 20.5 352 6 420 13.5V22H0Z' fill='%23dce8f6' fill-opacity='0.78'/%3E%3Cpath d='M0 13.5C58 4 128 3.5 210 12.5C286 20.5 352 6 420 13.5' stroke='%23c3d6ec' stroke-opacity='0.75' stroke-width='0.9'/%3E%3C/svg%3E");
+}
+
+/* Layered mid & foreground white snowdrift silhouettes along the bottom edge */
 .site-header[data-header-theme="christmas"] .header-theme-decor::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 10px;
+  height: 15px;
+  z-index: 0;
+  pointer-events: none;
   background-repeat: repeat-x;
-  background-size: 320px 10px;
+  background-size: 320px 15px;
   background-position: bottom center;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='10' viewBox='0 0 320 10' fill='none'%3E%3Cpath d='M0 10V6.5C45 1.5 105 1.5 160 5.5C215 9.5 275 2 320 6.5V10H0Z' fill='%23ffffff' fill-opacity='0.16'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='15' viewBox='0 0 320 15' fill='none'%3E%3Cpath d='M0 15V9.2C48 2.5 112 3 168 8.2C224 13.4 276 3.2 320 9.2V15H0Z' fill='%23e6f0fb' fill-opacity='0.92'/%3E%3Cpath d='M0 15V11.2C42 6.8 96 6.4 152 10.6C208 14.5 268 6.8 320 11.2V15H0Z' fill='%23ffffff'/%3E%3Cpath d='M0 11.2C42 6.8 96 6.4 152 10.6C208 14.5 268 6.8 320 11.2' stroke='%23cbdcf0' stroke-opacity='0.85' stroke-width='0.85'/%3E%3C/svg%3E");
 }
 
 /* Centre-gutter scene container: masked cleanly away from left brand & right pills */
 .site-header[data-header-theme="christmas"] .header-theme-accent {
   position: absolute;
   inset: 0;
+  z-index: 1;
   pointer-events: none;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 30%, #000 38%, #000 62%, transparent 70%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0%, transparent 30%, #000 38%, #000 62%, transparent 70%, transparent 100%);
 }
 
-/* Santa sleigh & reindeer gliding high across the winter pine sky */
+/* Santa sleigh & reindeer gliding high across the winter sky (artwork, colours, size, position & animation unchanged) */
 .site-header[data-header-theme="christmas"] .header-theme-accent::before {
   content: "";
   position: absolute;
@@ -115,11 +135,12 @@
   background-size: contain;
   background-position: center;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 224 48' fill='none'%3E%3Cg fill='%23fde68a' fill-opacity='0.88'%3E%3Ccircle cx='8' cy='25' r='1.5'/%3E%3Ccircle cx='16' cy='20' r='1.1'/%3E%3Cpath d='M12 13l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9.9-2.3Z'/%3E%3C/g%3E%3Cpath d='M75 24c18 5 38 6 58 2 18-3 36-3 56-4' stroke='%23fde68a' stroke-opacity='0.82' stroke-width='1.15' stroke-linecap='round' stroke-dasharray='3 2'/%3E%3Cg%3E%3Cpath d='M25 38h52c4 0 7-2.5 8-6' stroke='%23fbbf24' stroke-width='2.1' stroke-linecap='round'/%3E%3Cpath d='M34 38l2-5M62 38l-1-5' stroke='%23fbbf24' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M27 25c2 8 9 10 22 10h21c6 0 11-4 12-9h-9c-2 3-5 4-9 4H46c-4 0-7-2-8-6l-11 1Z' fill='%23e11d48'/%3E%3Ccircle cx='59' cy='18' r='4.2' fill='%23fef3c7'/%3E%3Cpath d='M52 29c1-6 4-9 8-9s7 3 8 9H52Z' fill='%23f43f5e'/%3E%3Cpath d='M55 15c1-4 5-6 9-4l2 3-11 1Z' fill='%23f43f5e'/%3E%3Ccircle cx='66' cy='14' r='1.7' fill='%23ffffff'/%3E%3Cpath d='M60 19.5c2 0 3.5 1.2 3.5 3.2-1.8 1-3.8 1-5 0 .2-1.6.7-3.2 1.5-3.2Z' fill='%23ffffff'/%3E%3C/g%3E%3Cg transform='translate(106 8)'%3E%3Cpath d='M8 20c5-3 14-3 20-1l6-6c1-1 3-1 4 0l2 2c.6.6.4 1.6-.4 2l-4 1.5-3 6.5 4 7c.4.8-.2 1.7-1.1 1.6l-1.3-.2-4.2-6-6 1-5 6.5c-.6.7-1.7.6-2-.3l-.2-1.1 3.8-6.4-6.4 2.6-5.2 4.8c-.7.6-1.8.2-1.9-.7l-.1-.9 4.7-5.8c-1.8-.4-2.9-1.6-2.8-3.1 0-1.2.8-2.2 2-2.8Z' fill='%23e2e8f0'/%3E%3Cpath d='M34 12l2-5m-1 2.5 3-1.5m-4 4 4-1' stroke='%23fde68a' stroke-width='1.3' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(162 4)'%3E%3Cpath d='M8 20c5-3 14-3 20-1l6-6c1-1 3-1 4 0l2 2c.6.6.4 1.6-.4 2l-4 1.5-3 6.5 4 7c.4.8-.2 1.7-1.1 1.6l-1.3-.2-4.2-6-6 1-5 6.5c-.6.7-1.7.6-2-.3l-.2-1.1 3.8-6.4-6.4 2.6-5.2 4.8c-.7.6-1.8.2-1.9-.7l-.1-.9 4.7-5.8c-1.8-.4-2.9-1.6-2.8-3.1 0-1.2.8-2.2 2-2.8Z' fill='%23f8fafc'/%3E%3Cpath d='M34 12l2-5m-1 2.5 3-1.5m-4 4 4-1' stroke='%23fde68a' stroke-width='1.3' stroke-linecap='round'/%3E%3Ccircle cx='40.8' cy='15.6' r='2.1' fill='%23fb7185'/%3E%3Ccircle cx='40.8' cy='15.6' r='4.2' fill='%23fb7185' fill-opacity='0.35'/%3E%3C/g%3E%3C/svg%3E");
+  filter: drop-shadow(0 1px 1.5px rgba(30, 58, 95, 0.34));
   will-change: transform;
   animation: xmas-santa-glide 24s linear infinite;
 }
 
-/* Snowman with top hat, crimson scarf, carrot nose, and frosted pine trees on snowdrift */
+/* Snowman with top hat, crimson scarf, carrot nose, and frosted pine trees on snowdrift (unchanged) */
 .site-header[data-header-theme="christmas"] .header-theme-accent::after {
   content: "";
   position: absolute;
@@ -134,46 +155,47 @@
   background-size: contain;
   background-position: bottom center;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 176 54' fill='none'%3E%3Cpath d='M4 54c18-9 42-12 84-12s66 3 84 12H4Z' fill='%23ffffff' fill-opacity='0.22'/%3E%3Cg transform='translate(28 18)'%3E%3Crect x='11' y='24' width='4' height='7' rx='1' fill='%2392400e'/%3E%3Cpath d='M13 2 2 17h22L13 2Z' fill='%2310b981' fill-opacity='0.72'/%3E%3Cpath d='M13 9 0 25h26L13 9Z' fill='%23059669' fill-opacity='0.82'/%3E%3Ccircle cx='10' cy='15' r='1.3' fill='%23fb7185'/%3E%3Ccircle cx='16' cy='20' r='1.3' fill='%23fde68a'/%3E%3C/g%3E%3Cg transform='translate(122 22)'%3E%3Crect x='9' y='21' width='3.5' height='6' rx='1' fill='%2392400e'/%3E%3Cpath d='M11 2 2 14h18L11 2Z' fill='%2310b981' fill-opacity='0.72'/%3E%3Cpath d='M11 8 0 22h22L11 8Z' fill='%23059669' fill-opacity='0.82'/%3E%3Ccircle cx='13' cy='14' r='1.2' fill='%23fb7185'/%3E%3Ccircle cx='8' cy='18' r='1.2' fill='%23fde68a'/%3E%3C/g%3E%3Cg transform='translate(68 4)'%3E%3Cpath d='M8 29 1 23m3 2.5-3-1M32 29l7-6m-3 2.5 3-1' stroke='%23d6b28d' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='38' r='11.2' fill='%23ffffff'/%3E%3Ccircle cx='20' cy='25' r='8' fill='%23ffffff'/%3E%3Ccircle cx='20' cy='14.5' r='6' fill='%23ffffff'/%3E%3Ccircle cx='20' cy='34.5' r='1.25' fill='%23113128'/%3E%3Ccircle cx='20' cy='39' r='1.25' fill='%23113128'/%3E%3Ccircle cx='20' cy='26.5' r='1.15' fill='%23113128'/%3E%3Crect x='13.2' y='19.2' width='13.6' height='3.2' rx='1.6' fill='%23e11d48'/%3E%3Cpath d='M23.5 21.5 27.5 28.5 24 29.5 21 22.5Z' fill='%23be123c'/%3E%3Ccircle cx='17.8' cy='13.2' r='0.95' fill='%230f172a'/%3E%3Ccircle cx='22.2' cy='13.2' r='0.95' fill='%230f172a'/%3E%3Cpath d='M20 14.7 26.5 16 20 16.9Z' fill='%23f97316'/%3E%3Cpath d='M17.5 17.5c1.5 1.1 3.5 1.1 5 0' stroke='%230f172a' stroke-width='0.9' stroke-linecap='round'/%3E%3Crect x='12.5' y='8.2' width='15' height='2' rx='1' fill='%230f172a'/%3E%3Crect x='15.2' y='1.8' width='9.6' height='7' rx='1.2' fill='%231e293b'/%3E%3Crect x='15.2' y='6.4' width='9.6' height='1.8' fill='%23e11d48'/%3E%3C/g%3E%3C/svg%3E");
+  filter: drop-shadow(0 1px 1.6px rgba(30, 58, 95, 0.3));
   animation: xmas-snowman-bob 5.5s ease-in-out infinite;
 }
 
 .site-header[data-header-theme="christmas"] .header-inner {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 .site-header[data-header-theme="christmas"] .identity {
-  color: #ffffff;
+  color: #0a1630;
 }
 
 .site-header[data-header-theme="christmas"] .identity:hover {
-  color: #fde68a;
+  color: #9f1239;
 }
 
 .site-header[data-header-theme="christmas"] .identity-icon {
   background: linear-gradient(135deg, #be123c 0%, #e11d48 100%);
-  border-color: rgba(253, 230, 138, 0.72);
+  border-color: rgba(159, 18, 57, 0.45);
   color: #ffffff;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 6px 14px -6px rgba(0, 0, 0, 0.45);
+    0 6px 14px -6px rgba(190, 18, 60, 0.45);
 }
 
 .site-header[data-header-theme="christmas"] .identity:hover .identity-icon {
-  border-color: #fde68a;
+  border-color: #9f1239;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.48),
-    0 8px 18px -6px rgba(225, 29, 72, 0.65);
+    0 8px 18px -6px rgba(190, 18, 60, 0.58);
 }
 
 .site-header[data-header-theme="christmas"] .header-festive-tag {
   display: inline-flex;
-  background: rgba(190, 18, 60, 0.92);
-  border-color: rgba(253, 230, 138, 0.55);
-  color: #ffffff;
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(190, 18, 60, 0.36);
+  color: #9f1239;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 4px 12px -4px rgba(0, 0, 0, 0.35);
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 2px 10px -4px rgba(30, 58, 95, 0.16);
 }
 
 .site-header[data-header-theme="christmas"] .header-festive-tag::before {
@@ -183,24 +205,24 @@
   flex-shrink: 0;
   background-repeat: no-repeat;
   background-size: contain;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M8 1.2v13.6M2.1 4.6l11.8 6.8M13.9 4.6L2.1 11.4M6.2 2.7L8 4.4l1.8-1.7M6.2 13.3L8 11.6l1.8 1.7M2.6 6.8l2.2-.7-.7-2.2M13.4 9.2l-2.2.7.7 2.2M13.4 6.8l-2.2-.7.7-2.2M2.6 9.2l2.2.7-.7 2.2' stroke='%23fde68a' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M8 1.2v13.6M2.1 4.6l11.8 6.8M13.9 4.6L2.1 11.4M6.2 2.7L8 4.4l1.8-1.7M6.2 13.3L8 11.6l1.8 1.7M2.6 6.8l2.2-.7-.7-2.2M13.4 9.2l-2.2.7.7 2.2M13.4 6.8l-2.2-.7.7-2.2M2.6 9.2l2.2.7-.7 2.2' stroke='%23be123c' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 .site-header[data-header-theme="christmas"] .organisation {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.24);
-  color: #f0fdf4;
-  box-shadow: none;
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(148, 179, 214, 0.58);
+  color: #17243f;
+  box-shadow: var(--shadow-xs);
 }
 
 .site-header[data-header-theme="christmas"] .organisation::before {
-  background: #fde68a;
-  box-shadow: 0 0 0 3px rgba(253, 230, 138, 0.25);
+  background: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.18);
 }
 
 .site-header[data-header-theme="christmas"] .reading-progress {
-  background: linear-gradient(90deg, #e11d48 0%, #fbbf24 52%, #34d399 100%);
-  box-shadow: 0 0 10px rgba(251, 191, 36, 0.45);
+  background: linear-gradient(90deg, #be123c 0%, #60a5fa 52%, #059669 100%);
+  box-shadow: 0 0 8px rgba(96, 165, 250, 0.42);
 }
 
 @media (max-width: 1080px) {
