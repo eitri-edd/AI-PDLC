@@ -17,7 +17,7 @@
  */
 (function registerHeaderThemeDeck(global) {
   global.AISDLC_HEADER_THEMES = {
-    activeTheme: 'main',
+    activeTheme: 'christmas',
     themes: [
       {
         id: 'main',
