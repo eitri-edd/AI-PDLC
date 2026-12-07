@@ -66,8 +66,9 @@ def inherited_records_valid(inventory):
     # for the issue #239 Tech Radar pass on 6 December 2026 (32 primary
     # source records appended for red flags R1-R2, category review,
     # candidates C1-C13 and row updates R3-R6; inherited records, history
-    # and uncited_replacements unchanged).
-    return (digest(old) == '466f2714cc3557cc4db85909bc9bdaa59744fe22fafb12f170fe7906d2395aef'
+    # and uncited_replacements unchanged). Re-pinned again by the daily
+    # reference check on 7 December 2026 (page-wide checked_on advance only).
+    return (digest(old) == 'f5ff5a35f012886aad616058ed2dbe59d41a0ec4e532d7d1398433a360a9c922'
             and digest(inventory['history']) == '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab'
             and digest(inventory['uncited_replacements']) == 'c7c463bc9affa97fcc5584945e31995cc94df35ca018c8546ef40aaec1ad766d')
 
@@ -97,7 +98,7 @@ class Issue207InventoryTests(unittest.TestCase):
 
     def test_targeted_not_pagewide_review_and_counts(self):
         p = self.inventory['page_passes'][PAGE]
-        self.assertEqual(p['checked_on'], '2026-12-06')
+        self.assertEqual(p['checked_on'], '2026-12-07')
         self.assertEqual(p['source_entries'], 25)
         self.assertEqual(p['unique_fetch_destinations'], 28)
         followup = self.inventory['issue207_targeted_followup']
