@@ -520,6 +520,15 @@
         'data-product-id': node.item.id,
       });
 
+      // Invisible touch-friendly hit circle so dots stay tappable on coarse pointers
+      g.appendChild(svgEl('circle', {
+        cx: node.x,
+        cy: node.y,
+        r: 16,
+        fill: 'transparent',
+        class: 'radar-node-hit',
+      }));
+
       // Optional warm-amber halo with clean white separation for Conditions apply
       if (node.item.conditions) {
         g.appendChild(svgEl('circle', {
@@ -569,6 +578,7 @@
       }, node.displayName));
 
       const select = (event) => {
+        if (event.type === 'click' && performance.now() < suppressClickUntil) return;
         event.stopPropagation();
         nodeGroups.forEach((el) => el.classList.remove('is-selected'));
         g.classList.add('is-selected');
@@ -576,7 +586,10 @@
       };
 
       g.addEventListener('click', select);
-      g.addEventListener('mouseenter', () => onSelectProduct(node.item));
+      g.addEventListener('mouseenter', () => {
+        if (activePointers.size > 0 || performance.now() < suppressClickUntil) return;
+        onSelectProduct(node.item);
+      });
       g.addEventListener('keydown', (event) => {
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault();
@@ -629,7 +642,7 @@
           <span class="radar-legend-item"><span class="radar-legend-swatch radar-legend-swatch--hold" aria-hidden="true"></span>Hold</span>
           <span class="radar-legend-item"><span class="radar-legend-swatch radar-legend-swatch--dnu" aria-hidden="true"></span>Do not use</span>
         </div>
-        <span class="radar-map-hint">Scroll to zoom · Drag to pan · + / − / 0 · Esc to close</span>
+        <span class="radar-map-hint">Pinch or scroll to zoom · Drag to pan · Double-tap · + / − / 0 · Esc to close</span>
       </div>
     </div>
   `;
@@ -650,40 +663,154 @@
     switcherEl.appendChild(opt);
   });
 
+  const MIN_SCALE = 0.5;
+  const MAX_SCALE = 4;
+  const DRAG_SLOP_PX = 6;
+  const DOUBLE_TAP_WINDOW_MS = 300;
+  const DOUBLE_TAP_MAX_DIST = 28;
+
   let currentDataset = null;
   let activeSvg = null;
   let baseWidth = VIEW_W;
+  let baseHeight = VIEW_H;
   let scale = 1;
   let panX = 0;
   let panY = 0;
-  let dragging = false;
-  let startX = 0;
-  let startY = 0;
+  let rafId = 0;
+  let cachedStageRect = null;
+  let lastStageWidth = 0;
   let lastTrigger = null;
 
+  const activePointers = new Map();
+  let downTargetNode = null;
+  let downX = 0;
+  let downY = 0;
+  let movedBeyondSlop = false;
+  let wasMultiTouch = false;
+  let panStartX = 0;
+  let panStartY = 0;
+  let pinchPrevDist = 0;
+  let pinchPrevOx = 0;
+  let pinchPrevOy = 0;
+  let suppressClickUntil = 0;
+  let lastTap = { t: 0, x: 0, y: 0 };
+
+  function clampScale(s) {
+    return Math.min(MAX_SCALE, Math.max(MIN_SCALE, s));
+  }
+
+  function getStageRect(useCache = false) {
+    if (useCache && cachedStageRect) return cachedStageRect;
+    cachedStageRect = stage.getBoundingClientRect();
+    return cachedStageRect;
+  }
+
+  function clampPan(rect) {
+    const r = rect || getStageRect(true);
+    const maxPanX = Math.max(0, (baseWidth * scale) / 2 + r.width / 2 - 48);
+    const maxPanY = Math.max(0, (baseHeight * scale) / 2 + r.height / 2 - 48);
+    panX = Math.max(-maxPanX, Math.min(maxPanX, panX));
+    panY = Math.max(-maxPanY, Math.min(maxPanY, panY));
+  }
+
   function applyTransform() {
-    if (activeSvg) {
-      activeSvg.style.width = `${Math.round(baseWidth * scale)}px`;
-    }
-    canvas.style.transform = `translate3d(${panX.toFixed(1)}px, ${panY.toFixed(1)}px, 0)`;
+    canvas.style.transform = `translate3d(${panX.toFixed(2)}px, ${panY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
     readout.textContent = `${Math.round(scale * 100)}%`;
   }
 
-  function resetView() {
-    const stageRect = stage.getBoundingClientRect();
-    const fitW = Math.max(320, stageRect.width - 48);
-    const fitH = Math.max(260, stageRect.height - 48);
-    const ratio = Math.min(fitW / VIEW_W, fitH / VIEW_H, 1.15);
-    baseWidth = Math.round(VIEW_W * Math.max(0.45, ratio));
-    scale = 1;
-    panX = 0;
-    panY = 0;
+  function flushTransform() {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
     applyTransform();
   }
 
-  function setScale(nextScale) {
-    scale = Math.min(4, Math.max(0.5, nextScale));
-    applyTransform();
+  function scheduleTransform() {
+    if (rafId) return;
+    rafId = requestAnimationFrame(() => {
+      rafId = 0;
+      applyTransform();
+    });
+  }
+
+  function clearPointers() {
+    for (const id of activePointers.keys()) {
+      try {
+        if (stage.hasPointerCapture(id)) {
+          stage.releasePointerCapture(id);
+        }
+      } catch {
+        // Ignore if pointer is no longer active
+      }
+    }
+    activePointers.clear();
+    downTargetNode = null;
+    movedBeyondSlop = false;
+    wasMultiTouch = false;
+    pinchPrevDist = 0;
+    stage.classList.remove('is-dragging', 'is-gesturing');
+  }
+
+  function captureActivePointers() {
+    for (const id of activePointers.keys()) {
+      try {
+        if (!stage.hasPointerCapture(id)) {
+          stage.setPointerCapture(id);
+        }
+      } catch {
+        // Ignore synthetic or non-capturable pointers
+      }
+    }
+  }
+
+  function seedPinch(rect) {
+    const pts = [...activePointers.values()];
+    if (pts.length < 2) return;
+    const p1 = pts[0];
+    const p2 = pts[1];
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const mx = (p1.x + p2.x) / 2;
+    const my = (p1.y + p2.y) / 2;
+    pinchPrevDist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+    pinchPrevOx = mx - cx;
+    pinchPrevOy = my - cy;
+  }
+
+  function resetView() {
+    clearPointers();
+    cachedStageRect = null;
+    const stageRect = getStageRect(false);
+    lastStageWidth = stage.clientWidth;
+    const pad = stageRect.width < 520 ? 16 : 48;
+    const fitW = Math.max(240, stageRect.width - pad);
+    const fitH = Math.max(200, stageRect.height - pad);
+    const ratio = Math.min(fitW / VIEW_W, fitH / VIEW_H, 1.15);
+    baseWidth = Math.round(VIEW_W * Math.max(0.28, ratio));
+    baseHeight = Math.round(baseWidth * (VIEW_H / VIEW_W));
+    if (activeSvg) {
+      activeSvg.style.width = `${baseWidth}px`;
+    }
+    scale = 1;
+    panX = 0;
+    panY = 0;
+    flushTransform();
+  }
+
+  function zoomAt(nextScale, clientX, clientY) {
+    const clamped = clampScale(nextScale);
+    const rect = getStageRect(false);
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const ox = (clientX ?? cx) - cx;
+    const oy = (clientY ?? cy) - cy;
+    const ratio = clamped / scale;
+    panX = ox - (ox - panX) * ratio;
+    panY = oy - (oy - panY) * ratio;
+    scale = clamped;
+    clampPan(rect);
+    flushTransform();
   }
 
   function renderInspector(product) {
@@ -737,6 +864,8 @@
   }
 
   function loadDataset(dataset) {
+    clearPointers();
+    lastTap.t = 0;
     currentDataset = dataset;
     titleEl.textContent = dataset.title;
     switcherEl.value = dataset.id;
@@ -744,7 +873,7 @@
     canvas.innerHTML = '';
     activeSvg = buildWaveSvg(dataset, renderInspector);
     canvas.appendChild(activeSvg);
-    requestAnimationFrame(resetView);
+    resetView();
   }
 
   function openModal(dataset, triggerEl) {
@@ -757,6 +886,12 @@
 
   function closeModal() {
     if (modal.hidden) return;
+    clearPointers();
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    lastTap.t = 0;
     modal.hidden = true;
     document.documentElement.style.overflow = '';
     if (lastTrigger && typeof lastTrigger.focus === 'function') {
@@ -773,44 +908,207 @@
     const btn = event.target.closest('[data-rm-action]');
     if (!btn) return;
     const action = btn.getAttribute('data-rm-action');
-    if (action === 'zoom-in') setScale(scale * 1.25);
-    else if (action === 'zoom-out') setScale(scale / 1.25);
-    else if (action === 'reset') resetView();
-    else if (action === 'close') closeModal();
+    if (action === 'zoom-in') {
+      clearPointers();
+      zoomAt(scale * 1.25);
+    } else if (action === 'zoom-out') {
+      clearPointers();
+      zoomAt(scale / 1.25);
+    } else if (action === 'reset') {
+      resetView();
+    } else if (action === 'close') {
+      closeModal();
+    }
   });
 
   stage.addEventListener('wheel', (event) => {
     event.preventDefault();
     const factor = event.deltaY < 0 ? 1.15 : 1 / 1.15;
-    setScale(scale * factor);
+    zoomAt(scale * factor, event.clientX, event.clientY);
+  }, { passive: false });
+
+  // Thin Safari / browser-gesture guard (does not mutate zoom/pan state)
+  const preventBrowserGesture = (event) => {
+    event.preventDefault();
+  };
+  stage.addEventListener('gesturestart', preventBrowserGesture, { passive: false });
+  stage.addEventListener('gesturechange', preventBrowserGesture, { passive: false });
+  stage.addEventListener('gestureend', preventBrowserGesture, { passive: false });
+  stage.addEventListener('touchmove', (event) => {
+    if (event.touches.length > 1 || activePointers.size > 0) {
+      event.preventDefault();
+    }
   }, { passive: false });
 
   stage.addEventListener('pointerdown', (event) => {
-    if (event.target.closest('.radar-wave-node')) return;
-    dragging = true;
-    startX = event.clientX - panX;
-    startY = event.clientY - panY;
-    stage.classList.add('is-dragging');
-    stage.setPointerCapture(event.pointerId);
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+
+    activePointers.set(event.pointerId, {
+      x: event.clientX,
+      y: event.clientY,
+      type: event.pointerType,
+    });
+    const rect = getStageRect(false);
+
+    if (activePointers.size === 1) {
+      downTargetNode = event.target.closest('.radar-wave-node');
+      downX = event.clientX;
+      downY = event.clientY;
+      movedBeyondSlop = false;
+      wasMultiTouch = false;
+      panStartX = event.clientX - panX;
+      panStartY = event.clientY - panY;
+    } else if (activePointers.size === 2) {
+      wasMultiTouch = true;
+      movedBeyondSlop = true;
+      suppressClickUntil = performance.now() + 250;
+      stage.classList.add('is-dragging', 'is-gesturing');
+      captureActivePointers();
+      seedPinch(rect);
+    } else {
+      wasMultiTouch = true;
+      suppressClickUntil = performance.now() + 250;
+      captureActivePointers();
+    }
   });
 
   stage.addEventListener('pointermove', (event) => {
-    if (!dragging) return;
-    panX = event.clientX - startX;
-    panY = event.clientY - startY;
-    applyTransform();
+    const entry = activePointers.get(event.pointerId);
+    if (!entry) return;
+    entry.x = event.clientX;
+    entry.y = event.clientY;
+
+    if (activePointers.size === 1) {
+      if (!movedBeyondSlop) {
+        if (Math.hypot(event.clientX - downX, event.clientY - downY) <= DRAG_SLOP_PX) {
+          return;
+        }
+        movedBeyondSlop = true;
+        suppressClickUntil = performance.now() + 250;
+        stage.classList.add('is-dragging', 'is-gesturing');
+        captureActivePointers();
+      }
+      panX = event.clientX - panStartX;
+      panY = event.clientY - panStartY;
+      clampPan(getStageRect(true));
+      scheduleTransform();
+      return;
+    }
+
+    if (activePointers.size >= 2) {
+      const pts = [...activePointers.values()];
+      const p1 = pts[0];
+      const p2 = pts[1];
+      const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+      const rect = getStageRect(true);
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const mx = (p1.x + p2.x) / 2;
+      const my = (p1.y + p2.y) / 2;
+      const ox = mx - cx;
+      const oy = my - cy;
+
+      if (pinchPrevDist < 8 || dist < 8) {
+        if (pinchPrevDist >= 8) {
+          panX += ox - pinchPrevOx;
+          panY += oy - pinchPrevOy;
+          clampPan(rect);
+          scheduleTransform();
+        }
+        pinchPrevDist = dist;
+        pinchPrevOx = ox;
+        pinchPrevOy = oy;
+        return;
+      }
+
+      const rawRatio = dist / pinchPrevDist;
+      const nextScale = clampScale(scale * rawRatio);
+      const effectiveRatio = nextScale / scale;
+
+      panX = ox - (pinchPrevOx - panX) * effectiveRatio;
+      panY = oy - (pinchPrevOy - panY) * effectiveRatio;
+      scale = nextScale;
+
+      pinchPrevDist = dist;
+      pinchPrevOx = ox;
+      pinchPrevOy = oy;
+
+      clampPan(rect);
+      scheduleTransform();
+    }
   });
 
-  function stopDrag(event) {
-    if (!dragging) return;
-    dragging = false;
-    stage.classList.remove('is-dragging');
-    if (stage.hasPointerCapture(event.pointerId)) {
-      stage.releasePointerCapture(event.pointerId);
+  function endPointer(event) {
+    if (!activePointers.has(event.pointerId)) return;
+    const prevSize = activePointers.size;
+    activePointers.delete(event.pointerId);
+    try {
+      if (stage.hasPointerCapture(event.pointerId)) {
+        stage.releasePointerCapture(event.pointerId);
+      }
+    } catch {
+      // Ignore if pointer is already released
+    }
+
+    if (activePointers.size === 0) {
+      flushTransform();
+      stage.classList.remove('is-dragging', 'is-gesturing');
+
+      if (wasMultiTouch || movedBeyondSlop) {
+        suppressClickUntil = performance.now() + 250;
+      }
+
+      if (
+        event.type === 'pointerup' &&
+        event.pointerType === 'touch' &&
+        !wasMultiTouch &&
+        !movedBeyondSlop &&
+        !downTargetNode
+      ) {
+        const now = performance.now();
+        const tapX = event.clientX;
+        const tapY = event.clientY;
+        if (
+          lastTap.t > 0 &&
+          now - lastTap.t <= DOUBLE_TAP_WINDOW_MS &&
+          Math.hypot(tapX - lastTap.x, tapY - lastTap.y) <= DOUBLE_TAP_MAX_DIST
+        ) {
+          lastTap.t = 0;
+          if (scale > 1.15) {
+            resetView();
+          } else {
+            zoomAt(2, tapX, tapY);
+          }
+        } else {
+          lastTap = { t: now, x: tapX, y: tapY };
+        }
+      } else if (wasMultiTouch || movedBeyondSlop) {
+        lastTap.t = 0;
+      }
+
+      downTargetNode = null;
+      movedBeyondSlop = false;
+      wasMultiTouch = false;
+      pinchPrevDist = 0;
+    } else if (activePointers.size === 1) {
+      flushTransform();
+      const remaining = activePointers.values().next().value;
+      panStartX = remaining.x - panX;
+      panStartY = remaining.y - panY;
+      movedBeyondSlop = true;
+      pinchPrevDist = 0;
+      suppressClickUntil = performance.now() + 250;
+    } else if (prevSize > 2 && activePointers.size >= 2) {
+      flushTransform();
+      seedPinch(getStageRect(true));
     }
   }
-  stage.addEventListener('pointerup', stopDrag);
-  stage.addEventListener('pointercancel', stopDrag);
+
+  stage.addEventListener('pointerup', endPointer);
+  stage.addEventListener('pointercancel', endPointer);
+  stage.addEventListener('lostpointercapture', endPointer);
+
+  window.addEventListener('blur', clearPointers);
 
   window.addEventListener('keydown', (event) => {
     if (modal.hidden) return;
@@ -819,10 +1117,12 @@
       closeModal();
     } else if (event.key === '+' || event.key === '=') {
       event.preventDefault();
-      setScale(scale * 1.25);
+      clearPointers();
+      zoomAt(scale * 1.25);
     } else if (event.key === '-' || event.key === '_') {
       event.preventDefault();
-      setScale(scale / 1.25);
+      clearPointers();
+      zoomAt(scale / 1.25);
     } else if (event.key === '0') {
       event.preventDefault();
       resetView();
@@ -830,7 +1130,12 @@
   });
 
   window.addEventListener('resize', () => {
-    if (!modal.hidden) resetView();
+    if (modal.hidden) return;
+    cachedStageRect = null;
+    if (activePointers.size > 0) return;
+    if (Math.abs(stage.clientWidth - lastStageWidth) > 24) {
+      resetView();
+    }
   });
 
   // Inject one "Visual map" trigger bar directly above each Tech Radar table
