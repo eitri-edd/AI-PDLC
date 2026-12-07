@@ -33,6 +33,14 @@
         greeting: "Season's Greetings",
         description: 'Frosted snow-white glass header with silver-ice snowflakes, crimson holly, champagne gold and evergreen accents.',
       },
+      {
+        id: 'new-year-2027',
+        label: 'New Year 2027 Countdown',
+        stylesheet: 'themes/new-year-2027.css',
+        script: 'themes/new-year-2027.js',
+        greeting: 'Countdown to 2027',
+        description: 'Frosted pearl-white and champagne-gold header with a live countdown to 2027 that switches to Happy New Year 2027! once 2027 arrives.',
+      },
       /*
        * Future festive deck examples (uncomment after adding themes/<id>.css):
        *

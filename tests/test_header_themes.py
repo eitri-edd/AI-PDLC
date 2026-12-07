@@ -35,7 +35,7 @@ def extract_style_selectors(css: str) -> list[str]:
 class HeaderThemesTests(unittest.TestCase):
     def test_themes_folder_and_starter_deck_exist(self):
         self.assertTrue(THEMES_DIR.is_dir(), "site/dist/themes/ directory must exist")
-        for filename in ("themes.js", "main.css", "christmas.css"):
+        for filename in ("themes.js", "main.css", "christmas.css", "new-year-2027.css", "new-year-2027.js"):
             self.assertTrue((THEMES_DIR / filename).is_file(), f"Missing {filename} in site/dist/themes/")
 
     def test_themes_manifest_has_valid_active_theme_and_registers_starter_deck(self):
@@ -46,8 +46,11 @@ class HeaderThemesTests(unittest.TestCase):
         self.assertIn(match.group(1), registered_ids, "activeTheme must match a registered theme id")
         self.assertIn("themes/main.css", manifest)
         self.assertIn("themes/christmas.css", manifest)
+        self.assertIn("themes/new-year-2027.css", manifest)
+        self.assertIn("themes/new-year-2027.js", manifest)
         self.assertIn("main", registered_ids)
         self.assertIn("christmas", registered_ids)
+        self.assertIn("new-year-2027", registered_ids)
 
     def test_every_theme_stylesheet_is_strictly_scoped_to_site_header(self):
         stylesheets = sorted(THEMES_DIR.glob("*.css"))
@@ -69,6 +72,25 @@ class HeaderThemesTests(unittest.TestCase):
     def test_christmas_theme_respects_reduced_motion(self):
         css = (THEMES_DIR / "christmas.css").read_text(encoding="utf-8")
         self.assertIn("prefers-reduced-motion: reduce", css)
+
+    def test_new_year_2027_theme_is_isolated_and_handles_countdown_and_2027_message(self):
+        css = (THEMES_DIR / "new-year-2027.css").read_text(encoding="utf-8")
+        self.assertIn("prefers-reduced-motion: reduce", css)
+        js = (THEMES_DIR / "new-year-2027.js").read_text(encoding="utf-8")
+        self.assertIn("new-year-2027", js)
+        self.assertIn("2027", js)
+        self.assertIn("Happy New Year 2027!", js)
+        self.assertIn("data-header-theme", js)
+        # Ensure main and christmas theme entries do not attach any theme script
+        manifest = (THEMES_DIR / "themes.js").read_text(encoding="utf-8")
+        for static_id in ("main", "christmas"):
+            block_match = re.search(
+                rf"\{{[^{{}}]*id\s*:\s*['\"]{static_id}['\"][^{{}}]*\}}",
+                manifest,
+                flags=re.S,
+            )
+            self.assertIsNotNone(block_match, f"Missing {static_id} block in themes.js")
+            self.assertNotIn("script:", block_match.group(0), f"{static_id} must not load a theme script")
 
     def test_site_js_loads_theme_deck_without_on_page_selector(self):
         site_js = (DIST / "site.js").read_text(encoding="utf-8")

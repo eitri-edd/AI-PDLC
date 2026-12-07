@@ -335,6 +335,28 @@ function wrapZoneLabel(text, maxChars = 42) {
   return [lines[0], `${lines[1]}…`];
 }
 
+// Wrap isometric callout titles into at most two clean lines of up to maxChars characters.
+function wrapIsoLabel(text, maxChars = 22) {
+  const clean = String(text || '').trim();
+  if (clean.length <= maxChars) return [clean];
+  const lines = [];
+  let current = '';
+  clean.split(/\s+/).forEach((word) => {
+    if (!current) {
+      current = word;
+    } else if ((current + ' ' + word).length <= maxChars) {
+      current += ' ' + word;
+    } else {
+      lines.push(current);
+      current = word;
+    }
+  });
+  if (current) lines.push(current);
+  if (lines.length <= 2) return lines;
+  const second = lines[1].length >= maxChars ? lines[1].slice(0, maxChars - 1).trimEnd() : lines[1];
+  return [lines[0], `${second}…`];
+}
+
 function pointsAttr(pts) {
   return pts.map(([px, py]) => `${px.toFixed(1)},${py.toFixed(1)}`).join(' ');
 }
@@ -535,7 +557,7 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
       const [zx, zy] = isoProject(box.x + box.w, box.y + box.h + 18, 0);
       const lines = wrapZoneLabel(zoneTitle.text);
       const lineH = 19 * typeScale;
-      const half = Math.max(60, Math.max(...lines.map((line) => line.length)) * 4.7 * typeScale);
+      const half = Math.max(64, Math.max(...lines.map((line) => line.length)) * 5.6 * typeScale + 8 * typeScale);
       track(zx - half, zy - (lines.length - 1) * lineH - 18 * typeScale);
       track(zx + half, zy + 6 * typeScale);
       const zLbl = document.createElementNS(svgNS, 'text');
@@ -557,6 +579,7 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
   // 3. Project forward and feedback connectors onto the isometric floor plane (snapped to prism edges)
   const isoLines = [];
   const isoArrows = [];
+  const connectorPolylines = [];
   const sourceLines = [...sourceSvg.querySelectorAll('path.d-line, path.route')];
   sourceLines.forEach((line, index) => {
     if (line.getAttribute('style')?.includes('fill:')) return;
@@ -621,6 +644,7 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
     }
 
     trackPts(ptsIso);
+    connectorPolylines.push(ptsIso);
     const dIso = ptsIso
       .map(([px, py], i) => `${i === 0 ? 'M' : 'L'}${px.toFixed(1)} ${py.toFixed(1)}`)
       .join(' ');
@@ -666,19 +690,65 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
   const isoNodeGroups = new Array(sourceNodes.length);
   const isoCalloutGroups = new Array(sourceNodes.length);
   const occupiedLabelBoxes = [];
-  const overlapsAny = (x1, y1, x2, y2) =>
-    occupiedLabelBoxes.some(
-      (b) => x1 < b.x2 + 6 && x2 > b.x1 - 6 && y1 < b.y2 + 5 && y2 > b.y1 - 5
-    );
+  const prismBoxes = [];
+  const boxOverlaps = (a, b, padX = 6, padY = 5) =>
+    a.x1 < b.x2 + padX && a.x2 > b.x1 - padX && a.y1 < b.y2 + padY && a.y2 > b.y1 - padY;
+  const overlapArea = (a, b, padX = 6, padY = 5) => {
+    const ox = Math.min(a.x2 + padX, b.x2 + padX) - Math.max(a.x1 - padX, b.x1 - padX);
+    const oy = Math.min(a.y2 + padY, b.y2 + padY) - Math.max(a.y1 - padY, b.y1 - padY);
+    return ox > 0 && oy > 0 ? ox * oy : 0;
+  };
+  const samplePolylineAt = (pts, frac) => {
+    let total = 0;
+    const segs = [];
+    for (let i = 0; i < pts.length - 1; i += 1) {
+      const dx = pts[i + 1][0] - pts[i][0];
+      const dy = pts[i + 1][1] - pts[i][1];
+      const len = Math.hypot(dx, dy);
+      if (len > 0.5) {
+        segs.push({ x1: pts[i][0], y1: pts[i][1], dx, dy, len });
+        total += len;
+      }
+    }
+    if (!segs.length || total <= 0) return null;
+    let target = total * frac;
+    for (const s of segs) {
+      if (target <= s.len || s === segs[segs.length - 1]) {
+        const t = Math.max(0, Math.min(1, target / s.len));
+        return {
+          x: s.x1 + s.dx * t,
+          y: s.y1 + s.dy * t,
+          nx: -s.dy / s.len,
+          ny: s.dx / s.len,
+        };
+      }
+      target -= s.len;
+    }
+    return null;
+  };
+  const pointToPolylineDist = (pts, px, py) => {
+    let best = Infinity;
+    for (let i = 0; i < pts.length - 1; i += 1) {
+      const [x1, y1] = pts[i];
+      const [x2, y2] = pts[i + 1];
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const lenSq = dx * dx + dy * dy;
+      const t = lenSq > 0 ? Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / lenSq)) : 0;
+      const d = Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+      if (d < best) best = d;
+    }
+    return best;
+  };
 
-  // Register zone label positions so edge pills avoid them too
+  // Register zone label positions so callouts and edge pills avoid them too
   zonesLayer.querySelectorAll('.iso-zone-label').forEach((zLbl) => {
     const zx = parseFloat(zLbl.getAttribute('x') || '0');
     const zy = parseFloat(zLbl.getAttribute('y') || '0');
     const spans = [...zLbl.querySelectorAll('tspan')];
     const lineCount = spans.length || 1;
     const longest = Math.max(...spans.map((t) => t.textContent.length), zLbl.textContent.length / lineCount);
-    const zw = Math.max(60, longest * 9.4 * typeScale);
+    const zw = Math.max(128, longest * 11.2 * typeScale + 16 * typeScale);
     occupiedLabelBoxes.push({
       x1: zx - zw / 2,
       y1: zy - 18 * typeScale,
@@ -687,6 +757,8 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
     });
   });
 
+  // Pass 4a: Render all 3D prisms first and record their projected bounding boxes
+  const prismMeta = [];
   sortedPrisms.forEach((spec) => {
     const { box, pw, ph, x0, y0, x1, y1, title, sub, isAccent, isDecision, isPlanned, origIndex } = spec;
     const g = document.createElementNS(svgNS, 'g');
@@ -699,9 +771,17 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
       .filter(Boolean)
       .join(' ');
     g.setAttribute('class', cls);
+    g.setAttribute('tabindex', '0');
+    g.setAttribute('role', 'button');
+    g.setAttribute('aria-pressed', 'false');
+    g.setAttribute(
+      'aria-label',
+      title ? (sub ? `${title} — ${sub}` : title) : `Step ${origIndex + 1}`
+    );
     g.dataset.stepIndex = String(origIndex);
 
     const height = isAccent ? 34 : isDecision ? 31 : 24;
+    let prismPts = [];
 
     if (isDecision) {
       // Chamfered 8-sided isometric prism for Decision Gates
@@ -722,6 +802,7 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
         const [sx, sy] = isoProject(px, py, 0);
         return [sx + 4, sy + 7];
       });
+      prismPts = [...botIso, ...topIso];
       trackPts([...botIso, ...topIso, ...shdIso]);
 
       const shadow = document.createElementNS(svgNS, 'polygon');
@@ -758,7 +839,8 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
       const t2 = isoProject(x1, y1, height);
       const t3 = isoProject(x0, y1, height);
       const shd = [b0, b1, b2, b3].map(([sx, sy]) => [sx + 5, sy + 7]);
-      trackPts([b0, b1, b2, b3, t0, t1, t2, t3, ...shd]);
+      prismPts = [b0, b1, b2, b3, t0, t1, t2, t3];
+      trackPts([...prismPts, ...shd]);
 
       const shadow = document.createElementNS(svgNS, 'polygon');
       shadow.setAttribute('points', pointsAttr(shd));
@@ -781,6 +863,15 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
       g.appendChild(topFace);
     }
 
+    const pXs = prismPts.map((p) => p[0]);
+    const pYs = prismPts.map((p) => p[1]);
+    prismBoxes.push({
+      x1: Math.min(...pXs),
+      y1: Math.min(...pYs),
+      x2: Math.max(...pXs),
+      y2: Math.max(...pYs),
+    });
+
     // Subtle step number monogram on the top face of the 3D block
     const [topCx, topCy] = isoProject(box.cx, box.cy, height);
     const badge = document.createElementNS(svgNS, 'text');
@@ -791,79 +882,106 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
     badge.textContent = String(origIndex + 1).padStart(2, '0');
     g.appendChild(badge);
 
-    // Floating horizontal white callout card in top labelsLayer so no prism ever overlaps a label
+    prismsLayer.appendChild(g);
+    isoNodeGroups[origIndex] = g;
+    prismMeta.push({ spec, topCx, topCy });
+  });
+
+  // Pass 4b: Place floating horizontal white callout cards avoiding all prisms & other labels
+  prismMeta.forEach(({ spec, topCx, topCy }) => {
+    const { x1, y1, title, sub, origIndex } = spec;
     const labelY = topCy - 34 * typeScale;
-    const titleShort = title.length > 26 ? `${title.slice(0, 25)}…` : title;
-    const subShort = sub.length > 26 ? `${sub.slice(0, 25)}…` : sub;
+    const titleLines = wrapIsoLabel(title || `Step ${origIndex + 1}`, 22);
+    const subShort = sub.length > 34 ? `${sub.slice(0, 33)}…` : sub;
+    const maxTitleLen = Math.max(...titleLines.map((l) => l.length));
     const cardW = Math.max(
-      116 * typeScale,
+      122 * typeScale,
       Math.min(
-        330 * typeScale,
-        Math.max(titleShort.length * 11.1, subShort.length * 8.3) * typeScale + 30 * typeScale
+        420 * typeScale,
+        Math.max(maxTitleLen * 12.2, subShort.length * 9.2) * typeScale + 38 * typeScale
       )
     );
-    const cardH = (subShort ? 54 : 38) * typeScale;
-    // Keep the card beside its own block: above first, then level with the block on
-    // either side, then below, so labels never scatter across the diagram.
+    const titleLineH = 18 * typeScale;
+    const cardH = (titleLines.length > 1 ? (subShort ? 70 : 54) : (subShort ? 54 : 38)) * typeScale;
     const baseCardX = topCx - cardW / 2;
     const baseCardY = labelY - cardH;
-    const stepY = cardH + 7 * typeScale;
+    const stepY = cardH + 8 * typeScale;
     const [baseCx, baseCy] = isoProject(x1, y1, 0);
-    const belowY = baseCy + 14 * typeScale;
-    const sideGap = 18 * typeScale;
+    const belowY = baseCy + 16 * typeScale;
+    const sideGap = 20 * typeScale;
+
     const slots = [];
-    [0, 0.5, -0.5, 1, -1].forEach((dx) => {
-      [0, -1, -2].forEach((dy) => {
+    [0, 0.5, -0.5, 1, -1, 1.5, -1.5].forEach((dx) => {
+      [0, -1, -2, -3].forEach((dy) => {
         slots.push({ x: baseCardX + dx * cardW, y: baseCardY + dy * stepY, side: 0, below: false });
       });
     });
     [-1, 1].forEach((dir) => {
-      [0, -1, 1].forEach((dy) => {
+      [0, -1, 1, -2, 2].forEach((dy) => {
         slots.push({
           x: dir < 0 ? topCx - sideGap - cardW : topCx + sideGap,
           y: topCy - cardH / 2 + dy * stepY,
           side: dir,
           below: false,
         });
+        slots.push({
+          x: dir < 0 ? topCx - sideGap - cardW * 1.45 : topCx + sideGap + cardW * 0.45,
+          y: topCy - cardH / 2 + dy * stepY,
+          side: dir,
+          below: false,
+        });
       });
     });
-    [0, 0.5, -0.5].forEach((dx) => {
-      [0, 1].forEach((dy) => {
+    [0, 0.5, -0.5, 1, -1].forEach((dx) => {
+      [0, 1, 2].forEach((dy) => {
         slots.push({ x: baseCardX + dx * cardW, y: belowY + dy * stepY, side: 0, below: true });
       });
     });
-    const slotCost = (slot) =>
-      Math.abs(slot.x - baseCardX) / cardW +
-      (Math.abs(slot.y - baseCardY) / stepY) * 1.25 +
-      (slot.below ? 2.5 : 0) +
-      (slot.side ? 0.6 : 0);
-    slots.sort((a, b) => slotCost(a) - slotCost(b));
-    let cardX = baseCardX;
-    let cardY = baseCardY;
-    let cardBelow = false;
-    let cardSide = 0;
+
+    const slotScore = (slot) => {
+      const cand = { x1: slot.x, y1: slot.y, x2: slot.x + cardW, y2: slot.y + cardH };
+      let penalty =
+        Math.abs(slot.x - baseCardX) / cardW +
+        (Math.abs(slot.y - baseCardY) / stepY) * 1.2 +
+        (slot.below ? 2.2 : 0) +
+        (slot.side ? 0.5 : 0);
+      for (const occ of occupiedLabelBoxes) {
+        if (boxOverlaps(cand, occ, 6, 5)) penalty += 10000;
+      }
+      for (const pb of prismBoxes) {
+        if (boxOverlaps(cand, pb, 4, 4)) penalty += 3000;
+      }
+      return penalty;
+    };
+
+    let bestSlot = slots[0];
+    let bestScore = Infinity;
     for (const slot of slots) {
-      if (!overlapsAny(slot.x, slot.y, slot.x + cardW, slot.y + cardH)) {
-        cardX = slot.x;
-        cardY = slot.y;
-        cardBelow = slot.below;
-        cardSide = slot.side;
-        break;
+      const s = slotScore(slot);
+      if (s < bestScore) {
+        bestScore = s;
+        bestSlot = slot;
+        if (s < 1.5) break;
       }
     }
 
-    track(cardX, cardY);
-    track(cardX + cardW, cardY + cardH);
+    const cardX = bestSlot.x;
+    const cardY = bestSlot.y;
+    const cardBelow = bestSlot.below;
+    const cardSide = bestSlot.side;
+
+    track(cardX - 8, cardY - 8);
+    track(cardX + cardW + 8, cardY + cardH + 8);
     occupiedLabelBoxes.push({ x1: cardX, y1: cardY, x2: cardX + cardW, y2: cardY + cardH });
 
     const cardCx = cardX + cardW / 2;
     const calloutG = document.createElementNS(svgNS, 'g');
     calloutG.setAttribute('class', 'iso-callout-group');
     calloutG.dataset.stepIndex = String(origIndex);
+    calloutG.dataset.stepTitle = title || `Step ${origIndex + 1}`;
 
     const leader = document.createElementNS(svgNS, 'line');
     if (cardSide) {
-      // Horizontal pin to a card sitting beside the block.
       const edgeX = cardSide < 0 ? cardX + cardW : cardX;
       const edgeY = Math.max(cardY + 8 * typeScale, Math.min(cardY + cardH - 8 * typeScale, topCy));
       leader.setAttribute('x1', (topCx + cardSide * 6).toFixed(1));
@@ -890,60 +1008,106 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
     calloutG.appendChild(cardRect);
 
     const titleText = document.createElementNS(svgNS, 'text');
+    const firstTitleY = cardY + (subShort || titleLines.length > 1 ? 21 : 24) * typeScale;
     titleText.setAttribute('x', cardCx.toFixed(1));
-    titleText.setAttribute('y', (cardY + (subShort ? 21 : 24) * typeScale).toFixed(1));
+    titleText.setAttribute('y', firstTitleY.toFixed(1));
     titleText.setAttribute('text-anchor', 'middle');
     titleText.setAttribute('class', 'iso-callout-title');
-    titleText.textContent = titleShort;
+    if (titleLines.length === 1) {
+      titleText.textContent = titleLines[0];
+    } else {
+      titleLines.forEach((line, lIdx) => {
+        const tspan = document.createElementNS(svgNS, 'tspan');
+        tspan.setAttribute('x', cardCx.toFixed(1));
+        if (lIdx > 0) tspan.setAttribute('dy', titleLineH.toFixed(1));
+        tspan.textContent = line;
+        titleText.appendChild(tspan);
+      });
+    }
     calloutG.appendChild(titleText);
 
     if (subShort) {
       const subText = document.createElementNS(svgNS, 'text');
       subText.setAttribute('x', cardCx.toFixed(1));
-      subText.setAttribute('y', (cardY + 43 * typeScale).toFixed(1));
+      subText.setAttribute('y', (firstTitleY + (titleLines.length > 1 ? 37 : 22) * typeScale).toFixed(1));
       subText.setAttribute('text-anchor', 'middle');
       subText.setAttribute('class', 'iso-callout-sub');
       subText.textContent = subShort;
       calloutG.appendChild(subText);
     }
 
-    prismsLayer.appendChild(g);
     labelsLayer.appendChild(calloutG);
-    isoNodeGroups[origIndex] = g;
     isoCalloutGroups[origIndex] = calloutG;
   });
 
   // 4. Project connector edge labels (.d-label, .d-label-accent) as compact horizontal pills
-  // with collision avoidance so edge pills never obscure node callout cards.
+  // with collision avoidance so edge pills never obscure node callout cards or 3D prisms.
   sourceTexts
     .filter((t) => !t.used && t.isLabel && t.text)
     .forEach((t) => {
       const [baseLx, baseLy] = isoProject(t.x, t.y, 10);
       const shortTxt = t.text.length > 30 ? `${t.text.slice(0, 29)}…` : t.text;
-      const pw = Math.max(60 * typeScale, shortTxt.length * 8.1 * typeScale + 20 * typeScale);
+      const pw = Math.max(64 * typeScale, shortTxt.length * 9.2 * typeScale + 26 * typeScale);
       const ph = 26 * typeScale;
+
+      const candidates = [[baseLx, baseLy]];
+
+      // Sample midpoint, 35%/65% and perpendicular offsets along the nearest connector polyline
+      let nearestPoly = null;
+      let nearestDist = 140 * typeScale;
+      for (const poly of connectorPolylines) {
+        const d = pointToPolylineDist(poly, baseLx, baseLy);
+        if (d < nearestDist) {
+          nearestDist = d;
+          nearestPoly = poly;
+        }
+      }
+      if (nearestPoly) {
+        [0.5, 0.35, 0.65].forEach((frac) => {
+          const sample = samplePolylineAt(nearestPoly, frac);
+          if (!sample) return;
+          candidates.push([sample.x, sample.y]);
+          [24, -24, 44, -44, 66, -66].forEach((off) => {
+            candidates.push([
+              sample.x + sample.nx * off * typeScale,
+              sample.y + sample.ny * off * typeScale,
+            ]);
+          });
+        });
+      }
+
+      const radii = [24, 42, 62, 84, 108, 134, 162].map((r) => r * typeScale);
+      const angles = [
+        [0, 1], [0, -1], [1, 0], [-1, 0],
+        [0.85, 0.65], [-0.85, 0.65], [0.85, -0.65], [-0.85, -0.65],
+      ];
+      for (const r of radii) {
+        for (const [ax, ay] of angles) {
+          candidates.push([baseLx + ax * r, baseLy + ay * r]);
+        }
+      }
 
       let lx = baseLx;
       let ly = baseLy;
-      if (overlapsAny(lx - pw / 2, ly - ph / 2, lx + pw / 2, ly + ph / 2)) {
-        let placed = false;
-        const radii = [26, 44, 62, 82, 104, 128].map((r) => r * typeScale);
-        const angles = [
-          [0, 1], [0, -1], [1, 0], [-1, 0],
-          [0.85, 0.65], [-0.85, 0.65], [0.85, -0.65], [-0.85, -0.65],
-        ];
-        for (const r of radii) {
-          for (const [ax, ay] of angles) {
-            const cx = baseLx + ax * r;
-            const cy = baseLy + ay * r;
-            if (!overlapsAny(cx - pw / 2, cy - ph / 2, cx + pw / 2, cy + ph / 2)) {
-              lx = cx;
-              ly = cy;
-              placed = true;
-              break;
-            }
+      let bestScore = Infinity;
+      for (const [cx, cy] of candidates) {
+        const cand = { x1: cx - pw / 2, y1: cy - ph / 2, x2: cx + pw / 2, y2: cy + ph / 2 };
+        let score = Math.hypot(cx - baseLx, cy - baseLy) / (36 * typeScale);
+        for (const occ of occupiedLabelBoxes) {
+          if (boxOverlaps(cand, occ, 6, 5)) {
+            score += 10000 + overlapArea(cand, occ, 6, 5);
           }
-          if (placed) break;
+        }
+        for (const pb of prismBoxes) {
+          if (boxOverlaps(cand, pb, 6, 5)) {
+            score += 5000 + overlapArea(cand, pb, 6, 5);
+          }
+        }
+        if (score < bestScore) {
+          bestScore = score;
+          lx = cx;
+          ly = cy;
+          if (score === 0) break;
         }
       }
 
@@ -953,8 +1117,8 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
         x2: lx + pw / 2,
         y2: ly + ph / 2,
       });
-      track(lx - pw / 2, ly - ph / 2);
-      track(lx + pw / 2, ly + ph / 2);
+      track(lx - pw / 2 - 6, ly - ph / 2 - 6);
+      track(lx + pw / 2 + 6, ly + ph / 2 + 6);
 
       const pill = document.createElementNS(svgNS, 'rect');
       pill.setAttribute('x', (lx - pw / 2).toFixed(1));
@@ -1044,7 +1208,7 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
     const rows = [[]];
     let rowW = titleW;
     legendItems.forEach((item) => {
-      const w = swatch + 11 + item.label.length * 9.4;
+      const w = swatch + 12 + item.label.length * 10.6;
       if (rowW + w + itemGap > contentW && rows[rows.length - 1].length) {
         rows.push([]);
         rowW = 0;
@@ -1113,22 +1277,26 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
     track(boxX + boxW, boxY + boxH);
   }
 
-  // 7. Auto-fit viewBox cleanly around the plate, labels and legend
+  // 7. Auto-fit viewBox cleanly around the plate, prisms, callouts, edge pills and legend
+  occupiedLabelBoxes.forEach((b) => {
+    track(b.x1, b.y1);
+    track(b.x2, b.y2);
+  });
   if (!Number.isFinite(minX)) {
     minX = 0;
     minY = 0;
     maxX = 640;
     maxY = 360;
   }
-  const padX = 22;
-  const padY = 20;
+  const padX = 56;
+  const padY = 40;
   const vbX = minX - padX;
   const vbY = minY - padY;
   const vbW = maxX - minX + padX * 2;
   const vbH = maxY - minY + padY * 2;
   isoSvg.setAttribute('viewBox', `${vbX.toFixed(1)} ${vbY.toFixed(1)} ${vbW.toFixed(1)} ${vbH.toFixed(1)}`);
 
-  // Click-to-focus on isometric nodes & callouts (synced)
+  // Click- and keyboard-to-focus on isometric nodes & callouts (synced)
   const validPairs = isoNodeGroups
     .map((group, idx) => (group ? { group, callout: isoCalloutGroups[idx] } : null))
     .filter(Boolean);
@@ -1138,22 +1306,31 @@ function buildIsometric3DSvg(sourceSvg, svgNS, options = {}) {
       const already = group.classList.contains('d-node-focused');
       validPairs.forEach((p) => {
         p.group.classList.remove('d-node-focused');
+        p.group.setAttribute('aria-pressed', 'false');
         p.callout?.classList.remove('d-node-focused');
       });
       if (already) {
         isoSvg.classList.remove('has-focus-node');
       } else {
         group.classList.add('d-node-focused');
+        group.setAttribute('aria-pressed', 'true');
         callout?.classList.add('d-node-focused');
         isoSvg.classList.add('has-focus-node');
       }
     };
     group.addEventListener('click', toggleFocus);
+    group.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        toggleFocus(event);
+      }
+    });
     callout?.addEventListener('click', toggleFocus);
   });
   isoSvg.addEventListener('click', () => {
     validPairs.forEach((p) => {
       p.group.classList.remove('d-node-focused');
+      p.group.setAttribute('aria-pressed', 'false');
       p.callout?.classList.remove('d-node-focused');
     });
     isoSvg.classList.remove('has-focus-node');
@@ -1272,6 +1449,69 @@ function getDiagramLightbox() {
     applyTransform();
   };
 
+  let lightboxCloneSeq = 0;
+
+  const deduplicateCloneIds = (clone) => {
+    const prefix = `lb-${++lightboxCloneSeq}-`;
+    const idMap = new Map();
+    clone.querySelectorAll('[id]').forEach((el) => {
+      const oldId = el.getAttribute('id');
+      if (oldId) {
+        const nextId = `${prefix}${oldId}`;
+        idMap.set(oldId, nextId);
+        el.setAttribute('id', nextId);
+      }
+    });
+    if (!idMap.size) return;
+
+    const rewriteUrlRefs = (val) =>
+      val.replace(/url\(#([^)]+)\)/g, (match, refId) =>
+        idMap.has(refId) ? `url(#${idMap.get(refId)})` : match
+      );
+    const rewriteTokenList = (val) =>
+      val
+        .split(/\s+/)
+        .map((tok) => (idMap.has(tok) ? idMap.get(tok) : tok))
+        .join(' ');
+
+    const urlAttrs = [
+      'fill',
+      'stroke',
+      'clip-path',
+      'mask',
+      'filter',
+      'marker-start',
+      'marker-mid',
+      'marker-end',
+      'style',
+    ];
+    [clone, ...clone.querySelectorAll('*')].forEach((el) => {
+      urlAttrs.forEach((attr) => {
+        const v = el.getAttribute(attr);
+        if (v && v.includes('url(#')) el.setAttribute(attr, rewriteUrlRefs(v));
+      });
+      ['href', 'xlink:href'].forEach((attr) => {
+        const v = el.getAttribute(attr);
+        if (v && v.startsWith('#') && idMap.has(v.slice(1))) {
+          el.setAttribute(attr, `#${idMap.get(v.slice(1))}`);
+        }
+      });
+      ['aria-labelledby', 'aria-describedby'].forEach((attr) => {
+        const v = el.getAttribute(attr);
+        if (v) el.setAttribute(attr, rewriteTokenList(v));
+      });
+    });
+  };
+
+  const getFocusableInDialog = () => {
+    const selector = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+    return [...dialog.querySelectorAll(selector)].filter((el) => {
+      if (el.disabled || el.hidden || el.getAttribute('aria-hidden') === 'true') return false;
+      const style = window.getComputedStyle(el);
+      return style.display !== 'none' && style.visibility !== 'hidden';
+    });
+  };
+
   const renderSvgInCanvas = () => {
     if (!activeContext) return;
     const { figure, getActiveSvg, has3D, setMode } = activeContext;
@@ -1288,6 +1528,7 @@ function getDiagramLightbox() {
     if (sourceSvg) {
       const clone = sourceSvg.cloneNode(true);
       clone.removeAttribute('id');
+      deduplicateCloneIds(clone);
       clone.style.display = 'block';
       clone.style.minWidth = '0';
       canvas.appendChild(clone);
@@ -1388,10 +1629,29 @@ function getDiagramLightbox() {
 
   window.addEventListener('keydown', (event) => {
     if (dialog.hidden) return;
+    if (event.key === 'Tab') {
+      const focusables = getFocusableInDialog();
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey) {
+        if (document.activeElement === first || !dialog.contains(document.activeElement)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (document.activeElement === last || !dialog.contains(document.activeElement)) {
+        event.preventDefault();
+        first.focus();
+      }
+      return;
+    }
     if (event.key === 'Escape') {
       event.preventDefault();
       close();
-    } else if (event.key === '+' || event.key === '=') {
+      return;
+    }
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === '+' || event.key === '=') {
       event.preventDefault();
       setZoom(zoom + 0.25);
     } else if (event.key === '-' || event.key === '_') {
@@ -1422,7 +1682,8 @@ function applyLegibleWidth(svg) {
   });
   if (!Number.isFinite(smallest)) return;
   const scale = Math.min(LEGIBLE_TEXT_PX / smallest, MAX_LEGIBLE_SCALE);
-  svg.style.setProperty('--figure-legible-width', Math.round(vb.width * scale) + 'px');
+  const maxWidth = Math.max(1280, Math.min(Math.round(vb.width), 1640));
+  svg.style.setProperty('--figure-legible-width', Math.min(Math.round(vb.width * scale), maxWidth) + 'px');
   svg.classList.add('has-legible-width');
 }
 
@@ -1557,10 +1818,54 @@ function enhanceDiagrams() {
       btn3D.textContent = '3D';
       btn3D.setAttribute('aria-label', 'Switch to 3D isometric diagram view');
 
+      let stepTimers = [];
+      let stepPillRef = null;
+      const stopStepThrough = () => {
+        stepTimers.forEach((id) => clearTimeout(id));
+        stepTimers = [];
+        figure.classList.remove('is-stepping');
+        nodes.forEach((n) => n.classList.remove('d-step-active'));
+        lines.forEach((l) => l.classList.remove('d-line-active'));
+        if (isoData) {
+          isoData.isoNodeGroups.forEach((n) => n.classList.remove('d-step-active'));
+          isoData.isoCalloutGroups.forEach((c) => c?.classList.remove('d-step-active'));
+          isoData.isoLines.forEach((l) => l.classList.remove('d-line-active'));
+          isoData.isoArrows.forEach((a) => a?.classList.remove('d-line-active'));
+        }
+        if (stepPillRef) stepPillRef.hidden = true;
+      };
+
       const setViewMode = (mode) => {
+        stopStepThrough();
         const is3D = mode === '3d';
         if (is3D) ensureIsoSvg();
         figure.classList.toggle('view-3d', is3D);
+        if (is3D && isoData && !isoData.bboxFitted) {
+          try {
+            const bbox = isoData.isoSvg.getBBox();
+            if (bbox && bbox.width > 0 && bbox.height > 0) {
+              isoData.bboxFitted = true;
+              const curVb = (isoData.isoSvg.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number);
+              if (curVb.length === 4 && curVb.every((n) => !Number.isNaN(n))) {
+                const [cx, cy, cw, ch] = curVb;
+                const marginX = 36;
+                const marginY = 28;
+                const nx1 = Math.min(cx, bbox.x - marginX);
+                const ny1 = Math.min(cy, bbox.y - marginY);
+                const nx2 = Math.max(cx + cw, bbox.x + bbox.width + marginX);
+                const ny2 = Math.max(cy + ch, bbox.y + bbox.height + marginY);
+                if (nx1 < cx - 0.5 || ny1 < cy - 0.5 || nx2 > cx + cw + 0.5 || ny2 > cy + ch + 0.5) {
+                  isoData.isoSvg.setAttribute(
+                    'viewBox',
+                    `${nx1.toFixed(1)} ${ny1.toFixed(1)} ${(nx2 - nx1).toFixed(1)} ${(ny2 - ny1).toFixed(1)}`
+                  );
+                }
+              }
+            }
+          } catch {
+            // Ignore getBBox errors on hidden or detached SVGs
+          }
+        }
         btn2D.setAttribute('aria-pressed', String(!is3D));
         btn3D.setAttribute('aria-pressed', String(is3D));
       };
@@ -1569,10 +1874,12 @@ function enhanceDiagrams() {
       btn3D.addEventListener('click', () => setViewMode('3d'));
       viewSwitch.append(btn2D, btn3D);
 
-      // Default to 3D isometric (except reduced motion or ultra-wide 6-column maturity overview matrix)
+      // Default to 3D isometric (except reduced motion, linked SVG diagrams, or ultra-wide / dense overview matrices)
       const defaultTo2D =
         reducedMotionQuery.matches ||
-        svg.classList.contains('fig-ladder-svg');
+        svg.classList.contains('fig-ladder-svg') ||
+        Boolean(svg.querySelector('a[href]')) ||
+        nodes.length >= 16;
       setViewMode(defaultTo2D ? '2d' : '3d');
 
       const openFullScreen = (triggerEl) => {
@@ -1621,6 +1928,7 @@ function enhanceDiagrams() {
       stepPill.className = 'figure-step-pill';
       stepPill.hidden = true;
       stepPill.setAttribute('aria-live', 'polite');
+      stepPillRef = stepPill;
 
       const badge = document.createElement('span');
       badge.className = 'figure-badge';
@@ -1642,14 +1950,12 @@ function enhanceDiagrams() {
           isoData.isoSvg.pauseAnimations();
         }
       }
-      toggleBtn.setAttribute('aria-pressed', String(!startPaused));
       toggleBtn.textContent = startPaused ? 'Play' : 'Pause';
       const badgeLabel = badge.querySelector('.figure-badge-text');
       if (startPaused && badgeLabel) badgeLabel.textContent = 'Flow paused';
 
       toggleBtn.addEventListener('click', () => {
         const paused = figure.classList.toggle('diagram-paused');
-        toggleBtn.setAttribute('aria-pressed', String(!paused));
         toggleBtn.textContent = paused ? 'Play' : 'Pause';
         if (badgeLabel) badgeLabel.textContent = paused ? 'Flow paused' : 'Animated flow';
         if (isoData) {
@@ -1658,22 +1964,19 @@ function enhanceDiagrams() {
         }
       });
 
-      let stepTimers = [];
       replayBtn.addEventListener('click', () => {
-        stepTimers.forEach((id) => clearTimeout(id));
-        stepTimers = [];
+        stopStepThrough();
         const is3D = figure.classList.contains('view-3d') && isoData;
         figure.classList.add('is-stepping');
         const activeNodes = is3D ? isoData.isoNodeGroups : nodes;
         const activeLines = is3D ? isoData.isoLines : lines;
 
-        nodes.forEach((n) => n.classList.remove('d-step-active'));
-        lines.forEach((l) => l.classList.remove('d-line-active'));
         if (isoData) {
-          isoData.isoNodeGroups.forEach((n) => n.classList.remove('d-step-active', 'd-node-focused'));
-          isoData.isoCalloutGroups.forEach((c) => c?.classList.remove('d-step-active', 'd-node-focused'));
-          isoData.isoLines.forEach((l) => l.classList.remove('d-line-active'));
-          isoData.isoArrows.forEach((a) => a?.classList.remove('d-line-active'));
+          isoData.isoNodeGroups.forEach((n) => {
+            n.classList.remove('d-node-focused');
+            n.setAttribute('aria-pressed', 'false');
+          });
+          isoData.isoCalloutGroups.forEach((c) => c?.classList.remove('d-node-focused'));
           isoData.isoSvg.classList.remove('has-focus-node');
         }
 
@@ -1688,7 +1991,7 @@ function enhanceDiagrams() {
             if (activeLines[idx]) activeLines[idx].classList.add('d-line-active');
             if (is3D) isoData.isoArrows[idx]?.classList.add('d-line-active');
             const label = is3D
-              ? isoData.isoCalloutGroups[idx]?.querySelector('.iso-callout-title')?.textContent?.trim() || ''
+              ? isoData.isoCalloutGroups[idx]?.dataset.stepTitle || ''
               : getNodeLabel(svg, node);
             stepPill.textContent = label
               ? `Step ${idx + 1}/${activeNodes.length} · ${label}`
@@ -1699,12 +2002,7 @@ function enhanceDiagrams() {
         });
 
         const clearTimer = setTimeout(() => {
-          figure.classList.remove('is-stepping');
-          activeNodes.forEach((n) => n.classList.remove('d-step-active'));
-          if (is3D) isoData.isoCalloutGroups.forEach((c) => c?.classList.remove('d-step-active'));
-          activeLines.forEach((l) => l.classList.remove('d-line-active'));
-          if (is3D) isoData.isoArrows.forEach((a) => a?.classList.remove('d-line-active'));
-          stepPill.hidden = true;
+          stopStepThrough();
         }, activeNodes.length * 520 + 750);
         stepTimers.push(clearTimer);
       });
@@ -1759,18 +2057,18 @@ if (skillsTables.length && !document.querySelector('.skill-filters')) {
     filterForm.className = 'skill-filters';
     filterForm.setAttribute('aria-label', 'Filter skills catalogue');
     filterForm.innerHTML = `
-      <label for="skill-query">
-        Search skills or tasks
+      <div>
+        <label for="skill-query">Search skills or tasks</label>
         <input id="skill-query" type="search" placeholder="e.g. review, Jira, testing, /do-work" autocomplete="off">
-      </label>
-      <label for="skill-status">
-        Status
+      </div>
+      <div>
+        <label for="skill-status">Status</label>
         <select id="skill-status">
           <option value="all">All entries</option>
           <option value="available">Available now</option>
           <option value="planned">Planned</option>
         </select>
-      </label>
+      </div>
       <button type="reset">Reset</button>
       <p id="skill-results" class="skill-results" aria-live="polite"></p>
     `;
@@ -1915,6 +2213,50 @@ if (siteHeader && !reducedMotionQuery.matches) {
       controlsEl.prepend(festiveTagEl);
     }
 
+    let activeThemeCleanup = null;
+    const THEME_SCRIPT_ID = 'header-theme-script';
+
+    function runThemeScript(theme) {
+      if (typeof activeThemeCleanup === 'function') {
+        activeThemeCleanup();
+        activeThemeCleanup = null;
+      }
+      if (!theme || !theme.script) return;
+
+      const mount = () => {
+        if (siteHeader.getAttribute('data-header-theme') !== theme.id) return;
+        const registry = window.AISDLC_HEADER_THEME_SCRIPTS;
+        const fn = registry && registry[theme.id];
+        if (typeof fn === 'function') {
+          activeThemeCleanup = fn({
+            header: siteHeader,
+            festiveTag: festiveTagEl,
+            theme,
+          });
+        }
+      };
+
+      if (window.AISDLC_HEADER_THEME_SCRIPTS && typeof window.AISDLC_HEADER_THEME_SCRIPTS[theme.id] === 'function') {
+        mount();
+        return;
+      }
+
+      const src = resolveAsset(theme.script);
+      let themeScriptEl = document.getElementById(THEME_SCRIPT_ID);
+      if (themeScriptEl && themeScriptEl.src === src) {
+        mount();
+        return;
+      }
+      if (themeScriptEl) {
+        themeScriptEl.remove();
+      }
+      themeScriptEl = document.createElement('script');
+      themeScriptEl.id = THEME_SCRIPT_ID;
+      themeScriptEl.src = src;
+      themeScriptEl.onload = mount;
+      document.head.appendChild(themeScriptEl);
+    }
+
     function applyTheme(themeId) {
       const theme = themeMap.get(themeId) || themeMap.get(activeId);
       if (!theme) return;
@@ -1937,6 +2279,8 @@ if (siteHeader && !reducedMotionQuery.matches) {
           linkEl.href = href;
         }
       }
+
+      runThemeScript(theme);
     }
 
     // Allow optional `?theme=<id>` query override for admin previewing before flipping `activeTheme`
@@ -2056,11 +2400,16 @@ if (!reducedMotionQuery.matches && window.matchMedia('(pointer: fine)').matches)
     });
 }
 
-// Keep the complete text equivalent available in printed copies.
+// Keep the complete text equivalent and worked-example disclosures available in printed copies.
 let printDetails = [];
 window.addEventListener('beforeprint', () => {
   printing = true;
-  printDetails = [...document.querySelectorAll('.figure-reading, .concept-reference, .tech-scan-detail')].map((el) => [el, el.open]);
+  const targets = new Set(
+    document.querySelectorAll(
+      'article details, .figure-reading, .concept-reference, .tech-scan-detail, details.worked-example, details.deep-dive, details.case-extra-library, details.case-supplement, details.implementation-case-extras, details.implementation-case-supplement, #delivery-reference details'
+    )
+  );
+  printDetails = [...targets].map((el) => [el, el.open]);
   printDetails.forEach(([el]) => {
     el.open = true;
   });

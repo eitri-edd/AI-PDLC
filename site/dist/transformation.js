@@ -23,15 +23,3 @@ document.addEventListener('click', (event) => {
   if (link?.hash === window.location.hash) revealTransformationTarget();
 });
 revealTransformationTarget();
-
-let referencePrintState = [];
-window.addEventListener('beforeprint', () => {
-  // site.js owns figure-reading state; snapshotting it after its handler would
-  // restore the print-expanded state rather than the reader's original choice.
-  referencePrintState = [...deliveryReference.querySelectorAll('details:not(.figure-reading)')].map((detail) => [detail, detail.open]);
-  referencePrintState.forEach(([detail]) => { detail.open = true; });
-});
-window.addEventListener('afterprint', () => {
-  referencePrintState.forEach(([detail, open]) => { detail.open = open; });
-  referencePrintState = [];
-});

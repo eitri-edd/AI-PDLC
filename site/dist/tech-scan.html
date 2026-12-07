@@ -23,7 +23,8 @@
     @media (max-width: 1099px) {
       #fig-task-chain, [id^="fig-waves"], #page-map-caption, #page-map-note { scroll-margin-top: 9rem; }
     }
-    #fig-waves svg { min-width: 47.5rem; }
+    #fig-waves .figure-scroll { padding: 1rem; }
+    #fig-waves .d-label { font-size: 13px; }
     #fig-waves > p { margin: 0; padding: 0.75rem 1.25rem; }
     #fig-waves [data-publication="published"] .d-node { fill: url(#d-grad-accent); stroke: #1d4ed8; }
     #fig-waves a:focus-visible rect { stroke: #0f172a; stroke-width: 3; }
@@ -212,7 +213,7 @@
               </details>
               <details class="diagram-detail" open><summary>Diagram <span class="diagram-hint">— expand the component map</span></summary>
                 <div class="figure-scroll" tabindex="0" role="region" aria-label="Tech Scan component map across three waves; scroll horizontally to explore">
-                  <svg viewBox="0 0 760 980" role="img" aria-labelledby="coverage-map-title" aria-describedby="coverage-map-description">
+                  <svg viewBox="12 40 736 940" role="img" aria-labelledby="coverage-map-title" aria-describedby="coverage-map-description">
                     <title id="coverage-map-title">Tech Scan component coverage across three publication waves</title>
                     <desc id="coverage-map-description">Workflows specifies work for Factories, which delegates coding to Coding agents and submits changes for Verification. Verification supplies evidence to Delivery. Coding agents use a Harness; Context supplies information to it. The harness calls Models directly or through an optional AI gateway, and code tools execute in a Sandbox when needed. Languages and AWS platform are cross-cutting views over all ten component references, not extra runtime services. All three waves are published. This is an illustrative responsibility map, not a deployment topology or mandatory execution sequence.</desc>
                     <g data-from="workflows" data-to="factories">
