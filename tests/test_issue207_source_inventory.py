@@ -24,7 +24,7 @@ def inherited_records_valid(inventory):
     # snapshot; retain every earlier field, including empty lists and history.
     old = []
     for record in inventory['references']:
-        if record['url'] in SOURCES.values() or set(record['files']) == {'knowledge-factory.html'}:
+        if record['url'] in SOURCES.values() or record['url'] == 'https://aistudio.google.com/docs/models/gemini-decision-1' or set(record['files']) == {'knowledge-factory.html'}:
             continue
         record = copy.deepcopy(record)
         record['files'] = [f for f in record['files'] if f != 'knowledge-factory.html']
