@@ -39,7 +39,7 @@
         stylesheet: 'themes/new-year-2027.css',
         script: 'themes/new-year-2027.js',
         greeting: 'Countdown to 2027',
-        description: 'Frosted pearl-white and champagne-gold header with a live countdown to 2027 that switches to Happy New Year 2027! once 2027 arrives.',
+        description: 'Pearl-white header with a midnight firework centrepiece and a quiet built-in countdown readout to 2027 that switches to Happy New Year 2027! once 2027 arrives.',
       },
       /*
        * Future festive deck examples (uncomment after adding themes/<id>.css):
