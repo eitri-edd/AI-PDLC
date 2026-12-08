@@ -7,7 +7,7 @@ import unittest
 
 PAGE = Path(__file__).resolve().parents[1] / 'site/dist/tech-radar.html'
 CATEGORIES = {
-    'models-access': ('Models and model access', 49),
+    'models-access': ('Models and model access', 51),
     'gateways': ('AI gateways and routing', 16),
     'context-memory': ('Context and memory', 10),
     'harness-frameworks': ('Harness and agent frameworks', 16),
@@ -54,7 +54,7 @@ TABLE_DIGESTS = {
     # the Claude Code, Kiro CLI, Droid and Copilot CLI version cells
     # (issue-radar-refresh, 1 December 2026).
     # Moved again for issue #239 (C1 AWS AI Factories, C5 Pydantic Pax, 6 Dec 2026).
-    'models-access': 'df99c69758bbf147d9cbd2d5965576976910230fd39470335a6efee2064ef82d',
+    'models-access': '8e282492f52ece4345715de30ddc72f2eac0bd95a9ff6f26c764c161f657b949',
     # Moved when Teleport Machine & Workload Identity and Google Cloud Model
     # Armor rows were added (issue #199, 30 November 2026). Moved again when
     # the agentgateway version cell was refreshed to v1.8.0
