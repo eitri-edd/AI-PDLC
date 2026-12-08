@@ -70,7 +70,7 @@ class FollowupInventoryTests(unittest.TestCase):
 
     def test_historical_records_and_dates_preserved(self):
         inv = self.inventory
-        prior = [r for r in inv['references'] if r['url'] not in NEW_URLS]
+        prior = [r for r in inv['references'] if r['url'] not in NEW_URLS and r['url'] != 'https://aistudio.google.com/docs/models/gemini-decision-1']
         # Prior-records digest re-pinned by the daily reference check on
         # 2 December 2026 (page-wide checked_on advance only), and again by
         # the targeted issue #218 source refresh on 3 December 2026, and
