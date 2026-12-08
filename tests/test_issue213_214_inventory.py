@@ -40,7 +40,7 @@ class FollowupInventoryTests(unittest.TestCase):
         for number, (url, terms) in enumerate(zip(NEW_URLS, claims), 10):
             with self.subTest(url=url):
                 r = refs[url]
-                self.assertEqual(r['checked_on'], '2026-12-07')
+                self.assertEqual(r['checked_on'], '2026-12-08')
                 self.assertEqual(r['targeted_checked_on'], '2026-12-05')
                 self.assertEqual(r['http_status'], 200)
                 self.assertEqual(r['result'], 'retrieved')
@@ -70,7 +70,7 @@ class FollowupInventoryTests(unittest.TestCase):
 
     def test_historical_records_and_dates_preserved(self):
         inv = self.inventory
-        later_urls = {'https://ae.studio/research/notes/agent-secrets', 'https://www.anthropic.com/research/agents-judgment-calls'}
+        later_urls = {'https://ae.studio/research/notes/agent-secrets', 'https://www.anthropic.com/research/agents-judgment-calls', 'https://aistudio.google.com/docs/models/gemini-decision-1'}
         prior = [r for r in inv['references'] if r['url'] not in NEW_URLS and r['url'] not in later_urls]
         # Prior-records digest re-pinned by the daily reference check on
         # 2 December 2026 (page-wide checked_on advance only), and again by
@@ -94,10 +94,12 @@ class FollowupInventoryTests(unittest.TestCase):
         # 6 December 2026 (32 primary source records appended; inherited
         # records and history unchanged). Re-pinned again by the daily
         # reference check on 7 December 2026 (page-wide checked_on advance only).
-        self.assertEqual(digest(prior), '092a5b9b9ce24a7ab9dea13954a959ba881f591490f1ca6c0c40a3465b3e26e1')
+        # Re-pinned again by the daily reference check on 8 December 2026
+        # (page-wide checked_on advance only).
+        self.assertEqual(digest(prior), 'fee129e095ce9ea80bb2c4a48630ea5b3cd9e355429669e202b726912f1e5954')
         self.assertEqual(digest(inv['history']), '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab')
         p = inv['page_passes'][PAGE]
-        self.assertEqual(p['checked_on'], '2026-12-07')
+        self.assertEqual(p['checked_on'], '2026-12-08')
         self.assertIn('targeted', p['scope'].lower())
         self.assertIn('2 December 2026', p['scope'])
         self.assertIn('whole-page', p['scope'])
