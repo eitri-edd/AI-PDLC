@@ -102,5 +102,22 @@ class HeaderThemesTests(unittest.TestCase):
         self.assertNotIn("header-theme-switcher", site_js)
 
 
+    def test_new_year_2027_theme_replaces_countdown_with_greeting_from_2027_onwards(self):
+        js = (THEMES_DIR / "new-year-2027.js").read_text(encoding="utf-8")
+        # From 2027-01-01 the countdown must be replaced by a happy-new-year
+        # message, and the message must follow the current year so the theme
+        # keeps celebrating correctly in later years.
+        self.assertIn("Happy New Year ", js)
+        self.assertIn("happyNewYearMessage", js)
+        self.assertIn("now >= targetTime", js)
+        self.assertIn("new Date(currentTime()).getFullYear()", js)
+        # The firework burst is driven by the same celebration path.
+        self.assertIn("data-ny-burst", js)
+        self.assertIn("celebrate", js)
+        # A simulated date keeps the celebration state verifiable without
+        # changing the system clock.
+        self.assertIn("nyDate", js)
+        self.assertIn("simulatedNow", js)
+
 if __name__ == "__main__":
     unittest.main()
