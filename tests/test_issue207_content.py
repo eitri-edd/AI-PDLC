@@ -18,7 +18,8 @@ class TeamLearningContentTests(unittest.TestCase):
         self.assertNotRegex(head, r'worked\s+(?:git\s+)?(?:handover|example)')
 
     def test_page_has_general_guidance_without_worked_scenarios(self):
-        for obsolete in ('learning-example', 'Worked example', 'Maya', 'asset-management application', 'tests/fixtures/agentic-learning/compare.py'):
+        for obsolete in ('learning-example', 'Worked example', 'Maya', 'asset-management application', 'tests/fixtures/agentic-learning/compare.py',
+                         'Sample handover record', 'continuing delivery example'):
             self.assertNotIn(obsolete, self.html)
         self.assertIn('href="#worked-example">Handover record</a>', self.html)
         self.assertIn('<section id="worked-example">', self.html)
