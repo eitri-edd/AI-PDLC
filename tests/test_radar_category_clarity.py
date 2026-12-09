@@ -7,7 +7,7 @@ import unittest
 
 PAGE = Path(__file__).resolve().parents[1] / 'site/dist/tech-radar.html'
 CATEGORIES = {
-    'models-access': ('Models and model access', 49),
+    'models-access': ('Models and model access', 51),
     'gateways': ('AI gateways and routing', 16),
     'context-memory': ('Context and memory', 10),
     'harness-frameworks': ('Harness and agent frameworks', 16),
@@ -38,6 +38,9 @@ CATEGORIES = {
 # Harness and agent frameworks: red flags R1 (LiteLLM GHSA-mr5r-2ffj-28wp) and
 # R2 (MIOU MCP server sourcing), AI code review sub-group under Verification,
 # widened Delivery and operations, candidates C1-C13, and row updates R3-R6.
+# Issue #253 (8 December 2026) refreshed the affected version rows. The
+# models-access product count is corrected from a stale 49 to the actual 51;
+# no product rows were added in that pass.
 TABLE_DIGESTS = {
     # Moved when the Hermes Agent release date was corrected 23 Nov to
     # 24 Nov 2026 (issue #179, 27 November 2026). Moved again when the
@@ -54,14 +57,14 @@ TABLE_DIGESTS = {
     # the Claude Code, Kiro CLI, Droid and Copilot CLI version cells
     # (issue-radar-refresh, 1 December 2026).
     # Moved again for issue #239 (C1 AWS AI Factories, C5 Pydantic Pax, 6 Dec 2026).
-    'models-access': 'df99c69758bbf147d9cbd2d5965576976910230fd39470335a6efee2064ef82d',
+    'models-access': '1e57074538d71d20d3e57aa71b2515bde32dd7cdf945fa457c6010fdb4ecf4f7',
     # Moved when Teleport Machine & Workload Identity and Google Cloud Model
     # Armor rows were added (issue #199, 30 November 2026). Moved again when
     # the agentgateway version cell was refreshed to v1.8.0
     # (issue-radar-refresh, 1 December 2026).
     # Moved again for issue #239 (R1 LiteLLM GHSA-mr5r-2ffj-28wp, R2 Docker MCP
     # Gateway sourcing condition, C9 Microsoft MCP Gateway, 6 Dec 2026).
-    'gateways': '916026509f1eba6540954318669aa8027ea9d4487f794418a1446a5e6af0859c',
+    'gateways': '666198b7e551bce0874e0d82bdad6318d0ba1e0b0242dc896c629fe05ff0f552',
     # Moved when the Context7 version cell was refreshed to 4.9.2
     # (issue-radar-refresh, 1 December 2026).
     # Moved again for issue #239 (C11 Redis Iris Context Gateway and Agent Memory, 6 Dec 2026).
@@ -72,10 +75,10 @@ TABLE_DIGESTS = {
     # Moved again for issue #239 (Langfuse/Phoenix split to Observability, R3 OpenAI
     # Agents SDK 1.0 alpha, R4 Pydantic AI Harness condition, C3 Anthropic Terraform
     # provider, C4 Mistral Managed Agents, 6 Dec 2026).
-    'harness-frameworks': '8bffd0746c640af7d6bdfc9bfb5a4d9e5eca8c3359dea43cc6641d0e021a1abb',
+    'harness-frameworks': 'd935cf929ed961349c36b393c6b6dccf7d62769f7f336e48bd6d697d82cb5798',
     # Added for issue #239 (6 December 2026): split out of Harness and agent
     # frameworks with Langfuse, Arize Phoenix and C6 Grafana agento11y.
-    'observability': 'ff919aa7f4a4f2a263efed8aa78a91b5ae15bf73a10d915f0603318cdeef1884',
+    'observability': '2ee2d2bb3a4ae17db793c5d0e203696d147a31fbbb4a89d25bf9bba20f04c2dc',
     # Moved when eight ADE products were added (Orca, T3 Code, Paradev, Paseo,
     # Orchestrator, Traycer, OpenChamber, Kepler) on 25 November 2026.
     # Moved again when the Orca, Paradev, Paseo, OpenChamber and Kepler
@@ -98,7 +101,7 @@ TABLE_DIGESTS = {
     # Sandboxes and Dynamic Sessions status from Emerging to Available
     # (4 December 2026).
     # Moved again for issue #239 (C10 OpenShell, 6 Dec 2026).
-    'sandbox': '74db9eb8e431a41f47288cc29f7d45f26abb615749ac5cc487cd4865e82e188e',
+    'sandbox': 'b84fcf61a124d9bdff13a01fa9b8e36416b385d9f8c8b65894b751afef4a1277',
     # Moved when the issue #189 conditions were added to Claude Code GitHub
     # Action, GitHub Agentic Workflows and Claude Ship (29 November 2026).
     # Moved again when the Atlassian Jira Coding Agent row was added
@@ -117,7 +120,7 @@ TABLE_DIGESTS = {
     # v0.39.2 (issue-radar-refresh, 1 December 2026).
     # Moved again for issue #239 (R2 Skills over MCP sourcing condition, C12 NVIDIA
     # SkillEvaluator, C13 Vercel Labs skills CLI, 6 Dec 2026).
-    'skill-packs': '4559ee9760ac4179152ce8e1d6e2379029eea29391db62344ac110a9d24d58d3',
+    'skill-packs': '71b0481da6f26ec2e0ab144048a1e672791d9be99e24ecf03b707fa1cb45ce1c',
 }
 
 

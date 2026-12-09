@@ -271,6 +271,19 @@ class ADEInventoryTests(unittest.TestCase):
             'https://github.com/NVIDIA/SkillEvaluator',
             'https://github.com/vercel-labs/skills',
             'https://oddguan.com/blog/comment-and-control-prompt-injection-credential-theft-claude-code-gemini-cli-github-copilot/',
+            # Issue #253 documentation-move and version-supersession replacements.
+            'https://docs.cloud.google.com/gemini/platform/name-changes',
+            'https://docs.cloud.google.com/gemini/platform',
+            'https://github.com/gvisor/gvisor/releases/tag/release-20261207.1',
+            # Issue #255 Concepts component-supply-chain evidence.
+            'https://x.com/i/article/2129600947257245696',
+            'https://openattacks.ai/timeline/',
+            'https://breachidents.com/incidents/termix-dec-2026-quant-server-skills-wallet-drain',
+            'https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0',
+            'https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-3r4g-w7c3-fqrx',
+            'https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-j4hr-p3xr-v32q',
+            'https://arxiv.org/abs/2611.26553',
+            'https://arxiv.org/abs/2601.10338',
         }
         new_urls |= {'https://ae.studio/research/notes/agent-secrets', 'https://www.anthropic.com/research/agents-judgment-calls', 'https://aistudio.google.com/docs/models/gemini-decision-1'}
         baseline = {'page_passes': {k: v for k, v in self.inventory['page_passes'].items() if k not in later_pages},
@@ -335,8 +348,10 @@ class ADEInventoryTests(unittest.TestCase):
         # the replacement of its two inherited OpenAI model citations advance
         # this digest; the page-wide checked_on date remains the 2 December
         # full check, and replacement URLs are excluded above rather than
-        # merged into the inherited review baseline.
-        self.assertEqual(digest, 'a3181eb61541fd71619ff64de4c647a6e7422dd5ad74690f0143f1fc82582a3a')
+        # merged into the inherited review baseline. Issue #255 on
+        # 8 December 2026 extends the Concepts page-pass scope for the
+        # component-supply-chain guidance and advances this digest.
+        self.assertEqual(digest, '1f50cee40b9d35b65aef4ae969eb6db4f42bf82d8c59d339197f4b6fd8609078')
         # Compare inherited retrieval metadata and source mappings to a digest
         # of the PR's original inventory. New page mappings are excluded only
         # from the one inherited URL to which this follow-up adds entries.
