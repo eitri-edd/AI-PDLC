@@ -166,30 +166,9 @@
         </section>
         <section id="worked-example">
           <h2>Hand over a work item</h2>
-          <p>This scenario is deliberately separate from the playbook’s continuing delivery example.</p>
           <p>A handover record makes the transfer checkable. It states the intent and acceptance criteria, the checkpoint revision, the artefacts carrying the remaining state, the checks already run with their results, any prior decision the receiver must not reopen, the open question that belongs to someone else, the next permitted action and the named next owner. Judge the record by whether the receiver can reproduce the state and explain the next action without asking the sender.</p>
           <p>Identify all state needed to continue, including uncommitted changes and untracked files. Where appropriate, push a WIP branch or create a patch with <code>git diff HEAD --binary</code> (so staged changes and binary payloads are included) and transfer any untracked files alongside their checksum manifest; the receiver can apply the patch and verify the revision, files and recorded checks independently before proceeding. <a href="#source-7" aria-label="Source 7: Git, git-diff documentation">[7]</a> <a href="#source-8" aria-label="Source 8: Git, git-apply documentation">[8]</a></p>
           <p>Share only authorised information, omit secrets and grant the minimum permissions required. A shared session may expose a transcript or workspace and edit access may enable code execution on the owner’s host; check the recipient’s access and use an appropriately isolated, trusted environment. <a href="#source-2" aria-label="Source 2: Omnigent, Pair Programming documentation">[2]</a> <a href="#source-4" aria-label="Source 4: Omnigent repository, server route code">[4]</a></p>
-          <h3>Sample handover record</h3>
-          <p>An example record with the minimum fields for an asynchronous handover, followed by the sender export and receiver verification commands:</p>
-          <pre style="white-space:pre-wrap;overflow-wrap:anywhere;margin:1rem 0"><code style="display:block;padding:0.9rem 1.1rem">## Handover — Issue #418 (Billing webhook retry idempotency)
-- **Sender / Next owner:** A. Tan (Backend Engineer) → R. Lim (Backend Engineer)
-- **Base commit SHA:** 9c4e2a1b7f0d3e8a1c6b4d2f9e7a0c3b5d8f1a2e
-- **WIP branch / artefacts:** wip/418-webhook-idempotency (or wip.patch + untracked.tar.gz + untracked.sha256)
-- **Checks run:** `pytest tests/test_webhook_retry.py` → 11 passed, 1 failed (`test_duplicate_delivery_during_timeout`)
-- **Locked decisions:** Enforce idempotency with the PostgreSQL unique constraint on `(tenant_id, event_id)`; do not add a Redis lock.
-- **Open question (Product Lead):** Confirm whether duplicate replays after 24 hours should return HTTP 200 or 409.
-- **Next permitted action:** Fix the timeout race on the WIP branch, rerun the test suite and open a PR for review (do not merge).</code></pre>
-          <pre style="white-space:pre-wrap;overflow-wrap:anywhere;margin:1rem 0"><code style="display:block;padding:0.9rem 1.1rem"># Sender: record base commit SHA, export tracked diff (or push WIP branch / git stash create), bundle untracked files
-git rev-parse HEAD
-git diff HEAD --binary &gt; wip.patch                  # alternative: git push -u origin wip/418-webhook-idempotency (or record git stash create)
-git ls-files --others --exclude-standard -z | xargs -0 tar -czf untracked.tar.gz
-git ls-files --others --exclude-standard -z | xargs -0 sha256sum &gt; untracked.sha256
-
-# Receiver: verify base commit, patch cleanliness and untracked-file checksums before running checks
-git checkout 9c4e2a1b7f0d3e8a1c6b4d2f9e7a0c3b5d8f1a2e
-git apply --check wip.patch &amp;&amp; git apply wip.patch
-tar -xzf untracked.tar.gz &amp;&amp; sha256sum -c untracked.sha256</code></pre>
         </section>
         <section id="learn-from-completed-work">
           <h2>Learn from completed work</h2>

@@ -80,16 +80,15 @@ class KnowledgeFactoryTests(unittest.TestCase):
                     self.assertIsNotNone(node_id(load(target), unquote(parts.fragment)), href)
 
     def test_no_scenario_or_worked_example(self):
-        main = next(load(PAGE).root.elements('main'))
-        example_figures = []
+        doc = load(PAGE)
+        self.assertIsNone(node_id(doc, 'example-learning-record'))
+        main = next(doc.root.elements('main'))
+        self.assertNotIn('Optional learning record', normalise(main.text()))
         for node in main.elements():
             classes = set(node.attrs.get('class', '').lower().split())
-            self.assertFalse(classes & {'learning-example', 'worked-example', 'scenario'}, classes)
-            if 'concept-figure--example' in classes:
-                example_figures.append(node.attrs.get('id'))
+            self.assertFalse(classes & {'learning-example', 'worked-example', 'scenario', 'concept-figure--example'}, classes)
             self.assertNotRegex(' '.join((node.attrs.get('title', ''), node.attrs.get('aria-label', ''))).lower(),
                                 r'worked example|fictional example|learning example')
-        self.assertEqual(example_figures, ['example-learning-record'])
         self.assertNotRegex(normalise(main.text()).lower(), r'\bmaya\b|worked example|fictional example|learning example')
 
     def test_transferred_research_has_a_canonical_source_list(self):
