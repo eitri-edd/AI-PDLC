@@ -74,7 +74,9 @@ def inherited_records_valid(inventory):
     # the superseded gVisor release entered uncited_replacements, replacement
     # records joined the inventory, seven radar version claims were refreshed,
     # and ten Concepts component-supply-chain citations were added or mapped.
-    return (digest(old) == 'adcaa0ad85ccce6ca2e14cb3ae3100b35c3677f60692cdda7c9529fe9adf0c9f'
+    # Re-pinned again by the daily reference check on 9 December 2026
+    # (page-wide checked_on advance only).
+    return (digest(old) == '2434f0c86bb4a57cf84bde2736ad29cf50834761b9f38eac55b5b5cd779dcbcd'
             and digest(inventory['history']) == '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab'
             and digest(inventory['uncited_replacements']) == '15cc42a25a1fb18de9e1b907b19f45b5c221c86b46e4c9f85a175764169f0176')
 
@@ -104,7 +106,7 @@ class Issue207InventoryTests(unittest.TestCase):
 
     def test_targeted_not_pagewide_review_and_counts(self):
         p = self.inventory['page_passes'][PAGE]
-        self.assertEqual(p['checked_on'], '2026-12-08')
+        self.assertEqual(p['checked_on'], '2026-12-09')
         self.assertEqual(p['source_entries'], 25)
         self.assertEqual(p['unique_fetch_destinations'], 28)
         followup = self.inventory['issue207_targeted_followup']
