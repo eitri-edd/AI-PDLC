@@ -95,8 +95,12 @@ class FollowupInventoryTests(unittest.TestCase):
         # records and history unchanged). Re-pinned again by the daily
         # reference check on 7 December 2026 (page-wide checked_on advance only).
         # Re-pinned again by the daily reference check on 8 December 2026
-        # (page-wide checked_on advance only).
-        self.assertEqual(digest(prior), 'fee129e095ce9ea80bb2c4a48630ea5b3cd9e355429669e202b726912f1e5954')
+        # (page-wide checked_on advance only). Re-pinned again for issues
+        # #253/#255 on 8 December 2026: replacement records joined the
+        # inventory, superseded citations moved to uncited_replacements,
+        # seven radar version claims were refreshed, and ten Concepts
+        # component-supply-chain citations were added or mapped.
+        self.assertEqual(digest(prior), '62fa6c32c28a43ddfa0070d670a5d49015ea6980fb32603c4f85749f111878d5')
         self.assertEqual(digest(inv['history']), '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab')
         p = inv['page_passes'][PAGE]
         self.assertEqual(p['checked_on'], '2026-12-08')

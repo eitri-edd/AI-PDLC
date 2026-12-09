@@ -69,10 +69,14 @@ def inherited_records_valid(inventory):
     # and uncited_replacements unchanged). Re-pinned again by the daily
     # reference check on 7 December 2026 (page-wide checked_on advance only).
     # Re-pinned again by the daily reference check on 8 December 2026
-    # (page-wide checked_on advance only).
-    return (digest(old) == 'b86d5784dc1397ad6d66b1979f1e2fb1ca03c75af01535746a7cd8fd543751a7'
+    # (page-wide checked_on advance only). Re-pinned again for issues
+    # #253/#255 on 8 December 2026: the two permanent Google Cloud moves and
+    # the superseded gVisor release entered uncited_replacements, replacement
+    # records joined the inventory, seven radar version claims were refreshed,
+    # and ten Concepts component-supply-chain citations were added or mapped.
+    return (digest(old) == 'adcaa0ad85ccce6ca2e14cb3ae3100b35c3677f60692cdda7c9529fe9adf0c9f'
             and digest(inventory['history']) == '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab'
-            and digest(inventory['uncited_replacements']) == 'c7c463bc9affa97fcc5584945e31995cc94df35ca018c8546ef40aaec1ad766d')
+            and digest(inventory['uncited_replacements']) == '15cc42a25a1fb18de9e1b907b19f45b5c221c86b46e4c9f85a175764169f0176')
 
 
 class Issue207InventoryTests(unittest.TestCase):
