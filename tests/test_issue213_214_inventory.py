@@ -104,7 +104,9 @@ class FollowupInventoryTests(unittest.TestCase):
         # (page-wide checked_on advance only).
         # Re-pinned again by the daily reference check on 10 December 2026
         # (page-wide checked_on advance only).
-        self.assertEqual(digest(prior), 'a61f890b885dcba56cfcd2045de88429e1f0a99ecee79cd348cb499ece93cef9')
+        # Re-pinned again on 11 December 2026 for the Lean Startup citation
+        # replacement (archived copy; original TLS certificate expired).
+        self.assertEqual(digest(prior), 'd393f248bba7689e425d6c93b0a247db4f8c28bdc13cd790e74741f5bf26ddbe')
         self.assertEqual(digest(inv['history']), '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab')
         p = inv['page_passes'][PAGE]
         self.assertEqual(p['checked_on'], '2026-12-10')

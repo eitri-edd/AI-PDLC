@@ -78,9 +78,12 @@ def inherited_records_valid(inventory):
     # (page-wide checked_on advance only).
     # Re-pinned again by the daily reference check on 10 December 2026
     # (page-wide checked_on advance only).
-    return (digest(old) == 'dc4f406d84206f6ef5a011a027fd2045c6a4e04d18dd272b557f08bbd889ab6d'
+    # Re-pinned again on 11 December 2026 for the Lean Startup citation
+    # replacement (archived copy; the original site's TLS certificate
+    # expired, so the old record moved to uncited_replacements).
+    return (digest(old) == '610aee969ce19e15c3b51a4842279bd1deb782e399f3d7a1a29ceea48be23b75'
             and digest(inventory['history']) == '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab'
-            and digest(inventory['uncited_replacements']) == '15cc42a25a1fb18de9e1b907b19f45b5c221c86b46e4c9f85a175764169f0176')
+            and digest(inventory['uncited_replacements']) == '3ccc1c27b3788fd57ca34c53886ed95a0ce06998dfd6d65729d71ab7ca7d401f')
 
 
 class Issue207InventoryTests(unittest.TestCase):
