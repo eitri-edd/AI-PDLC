@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Dated changes and product comparisons for an agent stack, with adoption checks and links to primary sources.">
+  <meta name="description" content="177 product rows grouped by the job they do in an agent stack, with what each one does, how it is supplied, and its current status.">
   <title>Tech Radar · AI-SDLC</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,8 +11,6 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400..600&family=Space+Grotesk:wght@300..700&display=swap">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="tech-radar-map.css">
-  <link rel="stylesheet" href="guide.css">
-  <script src="guide.js" defer></script>
   <script src="site.js" defer></script>
   <script src="tech-radar-map.js" defer></script>
 </head>
@@ -30,12 +28,8 @@
         <summary>Guide Navigation</summary>
         <nav aria-label="Guide">
           <p class="nav-label">Development Guide</p>
-          <a href="index.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5v-15Z M11.5 2.5V6H15 M7.5 9h5 M7.5 12h5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Playbook home</a>
-          <a href="ai-pdlc.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h11l-3-3m6 11H6l3 3M14 6l-3 3M6 14l3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>AI-SDLC</a>
-          <div class="nav-children">
-            <a href="product-discovery.html">Product Discovery</a>
-            <a href="product-implementation.html">Product Implementation</a>
-          </div>
+          <a href="index.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5v-15Z M11.5 2.5V6H15 M7.5 9h5 M7.5 12h5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Introduction</a>
+          <a href="transformation.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 3h5.5v5.5H3V3Zm8.5 0H17v5.5h-5.5V3ZM3 11.5h5.5V17H3v-5.5Zm8.5 0H17V17h-5.5v-5.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Organisation Transformation</a>
           <a href="concept.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m10 2 7 4-7 4-7-4 7-4Zm-7 8 7 4 7-4M3 14l7 4 7-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Concepts</a>
           <a href="agentic-development-overview.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="6.5" cy="7.5" r="2.5" stroke="currentColor" stroke-width="1.4"/><circle cx="13.5" cy="7.5" r="2.5" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 16.5c.6-2.6 2.2-4.2 4-4.2s3.4 1.6 4 4.2M9.5 16.5c.6-2.6 2.2-4.2 4-4.2s3.4 1.6 4 4.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Agentic Development</a>
           <div class="nav-children">
@@ -43,8 +37,12 @@
             <a href="agentic-development.html">Collaboration</a>
             <a href="knowledge-factory.html">Knowledge Factory</a>
           </div>
-          <a href="tech-radar.html" aria-current="page"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.4"/><path d="M10 10 14.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="14.5" cy="5.5" r="1.2" stroke="currentColor" stroke-width="1.4"/></svg>Tech Radar</a>
-          <a href="transformation.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 3h5.5v5.5H3V3Zm8.5 0H17v5.5h-5.5V3ZM3 11.5h5.5V17H3v-5.5Zm8.5 0H17V17h-5.5v-5.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Organisation Transformation</a>
+          <a href="tech-radar.html" aria-current="page"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.4"/><path d="M10 10 14.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="14.5" cy="5.5" r="1.2" stroke="currentColor" stroke-width="1.4"/></svg>Tech Radar (Experimental)</a>
+          <a href="ai-pdlc.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h11l-3-3m6 11H6l3 3M14 6l-3 3M6 14l3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>AI-SDLC</a>
+          <div class="nav-children">
+            <a href="product-discovery.html">Project Discovery</a>
+            <a href="product-implementation.html">Product Implementation</a>
+          </div>
           <a href="eds-ai-workflow.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 4h5v4H3V4Zm9 8h5v4h-5v-4ZM8 6h6v6M6 8v6h6" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>EDS AI Workflow (Forge)</a>
           <div class="nav-children">
             <a href="eds-po-ba-harness.html">PO/BA Harness</a>
@@ -61,54 +59,11 @@
         <header class="article-header">
           <p class="eyebrow">Development Guide</p>
           <h1>Tech Radar</h1>
-          <p class="lead">Track changes that might affect an agent stack. Start with what has changed your decision, then use the catalogue to compare products that do the same job.</p>
+          <p class="lead">177 product rows, grouped by the job they do in an agent stack; OpenRouter appears in two groups. Each group explains what that type of product is for, then lists the options with what each one does, how it is supplied, and its current status.</p>
         </header>
-        <details class="mobile-contents"><summary>On this page</summary><nav aria-label="On this page"><a href="#radar-signals">Changes worth acting on</a><a href="#radar-path">Compare tools by the job you need done</a><a href="#how-to-read">Catalogue guide</a><a href="#models-access">Product catalogue</a><a href="#sources">Sources</a></nav></details>
-        <section class="guide-path" id="radar-signals" aria-labelledby="radar-signals-title">
-        <h2 id="radar-signals-title">Changes worth acting on</h2>
-        <p>Edition · <time datetime="2026-12-12">12 December 2026</time>. These are documentation findings, not deployment results or product endorsements.</p>
-        <ul class="guide-cards" role="list">
-        <li>
-        <p class="guide-tag">Upgrade check · Workflow runtime</p>
-        <h3><a href="#source-320">Prove a paused workflow can resume</a></h3>
-        <p>Microsoft Agent Framework Python 1.27.0 cannot resume older declarative runs that were waiting for external input. Before upgrading, finish those runs on the old version or plan a controlled restart that cannot repeat completed actions.</p>
-        </li>
-        <li>
-        <p class="guide-tag">Adoption check · Skill packages</p>
-        <h3><a href="#source-321">Prove the team runs the skill you approved</a></h3>
-        <p>APM 0.40.1 fixes clean replay when a project skill replaces a same-name dependency skill. Compare the full installed bundle in clean and upgraded checkouts, then check which version the agent actually invokes.</p>
-        </li>
-        <li>
-        <p class="guide-tag">Verify configuration · Agent hosting</p>
-        <h3><a href="#source-322">Check which runtime you actually get</a></h3>
-        <p>AWS release notes say new AgentCore runtimes default to V2; the runtime guide still says V1 when the version is omitted. Set a version explicitly and inspect it on the deployed runtime. See the <a href="#source-18">AWS release notes</a> alongside the guide.</p>
-        </li>
-        </ul>
-        </section>        <section class="guide-path" id="radar-path" aria-labelledby="radar-path-title">
-        <h2 id="radar-path-title">Compare tools by the job you need done</h2>
-        <ul class="guide-cards" role="list">
-        <li>
-        <p class="guide-tag">Choose and connect</p>
-        <h3><a href="#models-access">Models and gateways</a></h3>
-        <p>Compare access routes, data handling, and the exact model available in your target region.</p>
-        </li>
-        <li>
-        <p class="guide-tag">Equip and run</p>
-        <h3><a href="#harness-frameworks">Harnesses and workspaces</a></h3>
-        <p>Compare tool permissions, isolation and how a teammate can resume work.</p>
-        </li>
-        <li>
-        <p class="guide-tag">Verify and deliver</p>
-        <h3><a href="#verification">Checks and release tooling</a></h3>
-        <p>Prove that a failed required check blocks the exact candidate and leaves useful evidence.</p>
-        </li>
-        </ul>
-        <p><a href="tech-scan.html">Read the capability guides in Tech Scan</a> for deeper evidence and alternatives.</p>
-        </section>
-
         <aside class="callout callout--disclaimer" aria-labelledby="tech-radar-note">
           <p class="example-label" id="tech-radar-note">A note on Tech Radar</p>
-          <p>Catalogue rows are dated snapshots. “Available” describes the documented product status, not local approval or a recommendation to adopt.</p>
+          <p>This page is still a draft and may not reflect the latest technologies or releases.</p>
           <p>The entries are based on published documentation, not local deployment tests. Carry out your own research before adopting any option.</p>
         </aside>
         <figure class="page-map page-map--route" aria-labelledby="page-map-caption" aria-describedby="page-map-note">
@@ -143,15 +98,18 @@
           <ul>
             <li>Start with the job you need done, then compare the options inside that group.</li>
             <li>Scope is AWS; managed Claude or OpenAI through Bedrock is the default route, with direct APIs as exceptions.</li>
-            <li>Version snapshots are dated 17 November 2026, except tables updated from the 19, 25, 26, 27 and 30 November and 1, 2, 3 and 6 December 2026 radar scans, dated in their captions. Command-line tools and SDKs ship weekly, so confirm the current version before adoption.</li>
+            <li>Versions are dated 17 November 2026, except tables updated from the 19, 25, 26, 27 and 30 November and 1, 2, 3 and 6 December 2026 radar scans, dated in their captions. Command-line tools and SDKs ship weekly, so confirm the current version before adoption.</li>
           </ul>
         </aside>
-
+        <details class="mobile-contents">
+          <summary>On this page</summary>
+          <nav aria-label="On this page"><a href="#how-to-read">How to read this radar</a><a href="#models-access">Models and model access</a><a href="#gateways">AI gateways and routing</a><a href="#context-memory">Context and memory</a><a href="#harness-frameworks">Harness and agent frameworks</a><a href="#observability">Observability</a><a href="#agentic-development-environments">Agentic development environments</a><a href="#persistent-agents">Persistent agents</a><a href="#verification">Verification</a><a href="#sandbox">Sandbox and execution</a><a href="#software-factories">Software factories</a><a href="#delivery">Delivery and operations</a><a href="#skill-packs">AI workflow skill packs</a><a href="#sources">Sources</a></nav>
+        </details>
         <section id="how-to-read">
           <h2>How to read this radar</h2>
           <p>Each group below opens with a short description of what that type of product is and when to use it, then a table of the products in the group. The table says what each product does, how it is supplied, and its status. Do not use is reserved for products that are officially winding down, retired, closed to new customers, or at end of support. The linked Tech Scan page gives the safer route, or the wind-down, closure or retirement date. A product that is usable only if you meet a stated condition keeps its Available or Emerging label and carries a Conditions apply flag beside it — always read the condition in its entry before adopting. Hold is now only for products that are dormant or stalled, never for a product that is merely conditional.</p>
           <aside class="status-key" aria-label="Labels used on this page"><p>Labels on this page</p><dl><div><dt><span class="status">Available</span></dt><dd>Generally available or actively maintained, and usable from this reference.</dd></div><div><dt><span class="status status-planned">Emerging</span></dt><dd>In preview, early access, new and still settling, or not yet proven for this route. Prove it on representative work before adoption.</dd></div><div><dt><span class="badge">Conditions apply</span></dt><dd>Not a status on its own: it sits beside an Available or Emerging label and means the entry states a condition to meet before adopting, such as a pinned version, a licence check or a named limitation. Always read the condition.</dd></div><div><dt><span class="badge">Hold</span></dt><dd>Only for a product that is dormant or stalled, with no official wind-down: no release or commit for months. Confirm it is still maintained before adopting.</dd></div><div><dt><span class="status status-do-not-use">Do not use</span></dt><dd>Do not adopt from this reference: officially winding down, retired, closed to new customers, or at end of support.</dd></div></dl></aside>
-          <p>Version snapshots are dated 17 November 2026, except tables updated from the 19, 25, 26, 27 and 30 November and 1, 2, 3 and 6 December 2026 radar scans, dated in their captions; a version that moves weekly will be out of date soon after that; the Sources list gives the vendor page or repository where the current version can be confirmed.</p>
+          <p>Versions are dated 17 November 2026, except tables updated from the 19, 25, 26, 27 and 30 November and 1, 2, 3 and 6 December 2026 radar scans, dated in their captions; a version that moves weekly will be out of date soon after that; the Sources list gives the vendor page or repository where the current version can be confirmed.</p>
           <aside class="callout callout--tip" aria-labelledby="radar-adoption-checks">
             <p class="example-label" id="radar-adoption-checks">Check before adoption</p>
             <ul class="checklist">
@@ -163,12 +121,7 @@
             </ul>
           </aside>
         </section>
-        <div class="guide-search" id="radar-catalogue-search" hidden>
-  <label for="radar-query">Filter the catalogue tables by product name</label>
-  <input type="search" id="radar-query" placeholder="Filter by product name" autocomplete="off" aria-describedby="radar-result">
-  <p id="radar-result" role="status"></p>
-</div>
-<section id="models-access">
+        <section id="models-access">
           <h2>Models and model access</h2>
           <p>This category has four groups. LLM models generate text and code. Agentic coding tools are clients that put models to work in a repository. A model service or provider gives access to many models through one platform. Decision models return a choice or probability for a defined question.</p>
           <h3 id="models-llm">LLM models</h3>
@@ -249,8 +202,8 @@
             <tr><th scope="row"><span class="cell-label">Product</span>Amazon Bedrock Gateway</th><td><span class="cell-label">What it does</span>Managed model gateway with identity-based access, budgets, fallbacks and request logging for Bedrock and supported external providers. Condition: gated preview; confirm access, Regions, external-provider data handling and routing before use.</td><td><span class="cell-label">Type</span>AWS managed service</td><td><span class="cell-label">Status</span><span class="status status-planned">Emerging</span> <span class="badge">Conditions apply</span></td><td><span class="cell-label">Version</span>Gated preview, 1 Dec 2026</td><td><span class="cell-label">Evidence</span><a href="#source-284" aria-label="Source 284: AWS, Bedrock Gateway">[284]</a></td></tr>
             <tr><th scope="row"><span class="cell-label">Product</span>LiteLLM proxy</th><td><span class="cell-label">What it does</span>Python proxy and SDK putting more than 100 LLM providers behind one OpenAI-compatible API, with virtual keys, budgets, fallbacks, caching and spend tracking. Condition: pin 1.112.2 or later (or 1.108.25 or later on the 1.108 line; 1.113.0rc2 on the 1.113 pre-release line) to fix GHSA-mr5r-2ffj-28wp (High, CVSS 8.8 SSRF via Gemini managed agents <code>/v1beta/agents</code> routes); block <code>/v1beta/agents</code> at ingress if unused, and review access logs and rotate reachable credentials if an affected release was exposed to untrusted key holders. Verify digests — malicious PyPI releases 1.82.7 and 1.82.8 (March 2026) and 1.107.0 (October 2026); never track latest. Leave <code>LITELLM_ENABLE_MCP_STDIO</code> unset: CVE-2026-136535 is unpatched by design, and proxy admins can run host commands through stdio MCP servers.</td><td><span class="cell-label">Type</span>Open-source proxy · MIT, plus hosted cloud</td><td><span class="cell-label">Status</span><span class="status">Available</span> <span class="badge">Conditions apply</span></td><td><span class="cell-label">Version</span>v1.113.0, 8 Dec 2026; pin 1.112.2 or later (or 1.108.25 / 1.113.0rc2 or later); 1.82.7, 1.82.8 and 1.107.0 were malicious; as of 8 Dec 2026</td><td><span class="cell-label">Evidence</span><a href="tech-scan-gateway.html">AI gateway</a>, <a href="#source-223" aria-label="Source 223: Zero Day Initiative, ZDI-26-1031">[223]</a><a href="#source-224" aria-label="Source 224: CVE-2026-136535 record">[224]</a><a href="#source-287" aria-label="Source 287: BerriAI, LiteLLM advisory GHSA-mr5r-2ffj-28wp">[287]</a><a href="#source-288" aria-label="Source 288: PyPI, litellm release history">[288]</a></td></tr>
             <tr><th scope="row"><span class="cell-label">Product</span>OpenRouter</th><td><span class="cell-label">What it does</span>Hosted router: one API key and one OpenAI-compatible endpoint reaching models from many providers, with fallbacks, bring-your-own-key and unified billing. Part of Stripe since 10 Nov 2026. Condition: pin upstream providers; do not treat a ZDR flag as proof; never send credentials or confidential code. OpenRouter off-boarded three providers and removed 125 endpoints from ZDR eligibility on 22 Nov 2026 after the Dragos canary study.</td><td><span class="cell-label">Type</span>Hosted SaaS router</td><td><span class="cell-label">Status</span><span class="status">Available</span> <span class="badge">Conditions apply</span></td><td><span class="cell-label">Version</span>Service</td><td><span class="cell-label">Evidence</span><a href="tech-scan-gateway.html">AI gateway</a>, <a href="#source-243" aria-label="Source 243: Dragos, AI supply-chain canary study">[243]</a><a href="#source-244" aria-label="Source 244: OpenRouter, Data Processing Incidents on Inference Providers">[244]</a></td></tr>
-            <tr><th scope="row"><span class="cell-label">Product</span>Portkey</th><td><span class="cell-label">What it does</span>Lightweight TypeScript LLM gateway with retries, fallbacks, load balancing, conditional routing and guardrail hooks, run by command line, container or worker. Condition: do not adopt the open-source gateway as a live recommendation — the hosted product is now Prisma AIRS.</td><td><span class="cell-label">Type</span>Open-source gateway · MIT</td><td><span class="cell-label">Status</span><span class="badge">Hold</span></td><td><span class="cell-label">Version</span>OSS v1.15.2, 12 Jan 2026; no release since; acquired by Palo Alto Networks 29 May 2026</td><td><span class="cell-label">Evidence</span><a href="tech-scan-gateway.html">AI gateway</a>, <a href="#source-28" aria-label="Source 28: Kong AI Gateway version support policy">[28]</a></td></tr>
-            <tr><th scope="row"><span class="cell-label">Product</span>Kong AI Gateway</th><td><span class="cell-label">What it does</span>Runtime governance for LLM, MCP and agent-to-agent traffic: routing, policy enforcement, cost management and observability, on Kong Gateway or Konnect.</td><td><span class="cell-label">Type</span>Open-core gateway · Apache-2.0 core</td><td><span class="cell-label">Status</span><span class="status">Available</span> <span class="badge">Conditions apply</span></td><td><span class="cell-label">Version</span>AI Gateway 2.2.3 (stable), 30 Nov 2026; 2.3 rolling: supported until at least 4 Dec 2026 or the next rolling release, whichever is later; use 2.3.3 or later for the 30 Nov fixes</td><td><span class="cell-label">Evidence</span><a href="tech-scan-gateway.html">AI gateway</a></td></tr>
+            <tr><th scope="row"><span class="cell-label">Product</span>Portkey</th><td><span class="cell-label">What it does</span>Lightweight TypeScript LLM gateway with retries, fallbacks, load balancing, conditional routing and guardrail hooks, run by command line, container or worker. Condition: do not adopt the open-source gateway as a live recommendation — the hosted product is now Prisma AIRS.</td><td><span class="cell-label">Type</span>Open-source gateway · MIT</td><td><span class="cell-label">Status</span><span class="badge">Hold</span></td><td><span class="cell-label">Version</span>OSS v1.15.2, 12 Jan 2026; no release since; acquired by Palo Alto Networks 29 May 2026</td><td><span class="cell-label">Evidence</span><a href="tech-scan-gateway.html">AI gateway</a></td></tr>
+            <tr><th scope="row"><span class="cell-label">Product</span>Kong AI Gateway</th><td><span class="cell-label">What it does</span>Runtime governance for LLM, MCP and agent-to-agent traffic: routing, policy enforcement, cost management and observability, on Kong Gateway or Konnect.</td><td><span class="cell-label">Type</span>Open-core gateway · Apache-2.0 core</td><td><span class="cell-label">Status</span><span class="status">Available</span> <span class="badge">Conditions apply</span></td><td><span class="cell-label">Version</span>AI Gateway 2.2.3 (stable), 30 Nov 2026; 2.3 rolling reached end of standard support 4 Dec 2026 — move to 2.2.3 or the next rolling release; 2.3.3 is the minimum for 2.3 users</td><td><span class="cell-label">Evidence</span><a href="tech-scan-gateway.html">AI gateway</a></td></tr>
             <tr><th scope="row"><span class="cell-label">Product</span>Envoy AI Gateway / Agent Router</th><td><span class="cell-label">What it does</span>Kubernetes control plane routing LLM and MCP traffic to multiple providers, with failover, credentials, quotas and observability. Renamed Agent Router; the Agentic AI Foundation announced it on 9 September 2026.</td><td><span class="cell-label">Type</span>Open-source gateway · Apache-2.0</td><td><span class="cell-label">Status</span><span class="status">Available</span></td><td><span class="cell-label">Version</span>Agent Router v1.3.0, 18 Nov 2026; use 1.3.0 or later (GHSA-mgwh-j6v5-5mf8)</td><td><span class="cell-label">Evidence</span><a href="tech-scan-gateway.html">AI gateway</a></td></tr>
             <tr><th scope="row"><span class="cell-label">Product</span>Unkey</th><td><span class="cell-label">What it does</span>API management platform: issue, verify and revoke API keys, with per-key and per-customer rate limits, quotas, roles, analytics and audit logs. Condition: the main repository went private ~13 Nov 2026; self-hosting from public source is no longer possible — treat as hosted-only and confirm the licence position before adopting.</td><td><span class="cell-label">Type</span>Hosted SaaS (formerly source-available)</td><td><span class="cell-label">Status</span><span class="status">Available</span> <span class="badge">Conditions apply</span></td><td><span class="cell-label">Version</span>Service; FSL-1.1-ALv2 licence check</td><td><span class="cell-label">Evidence</span><a href="tech-scan-gateway.html">AI gateway</a></td></tr>
             <tr><th scope="row"><span class="cell-label">Product</span>AgentCore Gateway</th><td><span class="cell-label">What it does</span>Managed gateway that presents APIs, Lambda functions and existing MCP servers as one MCP endpoint, passes through A2A traffic and routes inference by model name, with inbound and outbound authorisation.</td><td><span class="cell-label">Type</span>AWS managed service</td><td><span class="cell-label">Status</span><span class="status">Available</span></td><td><span class="cell-label">Version</span>Service; GA 13 Oct 2025; Singapore supported at GA</td><td><span class="cell-label">Evidence</span><a href="tech-scan-gateway.html">AI gateway</a>, <a href="#source-163" aria-label="Source 163: AWS, AgentCore general availability">[163]</a><a href="#source-164" aria-label="Source 164: AWS, AgentCore Gateway guide">[164]</a></td></tr>
@@ -499,7 +452,7 @@
             <li id="source-25"><a href="https://docs.typesafe.ai/models">TypeSafe, Jev models</a>. Documents Jev 1.14.0, including the Choice, Score, Noul and Box primitives, with Box experimental and image-only in 1.14. Used in <a href="#models-access">Models and model access</a>.</li>
             <li id="source-26"><a href="https://github.com/BerriAI/litellm">LiteLLM repository</a>. The LiteLLM repository: an MIT-licensed proxy putting more than 100 LLM providers behind one OpenAI-compatible API. Used in <a href="#gateways">AI gateways and routing</a>.</li>
             <li id="source-27"><a href="https://raw.githubusercontent.com/Portkey-AI/gateway/main/README.md">Portkey, AI Gateway README</a>. The Portkey gateway README: an MIT-licensed TypeScript LLM gateway. The repository release history shows v1.15.2 (January 2026) as the latest tagged release, with no release since. Used in <a href="#gateways">AI gateways and routing</a>.</li>
-            <li id="source-28"><a href="https://developer.konghq.com/ai-gateway/version-support-policy/">Kong, AI Gateway version support policy</a>. The 2.3 rolling support date is a minimum; support lasts until the next rolling release if that is later. Used in <a href="#gateways">AI gateways and routing</a>.</li>
+            <li id="source-28"><a href="https://developer.konghq.com/ai-gateway/version-support-policy/">Kong, AI Gateway version support policy</a>. Lists the supported AI Gateway versions: 2.3, released 4 November 2026 and supported to 4 December 2026, and 2.2, released 30 September 2026, marked stable and supported to 30 March 2027. Used in <a href="#gateways">AI gateways and routing</a>.</li>
             <li id="source-29"><a href="https://github.com/theagentrouter/agent-router">Agent Router repository</a>. The Agent Router repository (formerly Envoy AI Gateway): an Apache-2.0 Kubernetes gateway for LLM and MCP traffic. v1.3.0, released 18 November 2026, is the latest stable release; use 1.3.0 or later. Used in <a href="#gateways">AI gateways and routing</a>.</li>
             <li id="source-30"><a href="https://www.unkey.com/changelog">Unkey changelog</a>. Lists hosted Unkey product changes to 27 November 2026. The main repository went private around 13 November 2026, so there is no public source to inspect; the licence nominally remains FSL-1.1-ALv2, converting to Apache-2.0 on each version’s second anniversary. Used in <a href="#gateways">AI gateways and routing</a>.</li>
             <li id="source-31"><a href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md">Anthropic, Claude Code changelog</a>. The Claude Code changelog, including the managed marketplace auto-update notice and fixes for saved approval rules that resemble secrets. Used in <a href="#models-access">Models and model access</a>.</li>
@@ -791,10 +744,7 @@
 <li id="source-317"><a href="https://github.com/vercel-labs/skills">Vercel Labs, skills repository</a>. MIT-licensed repository for the <code>npx skills</code> CLI installer and manager, v1.10.1 released 4 December 2026. Used in <a href="#skill-packs">AI workflow skill packs</a>.</li>
 <li id="source-318"><a href="https://oddguan.com/blog/comment-and-control-prompt-injection-credential-theft-claude-code-gemini-cli-github-copilot/">Aonan Guan, Comment and Control</a>. Practitioner security research (April 2026) showing prompt injection via pull-request titles and comments leaking <code>GITHUB_TOKEN</code> and API keys across Claude Code Security Review, Gemini CLI Action and Copilot agent. Used in <a href="#software-factories">Software factories</a>.</li>
 <li id="source-319"><a href="https://aistudio.google.com/docs/models/gemini-decision-1">Google, Gemini Decision 1</a>. Vendor model documentation for the Gemini Decisions API and supported typed questions. Used in <a href="#models-decision">Decision models</a>.</li>
-  <li id="source-320"><a href="https://github.com/microsoft/agent-framework/releases/tag/python-1.27.0">Microsoft Agent Framework Python 1.27.0 release notes</a>. Documents the breaking resumption change for older declarative runs waiting for external input. Used in <a href="#radar-signals">the decision guidance</a>.</li>
-            <li id="source-321"><a href="https://github.com/microsoft/apm/pull/5972">Microsoft APM, project skill replay fix</a>. Merged change and regression tests for exact-name project skill shadowing, including upgrade behaviour. Used in <a href="#radar-signals">the decision guidance</a>.</li>
-            <li id="source-322"><a href="tech-scan-harness.html#source-33">Tech Scan, AWS AgentCore Runtime platform versions</a>. The guide describes explicit platform selection but differs from the December release notes on the default. Used in <a href="#radar-signals">the decision guidance</a>.</li>
-          </ol>
+</ol>
         </section>
         <footer class="article-footer"><span><a href="index.html#about-guidance">About this guidance</a></span><span>AI-Software Development Lifecycle</span><span>EDS</span></footer>
       </article>

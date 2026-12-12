@@ -3,14 +3,14 @@
   "scope": "Daily maintenance verification on 2026-12-10 found 778 distinct external hrefs and no broken destination; targeted issue #253/#255 corrections preserve superseded records under uncited_replacements",
   "reviewed_base": "cd1209baaabaa96cd5ba88d704bfc5a7c26f96c7",
   "original_unique_urls": 100,
-  "current_unique_urls": 781,
-  "current_unique_hrefs": 787,
+  "current_unique_urls": 778,
+  "current_unique_hrefs": 784,
   "counts": {
     "dynamic_page_no_text": 6,
     "expected_login_redirect": 2,
     "expected_preconnect_root_response": 2,
     "partial_reader_recovery": 10,
-    "retrieved": 755,
+    "retrieved": 752,
     "retrieved_pdf_text": 3,
     "verification_challenge": 3
   },
@@ -9377,18 +9377,17 @@
       ]
     },
     {
-      "url": "https://web.archive.org/web/20261201072415/https://theleanstartup.com/principles",
+      "url": "https://theleanstartup.com/principles",
       "files": [
         "product-discovery.html"
       ],
       "hrefs": [
-        "https://web.archive.org/web/20261201072415/https://theleanstartup.com/principles"
+        "https://theleanstartup.com/principles"
       ],
-      "checked_on": "2026-12-11",
-      "targeted_checked_on": "2026-12-11",
+      "checked_on": "2026-12-10",
       "result": "retrieved",
       "http_status": 200,
-      "final_url": "https://web.archive.org/web/20261201072415/https://theleanstartup.com/principles",
+      "final_url": "https://theleanstartup.com/principles",
       "method": "direct HTTP GET",
       "claim_reviews": [
         {
@@ -9397,6 +9396,13 @@
           "scope": "Build\u2013Measure\u2013Learn, minimum credible learning and pivot/persevere decisions.",
           "evidence_summary": "The originating methodology describes figuring out the problem, building an MVP, measuring response and using validated learning to pivot or persevere.",
           "limitation": "The guide\u2019s controls, decision record and delivery handoff are adaptations. MVP status does not waive data, security or release obligations."
+        }
+      ],
+      "evidence_digests": [
+        {
+          "sha256": "11244f7c7cf2bcc4e878a132f2652a68b480e26a56e6c4d28b7d57e9555d2837",
+          "format": "readable primary-source text",
+          "source_url": "https://theleanstartup.com/principles"
         }
       ],
       "source_entries": [
@@ -29154,87 +29160,6 @@
           "id": "source-87"
         }
       ]
-    },
-    {
-      "url": "https://github.com/microsoft/agent-framework/releases/tag/python-1.27.0",
-      "files": [
-        "tech-radar.html"
-      ],
-      "hrefs": [
-        "https://github.com/microsoft/agent-framework/releases/tag/python-1.27.0"
-      ],
-      "checked_on": "2026-12-12",
-      "targeted_checked_on": "2026-12-12",
-      "result": "retrieved",
-      "method": "Read first-party release notes or merged change record",
-      "claim_reviews": [
-        {
-          "file": "tech-radar.html",
-          "outcome": "supported",
-          "scope": "The change applies to older declarative runs checkpointed while waiting for external input.",
-          "evidence_summary": "Primary source reviewed on 12 December 2026; no local product deployment tested."
-        }
-      ],
-      "source_entries": [
-        {
-          "file": "tech-radar.html",
-          "id": "source-320"
-        }
-      ]
-    },
-    {
-      "url": "https://github.com/microsoft/apm/pull/5972",
-      "files": [
-        "tech-radar.html"
-      ],
-      "hrefs": [
-        "https://github.com/microsoft/apm/pull/5972"
-      ],
-      "checked_on": "2026-12-12",
-      "targeted_checked_on": "2026-12-12",
-      "result": "retrieved",
-      "method": "Read first-party release notes or merged change record",
-      "claim_reviews": [
-        {
-          "file": "tech-radar.html",
-          "outcome": "supported",
-          "scope": "APM project-scope exact-name replacement is consistent on frozen replay; leftovers with unknown ownership may remain on upgrade.",
-          "evidence_summary": "Primary source reviewed on 12 December 2026; no local product deployment tested."
-        }
-      ],
-      "source_entries": [
-        {
-          "file": "tech-radar.html",
-          "id": "source-321"
-        }
-      ]
-    },
-    {
-      "url": "https://developer.konghq.com/ai-gateway/changelog/",
-      "files": [
-        "tech-scan-gateway.html"
-      ],
-      "hrefs": [
-        "https://developer.konghq.com/ai-gateway/changelog/"
-      ],
-      "checked_on": "2026-12-12",
-      "targeted_checked_on": "2026-12-12",
-      "result": "retrieved",
-      "method": "Read first-party release notes or merged change record",
-      "claim_reviews": [
-        {
-          "file": "tech-scan-gateway.html",
-          "outcome": "supported",
-          "scope": "2.2.3 and 2.3.3 contain security fixes dated 30 November 2026, separately from the earlier advisory patch floors.",
-          "evidence_summary": "Primary source reviewed on 12 December 2026; no local product deployment tested."
-        }
-      ],
-      "source_entries": [
-        {
-          "file": "tech-scan-gateway.html",
-          "id": "source-44"
-        }
-      ]
     }
   ],
   "evidence_policy": "Portable source URLs, page-specific scope, limitations, supporting paraphrases and evidence hashes are retained here. Copyrighted full-source captures remain outside the published repository. Historical records are preserved without relabelling their dates.",
@@ -30898,50 +30823,6 @@
             "sha256": "151bfa21bf416c9df98dabb23e8dc5c778c1c4bb8da55c8fd1bdb46f0fb70afb",
             "format": "direct HTTP response",
             "source_url": "https://github.com/gvisor/gvisor/releases/tag/release-20261130.0"
-          }
-        ]
-      }
-    },
-    {
-      "removed_on": "2026-12-11",
-      "reason": "The original site's TLS certificate expired on 11 December 2026, so the cited link no longer verifies. Replaced on product-discovery.html by the Internet Archive copy of the same page (snapshot of 1 December 2026).",
-      "replaced_by": "https://web.archive.org/web/20261201072415/https://theleanstartup.com/principles",
-      "no_longer_cited_from": [
-        "product-discovery.html"
-      ],
-      "record": {
-        "url": "https://theleanstartup.com/principles",
-        "files": [
-          "product-discovery.html"
-        ],
-        "hrefs": [
-          "https://theleanstartup.com/principles"
-        ],
-        "checked_on": "2026-12-10",
-        "result": "retrieved",
-        "http_status": 200,
-        "final_url": "https://theleanstartup.com/principles",
-        "method": "direct HTTP GET",
-        "claim_reviews": [
-          {
-            "file": "product-discovery.html",
-            "outcome": "supported",
-            "scope": "Build\u2013Measure\u2013Learn, minimum credible learning and pivot/persevere decisions.",
-            "evidence_summary": "The originating methodology describes figuring out the problem, building an MVP, measuring response and using validated learning to pivot or persevere.",
-            "limitation": "The guide\u2019s controls, decision record and delivery handoff are adaptations. MVP status does not waive data, security or release obligations."
-          }
-        ],
-        "evidence_digests": [
-          {
-            "sha256": "11244f7c7cf2bcc4e878a132f2652a68b480e26a56e6c4d28b7d57e9555d2837",
-            "format": "readable primary-source text",
-            "source_url": "https://theleanstartup.com/principles"
-          }
-        ],
-        "source_entries": [
-          {
-            "file": "product-discovery.html",
-            "id": "source-11"
           }
         ]
       }
@@ -41924,19 +41805,5 @@
       "https://microsoft.github.io/apm/"
     ],
     "limits": "Version claims are dated snapshots verified on 8 December 2026 and should be rechecked before adoption."
-  },
-  "targeted_guide_redesign_2026_12_12": {
-    "checked_on": "2026-12-12",
-    "scope": "Decision cards and Kong support and patch guidance only; previous whole-page check dates remain unchanged.",
-    "pages": {
-      "tech-radar.html": {
-        "sources_added": 3,
-        "external_destinations_added": 2
-      },
-      "tech-scan-gateway.html": {
-        "sources_added": 1,
-        "external_destinations_added": 1
-      }
-    }
   }
 }

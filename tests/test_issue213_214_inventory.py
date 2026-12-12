@@ -4,8 +4,6 @@ import json
 from pathlib import Path
 import unittest
 
-from test_issue207_source_inventory import REDESIGN_URLS
-
 from test_sources import Document
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,7 +71,7 @@ class FollowupInventoryTests(unittest.TestCase):
     def test_historical_records_and_dates_preserved(self):
         inv = self.inventory
         later_urls = {'https://ae.studio/research/notes/agent-secrets', 'https://www.anthropic.com/research/agents-judgment-calls', 'https://aistudio.google.com/docs/models/gemini-decision-1'}
-        prior = [r for r in inv['references'] if r['url'] not in set(NEW_URLS) | later_urls | REDESIGN_URLS]
+        prior = [r for r in inv['references'] if r['url'] not in NEW_URLS and r['url'] not in later_urls]
         # Prior-records digest re-pinned by the daily reference check on
         # 2 December 2026 (page-wide checked_on advance only), and again by
         # the targeted issue #218 source refresh on 3 December 2026, and
@@ -106,9 +104,7 @@ class FollowupInventoryTests(unittest.TestCase):
         # (page-wide checked_on advance only).
         # Re-pinned again by the daily reference check on 10 December 2026
         # (page-wide checked_on advance only).
-        # Re-pinned again on 11 December 2026 for the Lean Startup citation
-        # replacement (archived copy; original TLS certificate expired).
-        self.assertEqual(digest(prior), 'd393f248bba7689e425d6c93b0a247db4f8c28bdc13cd790e74741f5bf26ddbe')
+        self.assertEqual(digest(prior), 'a61f890b885dcba56cfcd2045de88429e1f0a99ecee79cd348cb499ece93cef9')
         self.assertEqual(digest(inv['history']), '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab')
         p = inv['page_passes'][PAGE]
         self.assertEqual(p['checked_on'], '2026-12-10')

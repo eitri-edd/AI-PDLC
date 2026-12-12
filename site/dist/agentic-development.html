@@ -10,8 +10,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400..600&family=Space+Grotesk:wght@300..700&display=swap">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="guide.css">
-  <script src="guide.js" defer></script>
   <script src="site.js" defer></script>
 </head>
 <body>
@@ -28,12 +26,8 @@
         <summary>Guide Navigation</summary>
         <nav aria-label="Guide">
           <p class="nav-label">Development Guide</p>
-          <a href="index.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5v-15Z M11.5 2.5V6H15 M7.5 9h5 M7.5 12h5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Playbook home</a>
-          <a href="ai-pdlc.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h11l-3-3m6 11H6l3 3M14 6l-3 3M6 14l3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>AI-SDLC</a>
-          <div class="nav-children">
-            <a href="product-discovery.html">Product Discovery</a>
-            <a href="product-implementation.html">Product Implementation</a>
-          </div>
+          <a href="index.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5v-15Z M11.5 2.5V6H15 M7.5 9h5 M7.5 12h5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Introduction</a>
+          <a href="transformation.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 3h5.5v5.5H3V3Zm8.5 0H17v5.5h-5.5V3ZM3 11.5h5.5V17H3v-5.5Zm8.5 0H17V17h-5.5v-5.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Organisation Transformation</a>
           <a href="concept.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m10 2 7 4-7 4-7-4 7-4Zm-7 8 7 4 7-4M3 14l7 4 7-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Concepts</a>
           <a href="agentic-development-overview.html" class="nav-parent-active"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="6.5" cy="7.5" r="2.5" stroke="currentColor" stroke-width="1.4"/><circle cx="13.5" cy="7.5" r="2.5" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 16.5c.6-2.6 2.2-4.2 4-4.2s3.4 1.6 4 4.2M9.5 16.5c.6-2.6 2.2-4.2 4-4.2s3.4 1.6 4 4.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Agentic Development</a>
           <div class="nav-children">
@@ -41,8 +35,12 @@
             <a href="agentic-development.html" aria-current="page">Collaboration</a>
             <a href="knowledge-factory.html">Knowledge Factory</a>
           </div>
-          <a href="tech-radar.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.4"/><path d="M10 10 14.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="14.5" cy="5.5" r="1.2" stroke="currentColor" stroke-width="1.4"/></svg>Tech Radar</a>
-          <a href="transformation.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 3h5.5v5.5H3V3Zm8.5 0H17v5.5h-5.5V3ZM3 11.5h5.5V17H3v-5.5Zm8.5 0H17V17h-5.5v-5.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Organisation Transformation</a>
+          <a href="tech-radar.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.4"/><path d="M10 10 14.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="14.5" cy="5.5" r="1.2" stroke="currentColor" stroke-width="1.4"/></svg>Tech Radar (Experimental)</a>
+          <a href="ai-pdlc.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h11l-3-3m6 11H6l3 3M14 6l-3 3M6 14l3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>AI-SDLC</a>
+          <div class="nav-children">
+            <a href="product-discovery.html">Project Discovery</a>
+            <a href="product-implementation.html">Product Implementation</a>
+          </div>
           <a href="eds-ai-workflow.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 4h5v4H3V4Zm9 8h5v4h-5v-4ZM8 6h6v6M6 8v6h6" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>EDS AI Workflow (Forge)</a>
           <div class="nav-children">
             <a href="eds-po-ba-harness.html">PO/BA Harness</a>
@@ -59,41 +57,10 @@
         <header class="article-header">
           <p class="eyebrow">Development Guide</p>
           <h1>Collaboration</h1>
-          <p class="lead">Hand the next developer enough to resume or review the work without your account, browser or chat. Share additional session state only when it solves a specific problem.</p>
+          <p class="lead">Hand over the work first: what needs to change, where the code stands and who takes the next step. Share the agent session only when the next person needs to see or steer the same run.</p>
+          <p>This page helps a developer <a href="#choose-a-pattern">choose what to share</a>, <a href="#worked-example">make a handover someone else can use</a>, and <a href="#team-operating-model">check that a collaboration tool behaves as expected</a>. It assumes you know Git branches and code review. For one person managing several agent tasks, see <a href="concept.html#supervise-agent-work">Supervise agent work</a>.</p>
         </header>
-        <details class="mobile-contents"><summary>On this page</summary><nav aria-label="On this page"><a href="#collaboration-start">Choose what to share</a><a href="#handoff-record">Write the handoff</a><a href="#collaboration-proof">Prove the transfer</a><a href="#detailed-guide">Detailed reference</a><a href="#sources">Sources</a></nav></details>
-        <section class="guide-path" id="collaboration-start" aria-labelledby="collaboration-start-title">
-          <h2 id="collaboration-start-title">Choose what to share</h2>
-          <ul class="guide-cards" role="list">
-            <li><p class="guide-tag">Continue or review</p><h3>Hand over the work record</h3>
-              <p>Default to an exact Git commit the next developer can access, the issue and the check results. Use an approved patch if you cannot share a commit.</p></li>
-            <li><p class="guide-tag">Recover reasoning</p><h3>Share selected context</h3>
-              <p>Share the relevant decision or redacted transcript when the diff does not explain why. Treat a shared transcript as a record, not proof that someone else can edit or resume.</p></li>
-            <li><p class="guide-tag">Use the same runtime</p><h3>Share or transfer a live session</h3>
-              <p>Do this only when continuing needs state that cannot be reconstructed cheaply. Verify what persists, who can act and under whose identity, and how access is removed.</p></li>
-          </ul>
-        </section>
-        <section class="guide-path" id="handoff-record" aria-labelledby="handoff-record-title">
-          <h2 id="handoff-record-title">Write a handoff someone can use</h2>
-          <dl class="guide-fields" aria-label="Four-line work handoff">
-            <div><dt>Outcome</dt><dd>Issue and scope: what needs to change and what is explicitly excluded.</dd></div>
-            <div><dt>Candidate and evidence</dt><dd>Give the repository and exact commit SHA (Git’s fixed identifier for a version) that the next developer can open. A branch name is optional; it can move. For uncommitted work, share an approved patch with its base commit SHA and any approved files needed but not tracked by Git. Link the check results and say which version they cover.</dd></div>
-            <div><dt>Still unproven</dt><dd>Record failed, skipped or stale checks, missing or omitted files, and unresolved assumptions. If a required item cannot be shared, name the blocker and say the work cannot be resumed yet.</dd></div>
-            <div><dt>Whose decision now</dt><dd>Name the person responsible, the next safe action and any approval needed. The identity that runs a tool is not necessarily the person who requested it.</dd></div>
-          </dl><p class="guide-note">Checkpoint work before transferring a session. Do not pass tokens, credentials or unrelated logs. Give the next developer access through their own account and confirm it can be revoked.</p>
-        </section>
-        <section class="guide-path" id="collaboration-proof" aria-labelledby="collaboration-proof-title">
-          <h2 id="collaboration-proof-title">Prove the transfer before relying on it</h2>
-          <dl class="guide-fields" aria-label="Collaboration checks">
-            <div><dt>Resume</dt><dd>Ask a teammate who did not run the agent to use their own account to open the commit or recreate the work from the base commit, patch and shared files. Have them run a required check and identify the next decision without asking the original operator.</dd></div>
-            <div><dt>Parallel work</dt><dd>Use separate branches or worktrees, with explicit task boundaries and an integration owner. Re-run the relevant checks against the integrated candidate. Worktrees separate files for editing, not security permissions.</dd></div>
-            <div><dt>Access</dt><dd>Confirm who can read, steer and approve, including after an operator leaves the team. If shared-session controls are unclear, move the work record and start a new session.</dd></div>
-          </dl>
-          <p><a href="#product-capabilities">See the dated product reference</a> only after deciding which kind of sharing you need. Product documentation is not a test of your team’s configuration.</p>
-        </section>
-
-        <details class="guide-reference" id="detailed-guide"><summary>Open handoff patterns, diagrams and the dated product reference</summary>
-<!-- PAGE MAP START -->
+        <!-- PAGE MAP START -->
         <figure class="page-map page-map--route" aria-labelledby="page-map-caption" aria-describedby="page-map-note">
           <figcaption id="page-map-caption">This page at a glance</figcaption>
           <p id="page-map-note" class="page-map-note">Find what to hand over, how to share a live session or move work to the cloud, and what to test before relying on either.</p>
@@ -105,7 +72,19 @@
           </ol>
         </figure>
         <!-- PAGE MAP END -->
-
+        <details class="mobile-contents">
+          <summary>On this page</summary>
+          <nav aria-label="On this page"><a href="#handover-problem">What a handover leaves behind</a>
+<a href="#three-dimensions">Three things a session can share</a>
+<a href="#choose-a-pattern">Choose how much of the session to share</a>
+<a href="#collaboration-workflows">Coordinate people and runtimes</a>
+<a href="#product-capabilities">How products support collaboration</a>
+<a href="#team-operating-model">Apply the patterns in a team</a>
+<a href="#worked-example">Hand over a work item</a>
+<a href="#learn-from-completed-work">Learn from completed work</a>
+<a href="#what-the-evidence-supports">What the evidence supports</a>
+<a href="#sources">Sources</a></nav>
+        </details>
         <svg class="diagram-defs" width="0" height="0" aria-hidden="true" focusable="false">
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#64748b"/></marker>
@@ -207,9 +186,7 @@
           <p>The investigation was not a benchmark: it did not measure time, cost or effort, or compare delivery outcomes. The repository’s <code>site/agentic-development-review-2026-11-30.md</code> records the method and results; the issue states what the investigation set out to answer. <a href="#source-10" aria-label="Source 10: GitHub, issue 197">[10]</a></p>
                 <p class="next-step"><strong>Next step:</strong> Pick one in-flight task and hand it over through its issue and branch. If the receiver cannot continue, identify whether they lack a decision, a file or a permission before choosing a shared-session tool.</p>
         </section>
-
-</details>
-<section id="sources">
+        <section id="sources">
           <h2>Sources</h2>
           <p class="source-check-date">References last checked: <time datetime="2026-12-10">10 December 2026</time>.</p>
           <ol class="source-list">
@@ -244,7 +221,18 @@
         <footer class="article-footer"><span><a href="index.html#about-guidance">About this guidance</a></span><span>AI-Software Development Lifecycle</span><span>EDS</span></footer>
       </article>
     </main>
-    <aside class="page-contents"><nav aria-label="On this page"><p>On this page</p><a href="#collaboration-start">Choose what to share</a><a href="#handoff-record">Write the handoff</a><a href="#collaboration-proof">Prove the transfer</a><a href="#detailed-guide">Detailed reference</a><a href="#sources">Sources</a></nav></aside>
+    <aside class="page-contents">
+      <nav aria-label="On this page"><p>On this page</p><a href="#handover-problem">What a handover leaves behind</a>
+<a href="#three-dimensions">Three things a session can share</a>
+<a href="#choose-a-pattern">Choose how much of the session to share</a>
+<a href="#collaboration-workflows">Coordinate people and runtimes</a>
+<a href="#product-capabilities">How products support collaboration</a>
+<a href="#team-operating-model">Apply the patterns in a team</a>
+<a href="#worked-example">Hand over a work item</a>
+<a href="#learn-from-completed-work">Learn from completed work</a>
+<a href="#what-the-evidence-supports">What the evidence supports</a>
+<a href="#sources">Sources</a></nav>
+    </aside>
   </div>
 </body>
 </html>

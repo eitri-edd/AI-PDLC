@@ -181,12 +181,6 @@ class HarnessSandboxTests(unittest.TestCase):
                 expected = (before['nav'][:3] + [('agentic-development-overview.html', 'Agentic Development')]
                             + [('concept-maturity.html', 'AI Maturity'), ('agentic-development.html', 'Collaboration'), ('knowledge-factory.html', 'Knowledge Factory')]
                             + [('tech-radar.html', 'Tech Radar (Experimental)')] + before['nav'][8:])
-                expected = ([("index.html", "Playbook home"), ("ai-pdlc.html", "AI-SDLC"),
-                                     ("product-discovery.html", "Product Discovery"),
-                                     ("product-implementation.html", "Product Implementation")]
-                                    + expected[2:7] + [("tech-radar.html", "Tech Radar"),
-                                                       ("transformation.html", "Organisation Transformation")]
-                                    + expected[11:])
                 self.assertEqual([(a.attrs.get('href'), text(a)) for a in nav.elements('a')], expected)
                 self.assertEqual([(n.attrs.get('datetime'), text(n)) for n in doc.root.elements('time')], before['dates'])
 

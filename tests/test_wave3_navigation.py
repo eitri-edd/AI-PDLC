@@ -24,10 +24,9 @@ class Wave3NavigationTests(unittest.TestCase):
                 self.assertEqual(hrefs.count('tech-radar.html'), 1, name)
                 radar_index = hrefs.index('tech-radar.html')
                 self.assertEqual(hrefs[radar_index - 1], 'knowledge-factory.html', name)
-                self.assertEqual(hrefs[:4], ['index.html', 'ai-pdlc.html', 'product-discovery.html', 'product-implementation.html'], name)
-                self.assertEqual(hrefs[radar_index + 1], 'transformation.html', name)
+                self.assertEqual(hrefs[radar_index + 1], 'ai-pdlc.html', name)
                 radar = next(a for a in nav.elements('a') if a.attrs.get('href') == 'tech-radar.html')
-                self.assertEqual(normalise(radar.text()), 'Tech Radar', name)
+                self.assertEqual(normalise(radar.text()), 'Tech Radar (Experimental)', name)
                 self.assertFalse(any(a.attrs.get('aria-current') == 'location' for a in nav.elements('a')), name)
                 current = [a.attrs.get('href') for a in nav.elements('a') if a.attrs.get('aria-current') == 'page']
                 self.assertLessEqual(len(current), 1, name)
