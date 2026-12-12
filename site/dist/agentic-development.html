@@ -59,30 +59,40 @@
         <header class="article-header">
           <p class="eyebrow">Development Guide</p>
           <h1>Collaboration</h1>
-          <p class="lead">Make agent work easy for another developer to inspect and continue, even if they cannot see the original chat.</p>
-          <p>This page helps a developer <a href="#choose-a-pattern">choose what to share</a>, <a href="#worked-example">make a handover someone else can use</a>, and <a href="#team-operating-model">check that a collaboration tool behaves as expected</a>. It assumes you know Git branches and code review. For one person managing several agent tasks, see <a href="concept.html#supervise-agent-work">Supervise agent work</a>.</p>
+          <p class="lead">Hand the next developer enough to resume or review the work without your account, browser or chat. Share additional session state only when it solves a specific problem.</p>
         </header>
-        <details class="mobile-contents"><summary>On this page</summary><nav aria-label="On this page"><a href="#collaboration-start">Hand off the work before the session</a><a href="#detailed-guide">Detailed playbook</a><a href="#sources">Sources</a></nav></details>
+        <details class="mobile-contents"><summary>On this page</summary><nav aria-label="On this page"><a href="#collaboration-start">Choose what to share</a><a href="#handoff-record">Write the handoff</a><a href="#collaboration-proof">Prove the transfer</a><a href="#detailed-guide">Detailed reference</a><a href="#sources">Sources</a></nav></details>
         <section class="guide-path" id="collaboration-start" aria-labelledby="collaboration-start-title">
-        <h2 id="collaboration-start-title">Hand off the work before the session</h2>
-        <ol class="guide-steps">
-        <li>
-        <h3>Record the checkpoint</h3>
-        <p>Link the task and spec, Git commit or diff, uncommitted work, the checks run and what those checks did not establish.</p>
-        </li>
-        <li>
-        <h3>Name the decision and next owner</h3>
-        <p>State what remains open, which action is safe next and who is responsible. Separate who requests a run from the identity that executes it.</p>
-        </li>
-        <li>
-        <h3>Share only the missing capability</h3>
-        <p>A work record may be enough. Share a transcript for useful context, or a live session only when someone needs runtime state or shared control. Grant individual access; never forward credentials.</p>
-        </li>
-        </ol>
-        <p class="guide-note"><strong>Check the handoff:</strong> can the next developer find the exact revision, reproduce the relevant check and tell what they can act on without asking the original operator?</p>
+          <h2 id="collaboration-start-title">Choose what to share</h2>
+          <ul class="guide-cards" role="list">
+            <li><p class="guide-tag">Continue or review</p><h3>Hand over the work record</h3>
+              <p>Default to a Git checkpoint or reviewed patch, the issue and the checks. It is usually enough to continue from a new session.</p></li>
+            <li><p class="guide-tag">Recover reasoning</p><h3>Share selected context</h3>
+              <p>Share the relevant decision or redacted transcript when the diff does not explain why. Treat a shared transcript as a record, not proof that someone else can edit or resume.</p></li>
+            <li><p class="guide-tag">Use the same runtime</p><h3>Share or transfer a live session</h3>
+              <p>Do this only when continuing needs state that cannot be reconstructed cheaply. Verify what persists, who can act and under whose identity, and how access is removed.</p></li>
+          </ul>
+        </section>
+        <section class="guide-path" id="handoff-record" aria-labelledby="handoff-record-title">
+          <h2 id="handoff-record-title">Write a handoff someone can use</h2>
+          <dl class="guide-fields" aria-label="Four-line work handoff">
+            <div><dt>Outcome</dt><dd>Issue and scope: what needs to change and what is explicitly excluded.</dd></div>
+            <div><dt>Candidate and evidence</dt><dd>Repository, branch or commit; any uncommitted changes or relevant artefacts; checks run, status and where to find results.</dd></div>
+            <div><dt>Still unproven</dt><dd>What failed, what was not run, what might be stale, and which assumptions the next developer must not treat as settled.</dd></div>
+            <div><dt>Whose decision now</dt><dd>Name the person responsible, the next safe action and any approval needed. The identity that runs a tool is not necessarily the person who requested it.</dd></div>
+          </dl><p class="guide-note">Checkpoint work before transferring a session. Do not pass tokens, credentials or unrelated logs. Give the next developer access through their own account and confirm it can be revoked.</p>
+        </section>
+        <section class="guide-path" id="collaboration-proof" aria-labelledby="collaboration-proof-title">
+          <h2 id="collaboration-proof-title">Prove the transfer before relying on it</h2>
+          <dl class="guide-fields" aria-label="Collaboration checks">
+            <div><dt>Resume</dt><dd>Ask a teammate who did not run the agent to find the exact revision, reproduce a required check and identify the next decision without asking the original operator.</dd></div>
+            <div><dt>Parallel work</dt><dd>Use separate branches or worktrees, with explicit task boundaries and an integration owner. Re-run the relevant checks against the integrated candidate. Worktrees separate files for editing, not security permissions.</dd></div>
+            <div><dt>Access</dt><dd>Confirm who can read, steer and approve, including after an operator leaves the team. If shared-session controls are unclear, move the work record and start a new session.</dd></div>
+          </dl>
+          <p><a href="#product-capabilities">See the dated product reference</a> only after deciding which kind of sharing you need. Product documentation is not a test of your team’s configuration.</p>
         </section>
 
-        <details class="guide-reference" id="detailed-guide"><summary>Open the detailed playbook and diagrams</summary>
+        <details class="guide-reference" id="detailed-guide"><summary>Open handoff patterns, diagrams and the dated product reference</summary>
 <!-- PAGE MAP START -->
         <figure class="page-map page-map--route" aria-labelledby="page-map-caption" aria-describedby="page-map-note">
           <figcaption id="page-map-caption">This page at a glance</figcaption>
@@ -234,7 +244,7 @@
         <footer class="article-footer"><span><a href="index.html#about-guidance">About this guidance</a></span><span>AI-Software Development Lifecycle</span><span>EDS</span></footer>
       </article>
     </main>
-    <aside class="page-contents"><nav aria-label="On this page"><p>On this page</p><a href="#collaboration-start">Hand off the work before the session</a><a href="#detailed-guide">Detailed playbook</a><a href="#sources">Sources</a></nav></aside>
+    <aside class="page-contents"><nav aria-label="On this page"><p>On this page</p><a href="#collaboration-start">Choose what to share</a><a href="#handoff-record">Write the handoff</a><a href="#collaboration-proof">Prove the transfer</a><a href="#detailed-guide">Detailed reference</a><a href="#sources">Sources</a></nav></aside>
   </div>
 </body>
 </html>

@@ -116,3 +116,23 @@
     font-weight: 700;
   }
 }
+
+/* Artefact fields group a short answer with the next action. */
+.guide-fields {
+  margin: 1rem 0;
+  border: 1px solid var(--border-strong);
+  border-radius: .75rem;
+  background: var(--surface-card);
+}
+.guide-fields > div {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) minmax(0, 3fr);
+  gap: .3rem 1rem;
+  padding: .8rem 1rem;
+}
+.guide-fields > div + div { border-top: 1px solid var(--border-subtle); }
+.guide-fields dt { font-weight: 720; }
+.guide-fields dd { margin: 0; line-height: 1.55; }
+@media (max-width: 38rem) {
+  .guide-fields > div { grid-template-columns: minmax(0, 1fr); }
+}

@@ -15,14 +15,14 @@
   <script src="site.js" defer></script>
 <style>
 .agent-flow { margin: 2rem 0; }
-.agent-flow svg { display: block; width: min(100%, 430px); height: auto; margin: 1rem auto; }
-.agent-flow .frame { fill: none; stroke: #637386; stroke-width: 1.5; stroke-dasharray: 6 5; }
+.agent-flow svg { display: block; width: min(100%, 460px); height: auto; margin: 1rem auto; }
 .agent-flow .node { fill: #f3f6fa; stroke: #52667c; stroke-width: 1.5; }
 .agent-flow .node-human { fill: #e8f2f4; stroke: #246477; }
 .agent-flow .route { fill: none; stroke: #344f66; stroke-width: 2; marker-end: url(#flow-arrow); }
 .agent-flow text { fill: #192e40; font-family: Inter, sans-serif; font-size: 17px; }
 .agent-flow .label { font-weight: 700; }
 .agent-flow .small { font-size: 16px; }
+.agent-flow .return { stroke-dasharray: 4 3; }
 .agent-flow figcaption { font-weight: 700; }
 </style>
 </head>
@@ -71,84 +71,86 @@
         <header class="article-header">
           <p class="eyebrow">Development Guide</p>
           <h1>Agentic Development</h1>
-          <p class="lead">An agent can choose its next action, use tools and adapt to feedback while working toward a goal. The team sets the scope, decides what needs verification, and owns the outcome.</p>
-          <p>This overview is for anyone involved in delivery. It explains how agent work differs from assistance, where people retain control and how to choose an appropriate level of autonomy.</p>
+          <p class="lead">Use an agent when a task benefits from adapting to feedback and you can limit what it can do. This guide shows how to commission a run, decide what it can do alone, and review what it returns.</p>
         </header>
-        <details class="mobile-contents"><summary>On this page</summary><nav aria-label="On this page"><a href="#bounded-run">Set up a bounded run</a><a href="#agent-practices">Operate as a team</a><a href="#detailed-guide">Detailed playbook</a><a href="#sources">Sources</a></nav></details>
+        <details class="mobile-contents"><summary>On this page</summary><nav aria-label="On this page"><a href="#choose-the-work">Choose how to do the work</a><a href="#bounded-run">Write the task brief</a><a href="#review-the-run">Review the result</a><a href="#agent-practices">Pick a follow-on guide</a><a href="#how-it-works">Run diagram</a><a href="#detailed-guide">Detailed reference</a><a href="#sources">Sources</a></nav></details>
+        <section class="guide-path" id="choose-the-work" aria-labelledby="choose-the-work-title">
+          <h2 id="choose-the-work-title">Choose the simplest way to do the work</h2>
+          <ul class="guide-cards" role="list">
+            <li><p class="guide-tag">Fixed steps</p><h3>Use a script</h3>
+              <p>When the decision rules and inputs are known, ordinary automation is easier to repeat and verify.</p></li>
+            <li><p class="guide-tag">One judgement</p><h3>Use an assistant</h3>
+              <p>Ask for a draft, explanation or options. A person chooses and performs the next action.</p></li>
+            <li><p class="guide-tag">Several steps</p><h3>Use an agent</h3>
+              <p>Give it a bounded goal when it needs to inspect results and choose what to do next. If nobody can tell whether it succeeded, narrow the task or keep a person in control.</p></li>
+          </ul>
+        </section>
         <section class="guide-path" id="bounded-run" aria-labelledby="bounded-run-title">
-        <h2 id="bounded-run-title">Set up a bounded run</h2>
-        <ol class="guide-steps">
-        <li>
-        <h3>Give the agent an outcome</h3>
-        <p>Provide the expected behaviour, current sources, permitted changes, and evidence to return. A chat assistant helps with one step; an agent can decide and carry out several.</p>
-        </li>
-        <li>
-        <h3>Limit what it can do</h3>
-        <p>Use the smallest useful permissions, tools, workspace and budget. Define when it must stop and ask instead of expanding the task or repeatedly retrying.</p>
-        </li>
-        <li>
-        <h3>Use feedback without confusing it with acceptance</h3>
-        <p>The agent can run tests and revise its changes. A separate check decides whether the candidate meets expectations. Keep evidence and the Git checkpoint together so someone else can continue.</p>
-        </li>
-        </ol>
-        </section>        <section class="guide-path" id="agent-practices" aria-labelledby="agent-practices-title">
-        <h2 id="agent-practices-title">Operate as a team</h2>
-        <ul class="guide-cards" role="list">
-        <li>
-        <p class="guide-tag">Delegate</p>
-        <h3><a href="concept-maturity.html">Choose oversight by task</a></h3>
-        <p>Increase freedom only when the checks, risk limits and recovery support it.</p>
-        </li>
-        <li>
-        <p class="guide-tag">Share</p>
-        <h3><a href="agentic-development.html">Hand work over</a></h3>
-        <p>Transfer the work record and access needed to continue, not someone’s credentials.</p>
-        </li>
-        <li>
-        <p class="guide-tag">Improve</p>
-        <h3><a href="knowledge-factory.html">Make a lesson reusable</a></h3>
-        <p>Turn repeated failures into evaluated, versioned improvements to the shared workflow.</p>
-        </li>
-        </ul>
+          <h2 id="bounded-run-title">Write the brief before giving access</h2>
+          <dl class="guide-fields" aria-label="Minimum task brief">
+            <div><dt>Outcome and acceptance</dt><dd>Name the behaviour or deliverable, who it is for, and what must be observable when the work is done.</dd></div>
+            <div><dt>Inputs</dt><dd>Link the current spec, decision record and starting revision. Mark assumptions and which source wins if instructions disagree.</dd></div>
+            <div><dt>Permissions</dt><dd>Name the workspace, tools, data and actions allowed. Enforce these outside the prompt. Keep production credentials and release actions out of the default workspace.</dd></div>
+            <div><dt>Stop rules</dt><dd>Set a budget and a named escalation owner. Require a pause for changes to scope, sensitive or irreversible actions, missing evidence or exhausted retries.</dd></div>
+            <div><dt>Return format</dt><dd>Ask for the candidate revision, what changed, checks and gaps, and the next decision. Avoid recording secrets in logs or handoff notes.</dd></div>
+          </dl>
         </section>
-
-        <section id="how-it-works">
+        <section class="guide-path" id="review-the-run" aria-labelledby="review-the-run-title">
+          <h2 id="review-the-run-title">What a finished run gives you</h2>
+          <dl class="guide-fields" aria-label="Review record">
+            <div><dt>Result</dt><dd>A checkpoint, diff or other artefact tied to the agreed task. A chat summary can point to it, but it cannot replace it.</dd></div>
+            <div><dt>Evidence</dt><dd>Checks run on the exact candidate, the results and anything not tested. If the author generated both the change and its tests, use an independent expectation or check that can fail even if those tests pass.</dd></div>
+            <div><dt>Decision</dt><dd>Record who accepts, requests changes or stops the work. Release is separate: an authorised person decides unless applicable policy delegates that class of release. Merge permission is not deploy permission.</dd></div>
+          </dl><p class="guide-note"><strong>Stop and return to the owner</strong> when the goal changes, a required check is unavailable, the next action exceeds permissions, or the budget is spent. Report the last safe state and the decision needed.</p>
+        </section>
+        <section class="guide-path" id="agent-practices" aria-labelledby="agent-practices-title">
+          <h2 id="agent-practices-title">Pick the follow-on guide</h2>
+          <ul class="guide-cards" role="list">
+            <li><p class="guide-tag">Oversight</p><h3><a href="concept-maturity.html">AI Maturity</a></h3>
+              <p>Decide when to review every diff and when independent evidence is enough for a bounded task.</p></li>
+            <li><p class="guide-tag">Handoff</p><h3><a href="agentic-development.html">Collaboration</a></h3>
+              <p>Let someone else resume work without inheriting your account or depending on the chat.</p></li>
+            <li><p class="guide-tag">Reuse</p><h3><a href="knowledge-factory.html">Knowledge Factory</a></h3>
+              <p>Test whether a lesson helps a future run before making it part of the shared workflow.</p></li>
+          </ul>
+          <p>Use this pattern inside <a href="product-implementation.html">Product Implementation</a>, after the <a href="ai-pdlc.html#delivery-agreement">Discovery handoff</a> agrees what should be built. For failure diagnosis, see <a href="concept.html#diagnose-agent-work">Concepts</a>.</p>
+        </section>
+<section id="how-it-works">
           <h2>How a bounded run works</h2>
-          <p>A run is a period of work by an agent on a task. The task owner agrees the scope and checks before the run; the people responsible for the environment put access, approval conditions and logging in place throughout it. The diagram shows the relationships, not a mandatory sequence of lifecycle stages.</p>
           <figure class="agent-flow" data-diagram="static" aria-labelledby="flow-caption" aria-describedby="flow-description">
-            <figcaption id="flow-caption">Figure 1. A bounded agent run</figcaption>
-            <svg viewBox="0 0 360 820" role="img" aria-labelledby="flow-title flow-desc">
-              <title id="flow-title">From a bounded goal to an authorised decision</title>
-              <desc id="flow-desc">A person sets the goal, context, limits and checks. Within controls and logging throughout the run, the agent acts and observes feedback, repeating as needed. If blocked or outside scope, it stops and returns to the owner. When the work is ready for review, it provides evidence for an authorised person or an approved policy to decide the next action. Acceptance and release are separate decisions.</desc>
-              <defs><marker id="flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#344f66"/></marker></defs>
-              <rect class="node node-human" x="30" y="10" width="300" height="88" rx="8"/>
-              <text class="label" x="180" y="36" text-anchor="middle">Person sets the task</text><text x="180" y="58" text-anchor="middle">Goal, context, limits</text><text x="180" y="81" text-anchor="middle">and checks</text>
-              <path class="route" d="M180 98 V115 H335 V200 H180 V206"/>
-              <rect class="frame" x="10" y="145" width="340" height="448" rx="12"/>
-              <text class="label small" x="180" y="165" text-anchor="middle">Controls and logging throughout run</text>
-              <text class="small" x="180" y="188" text-anchor="middle">Access, authorisation and conditions</text>
-              <rect class="node" x="45" y="208" width="270" height="78" rx="8"/>
-              <text class="label" x="180" y="235" text-anchor="middle">Agent acts</text><text x="180" y="258" text-anchor="middle">Uses permitted tools</text>
-              <path class="route" d="M45 245 H18 V475 H33"/>
-              <path class="route" d="M155 286 V319"/>
-              <rect class="node" x="45" y="321" width="270" height="78" rx="8"/>
-              <text class="label" x="180" y="348" text-anchor="middle">Agent observes</text><text x="180" y="371" text-anchor="middle">Results and feedback</text>
-              <path class="route" d="M205 321 V288"/><text class="small" x="216" y="307">repeat</text>
-              <path class="route" d="M120 399 V443"/><text class="small" x="68" y="419" text-anchor="middle">blocked /</text><text class="small" x="68" y="440" text-anchor="middle">out of scope</text>
-              <rect class="node node-human" x="35" y="445" width="135" height="88" rx="8"/>
-              <text class="label" x="102" y="467" text-anchor="middle">Stop</text><text class="small" x="102" y="490" text-anchor="middle">Return to owner</text><text class="small" x="102" y="513" text-anchor="middle">for next action</text>
-              <path class="route" d="M255 399 V443"/><text class="small" x="262" y="424">ready</text>
-              <rect class="node" x="190" y="445" width="135" height="88" rx="8"/>
-              <text class="label" x="257" y="467" text-anchor="middle">Evidence</text><text class="small" x="257" y="490" text-anchor="middle">Outputs, checks</text><text class="small" x="257" y="513" text-anchor="middle">and uncertainties</text>
-              <path class="route" d="M257 533 V635 H180 V659"/>
-              <rect class="node node-human" x="30" y="661" width="300" height="100" rx="8"/>
-              <text class="label" x="180" y="689" text-anchor="middle">Authorised decision</text><text x="180" y="712" text-anchor="middle">Person or approved policy</text><text class="small" x="180" y="735" text-anchor="middle">Acceptance and release are separate</text>
+            <figcaption id="flow-caption">A bounded run has a feedback loop and an exit.</figcaption>
+            <svg viewBox="0 0 360 402" role="img" aria-labelledby="flow-title flow-desc">
+              <title id="flow-title">From task brief to review or escalation</title>
+              <desc id="flow-desc">The owner sets scope and checks. The agent acts, observes and can repeat within its permissions and budget. It can stop during either action or observation. It returns evidence for review when ready or stops and escalates when blocked or out of scope. Review does not authorise release.</desc>
+              <defs><marker id="flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#344f66"/></marker></defs>
+              <rect class="node node-human" x="40" y="8" width="280" height="62" rx="10"/>
+              <text class="label" x="180" y="34" text-anchor="middle">Owner sets the task</text>
+              <text class="small" x="180" y="55" text-anchor="middle">Outcome, access, checks and limits</text>
+              <path class="route" d="M180 70 V95"/>
+              <rect class="node" x="62" y="97" width="236" height="58" rx="10"/>
+              <text class="label" x="180" y="122" text-anchor="middle">Agent acts</text>
+              <text class="small" x="180" y="143" text-anchor="middle">Uses allowed tools</text>
+              <path class="route" d="M180 155 V183"/>
+              <rect class="node" x="62" y="185" width="236" height="58" rx="10"/>
+              <text class="label" x="180" y="210" text-anchor="middle">Agent observes</text>
+              <text class="small" x="180" y="231" text-anchor="middle">Checks the result</text>
+              <path class="route return" data-flow="observe-to-act" d="M298 213 H326 V120 H301"/>
+              <path class="route" data-flow="act-to-stop" d="M62 125 H22 V297 H71 V323"/>
+              <path class="route" data-flow="observe-to-stop" d="M109 243 V323"/>
+              <path class="route" data-flow="observe-to-review" d="M248 243 V297 H272 V323"/>
+              <text class="small" x="55" y="278" text-anchor="middle">Blocked</text>
+              <text class="small" x="259" y="280">Ready</text>
+              <rect class="node node-human" x="8" y="325" width="160" height="64" rx="10"/>
+              <text class="label" x="88" y="351" text-anchor="middle">Stop and escalate</text>
+              <text class="small" x="88" y="373" text-anchor="middle">Last safe state</text>
+              <rect class="node node-human" x="192" y="325" width="160" height="64" rx="10"/>
+              <text class="label" x="272" y="351" text-anchor="middle">Return evidence</text>
+              <text class="small" x="272" y="373" text-anchor="middle">For review</text>
             </svg>
-            <p id="flow-description">A person sets the goal, context, limits and checks. Within access controls, authorisation conditions and logging throughout the run, the agent acts with permitted tools and observes results; feedback can lead to another action. If blocked or outside scope, the agent stops and returns to the owner for a next action. When the work is ready for review, it provides outputs, checks and uncertainties as evidence. An authorised person or an approved policy decides what happens next within its scope; people remain accountable for the policy and its operation. Accepting a change and authorising its release are separate decisions.</p>
+            <p id="flow-description">The agent can repeat steps while it stays within the agreed limits. If it cannot proceed safely during an action or after observing the result, it returns the last safe state and the decision needed. If ready, it returns evidence for review. Neither exit grants permission to release.</p>
           </figure>
-          <p>The owner should make stopping conditions and the route for unresolved questions explicit. A reviewer compares the output and recorded checks with the task’s requirements, considers missing or contradictory evidence and records the outcome and remaining concerns. An authorised person or an approved policy decides whether to accept the change within its permitted scope; the applicable release authority separately decides whether to release it.</p>
         </section>
-<details class="guide-reference" id="detailed-guide"><summary>Open the detailed playbook and diagrams</summary>
+        <details class="guide-reference" id="detailed-guide"><summary>Open supporting notes and tooling references</summary>
 
         <section id="what-it-means">
           <h2>What agentic development means</h2>
@@ -190,7 +192,7 @@
         <footer class="article-footer"><span><a href="index.html#about-guidance">About this guidance</a></span><span>AI-Software Development Lifecycle</span><span>EDS</span></footer>
       </article>
     </main>
-    <aside class="page-contents"><nav aria-label="On this page"><p>On this page</p><a href="#bounded-run">Set up a bounded run</a><a href="#agent-practices">Operate as a team</a><a href="#detailed-guide">Detailed playbook</a><a href="#sources">Sources</a></nav></aside>
+    <aside class="page-contents"><nav aria-label="On this page"><p>On this page</p><a href="#choose-the-work">Choose how to do the work</a><a href="#bounded-run">Write the task brief</a><a href="#review-the-run">Review the result</a><a href="#agent-practices">Pick a follow-on guide</a><a href="#how-it-works">Run diagram</a><a href="#detailed-guide">Detailed reference</a><a href="#sources">Sources</a></nav></aside>
   </div>
 </body>
 </html>

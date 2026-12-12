@@ -59,31 +59,40 @@
         <header class="article-header">
           <p class="eyebrow">Development Guide</p>
           <h1>Agentic Coding Maturity</h1>
-          <p class="lead">Choose how much supervision one task needs. The same team may delegate a routine change and closely supervise a consequential one.</p>
+          <p class="lead">Choose the least supervision you can justify for this task. Start with its impact, what you can verify, and how quickly you can recover. A higher level is neither a team rating nor a goal.</p>
           <p id="tech-scan-note">Use this ladder to choose oversight for a task, not to assign a rank to a team. The diagrams show possible setups, not requirements or tested deployments.</p>
           <p>For the practices behind each level, read <a href="concept.html#how-the-concepts-fit">How the concepts fit together</a> in Concepts.</p>
         </header>
-        <details class="mobile-contents"><summary>On this page</summary><nav aria-label="On this page"><a href="#oversight-start">Match oversight to risk and evidence</a><a href="#detailed-guide">Detailed playbook</a><a href="#sources">Sources</a></nav></details>
+        <details class="mobile-contents"><summary>On this page</summary><nav aria-label="On this page"><a href="#oversight-start">Set the ceiling</a><a href="#oversight-modes">Choose a review mode</a><a href="#prove-oversight">Pilot broader autonomy</a><a href="#delivery-system">Delivery system controls</a><a href="#detailed-guide">Detailed reference</a><a href="#sources">Sources</a></nav></details>
         <section class="guide-path" id="oversight-start" aria-labelledby="oversight-start-title">
-        <h2 id="oversight-start-title">Match oversight to risk and evidence</h2>
-        <ol class="guide-steps">
-        <li>
-        <h3>Start with what could go wrong</h3>
-        <p>Consider exposure, whether the change can be undone, and whether a failure would be visible in time. When important behaviour is ambiguous or hard to verify, keep a person in the loop.</p>
-        </li>
-        <li>
-        <h3>Delegate the work, keep the decision explicit</h3>
-        <p>Let the agent work between checkpoints only when scope, independent checks and a stop or recovery path are in place. Permission to code is not permission to merge or deploy.</p>
-        </li>
-        <li>
-        <h3>Expand after repeated evidence</h3>
-        <p>Watch representative changes, missed defects, escalations and recovery. Keep the existing review while evaluating a broader policy. Narrow scope again when evidence weakens or the environment changes.</p>
-        </li>
-        </ol>
-        <p><a href="#ladder">Compare the L0–L5 oversight patterns</a> for a specific task. No level is a team target.</p>
+          <h2 id="oversight-start-title">Set the ceiling before choosing a level</h2>
+          <dl class="guide-fields" aria-label="Oversight conditions">
+            <div><dt>Impact</dt><dd>How many people or systems could be affected? Sensitive data, permissions, release controls and hard-to-reverse actions need tighter boundaries and earlier approval.</dd></div>
+            <div><dt>Detectability</dt><dd>Can a reviewer or protected check catch the wrong behaviour on the candidate that will ship? If the author can weaken the required check, it is not independent evidence.</dd></div>
+            <div><dt>Recovery</dt><dd>Can someone halt the run or rollout, identify what changed and restore a safe state? If recovery is untested, do not raise autonomy on the strength of passing checks alone.</dd></div>
+          </dl><p class="guide-note">Run autonomy and release authority are different. A task may run unattended in a limited workspace and still need a person’s approval to merge or deploy.</p>
         </section>
-
-        <section id="delivery-system">
+        <section class="guide-path" id="oversight-modes" aria-labelledby="oversight-modes-title">
+          <h2 id="oversight-modes-title">Choose a review mode</h2>
+          <ul class="guide-cards" role="list">
+            <li><p class="guide-tag">L0–L2</p><h3>Review the work directly</h3>
+              <p>Use suggestions or delegate a bounded edit. Read the diff and check behaviour. Stay here if the task is novel, consequential or hard to verify.</p></li>
+            <li><p class="guide-tag">L3</p><h3>Review the evidence first</h3>
+              <p>Allow a scoped run between checkpoints when protected checks are demonstrably useful. Inspect code when evidence is missing, risk calls for it, or a report disagrees with the change.</p></li>
+            <li><p class="guide-tag">L4–L5</p><h3>Supervise the plan or exceptions</h3>
+              <p>Agree the broader plan and stop conditions first. Policy-based release is only for explicitly eligible changes; prove the system blocks ineligible changes and can stop and recover.</p></li>
+          </ul>
+          <p><a href="#ladder">Compare the full L0–L5 ladder</a> for the differences between adjacent levels.</p>
+        </section>
+        <section class="guide-path" id="prove-oversight" aria-labelledby="prove-oversight-title">
+          <h2 id="prove-oversight-title">Increase autonomy one task class at a time</h2>
+          <dl class="guide-fields" aria-label="Pilot and response">
+            <div><dt>Before</dt><dd>Record the task class, candidate, required checks, exceptions, and who can stop the run. Challenge checks with known failures before relying on them.</dd></div>
+            <div><dt>During</dt><dd>Keep the existing review on representative changes and see what the proposed evidence-first route would have missed. Measure review time, rework, interventions and failures that escaped. Include the cost of unsuccessful attempts.</dd></div>
+            <div><dt>After</dt><dd>Expand only when coverage and recovery support the change. Stop or step down if you cannot verify a required outcome. Step back if permissions, tools, data or task risk change, or if the checks miss important failures.</dd></div>
+          </dl>
+        </section>
+<section id="delivery-system">
         <h2>What the delivery system needs to support</h2>
         <p>You cannot delegate more than your delivery system can supervise. The team needs to know which revision passed, what was deployed and whether it can recover the last known good state. If checks run against one commit and release uses another, a passing pipeline cannot answer whether the released change was verified.</p>
         <p>Before broader or unattended delegation, confirm these controls with the repository and release owners:</p>
@@ -95,7 +104,7 @@
         <p>These controls also limit what a stolen developer or agent credential can do. Source control and pipeline access can span several systems, so check the effective permissions and not just the policy document.<a href="#source-14" aria-label="Source 14: Doist, Security incident in November 2026">[14]</a><a href="#source-15" aria-label="Source 15: 1Password, Update on a security incident involving 1Password’s backend systems">[15]</a> See <a href="concept.html#protect-workflow">Protecting the workflow itself</a> and the <a href="tech-scan-delivery.html">delivery scan</a>.</p>
         <p>Delivery practices matter beyond the pipeline. DORA reports an association between AI adoption and lower delivery stability; this does not set a universal level ceiling.<a href="#source-5" aria-label="Source 5: Google Cloud, Announcing the 2025 DORA Report">[5]</a> DORA names seven capabilities that magnify AI's benefits: a clear and communicated AI stance, healthy data ecosystems, AI-accessible internal data, user-centric focus, strong version control, small batches and quality internal platforms<a href="#source-5" aria-label="Source 5: Google Cloud, Announcing the 2025 DORA Report">[5]</a>. See <a href="transformation.html">Organisation Transformation</a> for how these fit together.</p>
       </section>
-<details class="guide-reference" id="detailed-guide"><summary>Open the detailed playbook and diagrams</summary>
+        <details class="guide-reference" id="detailed-guide"><summary>Open the full ladder, verification checks and failure signals</summary>
 <figure class="page-map page-map--route" aria-labelledby="page-map-caption" aria-describedby="page-map-note">
           <figcaption id="page-map-caption">This page at a glance</figcaption>
           <p id="page-map-note" class="page-map-note">Find the oversight you use today, check what would let you delegate more, then decide when to stop or return to closer review.</p>
@@ -408,7 +417,7 @@
         <footer class="article-footer"><span><a href="index.html#about-guidance">About this guidance</a></span><span>AI-Software Development Lifecycle</span><span>EDS</span></footer>
       </article>
     </main>
-    <aside class="page-contents"><nav aria-label="On this page"><p>On this page</p><a href="#oversight-start">Match oversight to risk and evidence</a><a href="#detailed-guide">Detailed playbook</a><a href="#sources">Sources</a></nav></aside>
+    <aside class="page-contents"><nav aria-label="On this page"><p>On this page</p><a href="#oversight-start">Set the ceiling</a><a href="#oversight-modes">Choose a review mode</a><a href="#prove-oversight">Pilot broader autonomy</a><a href="#delivery-system">Delivery system controls</a><a href="#detailed-guide">Detailed reference</a><a href="#sources">Sources</a></nav></aside>
   </div>
 </body>
 </html>
