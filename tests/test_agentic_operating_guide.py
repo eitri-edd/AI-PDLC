@@ -28,6 +28,8 @@ class AgenticOperatingGuideTests(unittest.TestCase):
             "agentic-development-overview", "bounded-run",
             "Outcome and acceptance", "Enforce these outside the prompt",
             "named escalation owner", "candidate revision",
+            "small change you can undo", "workspace separate from production",
+            "approved files in read-only mode", "Otherwise, do not run it",
         )
         self.assert_visible_text(
             "agentic-development-overview", "review-the-run",
@@ -42,13 +44,18 @@ class AgenticOperatingGuideTests(unittest.TestCase):
         self.assert_visible_text(
             "concept-maturity", "prove-oversight",
             "Keep the existing review", "Stop or step down",
+            "confirm that check fails", "exact candidate commit SHA",
+            "older commit", "required check is missing",
+            "reading the diff alone does not clear a required check",
         )
 
     def test_teammate_can_continue_under_their_own_identity(self):
         self.assert_visible_text(
             "agentic-development", "handoff-record",
             "Candidate and evidence", "Still unproven", "Whose decision now",
-            "their own account",
+            "their own account", "exact commit SHA",
+            "branch name is optional", "approved patch with its base commit SHA",
+            "not tracked by Git", "work cannot be resumed yet",
         )
         self.assert_visible_text(
             "agentic-development", "collaboration-proof",
@@ -59,6 +66,8 @@ class AgenticOperatingGuideTests(unittest.TestCase):
         self.assert_visible_text(
             "knowledge-factory", "prove-transfer",
             "total budget and retry opportunities", "fresh set", "keep the lesson local",
+            "same model and settings", "criteria you set in advance",
+            "results are mixed or missing", "required behaviour regresses",
         )
         self.assert_visible_text(
             "knowledge-factory", "publish-the-lesson",

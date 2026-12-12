@@ -78,7 +78,7 @@
             <li><p class="guide-tag">L0–L2</p><h3>Review the work directly</h3>
               <p>Use suggestions or delegate a bounded edit. Read the diff and check behaviour. Stay here if the task is novel, consequential or hard to verify.</p></li>
             <li><p class="guide-tag">L3</p><h3>Review the evidence first</h3>
-              <p>Allow a scoped run between checkpoints when protected checks are demonstrably useful. Inspect code when evidence is missing, risk calls for it, or a report disagrees with the change.</p></li>
+              <p>Delegate a limited run between checkpoints only after you <a href="#prove-oversight">prove the checks</a>. Start the review with those results, then inspect code where the task’s risk or the evidence warrants it.</p></li>
             <li><p class="guide-tag">L4–L5</p><h3>Supervise the plan or exceptions</h3>
               <p>Agree the broader plan and stop conditions first. Policy-based release is only for explicitly eligible changes; prove the system blocks ineligible changes and can stop and recover.</p></li>
           </ul>
@@ -87,10 +87,11 @@
         <section class="guide-path" id="prove-oversight" aria-labelledby="prove-oversight-title">
           <h2 id="prove-oversight-title">Increase autonomy one task class at a time</h2>
           <dl class="guide-fields" aria-label="Pilot and response">
-            <div><dt>Before</dt><dd>Record the task class, candidate, required checks, exceptions, and who can stop the run. Challenge checks with known failures before relying on them.</dd></div>
-            <div><dt>During</dt><dd>Keep the existing review on representative changes and see what the proposed evidence-first route would have missed. Measure review time, rework, interventions and failures that escaped. Include the cost of unsuccessful attempts.</dd></div>
+            <div><dt>Before</dt><dd>Record the kinds of changes in scope, required checks, exceptions and who can stop the run. A repository owner or separate reviewer controls the checks so the agent cannot weaken them. In an isolated pilot, deliberately break one behaviour a required check is meant to catch and confirm that check fails.</dd></div>
+            <div><dt>During</dt><dd>Keep the existing review on representative changes. Match each required result to the exact candidate commit SHA (Git’s identifier for that version). Note what reviewing the evidence first would have missed. Measure review time, rework, interventions and missed failures, including unsuccessful attempts.</dd></div>
             <div><dt>After</dt><dd>Expand only when coverage and recovery support the change. Stop or step down if you cannot verify a required outcome. Step back if permissions, tools, data or task risk change, or if the checks miss important failures.</dd></div>
           </dl>
+          <p class="guide-note"><strong>Hold acceptance</strong> if results are for an older commit, a required check is missing, or the agent could weaken that check. Restore independent verification and check the exact candidate again. While this is unresolved, return to direct review; reading the diff alone does not clear a required check.</p>
         </section>
 <section id="delivery-system">
         <h2>What the delivery system needs to support</h2>

@@ -87,10 +87,11 @@
         </section>
         <section class="guide-path" id="bounded-run" aria-labelledby="bounded-run-title">
           <h2 id="bounded-run-title">Write the brief before giving access</h2>
+          <p class="guide-note"><strong>For your first run:</strong> Pick a small change you can undo, with a known expected result. Use a workspace separate from production. Check the tool settings before starting: allow only the reading, editing and testing needed for the task. Leave out production credentials and access to merge or deploy. If you cannot verify the edit and test limits, ask the workspace owner. Until then, use the agent only if you can confirm it is restricted to approved files in read-only mode. Otherwise, do not run it.</p>
           <dl class="guide-fields" aria-label="Minimum task brief">
             <div><dt>Outcome and acceptance</dt><dd>Name the behaviour or deliverable, who it is for, and what must be observable when the work is done.</dd></div>
             <div><dt>Inputs</dt><dd>Link the current spec, decision record and starting revision. Mark assumptions and which source wins if instructions disagree.</dd></div>
-            <div><dt>Permissions</dt><dd>Name the workspace, tools, data and actions allowed. Enforce these outside the prompt. Keep production credentials and release actions out of the default workspace.</dd></div>
+            <div><dt>Permissions</dt><dd>Record the workspace, tools, data and actions allowed. Enforce these outside the prompt through the workspace and tool settings. A prompt saying “do not edit” does not remove write access.</dd></div>
             <div><dt>Stop rules</dt><dd>Set a budget and a named escalation owner. Require a pause for changes to scope, sensitive or irreversible actions, missing evidence or exhausted retries.</dd></div>
             <div><dt>Return format</dt><dd>Ask for the candidate revision, what changed, checks and gaps, and the next decision. Avoid recording secrets in logs or handoff notes.</dd></div>
           </dl>

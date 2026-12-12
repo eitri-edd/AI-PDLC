@@ -66,7 +66,7 @@
           <h2 id="collaboration-start-title">Choose what to share</h2>
           <ul class="guide-cards" role="list">
             <li><p class="guide-tag">Continue or review</p><h3>Hand over the work record</h3>
-              <p>Default to a Git checkpoint or reviewed patch, the issue and the checks. It is usually enough to continue from a new session.</p></li>
+              <p>Default to an exact Git commit the next developer can access, the issue and the check results. Use an approved patch if you cannot share a commit.</p></li>
             <li><p class="guide-tag">Recover reasoning</p><h3>Share selected context</h3>
               <p>Share the relevant decision or redacted transcript when the diff does not explain why. Treat a shared transcript as a record, not proof that someone else can edit or resume.</p></li>
             <li><p class="guide-tag">Use the same runtime</p><h3>Share or transfer a live session</h3>
@@ -77,15 +77,15 @@
           <h2 id="handoff-record-title">Write a handoff someone can use</h2>
           <dl class="guide-fields" aria-label="Four-line work handoff">
             <div><dt>Outcome</dt><dd>Issue and scope: what needs to change and what is explicitly excluded.</dd></div>
-            <div><dt>Candidate and evidence</dt><dd>Repository, branch or commit; any uncommitted changes or relevant artefacts; checks run, status and where to find results.</dd></div>
-            <div><dt>Still unproven</dt><dd>What failed, what was not run, what might be stale, and which assumptions the next developer must not treat as settled.</dd></div>
+            <div><dt>Candidate and evidence</dt><dd>Give the repository and exact commit SHA (Git’s fixed identifier for a version) that the next developer can open. A branch name is optional; it can move. For uncommitted work, share an approved patch with its base commit SHA and any approved files needed but not tracked by Git. Link the check results and say which version they cover.</dd></div>
+            <div><dt>Still unproven</dt><dd>Record failed, skipped or stale checks, missing or omitted files, and unresolved assumptions. If a required item cannot be shared, name the blocker and say the work cannot be resumed yet.</dd></div>
             <div><dt>Whose decision now</dt><dd>Name the person responsible, the next safe action and any approval needed. The identity that runs a tool is not necessarily the person who requested it.</dd></div>
           </dl><p class="guide-note">Checkpoint work before transferring a session. Do not pass tokens, credentials or unrelated logs. Give the next developer access through their own account and confirm it can be revoked.</p>
         </section>
         <section class="guide-path" id="collaboration-proof" aria-labelledby="collaboration-proof-title">
           <h2 id="collaboration-proof-title">Prove the transfer before relying on it</h2>
           <dl class="guide-fields" aria-label="Collaboration checks">
-            <div><dt>Resume</dt><dd>Ask a teammate who did not run the agent to find the exact revision, reproduce a required check and identify the next decision without asking the original operator.</dd></div>
+            <div><dt>Resume</dt><dd>Ask a teammate who did not run the agent to use their own account to open the commit or recreate the work from the base commit, patch and shared files. Have them run a required check and identify the next decision without asking the original operator.</dd></div>
             <div><dt>Parallel work</dt><dd>Use separate branches or worktrees, with explicit task boundaries and an integration owner. Re-run the relevant checks against the integrated candidate. Worktrees separate files for editing, not security permissions.</dd></div>
             <div><dt>Access</dt><dd>Confirm who can read, steer and approve, including after an operator leaves the team. If shared-session controls are unclear, move the work record and start a new session.</dd></div>
           </dl>
