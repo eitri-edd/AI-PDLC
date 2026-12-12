@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="$description">
+  <title>$title · AI-SDLC</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400..600&family=Space+Grotesk:wght@300..700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="agentic-editorial.css">
+  <script src="guide.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body class="agent-essay">
+  <a class="skip-link" href="#main">Skip to article</a>
+  <header class="essay-masthead">
+    <div class="essay-top">
+      <div class="essay-identity">$identity</div>
+      <details class="essay-menu">
+        <summary>All playbook pages</summary>
+        $site_navigation
+      </details>
+    </div>
+    <nav class="essay-series" aria-label="Agentic Development chapters">
+      <span>ENGINEERING GUIDE</span>
+      <ol>$series</ol>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <article class="essay-article">
+      <header class="essay-hero">
+        <p class="essay-kicker">AGENTIC DEVELOPMENT <span aria-hidden="true">/</span> $chapter OF 04 <span aria-hidden="true">·</span> $title</p>
+        <h1>$headline</h1>
+        <p class="essay-dek">$description</p>
+      </header>
+      <div class="essay-layout">
+        <aside class="essay-index">
+          <nav aria-label="On this page">
+            <p>In this article</p>
+            <ol>$contents</ol>
+            <a class="essay-index-appendix" href="#detailed-guide">Technical appendix</a>
+            <a class="essay-index-appendix" href="#sources">Sources</a>
+          </nav>
+        </aside>
+        <details class="essay-index-mobile">
+          <summary>In this article</summary>
+          <nav aria-label="On this page">
+            <ol>$contents</ol>
+            <a class="essay-index-appendix" href="#detailed-guide">Technical appendix</a>
+            <a class="essay-index-appendix" href="#sources">Sources</a>
+          </nav>
+        </details>
+        <div class="essay-story">
+          $story
+          <nav class="essay-next" aria-label="Continue through the series">$next</nav>
+          <details class="essay-appendix" id="detailed-guide">
+            <summary>Technical appendix <span>Detailed patterns, diagrams and earlier reference material</span></summary>
+            <div class="essay-legacy concept-article">
+              $reference
+            </div>
+          </details>
+          $sources
+          <footer class="essay-article-end">Agentic Development · $chapter of 04</footer>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="essay-footer"><a href="index.html">AI-SDLC Playbook</a><span>Enterprise Digital Services</span></footer>
+</body>
+</html>

@@ -3,29 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Choose how much of a coding task to delegate: compare L0 to L5 by who checks the work, what evidence they use and who can release it.">
-  <title>Agentic Coding Maturity · AI-SDLC</title>
+  <meta name="description" content="More autonomy shifts what a developer has to check. Choose it by the risk of one task, the quality of your evidence, and how you recover when a run goes wrong.">
+  <title>AI Maturity · AI-SDLC</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400..600&family=Space+Grotesk:wght@300..700&display=swap">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="agentic-editorial.css">
   <script src="guide.js" defer></script>
   <script src="site.js" defer></script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="identity" href="index.html" aria-label="AI Software Development Lifecycle (AI-SDLC) introduction"><svg class="identity-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4.5h6a3 3 0 0 1 3 3V21a4 4 0 0 0-4-3H4V4.5Zm16 0h-4a3 3 0 0 0-3 3V21a4 4 0 0 1 4-3h3V4.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span class="identity-full">AI Software Development Lifecycle (AI-SDLC)</span><span class="identity-short">AI-SDLC</span></a>
+<body class="agent-essay">
+  <a class="skip-link" href="#main">Skip to article</a>
+  <header class="essay-masthead">
+    <div class="essay-top">
+      <div class="essay-identity"><a class="identity" href="index.html" aria-label="AI Software Development Lifecycle (AI-SDLC) introduction"><svg class="identity-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4.5h6a3 3 0 0 1 3 3V21a4 4 0 0 0-4-3H4V4.5Zm16 0h-4a3 3 0 0 0-3 3V21a4 4 0 0 1 4-3h3V4.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span class="identity-full">AI Software Development Lifecycle (AI-SDLC)</span><span class="identity-short">AI-SDLC</span></a>
       <span class="organisation"><span class="organisation-full">Enterprise Digital Services (EDS)</span><span class="organisation-short">EDS</span></span>
-    </div>
-  </header>
-  <div class="page-layout">
-    <aside class="sidebar">
-      <details class="site-navigation" open>
-        <summary>Guide Navigation</summary>
+</div>
+      <details class="essay-menu">
+        <summary>All playbook pages</summary>
         <nav aria-label="Guide">
           <p class="nav-label">Development Guide</p>
           <a href="index.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5v-15Z M11.5 2.5V6H15 M7.5 9h5 M7.5 12h5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Playbook home</a>
@@ -51,48 +48,95 @@
           <a href="training-maintenance.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3.5 1.5 7.5 10 11.5l8.5-4-8.5-4ZM5 9.2v4.3c1.4 1.3 3.1 2 5 2s3.6-.7 5-2V9.2M18.5 7.5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Training</a>
           <a href="about.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.4"/><path d="M10 9v5M10 6v.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>About</a>
         </nav>
+
       </details>
-    </aside>
-    <main id="main" tabindex="-1">
-      <article class="concept-article tech-scan-article">
-        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Introduction</a><span aria-hidden="true">/</span><a href="agentic-development-overview.html">Agentic Development</a><span aria-hidden="true">/</span><span aria-current="page">AI Maturity</span></nav>
-        <header class="article-header">
-          <p class="eyebrow">Development Guide</p>
-          <h1>Agentic Coding Maturity</h1>
-          <p class="lead">Choose the least supervision you can justify for this task. Start with its impact, what you can verify, and how quickly you can recover. A higher level is neither a team rating nor a goal.</p>
-          <p id="tech-scan-note">Use this ladder to choose oversight for a task, not to assign a rank to a team. The diagrams show possible setups, not requirements or tested deployments.</p>
-          <p>For the practices behind each level, read <a href="concept.html#how-the-concepts-fit">How the concepts fit together</a> in Concepts.</p>
-        </header>
-        <details class="mobile-contents"><summary>On this page</summary><nav aria-label="On this page"><a href="#oversight-start">Set the ceiling</a><a href="#oversight-modes">Choose a review mode</a><a href="#prove-oversight">Pilot broader autonomy</a><a href="#delivery-system">Delivery system controls</a><a href="#detailed-guide">Detailed reference</a><a href="#sources">Sources</a></nav></details>
-        <section class="guide-path" id="oversight-start" aria-labelledby="oversight-start-title">
-          <h2 id="oversight-start-title">Set the ceiling before choosing a level</h2>
-          <dl class="guide-fields" aria-label="Oversight conditions">
-            <div><dt>Impact</dt><dd>How many people or systems could be affected? Sensitive data, permissions, release controls and hard-to-reverse actions need tighter boundaries and earlier approval.</dd></div>
-            <div><dt>Detectability</dt><dd>Can a reviewer or protected check catch the wrong behaviour on the candidate that will ship? If the author can weaken the required check, it is not independent evidence.</dd></div>
-            <div><dt>Recovery</dt><dd>Can someone halt the run or rollout, identify what changed and restore a safe state? If recovery is untested, do not raise autonomy on the strength of passing checks alone.</dd></div>
-          </dl><p class="guide-note">Run autonomy and release authority are different. A task may run unattended in a limited workspace and still need a person’s approval to merge or deploy.</p>
-        </section>
-        <section class="guide-path" id="oversight-modes" aria-labelledby="oversight-modes-title">
-          <h2 id="oversight-modes-title">Choose a review mode</h2>
-          <ul class="guide-cards" role="list">
-            <li><p class="guide-tag">L0–L2</p><h3>Review the work directly</h3>
-              <p>Use suggestions or delegate a bounded edit. Read the diff and check behaviour. Stay here if the task is novel, consequential or hard to verify.</p></li>
-            <li><p class="guide-tag">L3</p><h3>Review the evidence first</h3>
-              <p>Delegate a limited run between checkpoints only after you <a href="#prove-oversight">prove the checks</a>. Start the review with those results, then inspect code where the task’s risk or the evidence warrants it.</p></li>
-            <li><p class="guide-tag">L4–L5</p><h3>Supervise the plan or exceptions</h3>
-              <p>Agree the broader plan and stop conditions first. Policy-based release is only for explicitly eligible changes; prove the system blocks ineligible changes and can stop and recover.</p></li>
-          </ul>
-          <p><a href="#ladder">Compare the full L0–L5 ladder</a> for the differences between adjacent levels.</p>
-        </section>
-        <section class="guide-path" id="prove-oversight" aria-labelledby="prove-oversight-title">
-          <h2 id="prove-oversight-title">Increase autonomy one task class at a time</h2>
-          <dl class="guide-fields" aria-label="Pilot and response">
-            <div><dt>Before</dt><dd>Record the kinds of changes in scope, required checks, exceptions and who can stop the run. A repository owner or separate reviewer controls the checks so the agent cannot weaken them. In an isolated pilot, deliberately break one behaviour a required check is meant to catch and confirm that check fails.</dd></div>
-            <div><dt>During</dt><dd>Keep the existing review on representative changes. Match each required result to the exact candidate commit SHA (Git’s identifier for that version). Note what reviewing the evidence first would have missed. Measure review time, rework, interventions and missed failures, including unsuccessful attempts.</dd></div>
-            <div><dt>After</dt><dd>Expand only when coverage and recovery support the change. Stop or step down if you cannot verify a required outcome. Step back if permissions, tools, data or task risk change, or if the checks miss important failures.</dd></div>
-          </dl>
-          <p class="guide-note"><strong>Hold acceptance</strong> if results are for an older commit, a required check is missing, or the agent could weaken that check. Restore independent verification and check the exact candidate again. While this is unresolved, return to direct review; reading the diff alone does not clear a required check.</p>
-        </section>
+    </div>
+    <nav class="essay-series" aria-label="Agentic Development chapters">
+      <span>ENGINEERING GUIDE</span>
+      <ol><li><a href="agentic-development-overview.html"><span class="essay-number" aria-hidden="true">01</span> The bounded run</a></li><li><a href="concept-maturity.html" aria-current="page"><span class="essay-number" aria-hidden="true">02</span> Oversight</a></li><li><a href="agentic-development.html"><span class="essay-number" aria-hidden="true">03</span> Handoff</a></li><li><a href="knowledge-factory.html"><span class="essay-number" aria-hidden="true">04</span> Learning</a></li></ol>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <article class="essay-article">
+      <header class="essay-hero">
+        <p class="essay-kicker">AGENTIC DEVELOPMENT <span aria-hidden="true">/</span> 02 OF 04 <span aria-hidden="true">·</span> AI Maturity</p>
+        <h1>Delegate only what you can verify</h1>
+        <p class="essay-dek">More autonomy shifts what a developer has to check. Choose it by the risk of one task, the quality of your evidence, and how you recover when a run goes wrong.</p>
+      </header>
+      <div class="essay-layout">
+        <aside class="essay-index">
+          <nav aria-label="On this page">
+            <p>In this article</p>
+            <ol><li><a href="#chapter-oversight">Decide where a person steps in</a></li><li><a href="#chapter-levels">Choose how closely to review one task</a></li><li><a href="#chapter-evidence">Prove the check before relying on it</a></li><li><a href="#chapter-step-down">Keep a way to stop</a></li></ol>
+            <a class="essay-index-appendix" href="#detailed-guide">Technical appendix</a>
+            <a class="essay-index-appendix" href="#sources">Sources</a>
+          </nav>
+        </aside>
+        <details class="essay-index-mobile">
+          <summary>In this article</summary>
+          <nav aria-label="On this page">
+            <ol><li><a href="#chapter-oversight">Decide where a person steps in</a></li><li><a href="#chapter-levels">Choose how closely to review one task</a></li><li><a href="#chapter-evidence">Prove the check before relying on it</a></li><li><a href="#chapter-step-down">Keep a way to stop</a></li></ol>
+            <a class="essay-index-appendix" href="#detailed-guide">Technical appendix</a>
+            <a class="essay-index-appendix" href="#sources">Sources</a>
+          </nav>
+        </details>
+        <div class="essay-story">
+          <section id="chapter-oversight"><span class="essay-anchor" id="oversight-start" aria-hidden="true"></span><span class="essay-anchor" id="oversight-start-title" aria-hidden="true"></span>
+  <h2>Decide where a person steps in</h2>
+  <p>If an agent opens changes faster than the team can review them, starting more runs only grows the queue. But signing off on a green summary gives up the very check the team is waiting for. The useful question is which decisions still need a person, and what evidence would let that person focus on the parts that matter.</p>
+  <p>Set the limit for one kind of change in one environment. Ask what a wrong action could affect, how soon a check would find it and how much damage the team could reverse. A repeatable task with a clear expected result gives you more room to delegate than a change to permissions or an unresolved business rule. Keep closer review when the consequences are hard to detect or undo. That's what maturity means here: choosing and sustaining the right oversight, not running at the highest level.</p>
+</section>
+
+<section id="chapter-levels"><span class="essay-anchor" id="oversight-modes" aria-hidden="true"></span><span class="essay-anchor" id="oversight-modes-title" aria-hidden="true"></span>
+  <h2>Choose how closely to review one task</h2>
+  <p>The levels describe where supervision happens. An agent can edit and test on its own while a reviewer still reads every diff. It can also carry out several steps toward a goal without having permission to merge or deploy. Adding agents, installing a new tool or moving work to the cloud changes none of those decisions by itself.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Oversight by task level; scroll horizontally if needed">
+    <table class="essay-table">
+      <caption>What to delegate and what still needs review</caption>
+      <thead><tr><th scope="col">Level</th><th scope="col">What the agent does</th><th scope="col">Where the person steps in</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">L0 · Manual</th><td>No task delegation; autocomplete at most.</td><td>Writes the change and follows normal checks and review.</td></tr>
+        <tr><th scope="row">L1 · Draft</th><td>Drafts a small change on request.</td><td>Reads each line of the draft before using it.</td></tr>
+        <tr><th scope="row">L2 · Bounded edit</th><td>Edits, tests and retries within an agreed scope.</td><td>Reads every diff and checks the results.</td></tr>
+        <tr><th scope="row">L3 · Evidence first</th><td>Completes a scoped task and presents the evidence.</td><td>Starts with independent results and inspects the code wherever risks, policy or gaps require it.</td></tr>
+        <tr><th scope="row">L4 · Goal delegation</th><td>Plans and carries out several steps toward an agreed goal.</td><td>Sets boundaries, reviews the plan and final evidence, and decides exceptions and required approvals.</td></tr>
+        <tr><th scope="row">L5 · Release by policy</th><td>Uses an expressly authorised release route for an eligible low-risk change.</td><td>Monitors outcomes and can stop the route. Changes outside its scope still need the applicable decision.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Use L0–L2 for direct review, L3 to start with independent evidence, and L4–L5 for plan or exception review only where the controls allow it. The biggest shift is from reading every diff to starting with evidence. Make that shift only for the behaviour the checks actually cover. For the supporting roles and controls at each level, see the <a href="#ladder">full oversight ladder</a>.</p>
+</section>
+
+<section id="chapter-evidence"><span class="essay-anchor" id="prove-oversight" aria-hidden="true"></span><span class="essay-anchor" id="prove-oversight-title" aria-hidden="true"></span>
+  <h2>Prove the check before relying on it</h2>
+  <p>Start with one required behaviour. A separate reviewer derives the expected result from the agreed requirement, not from the agent’s patch, and controls the test and its reporting. In an isolated trial, deliberately break that behaviour and confirm the check rejects it. If the requirement permits different implementations, also confirm that a valid alternative still passes. Protecting a check prevents tampering; these trials tell you something about whether it checks the right thing.</p>
+  <figure class="essay-figure" id="essay-maturity-diagram">
+    <figcaption><span>FIGURE 01</span> Two inputs to acceptance: the exact change and a check the author cannot weaken.</figcaption>
+    <ol class="essay-diagram essay-diagram--steps" aria-label="Route from candidate change to a separate release decision">
+      <li>
+        <div class="essay-lanes">
+          <div class="essay-node"><strong>Candidate</strong><p>The agent returns the proposed change and its commit ID. Its own tests help it find and fix problems.</p></div>
+          <div class="essay-node"><strong>Independent check</strong><p>The reviewer or protected pipeline runs the required check against that exact commit and retains the result.</p></div>
+        </div>
+      </li>
+      <li class="essay-node"><strong>Acceptance decision</strong><p>Missing, stale, failing or author-editable evidence means hold and recheck. A valid result can support acceptance for what it covers.</p></li>
+      <li class="essay-node"><strong>Merge and release</strong><p>Proceed only through the applicable authorised decision. Passing checks do not grant permission.</p></li>
+    </ol>
+  </figure>
+  <p>Keep full review during the first runs and compare what it finds with what an evidence-first review would have found. Include failed or interrupted runs and the time spent correcting them. If a new commit replaces the candidate, verify the new commit. If a required result is missing or editable by the author, restore the independent check and rerun it; reading the diff alone does not clear it.</p>
+</section>
+
+<section id="chapter-step-down">
+  <h2>Keep a way to stop</h2>
+  <p>Before expanding delegation, name who can pause the run, where its results are recorded and how the team will recover. For a release route without per-change review, prove that it blocks ineligible changes and failed checks, that alerts reach the right person and that recovery restores a known safe state. Rehearse the stop before people depend on it.</p>
+  <p>Revisit the setting when permissions, tools or the consequences of an error change. If alerts stop, a required check misses important failures or recovery cannot contain the impact, pause the route and restore closer review. Fix and retest the failed control before bringing the route back. Use the <a href="knowledge-factory.html">Knowledge Factory</a> to test whether the fix belongs in the team’s reusable guidance.</p>
+</section>
+
+          <nav class="essay-next" aria-label="Continue through the series"><p class="essay-kicker">CONTINUE READING</p><a href="agentic-development.html"><strong>Collaboration</strong><span>Make a checkpoint another developer can use.</span></a></nav>
+          <details class="essay-appendix" id="detailed-guide">
+            <summary>Technical appendix <span>Detailed patterns, diagrams and earlier reference material</span></summary>
+            <div class="essay-legacy concept-article">
+              <p id="tech-scan-note">Use this ladder to choose oversight for a task, not to assign a rank to a team. The diagrams show possible setups, not requirements or tested deployments.</p>
 <section id="delivery-system">
         <h2>What the delivery system needs to support</h2>
         <p>You cannot delegate more than your delivery system can supervise. The team needs to know which revision passed, what was deployed and whether it can recover the last known good state. If checks run against one commit and release uses another, a passing pipeline cannot answer whether the released change was verified.</p>
@@ -105,7 +149,6 @@
         <p>These controls also limit what a stolen developer or agent credential can do. Source control and pipeline access can span several systems, so check the effective permissions and not just the policy document.<a href="#source-14" aria-label="Source 14: Doist, Security incident in November 2026">[14]</a><a href="#source-15" aria-label="Source 15: 1Password, Update on a security incident involving 1Password’s backend systems">[15]</a> See <a href="concept.html#protect-workflow">Protecting the workflow itself</a> and the <a href="tech-scan-delivery.html">delivery scan</a>.</p>
         <p>Delivery practices matter beyond the pipeline. DORA reports an association between AI adoption and lower delivery stability; this does not set a universal level ceiling.<a href="#source-5" aria-label="Source 5: Google Cloud, Announcing the 2025 DORA Report">[5]</a> DORA names seven capabilities that magnify AI's benefits: a clear and communicated AI stance, healthy data ecosystems, AI-accessible internal data, user-centric focus, strong version control, small batches and quality internal platforms<a href="#source-5" aria-label="Source 5: Google Cloud, Announcing the 2025 DORA Report">[5]</a>. See <a href="transformation.html">Organisation Transformation</a> for how these fit together.</p>
       </section>
-        <details class="guide-reference" id="detailed-guide"><summary>Open the full ladder, verification checks and failure signals</summary>
 <figure class="page-map page-map--route" aria-labelledby="page-map-caption" aria-describedby="page-map-note">
           <figcaption id="page-map-caption">This page at a glance</figcaption>
           <p id="page-map-note" class="page-map-note">Find the oversight you use today, check what would let you delegate more, then decide when to stop or return to closer review.</p>
@@ -392,8 +435,9 @@
         <p>The useful result is knowing what to improve, not announcing a level.<a href="#source-7" aria-label="Source 7: Martin Fowler, MaturityModel (bliki)">[7]</a> Use <a href="knowledge-factory.html">Knowledge Factory</a> to test a reusable improvement before making it a new default.</p>
       </section>
 
-</details>
-<section id="sources">
+            </div>
+          </details>
+          <section id="sources">
         <h2>Sources</h2>
         <p class="source-check-date">References last checked: <time datetime="2026-12-10">10 December 2026</time></p>
         <ol class="source-list">
@@ -414,11 +458,12 @@
           <li id="source-15"><a href="https://1password.com/blog/update-on-nov-2026-security-incident">1Password, Update on a security incident involving 1Password’s backend systems</a> — first-party incident report (25 November 2026): an employee’s corporate GitHub account was used to access source code and push malicious code, and the attacker reached the CI/CD system holding infrastructure secrets; vault contents were not accessed and a root-cause analysis is pending. Used in <a href="#delivery-system">What the delivery system needs to support</a>.</li>
         </ol>
       </section>
-        <p class="source-ref">Last editorial review: <time datetime="2026-12-09">9 December 2026</time>.</p>
-        <footer class="article-footer"><span><a href="index.html#about-guidance">About this guidance</a></span><span>AI-Software Development Lifecycle</span><span>EDS</span></footer>
-      </article>
-    </main>
-    <aside class="page-contents"><nav aria-label="On this page"><p>On this page</p><a href="#oversight-start">Set the ceiling</a><a href="#oversight-modes">Choose a review mode</a><a href="#prove-oversight">Pilot broader autonomy</a><a href="#delivery-system">Delivery system controls</a><a href="#detailed-guide">Detailed reference</a><a href="#sources">Sources</a></nav></aside>
-  </div>
+
+          <footer class="essay-article-end">Agentic Development · 02 of 04</footer>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="essay-footer"><a href="index.html">AI-SDLC Playbook</a><span>Enterprise Digital Services</span></footer>
 </body>
 </html>

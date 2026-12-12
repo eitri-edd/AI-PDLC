@@ -3,41 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Understand agentic development, how people bound an agent’s work, and how evidence supports authorised decisions.">
+  <meta name="description" content="A coding agent can choose its next move. Your job is to decide which moves are allowed, what would prove the result, and when the agent must stop.">
   <title>Agentic Development · AI-SDLC</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400..600&family=Space+Grotesk:wght@300..700&display=swap">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="agentic-editorial.css">
   <script src="guide.js" defer></script>
   <script src="site.js" defer></script>
-<style>
-.agent-flow { margin: 2rem 0; }
-.agent-flow svg { display: block; width: min(100%, 460px); height: auto; margin: 1rem auto; }
-.agent-flow .node { fill: #f3f6fa; stroke: #52667c; stroke-width: 1.5; }
-.agent-flow .node-human { fill: #e8f2f4; stroke: #246477; }
-.agent-flow .route { fill: none; stroke: #344f66; stroke-width: 2; marker-end: url(#flow-arrow); }
-.agent-flow text { fill: #192e40; font-family: Inter, sans-serif; font-size: 17px; }
-.agent-flow .label { font-weight: 700; }
-.agent-flow .small { font-size: 16px; }
-.agent-flow .return { stroke-dasharray: 4 3; }
-.agent-flow figcaption { font-weight: 700; }
-</style>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="identity" href="index.html" aria-label="AI Software Development Lifecycle (AI-SDLC) introduction"><svg class="identity-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4.5h6a3 3 0 0 1 3 3V21a4 4 0 0 0-4-3H4V4.5Zm16 0h-4a3 3 0 0 0-3 3V21a4 4 0 0 1 4-3h3V4.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span class="identity-full">AI Software Development Lifecycle (AI-SDLC)</span><span class="identity-short">AI-SDLC</span></a>
+<body class="agent-essay">
+  <a class="skip-link" href="#main">Skip to article</a>
+  <header class="essay-masthead">
+    <div class="essay-top">
+      <div class="essay-identity"><a class="identity" href="index.html" aria-label="AI Software Development Lifecycle (AI-SDLC) introduction"><svg class="identity-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4.5h6a3 3 0 0 1 3 3V21a4 4 0 0 0-4-3H4V4.5Zm16 0h-4a3 3 0 0 0-3 3V21a4 4 0 0 1 4-3h3V4.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span class="identity-full">AI Software Development Lifecycle (AI-SDLC)</span><span class="identity-short">AI-SDLC</span></a>
       <span class="organisation"><span class="organisation-full">Enterprise Digital Services (EDS)</span><span class="organisation-short">EDS</span></span>
-    </div>
-  </header>
-  <div class="page-layout">
-    <aside class="sidebar">
-      <details class="site-navigation" open>
-        <summary>Guide Navigation</summary>
+</div>
+      <details class="essay-menu">
+        <summary>All playbook pages</summary>
         <nav aria-label="Guide">
           <p class="nav-label">Development Guide</p>
           <a href="index.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5v-15Z M11.5 2.5V6H15 M7.5 9h5 M7.5 12h5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Playbook home</a>
@@ -63,97 +48,93 @@
           <a href="training-maintenance.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3.5 1.5 7.5 10 11.5l8.5-4-8.5-4ZM5 9.2v4.3c1.4 1.3 3.1 2 5 2s3.6-.7 5-2V9.2M18.5 7.5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Training</a>
           <a href="about.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.4"/><path d="M10 9v5M10 6v.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>About</a>
         </nav>
-      </details>
-    </aside>
-    <main id="main" tabindex="-1">
-      <article class="concept-article">
-        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Introduction</a><span aria-hidden="true">/</span><span aria-current="page">Agentic Development</span></nav>
-        <header class="article-header">
-          <p class="eyebrow">Development Guide</p>
-          <h1>Agentic Development</h1>
-          <p class="lead">Use an agent when a task benefits from adapting to feedback and you can limit what it can do. This guide shows how to commission a run, decide what it can do alone, and review what it returns.</p>
-        </header>
-        <details class="mobile-contents"><summary>On this page</summary><nav aria-label="On this page"><a href="#choose-the-work">Choose how to do the work</a><a href="#bounded-run">Write the task brief</a><a href="#review-the-run">Review the result</a><a href="#agent-practices">Pick a follow-on guide</a><a href="#how-it-works">Run diagram</a><a href="#detailed-guide">Detailed reference</a><a href="#sources">Sources</a></nav></details>
-        <section class="guide-path" id="choose-the-work" aria-labelledby="choose-the-work-title">
-          <h2 id="choose-the-work-title">Choose the simplest way to do the work</h2>
-          <ul class="guide-cards" role="list">
-            <li><p class="guide-tag">Fixed steps</p><h3>Use a script</h3>
-              <p>When the decision rules and inputs are known, ordinary automation is easier to repeat and verify.</p></li>
-            <li><p class="guide-tag">One judgement</p><h3>Use an assistant</h3>
-              <p>Ask for a draft, explanation or options. A person chooses and performs the next action.</p></li>
-            <li><p class="guide-tag">Several steps</p><h3>Use an agent</h3>
-              <p>Give it a bounded goal when it needs to inspect results and choose what to do next. If nobody can tell whether it succeeded, narrow the task or keep a person in control.</p></li>
-          </ul>
-        </section>
-        <section class="guide-path" id="bounded-run" aria-labelledby="bounded-run-title">
-          <h2 id="bounded-run-title">Write the brief before giving access</h2>
-          <p class="guide-note"><strong>For your first run:</strong> Pick a small change you can undo, with a known expected result. Use a workspace separate from production. Check the tool settings before starting: allow only the reading, editing and testing needed for the task. Leave out production credentials and access to merge or deploy. If you cannot verify the edit and test limits, ask the workspace owner. Until then, use the agent only if you can confirm it is restricted to approved files in read-only mode. Otherwise, do not run it.</p>
-          <dl class="guide-fields" aria-label="Minimum task brief">
-            <div><dt>Outcome and acceptance</dt><dd>Name the behaviour or deliverable, who it is for, and what must be observable when the work is done.</dd></div>
-            <div><dt>Inputs</dt><dd>Link the current spec, decision record and starting revision. Mark assumptions and which source wins if instructions disagree.</dd></div>
-            <div><dt>Permissions</dt><dd>Record the workspace, tools, data and actions allowed. Enforce these outside the prompt through the workspace and tool settings. A prompt saying “do not edit” does not remove write access.</dd></div>
-            <div><dt>Stop rules</dt><dd>Set a budget and a named escalation owner. Require a pause for changes to scope, sensitive or irreversible actions, missing evidence or exhausted retries.</dd></div>
-            <div><dt>Return format</dt><dd>Ask for the candidate revision, what changed, checks and gaps, and the next decision. Avoid recording secrets in logs or handoff notes.</dd></div>
-          </dl>
-        </section>
-        <section class="guide-path" id="review-the-run" aria-labelledby="review-the-run-title">
-          <h2 id="review-the-run-title">What a finished run gives you</h2>
-          <dl class="guide-fields" aria-label="Review record">
-            <div><dt>Result</dt><dd>A checkpoint, diff or other artefact tied to the agreed task. A chat summary can point to it, but it cannot replace it.</dd></div>
-            <div><dt>Evidence</dt><dd>Checks run on the exact candidate, the results and anything not tested. If the author generated both the change and its tests, use an independent expectation or check that can fail even if those tests pass.</dd></div>
-            <div><dt>Decision</dt><dd>Record who accepts, requests changes or stops the work. Release is separate: an authorised person decides unless applicable policy delegates that class of release. Merge permission is not deploy permission.</dd></div>
-          </dl><p class="guide-note"><strong>Stop and return to the owner</strong> when the goal changes, a required check is unavailable, the next action exceeds permissions, or the budget is spent. Report the last safe state and the decision needed.</p>
-        </section>
-        <section class="guide-path" id="agent-practices" aria-labelledby="agent-practices-title">
-          <h2 id="agent-practices-title">Pick the follow-on guide</h2>
-          <ul class="guide-cards" role="list">
-            <li><p class="guide-tag">Oversight</p><h3><a href="concept-maturity.html">AI Maturity</a></h3>
-              <p>Decide when to review every diff and when independent evidence is enough for a bounded task.</p></li>
-            <li><p class="guide-tag">Handoff</p><h3><a href="agentic-development.html">Collaboration</a></h3>
-              <p>Let someone else resume work without inheriting your account or depending on the chat.</p></li>
-            <li><p class="guide-tag">Reuse</p><h3><a href="knowledge-factory.html">Knowledge Factory</a></h3>
-              <p>Test whether a lesson helps a future run before making it part of the shared workflow.</p></li>
-          </ul>
-          <p>Use this pattern inside <a href="product-implementation.html">Product Implementation</a>, after the <a href="ai-pdlc.html#delivery-agreement">Discovery handoff</a> agrees what should be built. For failure diagnosis, see <a href="concept.html#diagnose-agent-work">Concepts</a>.</p>
-        </section>
-<section id="how-it-works">
-          <h2>How a bounded run works</h2>
-          <figure class="agent-flow" data-diagram="static" aria-labelledby="flow-caption" aria-describedby="flow-description">
-            <figcaption id="flow-caption">A bounded run has a feedback loop and an exit.</figcaption>
-            <svg viewBox="0 0 360 402" role="img" aria-labelledby="flow-title flow-desc">
-              <title id="flow-title">From task brief to review or escalation</title>
-              <desc id="flow-desc">The owner sets scope and checks. The agent acts, observes and can repeat within its permissions and budget. It can stop during either action or observation. It returns evidence for review when ready or stops and escalates when blocked or out of scope. Review does not authorise release.</desc>
-              <defs><marker id="flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#344f66"/></marker></defs>
-              <rect class="node node-human" x="40" y="8" width="280" height="62" rx="10"/>
-              <text class="label" x="180" y="34" text-anchor="middle">Owner sets the task</text>
-              <text class="small" x="180" y="55" text-anchor="middle">Outcome, access, checks and limits</text>
-              <path class="route" d="M180 70 V95"/>
-              <rect class="node" x="62" y="97" width="236" height="58" rx="10"/>
-              <text class="label" x="180" y="122" text-anchor="middle">Agent acts</text>
-              <text class="small" x="180" y="143" text-anchor="middle">Uses allowed tools</text>
-              <path class="route" d="M180 155 V183"/>
-              <rect class="node" x="62" y="185" width="236" height="58" rx="10"/>
-              <text class="label" x="180" y="210" text-anchor="middle">Agent observes</text>
-              <text class="small" x="180" y="231" text-anchor="middle">Checks the result</text>
-              <path class="route return" data-flow="observe-to-act" d="M298 213 H326 V120 H301"/>
-              <path class="route" data-flow="act-to-stop" d="M62 125 H22 V297 H71 V323"/>
-              <path class="route" data-flow="observe-to-stop" d="M109 243 V323"/>
-              <path class="route" data-flow="observe-to-review" d="M248 243 V297 H272 V323"/>
-              <text class="small" x="55" y="278" text-anchor="middle">Blocked</text>
-              <text class="small" x="259" y="280">Ready</text>
-              <rect class="node node-human" x="8" y="325" width="160" height="64" rx="10"/>
-              <text class="label" x="88" y="351" text-anchor="middle">Stop and escalate</text>
-              <text class="small" x="88" y="373" text-anchor="middle">Last safe state</text>
-              <rect class="node node-human" x="192" y="325" width="160" height="64" rx="10"/>
-              <text class="label" x="272" y="351" text-anchor="middle">Return evidence</text>
-              <text class="small" x="272" y="373" text-anchor="middle">For review</text>
-            </svg>
-            <p id="flow-description">The agent can repeat steps while it stays within the agreed limits. If it cannot proceed safely during an action or after observing the result, it returns the last safe state and the decision needed. If ready, it returns evidence for review. Neither exit grants permission to release.</p>
-          </figure>
-        </section>
-        <details class="guide-reference" id="detailed-guide"><summary>Open supporting notes and tooling references</summary>
 
-        <section id="what-it-means">
+      </details>
+    </div>
+    <nav class="essay-series" aria-label="Agentic Development chapters">
+      <span>ENGINEERING GUIDE</span>
+      <ol><li><a href="agentic-development-overview.html" aria-current="page"><span class="essay-number" aria-hidden="true">01</span> The bounded run</a></li><li><a href="concept-maturity.html"><span class="essay-number" aria-hidden="true">02</span> Oversight</a></li><li><a href="agentic-development.html"><span class="essay-number" aria-hidden="true">03</span> Handoff</a></li><li><a href="knowledge-factory.html"><span class="essay-number" aria-hidden="true">04</span> Learning</a></li></ol>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <article class="essay-article">
+      <header class="essay-hero">
+        <p class="essay-kicker">AGENTIC DEVELOPMENT <span aria-hidden="true">/</span> 01 OF 04 <span aria-hidden="true">·</span> Agentic Development</p>
+        <h1>Give an agent a task, not the keys</h1>
+        <p class="essay-dek">A coding agent can choose its next move. Your job is to decide which moves are allowed, what would prove the result, and when the agent must stop.</p>
+      </header>
+      <div class="essay-layout">
+        <aside class="essay-index">
+          <nav aria-label="On this page">
+            <p>In this article</p>
+            <ol><li><a href="#chapter-choose">Start with the simplest tool that can do the job</a></li><li><a href="#chapter-brief">Bound the run before giving access</a></li><li><a href="#chapter-loop">Let the agent loop. Keep the exit explicit.</a></li><li><a href="#chapter-review">Review the result, not the agent’s account of it</a></li></ol>
+            <a class="essay-index-appendix" href="#detailed-guide">Technical appendix</a>
+            <a class="essay-index-appendix" href="#sources">Sources</a>
+          </nav>
+        </aside>
+        <details class="essay-index-mobile">
+          <summary>In this article</summary>
+          <nav aria-label="On this page">
+            <ol><li><a href="#chapter-choose">Start with the simplest tool that can do the job</a></li><li><a href="#chapter-brief">Bound the run before giving access</a></li><li><a href="#chapter-loop">Let the agent loop. Keep the exit explicit.</a></li><li><a href="#chapter-review">Review the result, not the agent’s account of it</a></li></ol>
+            <a class="essay-index-appendix" href="#detailed-guide">Technical appendix</a>
+            <a class="essay-index-appendix" href="#sources">Sources</a>
+          </nav>
+        </details>
+        <div class="essay-story">
+          <section id="chapter-choose"><span class="essay-anchor" id="choose-the-work" aria-hidden="true"></span><span class="essay-anchor" id="choose-the-work-title" aria-hidden="true"></span><h2>Start with the simplest tool that can do the job</h2>
+  <p>A script follows steps you already know. An assistant helps you decide or draft one step. A coding agent can inspect a repository, choose a change, run a test and change course when the test fails. Reserve that freedom for tasks where reading the result really does change what should happen next. A model that writes good code does not remove the need to know what correct behaviour looks like.</p>
+  <p>Product Discovery answers whether an idea is worth building. The <a href="ai-pdlc.html#delivery-agreement">handoff</a> records what you committed to. Start a coding run in <a href="product-implementation.html">Product Implementation</a> when the intended behaviour is clear enough to check. If the goal changes, stop and take the decision back to its owner.</p>
+</section>
+<section id="chapter-brief"><span class="essay-anchor" id="bounded-run" aria-hidden="true"></span><span class="essay-anchor" id="bounded-run-title" aria-hidden="true"></span><h2>Bound the run before giving access</h2>
+  <p>Pick a small, reversible change with a known result for the first run. Use a workspace separate from production. Confirm the actual tool settings and allow only the files and actions the task needs. Keep production credentials, merge and deploy access out of the workspace. Writing “do not edit” in a prompt does not take away write permission.</p>
+  <p class="essay-note"><strong>If you cannot confirm the edit or test limits, ask the workspace owner.</strong> Use the agent for inspection only when the workspace restricts it to approved files in read-only mode. If you cannot confirm those limits either, do not run it.</p>
+  <dl class="essay-record" aria-label="Minimum run brief">
+    <div><dt>Outcome</dt><dd>Desired behaviour, what is out of scope, and the result an independent check should see.</dd></div>
+    <div><dt>Starting point</dt><dd>Current specification and starting commit, permitted files and tools, and which source wins if records disagree.</dd></div>
+    <div><dt>Stop and return</dt><dd>Time or retry limit, a named owner for decisions, and what to report: candidate, checks that ran, and what remains unknown.</dd></div>
+  </dl>
+</section>
+<section id="chapter-loop"><span class="essay-anchor" id="how-it-works" aria-hidden="true"></span><h2>Let the agent loop. Keep the exit explicit.</h2>
+  <p>Within the allowed workspace, the agent can act, look at what happened, and try again. A blocked action, missing required check, changed scope or spent budget is a reason to stop. Both successful and stopped runs need to leave a record the team can use.</p>
+  <figure class="essay-figure essay-figure--blue" aria-labelledby="flow-caption">
+    <figcaption id="flow-caption"><span>FIGURE 01</span> The loop can end in evidence or a question for the owner.</figcaption>
+    <svg class="essay-loop" viewBox="0 0 360 312" role="img" aria-labelledby="flow-title flow-desc" data-diagram="static">
+      <title id="flow-title">A bounded run with a review exit and a stop exit</title>
+      <desc id="flow-desc">The task brief leads to action, then observation. Repeat within the agreed limits. It can stop during either action or observation. Readiness produces evidence for independent review; it does not grant release permission.</desc>
+      <defs><marker id="flow-arrow" markerWidth="7" markerHeight="7" viewBox="0 0 10 10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z"/></marker></defs>
+      <rect class="flow-frame" x="7" y="76" width="346" height="150" rx="13"/>
+      <text class="flow-small flow-boundary" x="143" y="99">VERIFIED WORKSPACE LIMITS</text>
+      <rect class="flow-human" x="98" y="4" width="164" height="48" rx="8"/>
+      <text x="180" y="33" text-anchor="middle">Agree the brief</text>
+      <path class="flow-path" d="M180 52 V105 H91 V114"/>
+      <rect x="27" y="116" width="128" height="45" rx="8"/>
+      <rect x="207" y="116" width="126" height="45" rx="8"/>
+      <text x="91" y="143" text-anchor="middle">Act</text>
+      <text x="270" y="143" text-anchor="middle">Observe</text>
+      <path class="flow-path" d="M155 139 H204"/>
+      <path class="flow-path flow-retry" data-flow="observe-to-act" d="M270 164 V197 H92 V164"/>
+      <text class="flow-small" x="169" y="216" text-anchor="middle">RETRY</text>
+      <path class="flow-path" data-flow="act-to-stop" d="M49 162 V252"/>
+      <path class="flow-path" data-flow="observe-to-stop" d="M218 163 V237 H110 V252"/>
+      <path class="flow-path" data-flow="observe-to-review" d="M302 164 V252"/>
+      <rect class="flow-human" x="8" y="254" width="151" height="49" rx="8"/>
+      <rect class="flow-human" x="199" y="254" width="153" height="49" rx="8"/>
+      <text x="84" y="284" text-anchor="middle">Stop and ask</text>
+      <text x="276" y="284" text-anchor="middle">Return evidence</text>
+    </svg>
+    <p id="flow-description">When blocked, return the last safe state and the decision needed. When ready, return the change and its checks. Neither exit authorises a release.</p>
+  </figure>
+</section>
+<section id="chapter-review"><span class="essay-anchor" id="review-the-run" aria-hidden="true"></span><span class="essay-anchor" id="review-the-run-title" aria-hidden="true"></span><h2>Review the result, not the agent’s account of it</h2>
+  <p>Read the diff or artefact and check the result against the task. Record which checks ran against the exact candidate, what they found, and what was not tested. If the agent authored both the change and its tests, use an independent expectation or a protected check that can disagree with both.</p>
+  <p>Decide whether to request changes, stop or accept the work. Release is a separate decision. An authorised person makes it unless an applicable policy explicitly delegates it for that class of change. A green test and permission to merge are neither evidence of authority to deploy nor a substitute for it.</p>
+</section>
+
+          <nav class="essay-next" aria-label="Continue through the series"><span class="essay-anchor" id="agent-practices" aria-hidden="true"></span><span class="essay-anchor" id="agent-practices-title" aria-hidden="true"></span><p class="essay-kicker">CONTINUE READING</p><a href="concept-maturity.html"><strong>AI Maturity</strong><span>Choose when a person needs to step in.</span></a><a href="agentic-development.html"><strong>Collaboration</strong><span>Make a checkpoint another developer can use.</span></a><a href="knowledge-factory.html"><strong>Knowledge Factory</strong><span>Test a lesson before making it a shared default.</span></a></nav>
+          <details class="essay-appendix" id="detailed-guide">
+            <summary>Technical appendix <span>Detailed patterns, diagrams and earlier reference material</span></summary>
+            <div class="essay-legacy concept-article">
+              <section id="what-it-means">
           <h2>What agentic development means</h2>
           <p>AI assistance can suggest an answer or draft for a person to use. An AI agent can also choose or adapt actions, use permitted tools and observe their results across multiple steps towards a goal. A predefined workflow can combine agents with ordinary automated steps; not every automated step is an agent. <a href="#source-1" aria-label="Source 1: Anthropic, Building effective agents">[1]</a></p>
           <p>Context is the information made available for the task, such as instructions, relevant records and requirements. The person commissioning the work sets the goal, context, permitted tools, constraints and checks. The agent’s output is not itself a decision to accept or release a change.</p>
@@ -182,18 +163,21 @@
           </ul>
         </section>
 
-</details>
-<section id="sources">
+            </div>
+          </details>
+          <section id="sources">
           <h2>Sources</h2>
           <p class="source-check-date">References last checked: <time datetime="2026-12-10">10 December 2026</time>.</p>
           <ol class="source-list">
             <li id="source-1"><a href="https://www.anthropic.com/research/building-effective-agents">Anthropic, Building effective agents</a> (19 December 2024). Supports the <a href="#what-it-means">workflow and agent distinction</a> and bounded-agent concepts. The article notes that much of its tooling landscape has changed since publication.</li>
           </ol>
         </section>
-        <footer class="article-footer"><span><a href="index.html#about-guidance">About this guidance</a></span><span>AI-Software Development Lifecycle</span><span>EDS</span></footer>
-      </article>
-    </main>
-    <aside class="page-contents"><nav aria-label="On this page"><p>On this page</p><a href="#choose-the-work">Choose how to do the work</a><a href="#bounded-run">Write the task brief</a><a href="#review-the-run">Review the result</a><a href="#agent-practices">Pick a follow-on guide</a><a href="#how-it-works">Run diagram</a><a href="#detailed-guide">Detailed reference</a><a href="#sources">Sources</a></nav></aside>
-  </div>
+
+          <footer class="essay-article-end">Agentic Development · 01 of 04</footer>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="essay-footer"><a href="index.html">AI-SDLC Playbook</a><span>Enterprise Digital Services</span></footer>
 </body>
 </html>

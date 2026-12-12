@@ -1,0 +1,48 @@
+<section id="chapter-choose"><h2>Start with the simplest tool that can do the job</h2>
+  <p>A script follows steps you already know. An assistant helps you decide or draft one step. A coding agent can inspect a repository, choose a change, run a test and change course when the test fails. Reserve that freedom for tasks where reading the result really does change what should happen next. A model that writes good code does not remove the need to know what correct behaviour looks like.</p>
+  <p>Product Discovery answers whether an idea is worth building. The <a href="ai-pdlc.html#delivery-agreement">handoff</a> records what you committed to. Start a coding run in <a href="product-implementation.html">Product Implementation</a> when the intended behaviour is clear enough to check. If the goal changes, stop and take the decision back to its owner.</p>
+</section>
+<section id="chapter-brief"><h2>Bound the run before giving access</h2>
+  <p>Pick a small, reversible change with a known result for the first run. Use a workspace separate from production. Confirm the actual tool settings and allow only the files and actions the task needs. Keep production credentials, merge and deploy access out of the workspace. Writing “do not edit” in a prompt does not take away write permission.</p>
+  <p class="essay-note"><strong>If you cannot confirm the edit or test limits, ask the workspace owner.</strong> Use the agent for inspection only when the workspace restricts it to approved files in read-only mode. If you cannot confirm those limits either, do not run it.</p>
+  <dl class="essay-record" aria-label="Minimum run brief">
+    <div><dt>Outcome</dt><dd>Desired behaviour, what is out of scope, and the result an independent check should see.</dd></div>
+    <div><dt>Starting point</dt><dd>Current specification and starting commit, permitted files and tools, and which source wins if records disagree.</dd></div>
+    <div><dt>Stop and return</dt><dd>Time or retry limit, a named owner for decisions, and what to report: candidate, checks that ran, and what remains unknown.</dd></div>
+  </dl>
+</section>
+<section id="chapter-loop"><h2>Let the agent loop. Keep the exit explicit.</h2>
+  <p>Within the allowed workspace, the agent can act, look at what happened, and try again. A blocked action, missing required check, changed scope or spent budget is a reason to stop. Both successful and stopped runs need to leave a record the team can use.</p>
+  <figure class="essay-figure essay-figure--blue" aria-labelledby="flow-caption">
+    <figcaption id="flow-caption"><span>FIGURE 01</span> The loop can end in evidence or a question for the owner.</figcaption>
+    <svg class="essay-loop" viewBox="0 0 360 312" role="img" aria-labelledby="flow-title flow-desc" data-diagram="static">
+      <title id="flow-title">A bounded run with a review exit and a stop exit</title>
+      <desc id="flow-desc">The task brief leads to action, then observation. Repeat within the agreed limits. It can stop during either action or observation. Readiness produces evidence for independent review; it does not grant release permission.</desc>
+      <defs><marker id="flow-arrow" markerWidth="7" markerHeight="7" viewBox="0 0 10 10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z"/></marker></defs>
+      <rect class="flow-frame" x="7" y="76" width="346" height="150" rx="13"/>
+      <text class="flow-small flow-boundary" x="143" y="99">VERIFIED WORKSPACE LIMITS</text>
+      <rect class="flow-human" x="98" y="4" width="164" height="48" rx="8"/>
+      <text x="180" y="33" text-anchor="middle">Agree the brief</text>
+      <path class="flow-path" d="M180 52 V105 H91 V114"/>
+      <rect x="27" y="116" width="128" height="45" rx="8"/>
+      <rect x="207" y="116" width="126" height="45" rx="8"/>
+      <text x="91" y="143" text-anchor="middle">Act</text>
+      <text x="270" y="143" text-anchor="middle">Observe</text>
+      <path class="flow-path" d="M155 139 H204"/>
+      <path class="flow-path flow-retry" data-flow="observe-to-act" d="M270 164 V197 H92 V164"/>
+      <text class="flow-small" x="169" y="216" text-anchor="middle">RETRY</text>
+      <path class="flow-path" data-flow="act-to-stop" d="M49 162 V252"/>
+      <path class="flow-path" data-flow="observe-to-stop" d="M218 163 V237 H110 V252"/>
+      <path class="flow-path" data-flow="observe-to-review" d="M302 164 V252"/>
+      <rect class="flow-human" x="8" y="254" width="151" height="49" rx="8"/>
+      <rect class="flow-human" x="199" y="254" width="153" height="49" rx="8"/>
+      <text x="84" y="284" text-anchor="middle">Stop and ask</text>
+      <text x="276" y="284" text-anchor="middle">Return evidence</text>
+    </svg>
+    <p id="flow-description">When blocked, return the last safe state and the decision needed. When ready, return the change and its checks. Neither exit authorises a release.</p>
+  </figure>
+</section>
+<section id="chapter-review"><h2>Review the result, not the agent’s account of it</h2>
+  <p>Read the diff or artefact and check the result against the task. Record which checks ran against the exact candidate, what they found, and what was not tested. If the agent authored both the change and its tests, use an independent expectation or a protected check that can disagree with both.</p>
+  <p>Decide whether to request changes, stop or accept the work. Release is a separate decision. An authorised person makes it unless an applicable policy explicitly delegates it for that class of change. A green test and permission to merge are neither evidence of authority to deploy nor a substitute for it.</p>
+</section>

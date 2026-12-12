@@ -13,7 +13,10 @@ ANNOUNCEMENT = 'https://cloud.google.com/blog/products/ai-machine-learning/annou
 class MaturityDoraInventoryTests(unittest.TestCase):
     def assert_visible_capabilities(self, raw):
         doc = Document(raw)
-        section = next(n for n in doc.root.elements('section') if n.attrs.get('id') == 'delivery-system')
+        appendix = next(n for n in doc.root.elements('details') if n.attrs.get('id') == 'detailed-guide')
+        self.assertNotIn('open', appendix.attrs)
+        appendix.attrs['open'] = ''  # DORA's supporting detail is visible after expanding the appendix.
+        section = next(n for n in appendix.elements('section') if n.attrs.get('id') == 'delivery-system')
         def visible_text(node):
             if statically_hidden(node):
                 return ''

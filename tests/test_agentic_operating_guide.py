@@ -1,11 +1,19 @@
-"""Contract tests for the four decision-led Agentic Development entry points."""
-
+"""Contract tests for the editorial reader paths and their safeguards."""
 from pathlib import Path
+import subprocess
+import sys
 import unittest
 
 from test_sources import Document, normalise, statically_hidden
 
-DIST = Path(__file__).resolve().parents[1] / "site/dist"
+ROOT = Path(__file__).resolve().parents[1]
+DIST = ROOT / "site/dist"
+CHAPTERS = {
+    "agentic-development-overview": "chapter-loop",
+    "concept-maturity": "chapter-evidence",
+    "agentic-development": "chapter-integrate-and-check",
+    "knowledge-factory": "chapter-test-the-lesson",
+}
 
 
 def page_and_id(name, identifier):
@@ -25,51 +33,76 @@ class AgenticOperatingGuideTests(unittest.TestCase):
 
     def test_agent_run_requires_bounded_permission_and_independent_evidence(self):
         self.assert_visible_text(
-            "agentic-development-overview", "bounded-run",
-            "Outcome and acceptance", "Enforce these outside the prompt",
-            "named escalation owner", "candidate revision",
-            "small change you can undo", "workspace separate from production",
-            "approved files in read-only mode", "Otherwise, do not run it",
+            "agentic-development-overview", "chapter-brief",
+            "workspace separate from production", "ask the workspace owner",
+            "read-only mode", "do not run it", "permitted files and tools",
         )
         self.assert_visible_text(
-            "agentic-development-overview", "review-the-run",
-            "exact candidate", "independent expectation", "Release is separate",
+            "agentic-development-overview", "chapter-review",
+            "exact candidate", "independent expectation", "Release is a separate decision",
         )
 
     def test_autonomy_is_per_task_and_requires_an_exit(self):
         self.assert_visible_text(
-            "concept-maturity", "oversight-start",
-            "Impact", "Detectability", "Recovery", "Run autonomy and release authority are different",
+            "concept-maturity", "chapter-oversight",
+            "one kind of change", "how soon a check would find it", "hard to detect or undo",
         )
         self.assert_visible_text(
-            "concept-maturity", "prove-oversight",
-            "Keep the existing review", "Stop or step down",
-            "confirm that check fails", "exact candidate commit SHA",
-            "older commit", "required check is missing",
-            "reading the diff alone does not clear a required check",
+            "concept-maturity", "chapter-evidence",
+            "deliberately break", "exact commit", "Missing, stale, failing or author-editable",
+            "reading the diff alone does not clear it",
+        )
+        self.assert_visible_text(
+            "concept-maturity", "chapter-step-down",
+            "blocks ineligible changes and failed checks", "pause the route and restore closer review",
         )
 
     def test_teammate_can_continue_under_their_own_identity(self):
         self.assert_visible_text(
-            "agentic-development", "handoff-record",
-            "Candidate and evidence", "Still unproven", "Whose decision now",
-            "their own account", "exact commit SHA",
-            "branch name is optional", "approved patch with its base commit SHA",
-            "not tracked by Git", "work cannot be resumed yet",
+            "agentic-development", "chapter-reproduce-checkpoint",
+            "exact Git commit SHA", "it can move", "exact base commit SHA",
+            "approved untracked artefacts", "own account", "work cannot be resumed yet",
         )
         self.assert_visible_text(
-            "agentic-development", "collaboration-proof",
-            "did not run the agent", "integrated candidate", "not security permissions",
+            "agentic-development", "chapter-integrate-and-check",
+            "rerun the checks", "exact candidate revision", "do not isolate",
         )
 
     def test_shared_learning_requires_fair_comparison_and_transfer(self):
         self.assert_visible_text(
-            "knowledge-factory", "prove-transfer",
-            "total budget and retry opportunities", "fresh set", "keep the lesson local",
-            "same model and settings", "criteria you set in advance",
-            "results are mixed or missing", "required behaviour regresses",
+            "knowledge-factory", "chapter-test-the-lesson",
+            "model and settings", "same retry opportunity", "total budget",
+            "what improvement is enough", "use fresh holdouts", "same independent checks",
         )
         self.assert_visible_text(
-            "knowledge-factory", "publish-the-lesson",
-            "owner", "rollback or expiry", "intended version",
+            "knowledge-factory", "chapter-publish-with-a-way-back",
+            "version to restore", "which version a later run actually used", "keep the change local",
         )
+
+    def test_generated_outputs_match_their_sources(self):
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "site/render_agentic.py"), "--check"],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_each_chapter_has_an_inline_figure_and_matching_article_navigation(self):
+        for name, figure_section in CHAPTERS.items():
+            with self.subTest(chapter=name):
+                doc, section = page_and_id(name, figure_section)
+                figure = next(n for n in section.elements("figure") if n.has_class("essay-figure"))
+                self.assertFalse(statically_hidden(figure))
+                self.assertTrue(list(figure.elements("figcaption")))
+                identifiers = [n.attrs["id"] for n in doc.root.elements() if "id" in n.attrs]
+                self.assertEqual(len(identifiers), len(set(identifiers)))
+                article_ids = [n.attrs["id"] for n in doc.root.elements("section")
+                               if n.attrs.get("id", "").startswith("chapter-")]
+                menus = [n for n in doc.root.elements("nav")
+                         if n.attrs.get("aria-label") == "On this page"]
+                self.assertEqual(len(menus), 2)
+                for menu in menus:
+                    hrefs = [a.attrs["href"] for a in menu.elements("a")]
+                    self.assertEqual(hrefs[:len(article_ids)], ["#" + i for i in article_ids])
+                _, appendix = page_and_id(name, "detailed-guide")
+                self.assertEqual(appendix.tag, "details")
+                self.assertNotIn("open", appendix.attrs)
