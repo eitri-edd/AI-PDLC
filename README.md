@@ -3,7 +3,7 @@
 This repository contains the **Enterprise Digital Services (EDS) AI-SDLC Handbook** static documentation site (`site/dist/`) together with its governing editorial and design specifications:
 
 - **[`writing.md`](./writing.md)** — Editorial guide defining voice, tone, British English conventions, house terminology, page archetypes, and the separation of requirements, recommendations, and examples.
-- **[`design.md`](./design.md)** — Visual design and component guide (Version 0.5): **Editorial Enterprise Light** for topic explanations, **Matte Stone** for fictional learning examples, plus layout, typography, navigation, tables and accessible diagrams.
+- **[`design.md`](./design.md)** — Visual design and component guide (Version 1.3) covers **Software Factory Blueprint** for topic explanations, **lavender Method first** for fictional learning examples, plus layout, typography, navigation, tables and accessible diagrams.
 - **[`site/dist/`](./site/dist/)** — The published static HTML handbook, shared stylesheet (`styles.css`), and progressive enhancement script (`site.js`).
 
 Use this README as the operational reference whenever refining existing pages, updating diagrams or tables, or adding new content to the handbook.
@@ -101,7 +101,7 @@ Never blur mandatory policy with advice or illustrative scenarios:
 3. **Examples (`Example` callout or explicit label)**:
    - Label clearly as an example. Use neutral, realistic software delivery scenarios (such as an internal service-request portal or CSV export feature).
    - **Never** invent EDS policy names, committee names, mandatory roles, metrics, or approval boards inside an example.
-   - Keep fictional application panels, tables and diagrams in the separate Matte Stone theme. Reserve the existing blue diagram treatment for general topic explanations. Follow the [topic and example rules](./writing.md#separate-topic-explanations-from-learning-examples).
+   - Keep fictional application panels, tables and diagrams in the separate lavender Method first theme. Reserve the existing teal diagram treatment for general topic explanations. Follow the [topic and example rules](./writing.md#separate-topic-explanations-from-learning-examples).
 
 Use descriptive names for requirements, findings, decisions and checks throughout reader-facing content. Keep traceability through links and technical records, rather than invented pointer codes. See [descriptive reference names](./writing.md#use-descriptive-names-for-references).
 
@@ -128,15 +128,8 @@ When creating or refactoring a page, follow its archetype structure from `writin
 All pages share [`site/dist/styles.css`](./site/dist/styles.css) and [`site/dist/site.js`](./site/dist/site.js). The current authoring specification is [design.md](./design.md); verify each page against it rather than assuming existing styles already implement every rule.
 
 ### 3.1 Colour Palette & Contrast Rules
-- **Surfaces**: Crisp alabaster page canvas (`--bg-canvas: #fafcff`), pure white elevated cards and tables (`--bg-surface: #ffffff`), cool slate headers/code blocks (`--bg-subtle: #f3f6fb`), and soft blue active highlights (`--bg-muted: #e8eef7`).
-- **Typography**: Deep navy-slate primary ink (`--text-primary: #0f172a`), secondary prose (`--text-secondary: #334155`), and muted captions (`--text-muted: #475569`).
-- **Accents & Status Badges**:
-  - Royal cobalt primary (`--accent-primary: #1d4ed8`) and indigo secondary (`--accent-secondary: #4338ca`).
-  - Semantic status pills (`.status-badge`):
-    - `.status-implemented` / `.status-complete` — Emerald (`#047857` on `#ecfdf5`)
-    - `.status-planned` — Amber (`#b45309` on `#fffbeb`)
-    - `.status-evaluation` — Indigo (`#4338ca` on `#eef2ff`)
-    - `.status-draft` — Slate (`#334155` on `#f1f5f9`)
+- Use the [shared palette and status colours](./design.md#colour-tokens) in all page templates, SVG definitions and diagram renderers.
+- Keep reading surfaces white, highlights mint and links teal. Use teal for the landing action, yellow for illustration details and pale lime for decision gates. Label AI guidance and worked examples explicitly.
 - **Accessibility**: Maintain **WCAG 2.2 AA** minimum contrast (`4.5:1` for body text, `7:1+` target for prose, `3:1` for borders and diagram connectors). Never use colour alone to communicate status.
 
 ### 3.2 Page Shell & Collapsible Left Navigation
@@ -178,7 +171,7 @@ To prevent the first column from wrapping prematurely on multi-word labels, step
 
 All conceptual and workflow diagrams must be authored as accessible inline SVGs inside `<figure class="concept-figure">` and follow these rules:
 
-Classify the content first. The blue blueprint treatment explains general topics and processes; a fictional application uses the [Matte Stone example treatment](./design.md#topic-diagrams-and-fictional-learning-examples), with an explicit example wrapper/modifier and visible label. Shared figure structure does not imply shared colours or motion. Use descriptive action and decision names in both modes; split mixed topic/example visuals.
+Classify the content first. The teal blueprint treatment explains general topics and processes; a fictional application uses the [lavender Method first example treatment](./design.md#topic-diagrams-and-fictional-learning-examples), with an explicit example wrapper/modifier and visible label. Shared figure structure does not imply shared colours or motion. Use descriptive action and decision names in both modes; split mixed topic/example visuals.
 
 1. **Top Caption & Reading Guide**:
    - Place `<figcaption>` **at the top** of `<figure class="concept-figure">` with a `<span class="figure-number">Figure N</span>` badge and title.
@@ -188,10 +181,10 @@ Classify the content first. The blue blueprint treatment explains general topics
    - Include `<title id="...">` and `<desc id="...">` linked via `aria-labelledby` on the `<svg>`.
 3. **Standard SVG Classes (`styles.css` + `site.js`)**:
    - **Containers & boundaries**: `.d-boundary` (outer loop/system container, `#f8fafc` fill, dashed border) and `.d-group` (inner stage/loop container).
-   - **Nodes**: `.d-node`, `.d-node-accent` and `.d-decision` identify standard steps, emphasis and decisions. Topic diagrams use the blue styling in `design.md`; example diagrams override fills, outlines and effects with Matte Stone. Add `data-step="1"`, `data-step="2"`, etc. on `<g>` nodes when a reader-controlled **Step through** action helps explain sequence.
+   - **Nodes**: `.d-node`, `.d-node-accent` and `.d-decision` identify standard steps, emphasis and decisions. Topic diagrams use the teal styling in `design.md`; example diagrams override fills, outlines and effects with lavender Method first. Add `data-step="1"`, `data-step="2"`, etc. on `<g>` nodes when a reader-controlled **Step through** action helps explain sequence.
    - **Connectors & Animation**:
      - `.d-line` and `.d-line-accent` show forward paths; `.d-dash` shows feedback, rework or conditional paths. Explain their meaning in text.
-     - Topic diagrams can use flow animation when it teaches the relationship. Learning examples are still by default; ensure the shared enhancer does not add blue gradients, glows, elevation or automatic pulses to them. Follow the theme-specific behaviour in `design.md`.
+     - Topic diagrams can use flow animation when it teaches the relationship. Learning examples are still by default; ensure the shared enhancer does not add teal gradients, glows, elevation or automatic pulses to them. Follow the theme-specific behaviour in `design.md`.
    - **High-Contrast Typography**:
      - `.d-title` (`13.5px`, weight `700`, `#0f172a`) for node headings.
      - `.d-sub` (`11.5px`, weight `500`, `#1e293b`) for node subtitles.
@@ -225,7 +218,7 @@ Before considering any content or design update complete, verify every item belo
 - [ ] **Layer & source accuracy (`writing.md`)**: Requirements (`must`), recommendations (`should`), and examples are clearly separated; no EDS committees, roles, or policies are invented inside examples.
 - [ ] **Language & tone (`writing.md`)**: British English spelling is used throughout; sentences average 15–25 words; active voice and house terminology (`AI-SDLC`, `artefact`, `evaluation`, `review` vs `approval`) are used consistently.
 - [ ] **Readable references (`writing.md`)**: Pointers use descriptive names across text, tables, diagrams and links; existing anchors and technical traceability are preserved.
-- [ ] **Topic versus example (`design.md`)**: Blue diagrams explain general content. Fictional application content uses the labelled Matte Stone treatment throughout its panels, tables and diagrams, with static default presentation.
+- [ ] **Topic versus example (`design.md`)**: Teal diagrams explain general content. Fictional application content uses the labelled lavender Method first treatment throughout its panels, tables and diagrams, with static default presentation.
 - [ ] **Navigation & ToC sync (`design.md`)**: `<details class="site-navigation" open>` is present and collapsible on all pages; `aria-current="page"` is set on the active page; mobile and desktop "On this page" links match all `<h2>` IDs.
 - [ ] **Table readability (`design.md`)**: Every multi-column table is inside `.table-wrap` and uses the appropriate table class so first-column labels do not wrap awkwardly.
 - [ ] **Diagram legibility & motion (`design.md`)**: Each SVG has `<title>`, `<desc>`, a text equivalent and high-contrast labels. Motion/controls fit its purpose and theme; the enhancer respects example styling and reduced motion.

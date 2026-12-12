@@ -113,14 +113,14 @@
         <svg class="diagram-defs" width="0" height="0" aria-hidden="true" focusable="false">
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#64748b"/></marker>
-            <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#1d4ed8"/></marker>
+            <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#007568"/></marker>
             <linearGradient id="d-grad-node" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#ffffff"/>
-              <stop offset="100%" stop-color="#f8fafc"/>
+              <stop offset="100%" stop-color="#f6f9f8"/>
             </linearGradient>
             <linearGradient id="d-grad-accent" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#eff6ff"/>
-              <stop offset="100%" stop-color="#dbeafe"/>
+              <stop offset="0%" stop-color="#edfaf7"/>
+              <stop offset="100%" stop-color="#ccf1e9"/>
             </linearGradient>
           </defs>
         </svg>
@@ -164,7 +164,7 @@
                 <text class="d-label" x="84" y="141">next cycle</text>
               </svg>
             </div>
-            <p class="diagram-key">Solid arrows show forward flow. Cut-corner blue shapes mark the two human sign-offs. Dashed arrows show revisions requested at a sign-off and the return to Clarify for the next story.</p>
+            <p class="diagram-key">Solid arrows show forward flow. Cut-corner shapes mark the two human sign-offs. Dashed arrows show revisions requested at a sign-off and the return to Clarify for the next story.</p>
           </figure>
           <p>The PO or BA hands over the PRD. Clarify resolves the story’s open questions, and Specify writes them up as the technical requirements document (TRD), which a person signs off. Slice breaks the approved specification into small tickets, each delivering a working piece of the story, and a person signs those off before any code is written.</p>
           <p>Implement builds every ticket test-first and ends with a code review and fixes. Verify runs independent maintainability and IM8 reviews, then tests the user stories end to end. Retrospect turns what went wrong into better rules, checks and skills for the next story.</p>

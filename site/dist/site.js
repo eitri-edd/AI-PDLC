@@ -76,7 +76,7 @@ function ensureSharedDiagramDefs() {
     defs.insertAdjacentHTML(
       'beforeend',
       `<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#475569"/></marker>
-      <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#1d4ed8"/></marker>`
+      <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#007568"/></marker>`
     );
   }
   if (!defs.querySelector('#d-grad-node')) {
@@ -84,11 +84,11 @@ function ensureSharedDiagramDefs() {
       'beforeend',
       `<linearGradient id="d-grad-node" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#ffffff"/>
-        <stop offset="100%" stop-color="#f8fafc"/>
+        <stop offset="100%" stop-color="#f6f9f8"/>
       </linearGradient>
       <linearGradient id="d-grad-accent" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#eff6ff"/>
-        <stop offset="100%" stop-color="#e0f2fe"/>
+        <stop offset="0%" stop-color="#edfaf7"/>
+        <stop offset="100%" stop-color="#ccf1e9"/>
       </linearGradient>`
     );
   }
@@ -96,8 +96,8 @@ function ensureSharedDiagramDefs() {
     defs.insertAdjacentHTML(
       'beforeend',
       `<linearGradient id="d-grad-decision" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#f0f7ff"/>
-        <stop offset="100%" stop-color="#e0f2fe"/>
+        <stop offset="0%" stop-color="#fbffea"/>
+        <stop offset="100%" stop-color="#ebf9b7"/>
       </linearGradient>`
     );
   }
@@ -106,43 +106,43 @@ function ensureSharedDiagramDefs() {
       'beforeend',
       `<linearGradient id="iso-grad-top" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stop-color="#ffffff"/>
-        <stop offset="100%" stop-color="#eaf2ff"/>
+        <stop offset="100%" stop-color="#eef6f5"/>
       </linearGradient>
       <linearGradient id="iso-grad-left" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#dce8fc"/>
-        <stop offset="100%" stop-color="#c3d9f8"/>
+        <stop offset="0%" stop-color="#dbeae8"/>
+        <stop offset="100%" stop-color="#c4dbd7"/>
       </linearGradient>
       <linearGradient id="iso-grad-right" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#acc8f1"/>
-        <stop offset="100%" stop-color="#8eb2e6"/>
+        <stop offset="0%" stop-color="#a3c8c1"/>
+        <stop offset="100%" stop-color="#85aea8"/>
       </linearGradient>
       <linearGradient id="iso-grad-accent-top" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#38bdf8"/>
-        <stop offset="100%" stop-color="#2563eb"/>
+        <stop offset="0%" stop-color="#50c9b6"/>
+        <stop offset="100%" stop-color="#007568"/>
       </linearGradient>
       <linearGradient id="iso-grad-accent-left" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#2563eb"/>
-        <stop offset="100%" stop-color="#1d4ed8"/>
+        <stop offset="0%" stop-color="#007568"/>
+        <stop offset="100%" stop-color="#007568"/>
       </linearGradient>
       <linearGradient id="iso-grad-accent-right" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#1e40af"/>
-        <stop offset="100%" stop-color="#172554"/>
+        <stop offset="0%" stop-color="#005b52"/>
+        <stop offset="100%" stop-color="#103436"/>
       </linearGradient>
       <linearGradient id="iso-grad-decision-top" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#e0f2fe"/>
-        <stop offset="100%" stop-color="#bae6fd"/>
+        <stop offset="0%" stop-color="#ccf1e9"/>
+        <stop offset="100%" stop-color="#dbf491"/>
       </linearGradient>
       <linearGradient id="iso-grad-decision-left" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#60a5fa"/>
-        <stop offset="100%" stop-color="#3b82f6"/>
+        <stop offset="0%" stop-color="#a2dba1"/>
+        <stop offset="100%" stop-color="#398e79"/>
       </linearGradient>
       <linearGradient id="iso-grad-decision-right" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#2563eb"/>
-        <stop offset="100%" stop-color="#1d4ed8"/>
+        <stop offset="0%" stop-color="#007568"/>
+        <stop offset="100%" stop-color="#007568"/>
       </linearGradient>
       <linearGradient id="iso-floor-grad" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stop-color="#ffffff"/>
-        <stop offset="100%" stop-color="#eef4ff"/>
+        <stop offset="100%" stop-color="#eff7f5"/>
       </linearGradient>`
     );
   }
@@ -2421,3 +2421,36 @@ window.addEventListener('afterprint', () => {
   printing = false;
 });
 
+/* Primary shortcuts complement the complete guide navigation in the rail. */
+const identity = document.querySelector('.header-inner .identity');
+if (identity) {
+  const shortcuts = document.createElement('nav');
+  shortcuts.className = 'shortcuts';
+  shortcuts.setAttribute('aria-label', 'Handbook');
+  const current = location.pathname.split('/').pop() || 'index.html';
+  for (const [title, href] of [
+    ['Home', 'index.html'],
+    ['Guide', navigation?.id === 'guide-navigation' ? '#guide-navigation' : 'index.html#guide-navigation'],
+    ['Tech Radar', 'tech-radar.html'],
+    ['Training', 'training-maintenance.html'],
+    ['About', 'about.html'],
+  ]) {
+    const link = document.createElement('a');
+    link.href = href;
+    link.textContent = title;
+    if (current === href) link.setAttribute('aria-current', 'page');
+    shortcuts.append(link);
+  }
+  identity.after(shortcuts);
+}
+
+function showGuide() {
+  if (navigation && location.hash === '#guide-navigation') navigation.open = true;
+}
+showGuide();
+window.addEventListener('hashchange', showGuide);
+document.querySelectorAll('a[href$="#guide-navigation"]').forEach(link => {
+  link.addEventListener('click', () => {
+    if (navigation?.id === 'guide-navigation') navigation.open = true;
+  });
+});

@@ -78,7 +78,7 @@
         <section id="choices"><h2>Choose the source</h2>
         <p>Context is information supplied to a model for a task; retrieval finds and selects it. Start with reviewed repository instructions and task files when they suffice. Add retrieval when the task needs changing or numerous source documents, not merely because an agent exists.</p>
         <p><strong>Hard gates before preference:</strong> identify the capability, approved data location and retention, identity and authorisation, supported model and API, security boundaries and operating owner. Stop if any gate is unmet; AWS-first is not an exception. Prefer approved managed Claude or OpenAI models through Bedrock; direct APIs need a justified exception.</p>
-          <svg class="diagram-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#64748b"/></marker><linearGradient id="d-grad-node" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#f8fafc"/></linearGradient><linearGradient id="d-grad-accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#eff6ff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient></defs></svg>
+          <svg class="diagram-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#64748b"/></marker><linearGradient id="d-grad-node" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#f6f9f8"/></linearGradient><linearGradient id="d-grad-accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#edfaf7"/><stop offset="100%" stop-color="#ccf1e9"/></linearGradient></defs></svg>
           <figure class="concept-figure" id="fig-context-route" data-diagram="static">
             <figcaption id="fig-context-route-caption">Figure 1. Context route decision: name the information need, start with reviewed instructions or task files, add retrieval or memory only for a defined need, and prove reads and freshness before adoption. This is a decision route, not a deployment architecture.</figcaption>
             <details class="figure-reading"><summary>Read as text: Context route decision</summary>
@@ -105,7 +105,7 @@
                   <rect class="d-boundary" x="20" y="338" width="840" height="40" rx="7"/><text class="d-sub" x="440" y="363" text-anchor="middle">A registry, connector or namespace is not authorisation; enforce reads outside the model.</text>
                 </svg>
               </div>
-              <p class="diagram-key">The blue node is the smallest AWS-first starting point. The dashed path shows that a managed candidate still needs the same isolation, freshness and cost proof before adoption.</p>
+              <p class="diagram-key">The highlighted node is the smallest AWS-first starting point. The dashed path shows that a managed candidate still needs the same isolation, freshness and cost proof before adoption.</p>
             </details>
           </figure>
         <div class="table-scroll" tabindex="0" role="region" aria-label="Context choices"><table><caption>Start with the task, then compare the alternatives</caption><thead><tr><th scope="col">Need</th><th scope="col">AWS-first candidate</th><th scope="col">Alternative trigger and trade-off</th></tr></thead><tbody>
