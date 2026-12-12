@@ -90,8 +90,7 @@ class AgenticPageHierarchyTests(unittest.TestCase):
     def test_every_published_guide_has_ordered_nested_hierarchy(self):
         for path in sorted(DIST.rglob('*.html')):
             with self.subTest(page=path.relative_to(DIST)):
-                doc = Document(path.read_text(encoding='utf-8'))
-                navs = guide(doc)
+                navs = guide(Document(path.read_text(encoding='utf-8')))
                 self.assertEqual(len(navs), 1)
                 nav = navs[0]
                 links = list(nav.elements('a'))
@@ -112,16 +111,7 @@ class AgenticPageHierarchyTests(unittest.TestCase):
                 self.assertRegex(normalise(knowledge.text()).lower(), r'knowledge.*factory')
                 for link in (parent, maturity, collaboration, knowledge):
                     self.assertTrue(normalise(link.text()))
-                    if path.name in PAGES:
-                        # Compact editorial pages disclose the global guide.
-                        menu = next(n for n in doc.root.elements('details') if n.has_class('essay-menu'))
-                        self.assertIn(link, list(menu.elements('a')))
-                        self.assertTrue(list(menu.elements('summary')))
-                        menu.attrs['open'] = ''
-                        self.assertFalse(statically_hidden(link))
-                        del menu.attrs['open']
-                    else:
-                        self.assertFalse(statically_hidden(link))
+                    self.assertFalse(statically_hidden(link))
 
     def test_current_page_is_unique_and_correct_in_each_guide(self):
         for path in sorted(DIST.rglob('*.html')):
@@ -185,9 +175,7 @@ class AgenticPageHierarchyTests(unittest.TestCase):
         self.assertTrue({'act-to-stop', 'observe-to-stop', 'observe-to-act',
                          'observe-to-review'} <= routes)
         self.assertIn('It can stop during either action or observation.', normalise(diagram.text()))
-        css = (DIST / "agentic-editorial.css").read_text()
-        self.assertIn('href="agentic-editorial.css"', page)
-        self.assertRegex(css, r'\.essay-loop text \{[^}]*font:\s*650\s+17px')
+        self.assertRegex(page, r'\.agent-flow\s+\.small\s*\{[^}]*font-size:\s*(?:1[6-9]|[2-9][0-9])px')
 
     def test_overview_keeps_policy_decisions_and_human_responsibility_distinct(self):
         main = next(document(PARENT).root.elements('main'))
