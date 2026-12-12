@@ -3,13 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Understand the AI-Software Development Lifecycle: Project Discovery, the handoff, product implementation and feedback from use.">
+  <meta name="description" content="Understand the AI-Software Development Lifecycle: Product Discovery, the handoff, product implementation and feedback from use.">
   <title>AI-SDLC · Development Guide</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400..600&family=Space+Grotesk:wght@300..700&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="guide.css">
+  <script src="guide.js" defer></script>
   <script src="site.js" defer></script>
 </head>
 <body>
@@ -26,8 +28,12 @@
         <summary>Guide Navigation</summary>
         <nav aria-label="Guide">
           <p class="nav-label">Development Guide</p>
-          <a href="index.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5v-15Z M11.5 2.5V6H15 M7.5 9h5 M7.5 12h5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Introduction</a>
-          <a href="transformation.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 3h5.5v5.5H3V3Zm8.5 0H17v5.5h-5.5V3ZM3 11.5h5.5V17H3v-5.5Zm8.5 0H17V17h-5.5v-5.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Organisation Transformation</a>
+          <a href="index.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5v-15Z M11.5 2.5V6H15 M7.5 9h5 M7.5 12h5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Playbook home</a>
+          <a href="ai-pdlc.html" aria-current="page"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h11l-3-3m6 11H6l3 3M14 6l-3 3M6 14l3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>AI-SDLC</a>
+          <div class="nav-children">
+            <a href="product-discovery.html">Product Discovery</a>
+            <a href="product-implementation.html">Product Implementation</a>
+          </div>
           <a href="concept.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m10 2 7 4-7 4-7-4 7-4Zm-7 8 7 4 7-4M3 14l7 4 7-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Concepts</a>
           <a href="agentic-development-overview.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="6.5" cy="7.5" r="2.5" stroke="currentColor" stroke-width="1.4"/><circle cx="13.5" cy="7.5" r="2.5" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 16.5c.6-2.6 2.2-4.2 4-4.2s3.4 1.6 4 4.2M9.5 16.5c.6-2.6 2.2-4.2 4-4.2s3.4 1.6 4 4.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Agentic Development</a>
           <div class="nav-children">
@@ -35,12 +41,8 @@
             <a href="agentic-development.html">Collaboration</a>
             <a href="knowledge-factory.html">Knowledge Factory</a>
           </div>
-          <a href="tech-radar.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.4"/><path d="M10 10 14.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="14.5" cy="5.5" r="1.2" stroke="currentColor" stroke-width="1.4"/></svg>Tech Radar (Experimental)</a>
-          <a href="ai-pdlc.html" aria-current="page"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h11l-3-3m6 11H6l3 3M14 6l-3 3M6 14l3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>AI-SDLC</a>
-          <div class="nav-children">
-            <a href="product-discovery.html">Project Discovery</a>
-            <a href="product-implementation.html">Product Implementation</a>
-          </div>
+          <a href="tech-radar.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.4"/><path d="M10 10 14.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="14.5" cy="5.5" r="1.2" stroke="currentColor" stroke-width="1.4"/></svg>Tech Radar</a>
+          <a href="transformation.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 3h5.5v5.5H3V3Zm8.5 0H17v5.5h-5.5V3ZM3 11.5h5.5V17H3v-5.5Zm8.5 0H17V17h-5.5v-5.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Organisation Transformation</a>
           <a href="eds-ai-workflow.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 4h5v4H3V4Zm9 8h5v4h-5v-4ZM8 6h6v6M6 8v6h6" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>EDS AI Workflow (Forge)</a>
           <div class="nav-children">
             <a href="eds-po-ba-harness.html">PO/BA Harness</a>
@@ -56,16 +58,75 @@
         <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Introduction</a><span aria-hidden="true">/</span><span aria-current="page">AI-SDLC</span></nav>
         <header class="article-header">
           <p class="eyebrow">Development Guide</p>
-          <h1>EDS AI-SDLC</h1>
-          <p class="lead">Use the AI-Software Development Lifecycle (AI-SDLC) to decide what to build, check that it works, and learn whether it helped. Product, Design and Engineering work together throughout. Agents can help do the work; the team still sets the goal, judges the evidence and decides what can go live.</p>
+          <h1>The AI-SDLC</h1>
+          <p class="lead">Use two connected loops: Product Discovery decides what is worth building; Product Implementation delivers the agreed change and gathers evidence from use.</p>
                 </header>
-        <!-- PAGE MAP START -->
+        <details class="mobile-contents"><summary>On this page</summary><nav aria-label="On this page"><a href="#lifecycle-route">One lifecycle, two loops</a><a href="#delivery-agreement">What crosses the handoff</a><a href="#agent-change">What changes with agents</a><a href="#detailed-guide">Detailed playbook</a><a href="#sources">Sources</a></nav></details>
+        <section class="guide-path guide-lifecycle" id="lifecycle-route" aria-labelledby="lifecycle-route-title">
+        <h2 id="lifecycle-route-title">One lifecycle, two loops</h2>
+        <ul class="guide-cards" role="list">
+        <li>
+        <p class="guide-tag">01 · Discovery</p>
+        <h3><a href="product-discovery.html">Frame → Test → Decide</a></h3>
+        <p>Test a specific uncertainty against a rule agreed in advance. Repeat, defer or stop if the evidence does not justify a delivery slice.</p>
+        </li>
+        <li>
+        <p class="guide-tag">02 · Handoff</p>
+        <h3><a href="#delivery-agreement">Agree the next slice</a></h3>
+        <p>Product, Design and Engineering record the decision and the boundary before committing to delivery.</p>
+        </li>
+        <li>
+        <p class="guide-tag">03 · Implementation</p>
+        <h3><a href="product-implementation.html">Plan → Build → Verify → Release → Learn</a></h3>
+        <p>Verify the exact release candidate. A failed check goes back to implementation; a disproved assumption goes back to Discovery.</p>
+        </li>
+        </ul>
+        <p class="guide-note"><strong>Evidence from use closes the loop.</strong> If the agreed behaviour is broken, fix it in Implementation. If users do not get the intended benefit, revisit the product assumption in Discovery. If the process missed a defect, improve the checks or harness.</p>
+        </section>        <section class="guide-path" id="delivery-agreement" aria-labelledby="delivery-agreement-title">
+        <h2 id="delivery-agreement-title">What crosses the handoff</h2>
+        <p>Agree the smallest useful slice as a team. Capture the five items below in one versioned record, with links to the underlying evidence.</p>
+        <ol class="guide-steps">
+        <li>
+        <h3>Outcome and evidence</h3>
+        <p>Who needs what, why invest now, what the test showed, and what it did not establish.</p>
+        </li>
+        <li>
+        <h3>Scope and acceptance</h3>
+        <p>The behaviour in and out of scope, observable acceptance criteria, and the designs or interfaces needed to interpret them.</p>
+        </li>
+        <li>
+        <h3>Constraints and open questions</h3>
+        <p>Dependencies, data or policy limits, and owners for open questions. If an unresolved question could invalidate this slice, resolve it or narrow the slice.</p>
+        </li>
+        <li>
+        <h3>Decision and ownership</h3>
+        <p>Who agreed the commitment and who owns the engineering plan. A PRD can record the decision; a technical design specifies how to deliver it.</p>
+        </li>
+        <li>
+        <h3>Signal after release</h3>
+        <p>What to observe, who can pause exposure, and when the team will decide whether to continue.</p>
+        </li>
+        </ol>
+        <p class="guide-note">Release is a separate decision. An authorised person makes it unless applicable policy explicitly delegates it for that class of change. Passing checks or permission to merge do not grant permission to deploy.</p>
+                  <details class="guide-reference" id="handoff-example">
+            <summary>See a short handoff example</summary>
+            <p><strong>Discovery:</strong> Staff test a prototype for checking asset ownership. It helps them find the owner more quickly in the test; it does not establish that the live data is complete.</p>
+            <p><strong>Agreed slice:</strong> One pilot team can look up the recorded owner for its own assets. If the register has no owner, show “Owner not recorded”. Editing the owner is out of scope. The data owner confirms read-only access before the team commits to this slice.</p>
+            <p><strong>Implementation:</strong> Engineering chooses how to read the register. On the release candidate, independently check in-scope results, missing ownership and access boundaries. During the pilot, compare time to locate the owner and track how often ownership is absent. Slow lookup with correct results may reopen the product question; wrong results go back to implementation.</p>
+          </details>
+        </section>        <section class="guide-path" id="agent-change" aria-labelledby="agent-change-title">
+        <h2 id="agent-change-title">What changes with agents</h2>
+        <p>Agents can produce a prototype, code and tests before a team has agreed what good looks like. Agree the expected behaviour and independent checks first. Delegate work within a defined scope and keep the evidence tied to the candidate that will ship. <a href="concept.html">Diagnose weak spots</a> or <a href="agentic-development-overview.html">set up a bounded run</a>.</p>
+        </section>
+
+        <details class="guide-reference" id="detailed-guide"><summary>Open the detailed playbook and diagrams</summary>
+<!-- PAGE MAP START -->
         <figure class="page-map page-map--route" aria-labelledby="page-map-caption" aria-describedby="page-map-note">
           <figcaption id="page-map-caption">This page at a glance</figcaption>
           <p id="page-map-note" class="page-map-note">Start with the decision you face now.</p>
 
           <ol class="page-map-nodes" role="list">
-            <li class="page-map-node"><strong>The need or value is uncertain</strong><div class="page-map-links"><a href="#discovery-loop">Start in Project Discovery</a><a href="#handoff">Agree what to build first</a></div></li>
+            <li class="page-map-node"><strong>The need or value is uncertain</strong><div class="page-map-links"><a href="#discovery-loop">Start in Product Discovery</a><a href="#handoff">Agree what to build first</a></div></li>
             <li class="page-map-node"><strong>The behaviour is agreed</strong><div class="page-map-links"><a href="#implementation-loop">Implement it or fix a known defect</a><a href="#ai-support">Keep checks and actions under control</a></div></li>
             <li class="page-map-node"><strong>New evidence changes the plan</strong><div class="page-map-links"><a href="#feedback">Fix the change, revisit the problem or improve delivery</a></div></li>
           </ol>
@@ -73,21 +134,11 @@
         </figure>
         <aside class="ai-chapter-map" aria-label="How AI can help in this chapter">
           <p class="ai-help-label"><span class="ai-help-mark" aria-hidden="true">AI</span>How AI can help in this chapter</p>
-          <ul role="list"><li><a href="#ai-help-discovery">AI help in Project Discovery</a></li><li><a href="#ai-help-implementation">AI help in delivery</a></li><li><a href="#ai-help-handoff">Prepare the handoff</a></li><li><a href="#ai-help-feedback">Organise feedback</a></li></ul>
+          <ul role="list"><li><a href="#ai-help-discovery">AI help in Product Discovery</a></li><li><a href="#ai-help-implementation">AI help in delivery</a></li><li><a href="#ai-help-handoff">Prepare the handoff</a></li><li><a href="#ai-help-feedback">Organise feedback</a></li></ul>
         </aside>
 
         <!-- PAGE MAP END -->
-        <details class="mobile-contents">
-          <summary>On this page</summary>
-          <nav aria-label="On this page"><p>On this page</p><a href="#what-changes">What changes with agents</a>
-<a href="#two-loops">Two connected loops</a>
-<a href="#discovery-loop">Project Discovery loop</a>
-<a href="#handoff">Handoff</a>
-<a href="#implementation-loop">Product implementation loop</a>
-<a href="#feedback">Feedback from use</a>
-<a href="#ai-support">AI across the lifecycle</a>
-<a href="#sources">Sources</a></nav>
-        </details>
+
         <svg class="diagram-defs" width="0" height="0" aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id="d-grad-node" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#f8fafc"/></linearGradient>
@@ -106,18 +157,18 @@
 </section>
 <section id="two-loops">
           <h2>One lifecycle, two connected learning loops</h2>
-          <p><strong>Project Discovery:</strong> compare possible responses and test the assumption that most affects the next investment. <strong>Product Implementation:</strong> build the agreed change, check the result, then observe what happens after release. Both loops can send the team back to an earlier decision.</p>
+          <p><strong>Product Discovery:</strong> compare possible responses and test the assumption that most affects the next investment. <strong>Product Implementation:</strong> build the agreed change, check the result, then observe what happens after release. Both loops can send the team back to an earlier decision.</p>
           <p>The <a href="#handoff">handoff</a> connects the two: the team records the next scope, the evidence for it and how it will judge the result.</p>
 
           <figure class="concept-figure" id="fig-loops">
-  <figcaption id="fig-loops-title-caption">Figure 1. Project Discovery informs investment; the shared agreement guides implementation; evidence from delivery and use updates the next decision. Every block carries what the agent does, what only a person decides and what is checked independently. Both loops are Product, Design and Engineering working together.</figcaption>
-  <details class="figure-reading"><summary>Read as text: AI roles, inner loops, handoff and cross-loop feedback</summary><ol><li><strong>Project Discovery loop:</strong> Frame combines problem research, opportunity selection, value and alternatives (steps 1–2). Test chooses and runs experiments to examine value, usability, feasibility and viability (steps 3–4). Decide evaluates evidence after each test (step 5); only evidence that supports a bounded slice advances to Prepare delivery (step 6). Inconclusive evidence returns to step 3; improve returns through steps 3–4, redesign to step 2 and pivot to step 1. Defer records an owner and reopening trigger; stop retains learning.</li><li><strong>AI roles in each block:</strong> every block in the figure carries two role lines. <em>AI does</em> covers what the agent drafts, organises and traces. The second line is either <em>Human decides</em>, including decisions marked human only, or an <em>Independent check</em> for what must be verified independently of the agent. Colour is paired with a text label, so the roles do not depend on colour alone. Both loops are <a href="product-discovery.html#product-team">Product, Design and Engineering working together</a>; see <a href="product-discovery.html#product-team">Start together</a> in Project Discovery and <a href="product-implementation.html#six-stages">the six activities</a> in implementation.</li><li><strong>Project Discovery — AI does:</strong> Frame: AI organises research and challenges assumptions; the person frames the question and owns priorities. Test: AI drafts prototypes and generates alternatives from verified findings; the person chooses the test by the uncertainty and observes the result. Decide: AI summarises evidence and surfaces conflicting evidence; only the person decides to prepare a slice, test again or rework. Prepare delivery: AI drafts product requirements from evidence, with source links; the person agrees scope, acceptance criteria and exclusions. Handoff: AI assembles a draft handoff with source links; the authorised owner reviews the package and records what can start.</li><li><strong>Product implementation loop — AI does:</strong> Plan &amp; Slice: AI drafts tasks and checks; Engineering decides the design and what each task may change. Implement: the agent writes code and tests inside a sandbox with scoped permissions; the person owns the change and its tests. Verify: the agent can run checks and return results. The reviewer uses independent checks on the candidate to inform the acceptance decision. Release and observe: AI groups telemetry and traces feedback to requirements; only the person authorises release as a separate decision. Learn: AI traces feedback to the requirements and decisions it affects; the person decides the next action. Shared context: AI consumes versioned, scoped context; only the person sets guardrails, and the agent may not edit them.</li><li><strong>Handoff and context:</strong> current organisational context informs both loops. After the team agrees what can start, the agreed scope, acceptance criteria, findings and any relevant UI artefacts combine with organisational context (architecture, domain, security and policy constraints) to enter implementation.</li><li><strong>Product implementation loop (inner loops):</strong> moves through <em>1. Plan &amp; 2. Slice</em> (TRD and verifiable tasks), <em>3. Implement</em>, <em>4. Verify</em>, and <em>5. Release and observe &amp; 6. Learn</em>. Failed verification loops back to <em>Implement</em> for rework; delivery learning loops from <em>Learn</em> back to <em>Plan &amp; Slice</em> for the next increment.</li><li><strong>Cross-loop feedback:</strong> when production observation or user feedback in <em>Learn</em> challenges product value, intended behaviour or feasibility, feedback returns across loops to <em>Project Discovery</em>.</li></ol></details>
+  <figcaption id="fig-loops-title-caption">Figure 1. Product Discovery informs investment; the shared agreement guides implementation; evidence from delivery and use updates the next decision. Every block carries what the agent does, what only a person decides and what is checked independently. Both loops are Product, Design and Engineering working together.</figcaption>
+  <details class="figure-reading"><summary>Read as text: AI roles, inner loops, handoff and cross-loop feedback</summary><ol><li><strong>Product Discovery loop:</strong> Frame combines problem research, opportunity selection, value and alternatives (steps 1–2). Test chooses and runs experiments to examine value, usability, feasibility and viability (steps 3–4). Decide evaluates evidence after each test (step 5); only evidence that supports a bounded slice advances to Prepare delivery (step 6). Inconclusive evidence returns to step 3; improve returns through steps 3–4, redesign to step 2 and pivot to step 1. Defer records an owner and reopening trigger; stop retains learning.</li><li><strong>AI roles in each block:</strong> every block in the figure carries two role lines. <em>AI does</em> covers what the agent drafts, organises and traces. The second line is either <em>Human decides</em>, including decisions marked human only, or an <em>Independent check</em> for what must be verified independently of the agent. Colour is paired with a text label, so the roles do not depend on colour alone. Both loops are <a href="product-discovery.html#product-team">Product, Design and Engineering working together</a>; see <a href="product-discovery.html#product-team">Start together</a> in Product Discovery and <a href="product-implementation.html#six-stages">the six activities</a> in implementation.</li><li><strong>Product Discovery — AI does:</strong> Frame: AI organises research and challenges assumptions; the person frames the question and owns priorities. Test: AI drafts prototypes and generates alternatives from verified findings; the person chooses the test by the uncertainty and observes the result. Decide: AI summarises evidence and surfaces conflicting evidence; only the person decides to prepare a slice, test again or rework. Prepare delivery: AI drafts product requirements from evidence, with source links; the person agrees scope, acceptance criteria and exclusions. Handoff: AI assembles a draft handoff with source links; the authorised owner reviews the package and records what can start.</li><li><strong>Product implementation loop — AI does:</strong> Plan &amp; Slice: AI drafts tasks and checks; Engineering decides the design and what each task may change. Implement: the agent writes code and tests inside a sandbox with scoped permissions; the person owns the change and its tests. Verify: the agent can run checks and return results. The reviewer uses independent checks on the candidate to inform the acceptance decision. Release and observe: AI groups telemetry and traces feedback to requirements; only the person authorises release as a separate decision. Learn: AI traces feedback to the requirements and decisions it affects; the person decides the next action. Shared context: AI consumes versioned, scoped context; only the person sets guardrails, and the agent may not edit them.</li><li><strong>Handoff and context:</strong> current organisational context informs both loops. After the team agrees what can start, the agreed scope, acceptance criteria, findings and any relevant UI artefacts combine with organisational context (architecture, domain, security and policy constraints) to enter implementation.</li><li><strong>Product implementation loop (inner loops):</strong> moves through <em>1. Plan &amp; 2. Slice</em> (TRD and verifiable tasks), <em>3. Implement</em>, <em>4. Verify</em>, and <em>5. Release and observe &amp; 6. Learn</em>. Failed verification loops back to <em>Implement</em> for rework; delivery learning loops from <em>Learn</em> back to <em>Plan &amp; Slice</em> for the next increment.</li><li><strong>Cross-loop feedback:</strong> when production observation or user feedback in <em>Learn</em> challenges product value, intended behaviour or feasibility, feedback returns across loops to <em>Product Discovery</em>.</li></ol></details>
   <details class="diagram-detail" open><summary>Diagram <span class="diagram-hint">— expand for the detailed view</span></summary>
     <div class="figure-scroll" tabindex="0" role="region" aria-label="Two connected loops with inner cycles and handoff; scroll horizontally if needed"><svg viewBox="0 0 920 644" role="img" aria-labelledby="fig-loops-title" aria-describedby="fig-loops-title-desc">
-<title id="fig-loops-title">Project Discovery loop and product implementation loop joined by handoff, with AI roles in each block</title>
-<desc id="fig-loops-title-desc">Two connected loops, each run by Product, Design and Engineering working together. Project Discovery moves through Frame (steps 1 and 2), Test (steps 3 and 4), Decide (step 5), then Prepare delivery (step 6) when evidence supports a bounded slice. Decide can return to framing or testing, stop or defer. Only a decision to prepare a bounded slice advances to step 6; the handoff records agreed scope, evidence and technical findings before implementation. Shared organisational context informs Project Discovery and implementation. Implementation plans and slices, implements, verifies, releases and learns. Failed verification returns to implementation. Learning improves delivery or reopens Project Discovery when value, behaviour or feasibility assumptions change. Every block carries lines naming what AI does, what a person decides and what is checked independently: Frame — AI organises research and challenges assumptions, a person frames the question; Test — AI drafts prototypes and alternatives, a person chooses the test; Decide — AI summarises evidence, only a person decides; Prepare delivery — AI drafts product requirements from evidence; Handoff — AI assembles a draft package, a person reviews it; Plan and Slice — AI drafts tasks as verifiable units, a person owns the plan; Implement — the agent writes code and tests in a sandbox, a person owns the change and its tests; Verify — checks the agent runs guide rework; independent checks support the acceptance decision; Release and observe and Learn — AI groups telemetry and traces feedback, only a person authorises release and decides the next action; Shared context — AI consumes versioned, scoped context, only a person sets guardrails.</desc>
+<title id="fig-loops-title">Product Discovery loop and product implementation loop joined by handoff, with AI roles in each block</title>
+<desc id="fig-loops-title-desc">Two connected loops, each run by Product, Design and Engineering working together. Product Discovery moves through Frame (steps 1 and 2), Test (steps 3 and 4), Decide (step 5), then Prepare delivery (step 6) when evidence supports a bounded slice. Decide can return to framing or testing, stop or defer. Only a decision to prepare a bounded slice advances to step 6; the handoff records agreed scope, evidence and technical findings before implementation. Shared organisational context informs Product Discovery and implementation. Implementation plans and slices, implements, verifies, releases and learns. Failed verification returns to implementation. Learning improves delivery or reopens Product Discovery when value, behaviour or feasibility assumptions change. Every block carries lines naming what AI does, what a person decides and what is checked independently: Frame — AI organises research and challenges assumptions, a person frames the question; Test — AI drafts prototypes and alternatives, a person chooses the test; Decide — AI summarises evidence, only a person decides; Prepare delivery — AI drafts product requirements from evidence; Handoff — AI assembles a draft package, a person reviews it; Plan and Slice — AI drafts tasks as verifiable units, a person owns the plan; Implement — the agent writes code and tests in a sandbox, a person owns the change and its tests; Verify — checks the agent runs guide rework; independent checks support the acceptance decision; Release and observe and Learn — AI groups telemetry and traces feedback, only release requires separate authorisation and decides the next action; Shared context — AI consumes versioned, scoped context, only a person sets guardrails.</desc>
       <rect class="d-group" x="4" y="20" width="301" height="577" rx="10"/>
-      <text class="d-title" x="160" y="46" text-anchor="middle">Project Discovery loop</text>
+      <text class="d-title" x="160" y="46" text-anchor="middle">Product Discovery loop</text>
       <text class="d-sub" x="160" y="66" text-anchor="middle">Value · Usability · Feasibility · Viability</text>
       <text class="d-sub" x="160" y="80" text-anchor="middle">Product · Design · Engineering together</text>
       <rect class="d-group" x="575" y="20" width="335" height="577" rx="10"/>
@@ -189,9 +240,9 @@
       <text class="d-title" x="742.0" y="489" text-anchor="middle">6. Learn</text>
       <text class="d-sub" x="742.0" y="508" text-anchor="middle">Product &amp; delivery results</text>
       <text class="d-role-ai" x="742.0" y="526" text-anchor="middle">AI: Groups feedback, traces signals</text>
-      <text class="d-role-human" x="742.0" y="545" text-anchor="middle">Human only: Authorises release separately</text>
+      <text class="d-role-human" x="742.0" y="545" text-anchor="middle">Release needs separate authorisation</text>
       <path class="d-line d-dash" d="M742.0 553V619H160V595" marker-end="url(#arrow)"/>
-      <text class="d-label" x="450" y="631" text-anchor="middle">Feedback: value, behaviour or feasibility questions reopen Project Discovery</text>
+      <text class="d-label" x="450" y="631" text-anchor="middle">Feedback: value, behaviour or feasibility questions reopen Product Discovery</text>
       <path class="d-line d-dash" d="M872 498H890V139H877" marker-end="url(#arrow)"/>
       <text class="d-label" x="742.5" y="575" text-anchor="middle">Inner loop: delivery learning &amp; next increment</text>
       <path class="d-line" d="M340 306H330V112H295" marker-end="url(#arrow)"/>
@@ -206,20 +257,20 @@
 
 
 </div>
-    <p class="diagram-key">Each enclosing container runs its own inner feedback loops. Solid arrows show forward progression and handoff; dashed arrows show inner rework/learning cycles and cross-loop feedback. Teal marks what AI does, amber what a person decides and purple what is checked independently; each carries a text label. Product, Design and Engineering run both loops together — <a href="product-discovery.html#product-team">Start together</a> in Project Discovery and <a href="product-implementation.html#six-stages">the six activities</a> in implementation. See <a href="#ai-support">AI assistance and quality checks across the lifecycle</a>.</p>
+    <p class="diagram-key">Each enclosing container runs its own inner feedback loops. Solid arrows show forward progression and handoff; dashed arrows show inner rework/learning cycles and cross-loop feedback. Teal marks what AI does, amber what a person decides and purple what is checked independently; each carries a text label. Product, Design and Engineering run both loops together — <a href="product-discovery.html#product-team">Start together</a> in Product Discovery and <a href="product-implementation.html#six-stages">the six activities</a> in implementation. See <a href="#ai-support">AI assistance and quality checks across the lifecycle</a>.</p>
   </details>
 </figure>
           
         </section>
 <span class="anchor-alias" id="ideation-loop" aria-hidden="true"></span>
 <section id="discovery-loop">
-  <h2>Project Discovery: decide what is worth building</h2>
-  <p>Use Project Discovery when the problem, expected value, proposed experience or technical feasibility is uncertain. Product, Design and Engineering use <strong>Frame → Test → Decide</strong> to investigate needs, compare responses and test assumptions. Start with the question you need to answer and check whether existing evidence still applies.</p>
+  <h2>Product Discovery: decide what is worth building</h2>
+  <p>Use Product Discovery when the problem, expected value, proposed experience or technical feasibility is uncertain. Product, Design and Engineering use <strong>Frame → Test → Decide</strong> to investigate needs, compare responses and test assumptions. Start with the question you need to answer and check whether existing evidence still applies.</p>
   <p>The authorised decision owner records the findings, their limitations and what to invest in next. The team may continue testing, revise the approach, defer or stop, depending on what it learns. If the decision owner finds enough evidence for a bounded delivery slice, <a href="product-discovery.html#handover">prepare the next delivery slice</a> with testable requirements, linked findings, measures and owners for remaining questions.</p>
-  <p>Draft the PRD when the team needs to describe the proposed behaviour in detail. It is not required for every Project Discovery test.</p>
-  <aside class="ai-help ai-help--inline" id="ai-help-discovery" aria-label="How AI can help in Project Discovery"><p class="ai-help-label"><span class="ai-help-mark" aria-hidden="true">AI</span>How AI can help in Project Discovery</p><ul><li><strong>Frame:</strong> AI organises research and challenges assumptions; check its summary against the source notes. The person frames the question and owns priorities. <a href="product-discovery.html#ai-research">Check AI summaries against the research</a>.</li><li><strong>Test:</strong> AI drafts prototypes and generates alternatives from verified findings; the person chooses the test by the uncertainty and observes the result. <a href="product-discovery.html#ai-concept-iteration">Generate alternatives from verified findings</a>.</li><li><strong>Decide:</strong> AI summarises evidence and surfaces conflicting evidence; only the person decides to prepare a slice, test again, improve, redesign, pivot, defer or stop. <a href="product-discovery.html#ai-discovery">Keep AI assistance connected to evidence</a>.</li></ul></aside>
+  <p>Draft the PRD when the team needs to describe the proposed behaviour in detail. It is not required for every Product Discovery test.</p>
+  <aside class="ai-help ai-help--inline" id="ai-help-discovery" aria-label="How AI can help in Product Discovery"><p class="ai-help-label"><span class="ai-help-mark" aria-hidden="true">AI</span>How AI can help in Product Discovery</p><ul><li><strong>Frame:</strong> AI organises research and challenges assumptions; check its summary against the source notes. The person frames the question and owns priorities. <a href="product-discovery.html#ai-research">Check AI summaries against the research</a>.</li><li><strong>Test:</strong> AI drafts prototypes and generates alternatives from verified findings; the person chooses the test by the uncertainty and observes the result. <a href="product-discovery.html#ai-concept-iteration">Generate alternatives from verified findings</a>.</li><li><strong>Decide:</strong> AI summarises evidence and surfaces conflicting evidence; only the person decides to prepare a slice, test again, improve, redesign, pivot, defer or stop. <a href="product-discovery.html#ai-discovery">Keep AI assistance connected to evidence</a>.</li></ul></aside>
 
-  <p><a href="product-discovery.html">Explore the six practical steps in Project Discovery</a>.</p>
+  <p><a href="product-discovery.html">Explore the six practical steps in Product Discovery</a>.</p>
 </section>
 <section id="handoff">
 <h2>Agree the next delivery slice</h2>
@@ -228,14 +279,14 @@
 <h3>Check readiness together</h3>
 <p>The receiving team checks that the behaviour is testable and the designs cover critical interactions. Review evidence for user value, usability, technical feasibility and viability within the bounded scope. Record missing constraints, measurement work and unresolved questions. Resolve questions that could invalidate the scope before dependent work; name an owner, next check and escalation trigger for accepted uncertainty.</p>
 <p>The authorised decision owner records the agreed scope and what can start. This permits delivery work within those limits; production release needs separate implementation and operational evidence, reviewed through the applicable release decision.</p>
-<p>Use <a href="product-discovery.html#handover">Project Discovery’s detailed handoff and measurement guidance</a>, then <a href="product-implementation.html#implementable-definition">implementation’s readiness checks</a>. For the model and tool decision, follow <a href="concept.html#models">Concepts</a> → <a href="tech-scan.html">Tech Scan</a> → <a href="tech-radar.html">Tech Radar</a> when a stack choice matters to feasibility or checks.</p>
+<p>Use <a href="product-discovery.html#handover">Product Discovery’s detailed handoff and measurement guidance</a>, then <a href="product-implementation.html#implementable-definition">implementation’s readiness checks</a>. For the model and tool decision, follow <a href="concept.html#models">Concepts</a> → <a href="tech-scan.html">Tech Scan</a> → <a href="tech-radar.html">Tech Radar</a> when a stack choice matters to feasibility or checks.</p>
 <aside class="ai-help ai-help--inline" id="ai-help-handoff" aria-label="How AI can help"><p class="ai-help-label"><span class="ai-help-mark" aria-hidden="true">AI</span>How AI can help</p><p>AI can assemble a draft handoff summary and flag missing criteria or evidence links. Product, Design and Engineering compare it with the source records, resolve gaps and retain the reviewed package with the commitment decision.</p></aside>
 </section>
 <section id="implementation-loop">
   <h2>Product implementation: deliver and verify the intent</h2>
   <p>Use implementation when the next change has agreed behaviour and testable acceptance criteria. Link requirements to relevant design decisions, tasks and verification evidence using records appropriate to the change. The product requirements document (PRD) describes the intended behaviour. In Plan, Engineering develops or confirms the approach in the technical requirements document (TRD); a bounded defect or maintenance change may use existing requirements and its issue record.</p>
   <p>The six activities are <strong>Plan → Slice → Implement → Verify → Release and observe → Learn</strong>, with rework and feedback throughout. Passing checks provides evidence that the change meets agreed criteria under recorded conditions. Independent reviewers compare the results with the agreed criteria and identify any failures. The authorised decision maker then decides whether to accept the quality report and remaining risk for the defined scope or return the work for correction.</p>
-  <p>Release follows applicable criteria and the authorised release decision, with limited exposure, monitoring, stop thresholds and recovery arrangements. Evidence from use then helps the team assess whether the expected benefit is emerging. Compare results with the agreed outcomes and technical assumptions, then update the relevant requirements, design decisions, tasks or context. Findings can reopen Project Discovery at any point, including during planning.</p>
+  <p>Release follows applicable criteria and the separate release decision, with limited exposure, monitoring, stop thresholds and recovery arrangements. Evidence from use then helps the team assess whether the expected benefit is emerging. Compare results with the agreed outcomes and technical assumptions, then update the relevant requirements, design decisions, tasks or context. Findings can reopen Product Discovery at any point, including during planning.</p>
   <aside class="ai-help ai-help--inline" id="ai-help-implementation" aria-label="How AI can help in product implementation"><p class="ai-help-label"><span class="ai-help-mark" aria-hidden="true">AI</span>How AI can help in product implementation</p><p>AI assists each activity; people keep the decisions and the independent checks.</p><ul><li><strong>Plan &amp; Slice:</strong> AI drafts tasks and checks. Engineering decides the design and <a href="product-implementation.html#agent-task-envelope">what each task may change</a>. <a href="product-implementation.html#six-stages">Plan, build, check and learn</a>.</li><li><strong>Implement:</strong> the agent writes code and tests inside a sandbox with scoped permissions; the person owns the change and its tests. <a href="product-implementation.html#six-stages">Plan, build, check and learn</a>.</li><li><strong>Verify:</strong> the agent can run checks and return results. The reviewer uses independent checks on the candidate to inform the acceptance decision. <a href="product-implementation.html#gates-and-assurance">Govern progress with gates and independent checks</a>.</li><li><strong>Release and observe:</strong> AI groups telemetry and traces feedback; only the person authorises release as a separate decision. <a href="product-implementation.html#gates-and-assurance">Govern progress with gates and independent checks</a>.</li><li><strong>Learn:</strong> AI traces feedback to requirements and surfaces product and delivery results; the person decides the next action. <a href="product-implementation.html#ai-evaluation">Plan evaluations for agents and AI product behaviour</a>.</li></ul></aside>
 
   <p><a href="product-implementation.html#six-stages">Explore implementation: stage inputs, evidence and exit decisions</a>.</p>
@@ -246,8 +297,8 @@
   <p>Compare observed results with the intended user outcome, acceptance criteria and operating guardrails. Investigate why the results differ before deciding which loop needs attention.</p>
   <div class="table-scroll" tabindex="0" role="region" aria-label="Feedback signals and decisions; scroll horizontally if needed"><table class="wide-table"><caption>Feedback signals and decisions</caption><thead><tr><th scope="col">Signal</th><th scope="col">First response</th><th scope="col">Decision to record</th></tr></thead><tbody>
     <tr><th scope="row">Behaviour violates agreed criteria</th><td>Correct and independently verify the implementation; contain live impact where necessary</td><td>Correction, evidence and any release or recovery action</td></tr>
-    <tr><th scope="row">Expected benefit is absent or unclear</th><td>Check measurement quality, exposure, adoption, observation period, task mix and operating conditions</td><td>Correct delivery or measurement issues, gather more evidence, or reopen Project Discovery to test product assumptions</td></tr>
-    <tr><th scope="row">New evidence challenges scope or constraints</th><td>Assess affected work and involve the relevant decision authority; use Project Discovery to compare alternatives where needed</td><td>Continue with authorised changes, narrow, pause or stop affected work</td></tr>
+    <tr><th scope="row">Expected benefit is absent or unclear</th><td>Check measurement quality, exposure, adoption, observation period, task mix and operating conditions</td><td>Correct delivery or measurement issues, gather more evidence, or reopen Product Discovery to test product assumptions</td></tr>
+    <tr><th scope="row">New evidence challenges scope or constraints</th><td>Assess affected work and involve the relevant decision authority; use Product Discovery to compare alternatives where needed</td><td>Continue with authorised changes, narrow, pause or stop affected work</td></tr>
     <tr><th scope="row">Review queue grows or agent changes wait longer than expected</th><td>Check change size, work in progress, review capacity and whether consequential judgement was delayed until code review</td><td>Slice work smaller, add pairing or a design review, or rebalance review capacity; retain independent checks and acceptance criteria</td></tr>
     <tr><th scope="row">A defect or delay recurs</th><td>Address the immediate issue and investigate contributing delivery conditions</td><td>Preventive change to context, tools, tests or review practice, its owner and a check for recurrence</td></tr>
   </tbody></table></div>
@@ -256,17 +307,17 @@
   <details><summary>Further reading: diagnose a value measure that stops improving</summary>
   <p>A stalled measure does not mean the team has failed, but something is holding it back. The Defence Product Playbook suggests finding the cause before changing the plan.</p>
   <div class="table-scroll" tabindex="0" role="region" aria-label="Likely causes of a stalled value measure, adapted from the Defence Product Playbook; scroll horizontally if needed"><table class="wide-table"><caption>Likely causes of a stalled value measure, adapted from the Defence Product Playbook</caption><thead><tr><th scope="col">Likely cause</th><th scope="col">How you can tell</th><th scope="col">Action</th></tr></thead><tbody>
-    <tr><th scope="row">The root cause is not addressed</th><td>Users adopt the product, but the problem persists</td><td>Revisit the problem statement in Project Discovery</td></tr>
-    <tr><th scope="row">An assumption was false</th><td>Research shows an assumption was wrong</td><td>Pivot the approach in Project Discovery</td></tr>
+    <tr><th scope="row">The root cause is not addressed</th><td>Users adopt the product, but the problem persists</td><td>Revisit the problem statement in Product Discovery</td></tr>
+    <tr><th scope="row">An assumption was false</th><td>Research shows an assumption was wrong</td><td>Pivot the approach in Product Discovery</td></tr>
     <tr><th scope="row">The problem has changed</th><td>Evidence shows it shrank or shifted</td><td>Redefine or deprioritise the problem</td></tr>
     <tr><th scope="row">The team is blocked from outside</th><td>The team waits on an approval, decision or access it cannot grant itself</td><td>Escalate to whoever holds the blocking decision</td></tr>
     <tr><th scope="row">The team cannot move fast</th><td>The team is active but slow or unfocused</td><td>Review its structure, skills and delivery process</td></tr>
   </tbody></table></div>
   <p>The playbook suggests moving investment towards another problem when a plateau means the product has delivered its available value. This handbook adds a diagnostic check: distinguish saturation from measurement limits or changing conditions, and assess essential outcomes and obligations before reducing investment. Maintenance can preserve reliability, supportability and risk controls even when the headline measure stops rising.</p>
-  
+
   </details>
 
-          <aside class="ai-help ai-help--inline" id="ai-help-feedback" aria-label="How AI can help"><p class="ai-help-label"><span class="ai-help-mark" aria-hidden="true">AI</span>How AI can help</p><p>Ask AI to group permitted feedback, defect reports and operating observations with links to the original records. The team uses the same grouped signals to see which loop needs attention first. The team checks the proposed groups and their context, then records whether to correct implementation, reopen Project Discovery or improve the delivery process.</p></aside>
+          <aside class="ai-help ai-help--inline" id="ai-help-feedback" aria-label="How AI can help"><p class="ai-help-label"><span class="ai-help-mark" aria-hidden="true">AI</span>How AI can help</p><p>Ask AI to group permitted feedback, defect reports and operating observations with links to the original records. The team uses the same grouped signals to see which loop needs attention first. The team checks the proposed groups and their context, then records whether to correct implementation, reopen Product Discovery or improve the delivery process.</p></aside>
 </section>
 <section id="ai-support">
   <h2>Use AI across the lifecycle</h2>
@@ -295,11 +346,13 @@
   <p>Keep the test cases as data a reviewer can read: each case’s input, expected result and setup in a plain table rather than buried in test code. A reviewer can then see at a glance what is covered and spot an unexpected change.</p>
   <p>Decide before the task starts which test files the agent may edit. A reviewer can approve stronger coverage or a corrected assertion without changing the requirement. Compare expected results with the accepted criteria, and check that the revised test catches the failure it is meant to catch. Do not weaken a check to turn a failing build green. Configure CI to block unexpected changes to protected checks. <a href="#source-7" aria-label="Source 7: Martin Fowler, Tests as data">[7]</a></p>
   <p>Keep the regression test after fixing a recurring failure. A new agent session may not carry the lesson forward. Record what went wrong and evaluate any proposed change to shared instructions before giving it to the next agent. <a href="#source-8" aria-label="Source 8: Guo, Patir, Cai and Hu, PRECEPT: Security Self-Improvement of Coding Agents via Evolving Principles">[8]</a> <a href="knowledge-factory.html#operating-model">See how to retain a lesson for later tasks</a>.</p>
-  <p>When the delivered product contains AI, or an agent operates it for users, evaluate behaviour across repeated trials and check the final state and side effects, not only the response. Calibrate model-based graders against human judgement and keep regression cases for fixed failures. <a href="product-implementation.html#ai-evaluation">Read the evaluation guidance</a>; <a href="product-discovery.html#agent-experience">test the agent’s journey in Project Discovery</a> when an agent acts for a user.</p>
+  <p>When the delivered product contains AI, or an agent operates it for users, evaluate behaviour across repeated trials and check the final state and side effects, not only the response. Calibrate model-based graders against human judgement and keep regression cases for fixed failures. <a href="product-implementation.html#ai-evaluation">Read the evaluation guidance</a>; <a href="product-discovery.html#agent-experience">test the agent’s journey in Product Discovery</a> when an agent acts for a user.</p>
   <p>The playbook argues for preventing defects through the first layer, rather than relying on later scanning. Apply the relevant release criteria alongside these checks. <a href="product-implementation.html#gates-and-assurance">Read how implementation applies gates and independent assurance</a>.</p>
-  <div class="next-step"><p><strong>Choose where to go next:</strong> <a href="product-discovery.html">Investigate an uncertain problem, value or solution in Project Discovery</a>, or <a href="product-implementation.html">plan, build and verify an agreed change in Product implementation</a>. Use the <a href="eds-ai-workflow.html">EDS AI Workflow for Forge (Formerly EITRI)</a> for the local delivery procedure.</p></div>
+  <div class="next-step"><p><strong>Choose where to go next:</strong> <a href="product-discovery.html">Investigate an uncertain problem, value or solution in Product Discovery</a>, or <a href="product-implementation.html">plan, build and verify an agreed change in Product implementation</a>. Use the <a href="eds-ai-workflow.html">EDS AI Workflow for Forge (Formerly EITRI)</a> for the local delivery procedure.</p></div>
   
 </section>
+
+</details>
 <section id="sources">
   <h2>Sources</h2>
   <p class="source-check-date">References last checked: <time datetime="2026-12-10">10 December 2026</time>.</p>
@@ -319,16 +372,7 @@
         <footer class="article-footer"><span><a href="index.html#about-guidance">About this guidance</a></span><span>AI-Software Development Lifecycle</span><span>EDS</span></footer>
       </article>
     </main>
-    <aside class="page-contents">
-      <nav aria-label="On this page"><p>On this page</p><a href="#what-changes">What changes with agents</a>
-<a href="#two-loops">Two connected loops</a>
-<a href="#discovery-loop">Project Discovery loop</a>
-<a href="#handoff">Handoff</a>
-<a href="#implementation-loop">Product implementation loop</a>
-<a href="#feedback">Feedback from use</a>
-<a href="#ai-support">AI across the lifecycle</a>
-<a href="#sources">Sources</a></nav>
-    </aside>
+    <aside class="page-contents"><nav aria-label="On this page"><p>On this page</p><a href="#lifecycle-route">One lifecycle, two loops</a><a href="#delivery-agreement">What crosses the handoff</a><a href="#agent-change">What changes with agents</a><a href="#detailed-guide">Detailed playbook</a><a href="#sources">Sources</a></nav></aside>
   </div>
 </body>
 </html>

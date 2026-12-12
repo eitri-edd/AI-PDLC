@@ -10,6 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400..600&family=Space+Grotesk:wght@300..700&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="guide.css">
+  <script src="guide.js" defer></script>
   <script src="site.js" defer></script>
 </head>
 <body>
@@ -26,8 +28,12 @@
         <summary>Guide Navigation</summary>
         <nav aria-label="Guide">
           <p class="nav-label">Development Guide</p>
-          <a href="index.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5v-15Z M11.5 2.5V6H15 M7.5 9h5 M7.5 12h5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Introduction</a>
-          <a href="transformation.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 3h5.5v5.5H3V3Zm8.5 0H17v5.5h-5.5V3ZM3 11.5h5.5V17H3v-5.5Zm8.5 0H17V17h-5.5v-5.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Organisation Transformation</a>
+          <a href="index.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5v-15Z M11.5 2.5V6H15 M7.5 9h5 M7.5 12h5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Playbook home</a>
+          <a href="ai-pdlc.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h11l-3-3m6 11H6l3 3M14 6l-3 3M6 14l3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>AI-SDLC</a>
+          <div class="nav-children">
+            <a href="product-discovery.html">Product Discovery</a>
+            <a href="product-implementation.html">Product Implementation</a>
+          </div>
           <a href="concept.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m10 2 7 4-7 4-7-4 7-4Zm-7 8 7 4 7-4M3 14l7 4 7-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Concepts</a>
           <a href="agentic-development-overview.html" class="nav-parent-active"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="6.5" cy="7.5" r="2.5" stroke="currentColor" stroke-width="1.4"/><circle cx="13.5" cy="7.5" r="2.5" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 16.5c.6-2.6 2.2-4.2 4-4.2s3.4 1.6 4 4.2M9.5 16.5c.6-2.6 2.2-4.2 4-4.2s3.4 1.6 4 4.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Agentic Development</a>
           <div class="nav-children">
@@ -35,12 +41,8 @@
             <a href="agentic-development.html">Collaboration</a>
             <a href="knowledge-factory.html">Knowledge Factory</a>
           </div>
-          <a href="tech-radar.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.4"/><path d="M10 10 14.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="14.5" cy="5.5" r="1.2" stroke="currentColor" stroke-width="1.4"/></svg>Tech Radar (Experimental)</a>
-          <a href="ai-pdlc.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h11l-3-3m6 11H6l3 3M14 6l-3 3M6 14l3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>AI-SDLC</a>
-          <div class="nav-children">
-            <a href="product-discovery.html">Project Discovery</a>
-            <a href="product-implementation.html">Product Implementation</a>
-          </div>
+          <a href="tech-radar.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.4"/><path d="M10 10 14.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="14.5" cy="5.5" r="1.2" stroke="currentColor" stroke-width="1.4"/></svg>Tech Radar</a>
+          <a href="transformation.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 3h5.5v5.5H3V3Zm8.5 0H17v5.5h-5.5V3ZM3 11.5h5.5V17H3v-5.5Zm8.5 0H17V17h-5.5v-5.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Organisation Transformation</a>
           <a href="eds-ai-workflow.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 4h5v4H3V4Zm9 8h5v4h-5v-4ZM8 6h6v6M6 8v6h6" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>EDS AI Workflow (Forge)</a>
           <div class="nav-children">
             <a href="eds-po-ba-harness.html">PO/BA Harness</a>
@@ -57,11 +59,44 @@
         <header class="article-header">
           <p class="eyebrow">Development Guide</p>
           <h1>Agentic Coding Maturity</h1>
-          <p class="lead">Decide how much of a coding task an agent can do before a person needs to step in. At one end you write and check the code yourself. At the other, a pre-authorised release route runs without a person reading each change. What changes between those ends is who checks the work, what they can rely on and when they must intervene.</p>
+          <p class="lead">Choose how much supervision one task needs. The same team may delegate a routine change and closely supervise a consequential one.</p>
           <p id="tech-scan-note">Use this ladder to choose oversight for a task, not to assign a rank to a team. The diagrams show possible setups, not requirements or tested deployments.</p>
           <p>For the practices behind each level, read <a href="concept.html#how-the-concepts-fit">How the concepts fit together</a> in Concepts.</p>
         </header>
-        <figure class="page-map page-map--route" aria-labelledby="page-map-caption" aria-describedby="page-map-note">
+        <details class="mobile-contents"><summary>On this page</summary><nav aria-label="On this page"><a href="#oversight-start">Match oversight to risk and evidence</a><a href="#detailed-guide">Detailed playbook</a><a href="#sources">Sources</a></nav></details>
+        <section class="guide-path" id="oversight-start" aria-labelledby="oversight-start-title">
+        <h2 id="oversight-start-title">Match oversight to risk and evidence</h2>
+        <ol class="guide-steps">
+        <li>
+        <h3>Start with what could go wrong</h3>
+        <p>Consider exposure, whether the change can be undone, and whether a failure would be visible in time. When important behaviour is ambiguous or hard to verify, keep a person in the loop.</p>
+        </li>
+        <li>
+        <h3>Delegate the work, keep the decision explicit</h3>
+        <p>Let the agent work between checkpoints only when scope, independent checks and a stop or recovery path are in place. Permission to code is not permission to merge or deploy.</p>
+        </li>
+        <li>
+        <h3>Expand after repeated evidence</h3>
+        <p>Watch representative changes, missed defects, escalations and recovery. Keep the existing review while evaluating a broader policy. Narrow scope again when evidence weakens or the environment changes.</p>
+        </li>
+        </ol>
+        <p><a href="#ladder">Compare the L0–L5 oversight patterns</a> for a specific task. No level is a team target.</p>
+        </section>
+
+        <section id="delivery-system">
+        <h2>What the delivery system needs to support</h2>
+        <p>You cannot delegate more than your delivery system can supervise. The team needs to know which revision passed, what was deployed and whether it can recover the last known good state. If checks run against one commit and release uses another, a passing pipeline cannot answer whether the released change was verified.</p>
+        <p>Before broader or unattended delegation, confirm these controls with the repository and release owners:</p>
+        <ul>
+          <li><strong>Keep workflow and policy changes under separate review.</strong> The identity that edits application code must not be able to weaken the checks or approval rules for its own change.</li>
+          <li><strong>Keep deployment secrets away from unreviewed code.</strong> An agent or CI job should use only the permissions needed for that stage.</li>
+          <li><strong>Tie the decision to what ships.</strong> Link the candidate revision, check results and applicable approval to the release artifact. Know how to halt later changes and recover.</li>
+        </ul>
+        <p>These controls also limit what a stolen developer or agent credential can do. Source control and pipeline access can span several systems, so check the effective permissions and not just the policy document.<a href="#source-14" aria-label="Source 14: Doist, Security incident in November 2026">[14]</a><a href="#source-15" aria-label="Source 15: 1Password, Update on a security incident involving 1Password’s backend systems">[15]</a> See <a href="concept.html#protect-workflow">Protecting the workflow itself</a> and the <a href="tech-scan-delivery.html">delivery scan</a>.</p>
+        <p>Delivery practices matter beyond the pipeline. DORA reports an association between AI adoption and lower delivery stability; this does not set a universal level ceiling.<a href="#source-5" aria-label="Source 5: Google Cloud, Announcing the 2025 DORA Report">[5]</a> DORA names seven capabilities that magnify AI's benefits: a clear and communicated AI stance, healthy data ecosystems, AI-accessible internal data, user-centric focus, strong version control, small batches and quality internal platforms<a href="#source-5" aria-label="Source 5: Google Cloud, Announcing the 2025 DORA Report">[5]</a>. See <a href="transformation.html">Organisation Transformation</a> for how these fit together.</p>
+      </section>
+<details class="guide-reference" id="detailed-guide"><summary>Open the detailed playbook and diagrams</summary>
+<figure class="page-map page-map--route" aria-labelledby="page-map-caption" aria-describedby="page-map-note">
           <figcaption id="page-map-caption">This page at a glance</figcaption>
           <p id="page-map-note" class="page-map-note">Find the oversight you use today, check what would let you delegate more, then decide when to stop or return to closer review.</p>
           <ol class="page-map-nodes" role="list">
@@ -92,18 +127,7 @@
             <li>Missing checks, unreliable alerts or recovery that cannot contain the impact are reasons to delegate less. Unattended release is never the default.</li>
           </ul>
         </aside>
-        <details class="mobile-contents">
-          <summary>On this page</summary>
-          <nav aria-label="On this page"><a href="#start-here">Where are we?</a>
-<a href="#ladder">The ladder L0 to L5</a>
-<a href="#verification-gate">Verification is the gate</a>
-<a href="#plateaus">The two plateaus</a>
-<a href="#per-task">Score per task, cap by risk</a>
-<a href="#delivery-system">What the delivery system needs to support</a>
-<a href="#l5-direction">L5: a direction, not a target</a>
-<a href="#step-down">Step back down</a>
-<a href="#sources">Sources</a></nav>
-        </details>
+
       <section id="start-here">
         <h2>Where are we?</h2>
         <p>Start with a recent change. Read the task record, diff and pipeline result. Identify who wrote the change, what a person inspected before it shipped and what could stop the release. Match what happened to the ladder below. If a person still reads every diff, adding more agents does not turn the task into evidence-led supervision.</p>
@@ -341,18 +365,7 @@
         </ul>
         <p>Review results by task type before expanding the scope. Count interventions, defects discovered after acceptance and changes that had to be reverted. Include review and rework time, and compare cost per accepted change, not how fast the agent produced a patch. Self-reports alone can miss that difference.<a href="#source-6" aria-label="Source 6: METR, Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity">[6]</a> Repeated intervention or rising defects are reasons to narrow scope or step down.</p>
       </section>
-      <section id="delivery-system">
-        <h2>What the delivery system needs to support</h2>
-        <p>You cannot delegate more than your delivery system can supervise. The team needs to know which revision passed, what was deployed and whether it can recover the last known good state. If checks run against one commit and release uses another, a passing pipeline cannot answer whether the released change was verified.</p>
-        <p>Before broader or unattended delegation, confirm these controls with the repository and release owners:</p>
-        <ul>
-          <li><strong>Keep workflow and policy changes under separate review.</strong> The identity that edits application code must not be able to weaken the checks or approval rules for its own change.</li>
-          <li><strong>Keep deployment secrets away from unreviewed code.</strong> An agent or CI job should use only the permissions needed for that stage.</li>
-          <li><strong>Tie the decision to what ships.</strong> Link the candidate revision, check results and applicable approval to the release artifact. Know how to halt later changes and recover.</li>
-        </ul>
-        <p>These controls also limit what a stolen developer or agent credential can do. Source control and pipeline access can span several systems, so check the effective permissions and not just the policy document.<a href="#source-14" aria-label="Source 14: Doist, Security incident in November 2026">[14]</a><a href="#source-15" aria-label="Source 15: 1Password, Update on a security incident involving 1Password’s backend systems">[15]</a> See <a href="concept.html#protect-workflow">Protecting the workflow itself</a> and the <a href="tech-scan-delivery.html">delivery scan</a>.</p>
-        <p>Delivery practices matter beyond the pipeline. DORA reports an association between AI adoption and lower delivery stability; this does not set a universal level ceiling.<a href="#source-5" aria-label="Source 5: Google Cloud, Announcing the 2025 DORA Report">[5]</a> DORA names seven capabilities that magnify AI's benefits: a clear and communicated AI stance, healthy data ecosystems, AI-accessible internal data, user-centric focus, strong version control, small batches and quality internal platforms<a href="#source-5" aria-label="Source 5: Google Cloud, Announcing the 2025 DORA Report">[5]</a>. See <a href="transformation.html">Organisation Transformation</a> for how these fit together.</p>
-      </section>
+
       <section id="l5-direction">
         <h2>L5: a direction, not a target</h2>
         <p>Use L5 to think through what unattended release would require, not as a target for every team. Unattended exploration in an isolated environment does not prove that unattended production release is safe. Published factory accounts describe particular systems, not a verified recipe for other teams.<a href="#source-9" aria-label="Source 9: Dan Shapiro, Dark Factories: Rise of the Trycycle">[9]</a><a href="#source-10" aria-label="Source 10: dominik_ddd, The Oversight Ladder: The Five Levels of AI Coding Autonomy">[10]</a><a href="#source-11" aria-label="Source 11: Augment Code, Steve Yegge’s 8 Levels of AI Development">[11]</a></p>
@@ -368,7 +381,9 @@
         </ol>
         <p>The useful result is knowing what to improve, not announcing a level.<a href="#source-7" aria-label="Source 7: Martin Fowler, MaturityModel (bliki)">[7]</a> Use <a href="knowledge-factory.html">Knowledge Factory</a> to test a reusable improvement before making it a new default.</p>
       </section>
-      <section id="sources">
+
+</details>
+<section id="sources">
         <h2>Sources</h2>
         <p class="source-check-date">References last checked: <time datetime="2026-12-10">10 December 2026</time></p>
         <ol class="source-list">
@@ -393,17 +408,7 @@
         <footer class="article-footer"><span><a href="index.html#about-guidance">About this guidance</a></span><span>AI-Software Development Lifecycle</span><span>EDS</span></footer>
       </article>
     </main>
-    <aside class="page-contents">
-      <nav aria-label="On this page"><p>On this page</p><a href="#start-here">Where are we?</a>
-<a href="#ladder">The ladder L0 to L5</a>
-<a href="#verification-gate">Verification is the gate</a>
-<a href="#plateaus">The two plateaus</a>
-<a href="#per-task">Score per task, cap by risk</a>
-<a href="#delivery-system">What the delivery system needs to support</a>
-<a href="#l5-direction">L5: a direction, not a target</a>
-<a href="#step-down">Step back down</a>
-<a href="#sources">Sources</a></nav>
-    </aside>
+    <aside class="page-contents"><nav aria-label="On this page"><p>On this page</p><a href="#oversight-start">Match oversight to risk and evidence</a><a href="#detailed-guide">Detailed playbook</a><a href="#sources">Sources</a></nav></aside>
   </div>
 </body>
 </html>

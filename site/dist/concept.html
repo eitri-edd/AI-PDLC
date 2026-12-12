@@ -10,6 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400..600&family=Space+Grotesk:wght@300..700&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="guide.css">
+  <script src="guide.js" defer></script>
   <script src="site.js" defer></script>
 </head>
 <body>
@@ -26,8 +28,12 @@
         <summary>Guide Navigation</summary>
         <nav aria-label="Guide">
           <p class="nav-label">Development Guide</p>
-          <a href="index.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5v-15Z M11.5 2.5V6H15 M7.5 9h5 M7.5 12h5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Introduction</a>
-          <a href="transformation.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 3h5.5v5.5H3V3Zm8.5 0H17v5.5h-5.5V3ZM3 11.5h5.5V17H3v-5.5Zm8.5 0H17V17h-5.5v-5.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Organisation Transformation</a>
+          <a href="index.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5v-15Z M11.5 2.5V6H15 M7.5 9h5 M7.5 12h5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Playbook home</a>
+          <a href="ai-pdlc.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h11l-3-3m6 11H6l3 3M14 6l-3 3M6 14l3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>AI-SDLC</a>
+          <div class="nav-children">
+            <a href="product-discovery.html">Product Discovery</a>
+            <a href="product-implementation.html">Product Implementation</a>
+          </div>
           <a href="concept.html" aria-current="page"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m10 2 7 4-7 4-7-4 7-4Zm-7 8 7 4 7-4M3 14l7 4 7-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Concepts</a>
           <a href="agentic-development-overview.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="6.5" cy="7.5" r="2.5" stroke="currentColor" stroke-width="1.4"/><circle cx="13.5" cy="7.5" r="2.5" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 16.5c.6-2.6 2.2-4.2 4-4.2s3.4 1.6 4 4.2M9.5 16.5c.6-2.6 2.2-4.2 4-4.2s3.4 1.6 4 4.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Agentic Development</a>
           <div class="nav-children">
@@ -35,12 +41,8 @@
             <a href="agentic-development.html">Collaboration</a>
             <a href="knowledge-factory.html">Knowledge Factory</a>
           </div>
-          <a href="tech-radar.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.4"/><path d="M10 10 14.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="14.5" cy="5.5" r="1.2" stroke="currentColor" stroke-width="1.4"/></svg>Tech Radar (Experimental)</a>
-          <a href="ai-pdlc.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h11l-3-3m6 11H6l3 3M14 6l-3 3M6 14l3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>AI-SDLC</a>
-          <div class="nav-children">
-            <a href="product-discovery.html">Project Discovery</a>
-            <a href="product-implementation.html">Product Implementation</a>
-          </div>
+          <a href="tech-radar.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.4"/><path d="M10 10 14.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="14.5" cy="5.5" r="1.2" stroke="currentColor" stroke-width="1.4"/></svg>Tech Radar</a>
+          <a href="transformation.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 3h5.5v5.5H3V3Zm8.5 0H17v5.5h-5.5V3ZM3 11.5h5.5V17H3v-5.5Zm8.5 0H17V17h-5.5v-5.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Organisation Transformation</a>
           <a href="eds-ai-workflow.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 4h5v4H3V4Zm9 8h5v4h-5v-4ZM8 6h6v6M6 8v6h6" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>EDS AI Workflow (Forge)</a>
           <div class="nav-children">
             <a href="eds-po-ba-harness.html">PO/BA Harness</a>
@@ -57,11 +59,78 @@
         <header class="article-header">
           <p class="eyebrow">Development Guide</p>
           <h1>Concepts</h1>
-          <p class="lead">When an agent makes the wrong change, a better prompt may not fix it. First find what went wrong: the goal, the expected behaviour, the information or tools the agent had, or the way you checked the result. This page helps you choose what to change.</p>
+          <p class="lead">When an agent gets the work wrong, locate the failure before changing the prompt, model or tools.</p>
           <p>An AI agent uses a model to choose or adapt actions and tool use towards a goal, within agreed permissions and limits. A workflow can combine agents with predefined code paths and automated checks. Use the map below to choose the practice that addresses the problem. <a href="#source-9" aria-label="Source 9: Anthropic, Building effective agents">[9]</a></p>
           <p>The examples assume familiarity with requirements, code changes and tests. You can use these practices at any lifecycle stage.</p>
         </header>
-        <!-- PAGE MAP START -->
+        <details class="mobile-contents"><summary>On this page</summary><nav aria-label="On this page"><a href="#diagnose-agent-work">Find the smallest change that would help</a><a href="#coordinate-agent-work">Add coordination only when the work needs it</a><a href="#detailed-guide">Detailed playbook</a><a href="#sources">Sources</a></nav></details>
+        <section class="guide-path" id="diagnose-agent-work" aria-labelledby="diagnose-agent-work-title">
+        <h2 id="diagnose-agent-work-title">Find the smallest change that would help</h2>
+        <ul class="guide-cards" role="list">
+        <li>
+        <p class="guide-tag">Intent</p>
+        <h3><a href="#intent-driven-development">The goal is unclear</a></h3>
+        <p>Name the user outcome, why it matters, and the trade-offs the agent must not make.</p>
+        </li>
+        <li>
+        <p class="guide-tag">Spec</p>
+        <h3><a href="#spec-driven-development">The behaviour is ambiguous</a></h3>
+        <p>Turn the goal into observable behaviour, including important failure cases and what is out of scope.</p>
+        </li>
+        <li>
+        <p class="guide-tag">Context</p>
+        <h3><a href="#context-engineering">The right facts are missing</a></h3>
+        <p>Give the agent the current decision, rule or interface from the authoritative source. More context is not always better.</p>
+        </li>
+        <li>
+        <p class="guide-tag">Harness</p>
+        <h3><a href="#harness-engineering">The agent cannot act safely</a></h3>
+        <p>Set up the tools, permissions, workspace, checks and limits the task needs.</p>
+        </li>
+        <li>
+        <p class="guide-tag">Loop</p>
+        <h3><a href="#loop-engineering">The same failure keeps coming back</a></h3>
+        <p>Use feedback to change the next attempt. Stop at an agreed budget or when an unresolved decision requires a person.</p>
+        </li>
+        <li>
+        <p class="guide-tag">Verification</p>
+        <h3><a href="#verification-engineering">The checks are green, but trust is low</a></h3>
+        <p>Use checks that can disagree with the implementation. Verify expected behaviour on the exact candidate and distinguish missing evidence from a pass.</p>
+        </li>
+        </ul>
+        </section>        <section class="guide-path" id="coordinate-agent-work" aria-labelledby="coordinate-agent-work-title">
+        <h2 id="coordinate-agent-work-title">Add coordination only when the work needs it</h2>
+        <ul class="guide-cards" role="list">
+        <li>
+        <p class="guide-tag">Order and dependencies</p>
+        <h3><a href="#graph-engineering">Graph engineering</a></h3>
+        <p>Make task dependencies, parallel work, reviews and retry paths explicit.</p>
+        </li>
+        <li>
+        <p class="guide-tag">Several tasks</p>
+        <h3><a href="#supervise-agent-work">Agentic development environments</a></h3>
+        <p>Keep workspaces and evidence separate so you can supervise and integrate concurrent work.</p>
+        </li>
+        <li>
+        <p class="guide-tag">Ongoing work</p>
+        <h3><a href="#persistent-agents">Persistent agents</a></h3>
+        <p>Delegate a recurring responsibility with durable state, limits, and a clear stop or escalation path.</p>
+        </li>
+        <li>
+        <p class="guide-tag">Repeated delivery</p>
+        <h3><a href="#software-factory">Software factories</a></h3>
+        <p>Connect planning, implementation, independent checks and release decisions across many changes.</p>
+        </li>
+        <li>
+        <p class="guide-tag">Model choice</p>
+        <h3><a href="#models">Choose a model</a></h3>
+        <p>Compare models on accepted work in your actual workflow, including retries, cost, latency and data constraints.</p>
+        </li>
+        </ul>
+        </section>
+
+        <details class="guide-reference" id="detailed-guide"><summary>Open the detailed playbook and diagrams</summary>
+<!-- PAGE MAP START -->
         <figure class="page-map page-map--route" aria-labelledby="page-map-caption" aria-describedby="page-map-note">
           <figcaption id="page-map-caption">This page at a glance</figcaption>
           <p id="page-map-note" class="page-map-note">Start with the task and its checks. Use the coordination and model references when the work calls for them.</p>
@@ -81,22 +150,7 @@
         </aside>
 
         <!-- PAGE MAP END -->
-        <details class="mobile-contents">
-          <summary>On this page</summary>
-          <nav aria-label="On this page"><a href="#how-the-concepts-fit">How the concepts fit together</a>
-<a href="#intent-driven-development">Agree the goal</a>
-<a href="#spec-driven-development">Define the behaviour</a>
-<a href="#context-engineering">Supply relevant information</a>
-<a href="#harness-engineering">Equip the agent</a>
-<a href="#loop-engineering">Use feedback</a>
-<a href="#verification-engineering">Check the work</a>
-<a href="#graph-engineering">Coordinate tasks and checks</a>
-<a href="#supervise-agent-work">Supervise several tasks</a>
-<a href="#persistent-agents">Delegate an ongoing responsibility</a>
-<a href="#software-factory">Connect the delivery workflow</a>
-<a href="#models">Choose an AI model</a>
-<a href="#sources">Sources</a></nav>
-        </details>
+
         <svg class="diagram-defs" width="0" height="0" aria-hidden="true" focusable="false">
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#64748b"/></marker>
@@ -828,7 +882,9 @@
 <p>The cited context guidance and harness experiment concern specific tasks and settings; they do not establish a general performance advantage. Treat the comparison matrix above as a suggested local evaluation design, and measure results for your own tasks. <a href="#source-27" aria-label="Source 26: Harness, Why AI Coding Agents Lose Context After the PR">[26]</a> <a href="#source-28" aria-label="Source 27: Naresh Jain, Are Harnesses Worth the Cost?">[27]</a></p>
 <p class="next-step"><strong>Next step:</strong> Choose one task and agree its acceptance criteria before comparing models. Use <a href="product-implementation.html#gates-and-assurance">the testing and independent review guidance</a>, and retain cases where a model fails for future checks.</p>
         </section>
-        <section id="sources">
+
+</details>
+<section id="sources">
           <h2>Sources</h2>
           <p class="source-check-date">References last checked: <time datetime="2026-12-10">10 December 2026</time>.</p>
           <ol class="source-list">
@@ -934,21 +990,7 @@
         <footer class="article-footer"><span><a href="index.html#about-guidance">About this guidance</a></span><span>AI-Software Development Lifecycle</span><span>EDS</span></footer>
       </article>
     </main>
-    <aside class="page-contents">
-      <nav aria-label="On this page"><p>On this page</p><a href="#how-the-concepts-fit">How the concepts fit together</a>
-<a href="#intent-driven-development">Agree the goal</a>
-<a href="#spec-driven-development">Define the behaviour</a>
-<a href="#context-engineering">Supply relevant information</a>
-<a href="#harness-engineering">Equip the agent</a>
-<a href="#loop-engineering">Use feedback</a>
-<a href="#verification-engineering">Check the work</a>
-<a href="#graph-engineering">Coordinate tasks and checks</a>
-<a href="#supervise-agent-work">Supervise several tasks</a>
-<a href="#persistent-agents">Delegate an ongoing responsibility</a>
-<a href="#software-factory">Connect the delivery workflow</a>
-<a href="#models">Choose an AI model</a>
-<a href="#sources">Sources</a></nav>
-    </aside>
+    <aside class="page-contents"><nav aria-label="On this page"><p>On this page</p><a href="#diagnose-agent-work">Find the smallest change that would help</a><a href="#coordinate-agent-work">Add coordination only when the work needs it</a><a href="#detailed-guide">Detailed playbook</a><a href="#sources">Sources</a></nav></aside>
   </div>
 </body>
 </html>

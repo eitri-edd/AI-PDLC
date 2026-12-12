@@ -3,14 +3,14 @@
   "scope": "Daily maintenance verification on 2026-12-10 found 778 distinct external hrefs and no broken destination; targeted issue #253/#255 corrections preserve superseded records under uncited_replacements",
   "reviewed_base": "cd1209baaabaa96cd5ba88d704bfc5a7c26f96c7",
   "original_unique_urls": 100,
-  "current_unique_urls": 778,
-  "current_unique_hrefs": 784,
+  "current_unique_urls": 781,
+  "current_unique_hrefs": 787,
   "counts": {
     "dynamic_page_no_text": 6,
     "expected_login_redirect": 2,
     "expected_preconnect_root_response": 2,
     "partial_reader_recovery": 10,
-    "retrieved": 752,
+    "retrieved": 755,
     "retrieved_pdf_text": 3,
     "verification_challenge": 3
   },
@@ -9394,9 +9394,9 @@
         {
           "file": "product-discovery.html",
           "outcome": "supported",
-          "scope": "Build–Measure–Learn, minimum credible learning and pivot/persevere decisions.",
+          "scope": "Build\u2013Measure\u2013Learn, minimum credible learning and pivot/persevere decisions.",
           "evidence_summary": "The originating methodology describes figuring out the problem, building an MVP, measuring response and using validated learning to pivot or persevere.",
-          "limitation": "The guide’s controls, decision record and delivery handoff are adaptations. MVP status does not waive data, security or release obligations."
+          "limitation": "The guide\u2019s controls, decision record and delivery handoff are adaptations. MVP status does not waive data, security or release obligations."
         }
       ],
       "source_entries": [
@@ -29154,6 +29154,87 @@
           "id": "source-87"
         }
       ]
+    },
+    {
+      "url": "https://github.com/microsoft/agent-framework/releases/tag/python-1.27.0",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://github.com/microsoft/agent-framework/releases/tag/python-1.27.0"
+      ],
+      "checked_on": "2026-12-12",
+      "targeted_checked_on": "2026-12-12",
+      "result": "retrieved",
+      "method": "Read first-party release notes or merged change record",
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "outcome": "supported",
+          "scope": "The change applies to older declarative runs checkpointed while waiting for external input.",
+          "evidence_summary": "Primary source reviewed on 12 December 2026; no local product deployment tested."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-320"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/microsoft/apm/pull/5972",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://github.com/microsoft/apm/pull/5972"
+      ],
+      "checked_on": "2026-12-12",
+      "targeted_checked_on": "2026-12-12",
+      "result": "retrieved",
+      "method": "Read first-party release notes or merged change record",
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "outcome": "supported",
+          "scope": "APM project-scope exact-name replacement is consistent on frozen replay; leftovers with unknown ownership may remain on upgrade.",
+          "evidence_summary": "Primary source reviewed on 12 December 2026; no local product deployment tested."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-321"
+        }
+      ]
+    },
+    {
+      "url": "https://developer.konghq.com/ai-gateway/changelog/",
+      "files": [
+        "tech-scan-gateway.html"
+      ],
+      "hrefs": [
+        "https://developer.konghq.com/ai-gateway/changelog/"
+      ],
+      "checked_on": "2026-12-12",
+      "targeted_checked_on": "2026-12-12",
+      "result": "retrieved",
+      "method": "Read first-party release notes or merged change record",
+      "claim_reviews": [
+        {
+          "file": "tech-scan-gateway.html",
+          "outcome": "supported",
+          "scope": "2.2.3 and 2.3.3 contain security fixes dated 30 November 2026, separately from the earlier advisory patch floors.",
+          "evidence_summary": "Primary source reviewed on 12 December 2026; no local product deployment tested."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-scan-gateway.html",
+          "id": "source-44"
+        }
+      ]
     }
   ],
   "evidence_policy": "Portable source URLs, page-specific scope, limitations, supporting paraphrases and evidence hashes are retained here. Copyrighted full-source captures remain outside the published repository. Historical records are preserved without relabelling their dates.",
@@ -30845,9 +30926,9 @@
           {
             "file": "product-discovery.html",
             "outcome": "supported",
-            "scope": "Build–Measure–Learn, minimum credible learning and pivot/persevere decisions.",
+            "scope": "Build\u2013Measure\u2013Learn, minimum credible learning and pivot/persevere decisions.",
             "evidence_summary": "The originating methodology describes figuring out the problem, building an MVP, measuring response and using validated learning to pivot or persevere.",
-            "limitation": "The guide’s controls, decision record and delivery handoff are adaptations. MVP status does not waive data, security or release obligations."
+            "limitation": "The guide\u2019s controls, decision record and delivery handoff are adaptations. MVP status does not waive data, security or release obligations."
           }
         ],
         "evidence_digests": [
@@ -41843,5 +41924,19 @@
       "https://microsoft.github.io/apm/"
     ],
     "limits": "Version claims are dated snapshots verified on 8 December 2026 and should be rechecked before adoption."
+  },
+  "targeted_guide_redesign_2026_12_12": {
+    "checked_on": "2026-12-12",
+    "scope": "Decision cards and Kong support and patch guidance only; previous whole-page check dates remain unchanged.",
+    "pages": {
+      "tech-radar.html": {
+        "sources_added": 3,
+        "external_destinations_added": 2
+      },
+      "tech-scan-gateway.html": {
+        "sources_added": 1,
+        "external_destinations_added": 1
+      }
+    }
   }
 }

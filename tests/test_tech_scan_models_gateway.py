@@ -230,6 +230,12 @@ class ModelsGatewayTests(unittest.TestCase):
         expected = (BASELINE["harness"]["nav"][:3] + [("agentic-development-overview.html", "Agentic Development")]
                     + [("concept-maturity.html", "AI Maturity"), ("agentic-development.html", "Collaboration"), ("knowledge-factory.html", "Knowledge Factory")]
                     + [("tech-radar.html", "Tech Radar (Experimental)")] + BASELINE["harness"]["nav"][8:])
+        expected = ([("index.html", "Playbook home"), ("ai-pdlc.html", "AI-SDLC"),
+                     ("product-discovery.html", "Product Discovery"),
+                     ("product-implementation.html", "Product Implementation")]
+                    + expected[2:7] + [("tech-radar.html", "Tech Radar"),
+                                       ("transformation.html", "Organisation Transformation")]
+                    + expected[11:])
         self.assertEqual([(a.attrs.get("href"), normalise(a.text())) for a in nav.elements("a")], expected)
         check_text, check_datetime = CHECK_DATES[page]
         dates = [node for node in doc.root.elements("p") if node.has_class("source-check-date")]
@@ -258,7 +264,7 @@ class ModelsGatewayTests(unittest.TestCase):
                 self.assert_inherited_contract("models", broken)
 
     def test_sources_stay_final_visible_and_citation_numbers_follow_list_order(self):
-        for page, count in [("models", 11), ("gateway", 43)]:
+        for page, count in [("models", 11), ("gateway", 44)]:
             with self.subTest(page=page):
                 doc = document(page)
                 source = by_id(doc, "sources")

@@ -4,12 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A playbook for EDS product and engineering teams: AI-assisted development principles, decisions, evidence and Forge implementation guidance.">
-  <title>Introduction · AI-SDLC</title>
+  <title>AI-SDLC Playbook · AI-SDLC</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@400..600&family=Space+Grotesk:wght@300..700&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="guide.css">
+  <script src="guide.js" defer></script>
   <script src="site.js" defer></script>
 </head>
 <body>
@@ -26,8 +28,12 @@
         <summary>Guide Navigation</summary>
         <nav aria-label="Guide">
           <p class="nav-label">Development Guide</p>
-          <a href="index.html" aria-current="page"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5v-15Z M11.5 2.5V6H15 M7.5 9h5 M7.5 12h5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Introduction</a>
-          <a href="transformation.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 3h5.5v5.5H3V3Zm8.5 0H17v5.5h-5.5V3ZM3 11.5h5.5V17H3v-5.5Zm8.5 0H17V17h-5.5v-5.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Organisation Transformation</a>
+          <a href="index.html" aria-current="page"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5v-15Z M11.5 2.5V6H15 M7.5 9h5 M7.5 12h5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Playbook home</a>
+          <a href="ai-pdlc.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h11l-3-3m6 11H6l3 3M14 6l-3 3M6 14l3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>AI-SDLC</a>
+          <div class="nav-children">
+            <a href="product-discovery.html">Product Discovery</a>
+            <a href="product-implementation.html">Product Implementation</a>
+          </div>
           <a href="concept.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m10 2 7 4-7 4-7-4 7-4Zm-7 8 7 4 7-4M3 14l7 4 7-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Concepts</a>
           <a href="agentic-development-overview.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="6.5" cy="7.5" r="2.5" stroke="currentColor" stroke-width="1.4"/><circle cx="13.5" cy="7.5" r="2.5" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 16.5c.6-2.6 2.2-4.2 4-4.2s3.4 1.6 4 4.2M9.5 16.5c.6-2.6 2.2-4.2 4-4.2s3.4 1.6 4 4.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Agentic Development</a>
           <div class="nav-children">
@@ -35,12 +41,8 @@
             <a href="agentic-development.html">Collaboration</a>
             <a href="knowledge-factory.html">Knowledge Factory</a>
           </div>
-          <a href="tech-radar.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.4"/><path d="M10 10 14.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="14.5" cy="5.5" r="1.2" stroke="currentColor" stroke-width="1.4"/></svg>Tech Radar (Experimental)</a>
-          <a href="ai-pdlc.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h11l-3-3m6 11H6l3 3M14 6l-3 3M6 14l3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>AI-SDLC</a>
-          <div class="nav-children">
-            <a href="product-discovery.html">Project Discovery</a>
-            <a href="product-implementation.html">Product Implementation</a>
-          </div>
+          <a href="tech-radar.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.4"/><path d="M10 10 14.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="14.5" cy="5.5" r="1.2" stroke="currentColor" stroke-width="1.4"/></svg>Tech Radar</a>
+          <a href="transformation.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 3h5.5v5.5H3V3Zm8.5 0H17v5.5h-5.5V3ZM3 11.5h5.5V17H3v-5.5Zm8.5 0H17V17h-5.5v-5.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Organisation Transformation</a>
           <a href="eds-ai-workflow.html"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 4h5v4H3V4Zm9 8h5v4h-5v-4ZM8 6h6v6M6 8v6h6" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>EDS AI Workflow (Forge)</a>
           <div class="nav-children">
             <a href="eds-po-ba-harness.html">PO/BA Harness</a>
@@ -55,20 +57,65 @@
       <article>
         <header class="article-header">
           <p class="eyebrow">Development Guide</p>
-          <h1>Introduction</h1>
-          <p class="lead">This playbook explains how product and engineering teams use AI to move from uncertain needs to verified software and operational learning. It describes the decisions, evidence and accountability to agree, then shows how Forge (Formerly EITRI) supports the workflow.</p>
-          <p>The AI-Software Development Lifecycle (AI-SDLC) covers Project Discovery, implementation, release and learning from use. AI-assisted development means work supported by AI tools, whether or not the resulting product contains AI.</p>
-			<div class="video-container">
+          <h1>AI-SDLC Playbook</h1>
+          <p class="lead">A practical guide to deciding what to build, handing an agreed slice to engineering, and using agents to deliver it with evidence.</p>
+        </header>
+        <details class="mobile-contents"><summary>On this page</summary><nav aria-label="On this page"><a href="#playbook-path">Follow the work</a><a href="#agent-playbook">Use agents and choose tools</a><a href="#team-application">Apply it in your team</a><a href="#detailed-guide">Detailed playbook</a></nav></details>
+        <section class="guide-path" id="playbook-path" aria-labelledby="playbook-path-title">
+        <h2 id="playbook-path-title">Follow the work</h2>
+        <ul class="guide-cards" role="list">
+        <li>
+        <p class="guide-tag">01 · Learn</p>
+        <h3><a href="product-discovery.html">Product Discovery</a></h3>
+        <p>Investigate a user problem, test the biggest uncertainty, and decide whether it is worth building.</p>
+        </li>
+        <li>
+        <p class="guide-tag">02 · Agree</p>
+        <h3><a href="ai-pdlc.html#delivery-agreement">Handoff</a></h3>
+        <p>Record the next slice, why it matters, what it must do, and what remains unresolved.</p>
+        </li>
+        <li>
+        <p class="guide-tag">03 · Deliver</p>
+        <h3><a href="product-implementation.html">Product Implementation</a></h3>
+        <p>Plan, build, verify and release under the right authority. Use what happens in production to decide what to do next.</p>
+        </li>
+        </ul>
+        <p class="guide-note"><strong>Where should I start?</strong> An uncertain need goes to Discovery. Agreed behaviour or a known defect goes to Implementation. If the intended behaviour is unclear, resolve it before asking an agent to code.</p>
+        </section>        <section class="guide-path" id="agent-playbook" aria-labelledby="agent-playbook-title">
+        <h2 id="agent-playbook-title">Use agents and choose tools</h2>
+        <ul class="guide-cards" role="list">
+        <li>
+        <p class="guide-tag">Practice</p>
+        <h3><a href="agentic-development-overview.html">Agentic Development</a></h3>
+        <p>Give an agent a bounded task, decide what it can do, and leave work someone else can verify and continue.</p>
+        </li>
+        <li>
+        <p class="guide-tag">Troubleshooting</p>
+        <h3><a href="concept.html">Concepts</a></h3>
+        <p>Find out whether the problem is the goal, the spec, missing context, the agent’s setup, or the way the work was checked.</p>
+        </li>
+        <li>
+        <p class="guide-tag">Current signals</p>
+        <h3><a href="tech-radar.html">Tech Radar</a></h3>
+        <p>See what has changed, why it matters, and what to test before changing your stack.</p>
+        </li>
+        </ul>
+        </section>        <section class="guide-path" id="team-application" aria-labelledby="team-application-title">
+        <h2 id="team-application-title">Apply it in your team</h2>
+        <p>Start with the <a href="ai-pdlc.html">full lifecycle</a>. For the EDS implementation, see the <a href="eds-ai-workflow.html">Forge workflow</a>, its team harnesses and <a href="training-maintenance.html">training</a>. The playbook does not replace your team’s approval or operational policies.</p>
+        </section><details class="guide-reference"><summary>Watch the EDS introduction</summary><div class="video-container">
   <iframe
     class="overview-video"
     src="https://drive.google.com/file/d/1BxLFoaeKiTPLfciZ7Vr8qHABsJ9bbvrTrDWEs0OEZsk/preview"
     title="EDS AI-SDLC overview video"
+    loading="lazy"
     allow="autoplay; fullscreen"
     allowfullscreen>
   </iframe>
-</div>
-	   </header>
-        <!-- PAGE MAP START -->
+</div></details>
+
+        <details class="guide-reference" id="detailed-guide"><summary>Open the detailed playbook and diagrams</summary>
+<!-- PAGE MAP START -->
         <figure class="page-map page-map--route" aria-labelledby="page-map-caption" aria-describedby="page-map-note">
           <figcaption id="page-map-caption">This page at a glance</figcaption>
           <p id="page-map-note" class="page-map-note">Find guidance for your development task. Learn how AI can help EDS teams test ideas early, compare options and make decisions from evidence.</p>
@@ -87,10 +134,7 @@
         </aside>
 
         <!-- PAGE MAP END -->
-        <details class="mobile-contents">
-          <summary>On this page</summary>
-          <nav aria-label="On this page"><a href="#choose-task">Start with your task</a><a href="#target-audience">Who this guide is for</a><a href="#guide-layers">Three layers of guidance</a><a href="#why-ai-pdlc">Why AI-SDLC?</a><a href="#evergreen-guide">Use and maintain the guide</a></nav>
-        </details>
+
         <svg class="diagram-defs" width="0" height="0" aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id="d-grad-node" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#f8fafc"/></linearGradient>
@@ -254,7 +298,7 @@
 </section>
         <section id="evergreen-guide">
           <h2>Use and maintain the guide</h2>
-          <p>Return to the guide as your team’s work moves from Project Discovery to delivery and operational learning. Revisit decisions when user behaviour, system behaviour, policy or tool capabilities change.</p>
+          <p>Return to the guide as your team’s work moves from Product Discovery to delivery and operational learning. Revisit decisions when user behaviour, system behaviour, policy or tool capabilities change.</p>
           <p>When you find a gap, record the affected guidance, supporting evidence and the person responsible for resolving it. Confirm changes to operating requirements with the relevant policy or control owner, and keep Forge instructions aligned with those decisions.</p>
           <div class="next-step">
             <p><strong>Next step:</strong> <a href="#choose-task">choose your task route</a>. With the accountable owner, agree the scope, applicable controls, evidence and next decision before using AI to carry out the work.</p>
@@ -270,17 +314,11 @@
           <span>AI-Software Development Lifecycle</span>
           <span>EDS</span>
         </footer>
-      </article>
-    </main>
-    <aside class="page-contents">
-      <nav aria-label="On this page">
-        <p>On this page</p>
-        <a href="#choose-task">Start with your task</a><a href="#target-audience">Who this guide is for</a><a href="#guide-layers">Three layers of guidance</a>
-        <a href="#why-ai-pdlc">Why AI-SDLC?</a>
-        <a href="#evergreen-guide">Use and maintain the guide</a>
 
-      </nav>
-    </aside>
+</details>
+</article>
+    </main>
+    <aside class="page-contents"><nav aria-label="On this page"><p>On this page</p><a href="#playbook-path">Follow the work</a><a href="#agent-playbook">Use agents and choose tools</a><a href="#team-application">Apply it in your team</a><a href="#detailed-guide">Detailed playbook</a></nav></aside>
   </div>
 </body>
 </html>

@@ -64,7 +64,8 @@ TABLE_DIGESTS = {
     # (issue-radar-refresh, 1 December 2026).
     # Moved again for issue #239 (R1 LiteLLM GHSA-mr5r-2ffj-28wp, R2 Docker MCP
     # Gateway sourcing condition, C9 Microsoft MCP Gateway, 6 Dec 2026).
-    'gateways': '666198b7e551bce0874e0d82bdad6318d0ba1e0b0242dc896c629fe05ff0f552',
+    # Corrected Kong's rolling support term and linked the primary policy.
+    'gateways': '9731baaa7a2f967ede768ca59bf8f1aaad5fca3da28a904730ca128a0f1e1e03',
     # Moved when the Context7 version cell was refreshed to 4.9.2
     # (issue-radar-refresh, 1 December 2026).
     # Moved again for issue #239 (C11 Redis Iris Context Gateway and Agent Memory, 6 Dec 2026).

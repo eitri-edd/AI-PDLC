@@ -15,6 +15,14 @@ SOURCES = {
 }
 
 
+# Dated decision citations added by the site redesign are not inherited records.
+REDESIGN_URLS = {
+    'https://developer.konghq.com/ai-gateway/changelog/',
+    'https://github.com/microsoft/agent-framework/releases/tag/python-1.27.0',
+    'https://github.com/microsoft/apm/pull/5972',
+}
+
+
 def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
@@ -24,7 +32,7 @@ def inherited_records_valid(inventory):
     # snapshot; retain every earlier field, including empty lists and history.
     old = []
     for record in inventory['references']:
-        if record['url'] in SOURCES.values() or record['url'] in {'https://ae.studio/research/notes/agent-secrets', 'https://www.anthropic.com/research/agents-judgment-calls', 'https://aistudio.google.com/docs/models/gemini-decision-1'} or set(record['files']) == {'knowledge-factory.html'}:
+        if record['url'] in REDESIGN_URLS or record['url'] in SOURCES.values() or record['url'] in {'https://ae.studio/research/notes/agent-secrets', 'https://www.anthropic.com/research/agents-judgment-calls', 'https://aistudio.google.com/docs/models/gemini-decision-1'} or set(record['files']) == {'knowledge-factory.html'}:
             continue
         record = copy.deepcopy(record)
         record['files'] = [f for f in record['files'] if f != 'knowledge-factory.html']

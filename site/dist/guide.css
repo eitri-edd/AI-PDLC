@@ -1,0 +1,118 @@
+/* Primary reading path; the original print/deep-reference layout remains below. */
+.guide-path {
+  margin: 1.65rem 0 2rem;
+  max-width: 100%;
+}
+.guide-path h2 { margin: 0 0 .8rem; }
+.guide-path .guide-cards,
+.guide-path .guide-steps {
+  display: grid;
+  gap: .8rem;
+  margin: .75rem 0;
+  padding: 0;
+  list-style: none;
+}
+.guide-path .guide-cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+.guide-path .guide-cards li,
+.guide-path .guide-steps li {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  min-width: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: .75rem;
+  background: var(--surface-card);
+}
+.guide-path .guide-cards li {
+  border-top: 3px solid var(--accent);
+  background: var(--gradient-surface);
+}
+.guide-path .guide-cards p,
+.guide-path .guide-steps p {
+  margin: .35rem 0 0;
+  line-height: 1.55;
+}
+.guide-path .guide-cards h3,
+.guide-path .guide-steps h3 {
+  margin: 0;
+  font-size: 1.04rem;
+  line-height: 1.4;
+}
+.guide-path .guide-cards a { text-underline-offset: .18em; }
+.guide-path .guide-tag {
+  margin: 0 0 .38rem;
+  color: var(--text-secondary);
+  font-size: .78rem;
+  font-weight: 700;
+}
+.guide-path .guide-steps { counter-reset: guide-step; }
+.guide-path .guide-steps li {
+  counter-increment: guide-step;
+  display: grid;
+  grid-template-columns: 1.7rem minmax(0, 1fr);
+  column-gap: .65rem;
+  align-items: start;
+}
+.guide-path .guide-steps li::before {
+  content: counter(guide-step);
+  grid-row: span 2;
+  border-radius: .35rem;
+  color: var(--accent-pressed);
+  background: var(--accent-soft);
+  text-align: center;
+  font-weight: 700;
+}
+.guide-path .guide-steps p { grid-column: 2; }
+.guide-note {
+  border-inline-start: .25rem solid var(--accent);
+  border-radius: .2rem .5rem .5rem .2rem;
+  background: var(--surface-subtle);
+  padding: .8rem 1rem;
+}
+.guide-reference {
+  margin: 1rem 0 1.65rem;
+  border-block: 1px solid var(--border-strong);
+}
+.guide-reference > summary {
+  padding: .9rem .35rem;
+  font-weight: 700;
+  color: var(--accent-pressed);
+  cursor: pointer;
+}
+.guide-reference[open] > summary { margin-bottom: .85rem; }
+.guide-search { margin: 1.5rem 0; }
+.guide-search label { display: block; font-weight: 700; }
+.guide-search input {
+  display: block;
+  width: min(100%, 26rem);
+  margin-top: .45rem;
+  padding: .6rem .7rem;
+  font: inherit;
+  color: var(--text-primary);
+  background: var(--surface-card);
+  border: 1px solid var(--border-control);
+  border-radius: .4rem;
+}
+.tech-radar-article tr[hidden] { display: none !important; }
+@media print {
+  .guide-path .guide-cards li, .guide-path .guide-steps li { break-inside: avoid; }
+  .guide-search { display: none; }
+}
+
+/* Keep the three lifecycle cards in reading order, with a linking cue on desktop. */
+@media (min-width: 64rem) {
+  .guide-lifecycle .guide-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+  .guide-lifecycle .guide-cards li { position: relative; }
+  .guide-lifecycle .guide-cards li:not(:last-child)::after {
+    content: "→";
+    position: absolute;
+    inset-inline-end: -1.18rem;
+    top: 1rem;
+    color: var(--accent-pressed);
+    font-weight: 700;
+  }
+}
