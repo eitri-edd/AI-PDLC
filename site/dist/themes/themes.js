@@ -17,8 +17,9 @@
  */
 (function registerHeaderThemeDeck(global) {
   global.AISDLC_HEADER_THEMES = {
-    activeTheme: 'christmas',
+    activeTheme: 'blueprint',
     themes: [
+      { id: 'blueprint', label: 'Software Factory Blueprint', stylesheet: 'themes/blueprint.css', greeting: '' },
       {
         id: 'main',
         label: 'Main',

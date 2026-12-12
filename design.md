@@ -1,24 +1,46 @@
 # Design system
 
 For EDS's AI-Software Development Lifecycle knowledge site
-Status: Implemented visual system · Version: 1.0 · Updated: 5 December 2026
+Status: Implemented visual system · Version: 1.3 · Updated: 12 December 2026
 
 ## Design direction
 
-Build a white-based, precision-engineering enterprise handbook. The page canvas is near-white (`#FBFCFE`) with one faint `120px` architectural grid and two soft cyan and cobalt washes behind the header. Reading surfaces, cards, tables and diagram frames are pure white, so structure comes from hairline borders, micro-elevation and a single accent family rather than from dark panels.
+**Software Factory Blueprint** is a light editorial theme for the EDS AI-SDLC Handbook. Use dark ink, white drawing surfaces, hairline rules and numbered links to connect a decision to the evidence behind it. Teal identifies links and highlighted steps. A dark teal action leads into the lifecycle. Yellow adds warmth to the opening illustration. Pale lime distinguishes decision gates in technical diagrams. The handbook retains separate visual cues for AI help, worked examples and operational status.
 
-The accent runs cobalt (`#1D4ED8`) to sky (`#0EA5E9`) to cyan (`#38BDF8`) and carries every interactive and structural cue: links, active navigation, focus outlines, figure badges, the sticky header's `2px` top border, the reading-progress bar and diagram highlights. The sticky command header is translucent white with `backdrop-filter: blur(20px) saturate(1.5)`, a cobalt-to-cyan top border and a `2px` reading-progress bar. Table headers are light, with primary ink and a sky bottom rule. The full-screen diagram viewer uses the same light chrome. Display typography is `Space Grotesk`, body text is `Inter` and code is `JetBrains Mono`.
+This is a project design system. Use the handbook name and book mark until EDS supplies approved identity assets. Pair this guide with [writing.md](writing.md).
 
-The experience should feel like a precision engineering console: effortless to scan, comfortable for long-form reading, and crystal clear when presenting complex multi-agent workflows, human decision gates and delivery status.
+### Landing page and lifecycle
 
-This is a project design system, not an official EDS brand standard. Confirm approved identity assets and corporate requirements before launch. Use the project title and icon mark until an approved corporate logo is available.
+The opening follows a product team from discovery to ideation. The split composition takes inspiration from [Warp’s Open Factory Spec](https://www.warp.dev/open-source/open-factory-spec). The original workshop scene draws on [Storyset’s teamwork illustrations](https://storyset.com/illustration/team/amico). Interview notes and alternative sketches carry the story even when the text is hidden.
 
-Pair this system with [writing.md](writing.md). Content clarity takes priority over decorative treatment.
+| Reader’s question | Visual cue | Destination |
+| --- | --- | --- |
+| What problem is worth solving? | 01 Product discovery, magnifier and mint panel | [Frame the problem](site/dist/product-discovery.html#product-thesis) |
+| What could work better? | 02 Product ideation, light bulb and honey panel | [Compare solutions](site/dist/product-discovery.html#explore-and-challenge) |
+
+Ideation sits within the handbook’s Project Discovery loop. Present the two activities with equal weight. A two-way arrow shows that an idea can expose a misunderstanding of the need. Keep [feedback and usage signals](site/dist/ai-pdlc.html#feedback) in one quieter, unnumbered row beneath both activities. Teams can use this evidence to refine the problem or revise an idea. They can also begin discovery before they have production data.
+
+- Centre the landing page within 78rem. Give the copy 45% of the row and the illustration 55%. Use navy and teal for the title. The primary action opens the discovery loop. The outlined action jumps to the overview video.
+- Keep the 3:2 workshop WebP on white. Use descriptive alt text and keep the phase names, questions and links in HTML. Mint (#EAF8F5) and honey (#FFF7E4) distinguish activities and carry no status meaning.
+- Stack the illustration below the copy at 900px and the two activities at 700px. Rotate the arrow with the layout. Verify the links and text at 320px and with enlarged fonts.
+- Keep the experiment guide, full lifecycle and all topics accessible beneath the evidence row. Retain the introduction and guide navigation below the landing section.
+
+### Ideas to test next
+
+
+
+| Priority | Experiment | What to check |
+| --- | --- | --- |
+| 1 | Carry one example through both activities. A team observes users struggling with a form, compares simpler wording with removing a field and tests both ideas. | Can a first-time reader explain why the team chose that change and how they would check it? |
+| 2 | Repeat the two activity icons beside matching chapter titles and add a labelled link back to the lifecycle. | Can readers who arrive through a deep link locate the preceding decision and the next step? |
+| 3 | Offer a small “Start with your task” link beside “All topics” that jumps to the existing task chooser. | Do returning readers reach guidance for a defect or a high-risk change with fewer clicks? |
+
+Try one change at a time. Keep the detailed diagrams and examples legible when the illustration is hidden.
 
 ## Principles
 
-1. **Make reading and comprehension effortless.** Give explanations a stable, comfortable reading column (`47.5rem`, expanding to `58rem` when the left navigation rail is collapsed) on a near-white canvas (`#FBFCFE`) with pure white reading surfaces, framed by subtle cool-alabaster navigation and context panels (`#F3F6FB`).
-2. **Give topic explanations and examples distinct treatments.** Reserve blue for general topic diagrams, teal for AI assistance and the shared pale lavender and plum Method first treatment for worked examples on every page. Visible labels identify their purpose without relying on colour.
+1. **Make reading and comprehension effortless.** Give explanations a stable, comfortable reading column (`47.5rem`, expanding to `58rem` when the left navigation rail is collapsed) on a near-white canvas (`#F8FAF9`) with pure white reading surfaces, framed by subtle cool-alabaster navigation and context panels (`#F0F6F5`).
+2. **Give topic explanations and examples distinct treatments.** Use teal outlines for topic highlights, labelled aqua panels for AI assistance and the shared pale lavender and plum Method first treatment for worked examples on every page. Visible labels identify their purpose without relying on colour.
 3. **Create depth through crisp hairline borders and micro-elevation.** Use `1px` borders (`--border-subtle` and `--border-strong`) paired with subtle, multi-layered ambient shadows on cards, tables and diagram frames so structure is immediately legible without heavy chrome.
 4. **Make structure, context and flow immediately visible.** Include an eyebrow label, lead paragraph and an at-a-glance **Page map** (`This page at a glance`). Maps usually show four reading groups; use three for a branching route where appropriate. Use diagrams and purposeful motion to explain actual loops, decision gates, parallel fan-out and feedback paths.
 5. **Keep interactions predictable, fast and accessible.** Prefer familiar links, collapsible navigation rails, instant table filtering and keyboard-accessible diagram controls (`Step through` and `Pause / Play`). Always honour `prefers-reduced-motion`.
@@ -29,40 +51,41 @@ Use semantic tokens in components so the palette remains consistent across pages
 
 | Token | Value | Intended use |
 | --- | --- | --- |
-| `background` | `#FBFCFE` | Near-white page canvas with one faint `120px` grid and two soft cyan and cobalt washes behind the header |
+| `background` | `#F8FAF9` | Near-white reading canvas. Use white on the landing page |
+| `signal` | `#FFBF18` | Decorative rule beside the landing eyebrow |
 | `surface-card` | `#FFFFFF` | Reading surfaces, hero panels and elevated cards |
 | `surface-canvas` | `#FFFFFF` | Background for technical 2D diagram grids and elevated panels |
-| `surface-subtle` | `#F3F6FB` | Secondary panels, figure headers and subtle containers |
-| `surface-muted` | `#E9EFF8` | Neutral badges, kickers and subtle hover states |
-| `surface-selected` | `#E8F0FF` | Selected navigation, note callouts and highlighted diagram nodes |
-| `surface-accent-subtle` | `#F2F7FF` | Subtle tinted backgrounds for callouts and next-step banners; page maps remain transparent |
+| `surface-subtle` | `#F0F6F5` | Secondary panels, figure headers and subtle containers |
+| `surface-muted` | `#E5EFED` | Neutral badges, kickers and subtle hover states |
+| `surface-selected` | `#DBF2ED` | Selected navigation, note callouts and highlighted diagram nodes |
+| `surface-accent-subtle` | `#EFF9F7` | Subtle tinted backgrounds for callouts and next-step banners; page maps remain transparent |
 | `surface-example` | `#F7F4FC` | Alias of `example-surface`; the shared lavender worked-example surface on every page |
-| `text-primary` | `#0A1630` | Headings, primary labels and diagram node titles |
-| `text-body` | `#17243F` | Long-form article body text for high-contrast reading |
-| `text-secondary` | `#3D5070` | Metadata, captions, table cells and supporting descriptions |
-| `text-muted` | `#5C6F8F` | De-emphasised hints, breadcrumb dividers and secondary labels |
-| `border-subtle` | `rgba(15, 35, 75, 0.1)` | Hairline separators, table row borders and card outlines |
-| `border-strong` | `rgba(15, 35, 75, 0.18)` | Emphasised card borders, diagram frames and input outlines |
+| `text-primary` | `#142023` | Headings, primary labels and diagram node titles |
+| `text-body` | `#263638` | Long-form article body text for high-contrast reading |
+| `text-secondary` | `#475B5B` | Metadata, captions, table cells and supporting descriptions |
+| `text-muted` | `#536768` | De-emphasised hints, breadcrumb dividers and secondary labels |
+| `border-subtle` | `rgba(20, 40, 40, 0.1)` | Hairline separators, table row borders and card outlines |
+| `border-strong` | `rgba(20, 40, 40, 0.18)` | Emphasised card borders, diagram frames and input outlines |
 | `border-control` | `#4A5C7C` | High-contrast diagram connectors and form controls |
-| `accent` | `#1D4ED8` | Links, primary actions, active indicators and decision highlights |
-| `accent-2` / `accent-cyan` | `#0EA5E9` / `#38BDF8` | Sky-cyan secondary accents for gradient hairlines, glows and highlight rings |
-| `accent-hover` | `#1E40AF` | Hovered links and interactive controls |
-| `accent-pressed` | `#1E3A8A` | Pressed primary controls |
-| `accent-soft` | `#DBEAFE` | Soft accent badge fill and diagram pulse rings |
-| `accent-2-soft` | `#E0F2FE` | Soft sky fill for highlight rings and decision gates |
-| `accent-border` | `rgba(29, 78, 216, 0.3)` | Border for highlighted callouts, active cards and figure chrome |
-| `gradient-accent` | `linear-gradient(90deg, #1D4ED8 0%, #0EA5E9 55%, #38BDF8 100%)` | Gradient hairlines on headings, card top rules, active nav bars and figure accents |
-| `gradient-surface` | `linear-gradient(160deg, #FFFFFF 0%, #F5F9FF 100%)` | Elevated panels and the isometric diagram canvas |
-| `glow-accent` | `0 12px 32px -12px rgba(29, 78, 216, 0.22), 0 0 0 1px rgba(14, 165, 233, 0.18)` | Restrained luminous elevation on primary panels such as next-step cards |
+| `accent` | `#007568` | Links, primary actions, active indicators and decision highlights |
+| `accent-2` / `accent-cyan` | `#159587` / `#40B6AA` | Teal secondary accents for gradient hairlines, glows and highlight rings |
+| `accent-hover` | `#005B52` | Hovered links and interactive controls |
+| `accent-pressed` | `#064C46` | Pressed primary controls |
+| `accent-soft` | `#D4EEE9` | Soft accent badge fill and diagram pulse rings |
+| `accent-2-soft` | `#DEF5F1` | Soft mint fill for highlight rings and decision gates |
+| `accent-border` | `rgba(0, 117, 104, 0.3)` | Border for highlighted callouts, active cards and figure chrome |
+| `gradient-accent` | `linear-gradient(90deg, #007568 0%, #159587 55%, #40B6AA 100%)` | Figure accents and panel rules |
+| `gradient-surface` | `linear-gradient(160deg, #FFFFFF 0%, #F3FAF8 100%)` | Elevated panels and the isometric diagram canvas |
+| `glow-accent` | `0 12px 32px -12px rgba(0, 117, 104, 0.22), 0 0 0 1px rgba(21, 149, 135, 0.18)` | Restrained luminous elevation on primary panels such as next-step cards |
 | `indigo` / `indigo-soft` | `#4338CA` / `#EEF2FF` | One-time setup pills and secondary accents |
-| `focus` | `#2563EB` | Keyboard focus outline |
+| `focus` | `#007568` | Keyboard focus outline |
 | `success-text` / `success-bg` | `#166534` / `#F0FDF4` | Confirmed completion or passing checks |
 | `warning-text` / `warning-bg` | `#92400E` / `#FFFBEB` | Planned status, rework paths or conditions needing attention |
 | `danger-text` / `danger-bg` | `#991B1B` / `#FEF2F2` | Errors, blockers or failed checks |
 
 Use primary, body or secondary ink on white and tinted surfaces. Pair semantic status colours only with their designated light backgrounds and borders. Always include a text status label; colour alone does not convey meaning.
 
-Keep blue purposeful and maintain high legibility across every surface. Preserve the distinct lavender worked-example treatment and teal AI-help panels. The theme is light throughout: no page style uses a dark surface, and the former dark HUD tokens (`--hud-navy`, `--hud-cyan`, `--gradient-hud`, `--glow-cyan`) are removed rather than left as dead definitions.
+Use dark text on light fills. Pair each colour with a label, shape or line style. Reserve the saturated signal colour for the landing eyebrow rule and illustration. Keep decision fills pale enough for dense labels. A highlighted node alone conveys neither approval nor success.
 
 ## Topic diagrams and fictional learning examples
 
@@ -70,7 +93,7 @@ Use one Method first worked-example treatment across every handbook page, includ
 
 | Content | Treatment | What belongs in it |
 | --- | --- | --- |
-| Topic explanation | White surfaces and the blue diagram theme | General actions, roles, choices, dependencies and feedback |
+| Topic explanation | White surfaces and the teal diagram theme | General actions, roles, choices, dependencies and feedback |
 | Worked example | Method first header, lavender panel and plum book mark and left rule | A concrete application, scenario, illustrative evidence and the resulting decision |
 | AI assistance | Teal “How AI can help” treatment | How AI supports a delivery task and what people check |
 
@@ -92,7 +115,7 @@ Define these tokens once in the shared stylesheet. Do not create page-specific p
 | `example-border` | `#D9CCE8` | Decorative panel and table separators |
 | `example-line` | `#786785` | Meaningful diagram connectors, arrowheads and node outlines |
 
-Keep the panel surface pale and static, with a fine outline, a three-pixel plum left rule, restrained shadow and the same spacing as AI-help panels. Keep body copy graphite and links and keyboard focus blue. Do not use a coloured text badge as the sole learning identifier. The decorative border is not a sufficient diagram stroke: verify at least 3:1 contrast for meaningful lines against adjacent fills, and at least 4.5:1 for normal text. Keep applied diagram fills flat, with no dot grid, glow, raised hover effect or decorative motion.
+Keep the panel surface pale and static, with a fine outline, a three-pixel plum left rule, restrained shadow and the same spacing as AI-help panels. Keep body copy graphite and links and keyboard focus teal. Do not use a coloured text badge as the sole learning identifier. The decorative border is not a sufficient diagram stroke: verify at least 3:1 contrast for meaningful lines against adjacent fills, and at least 4.5:1 for normal text. Keep applied diagram fills flat, with no dot grid, glow, raised hover effect or decorative motion.
 
 ### One permanent Method first header
 
@@ -131,7 +154,7 @@ Apply the pattern at three scales:
 - **Task explanation (`.ai-help`):** place a pale teal panel beside the relevant activity. Use the literal label “How AI can help”, a descriptive task heading, and enough detail to identify the inputs, AI action, human checks and retained evidence. Use `.ai-help-facts` for “Give AI”, “AI helps by”, “People check” and “Keep as evidence” when a task needs structured explanation. Highlight existing useful passages rather than repeating them.
 - **Short guidance (`.ai-help.ai-help--inline`):** use a slim teal rule and the same label when a short paragraph can explain the assistance and how its result is checked. Keep it on the white reading surface.
 
-Use semantic asides for supporting guidance and preserve existing section anchors, sources, examples, status labels and decision authority. The framed “AI” mark is decorative; the visible text label communicates meaning without colour. Keep links and focus rings blue. Stack structured fields on narrow screens and retain labels and rules in print. The treatment needs no animation or JavaScript.
+Use semantic asides for supporting guidance and preserve existing section anchors, sources, examples, status labels and decision authority. The framed “AI” mark is decorative; the visible text label communicates meaning without colour. Keep links and focus rings teal. Stack structured fields on narrow screens and retain labels and rules in print. The treatment needs no animation or JavaScript.
 
 Reserve this treatment for AI helping the team perform delivery work. Keep guidance about AI inside the delivered product in its existing reference or example treatment, with an explicit explanation of when it applies. Deterministic tests, scanners and pipeline gates retain their own meanings, even when an agent invokes them or summarises their results. Describe proposed benefits as work AI can help with; measure improvements locally.
 
@@ -142,19 +165,19 @@ Keep the chapter label on its own line, followed by a semantic list of links. Al
 - Above `40rem`, use a wrapping flex row with `align-items: baseline`. Links on the same row share a text baseline. Use `0.25rem` between rows and `1.25rem` between items; let links wrap naturally when the reading column narrows.
 - Reset every direct list item with `.ai-chapter-map ul > li { margin: 0; min-width: 0; }`. This selector overrides the article's general `.concept-article li + li` spacing rule. Otherwise, later links inherit a top margin and appear lower than the first link.
 - At `40rem` and below, stack the links vertically. Use `0.5rem` vertical padding on each link for comfortable touch spacing; keep list-item margins at zero.
-- Preserve blue, underlined links and visible keyboard focus. Use real section anchors so navigation works without JavaScript. In the skills catalogue, following an AI-help link clears active filters when necessary to reveal its target.
+- Preserve teal, underlined links and visible keyboard focus. Use real section anchors so navigation works without JavaScript. In the skills catalogue, following an AI-help link clears active filters when necessary to reveal its target.
 
 Check alignment across all 13 handbook pages at `1440px`, `768px`, `375px` and `320px`. Confirm that links on the same row align, wrapped rows retain consistent spacing, mobile links stack without horizontal overflow and every link reveals its destination. Keep this adjustment in the shared stylesheet rather than adding page-specific offsets.
 
 ## Typography
 
-Use a modern enterprise sans-serif stack: `"Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif` for body text, loaded from Google Fonts (variable, `opsz` + `wght` axes) with `font-feature-settings: "cv02", "cv03", "cv04", "cv11"`. Use `"Space Grotesk", "Inter", "Segoe UI", system-ui, sans-serif` (Google Fonts, `wght 300–700`) for display roles: page/section/subsection headings, the brand identity, eyebrow and figure-number pills, uppercase system labels (page contents heading, status-key intro, page-map captions, table headers, kickers) and task-entry / learning-path card titles. Use `"JetBrains Mono", "Cascadia Code", Consolas, "SFMono-Regular", monospace` (Google Fonts, `wght 400–600`) for code and skill identifiers.
+Use Inter with Segoe UI and system fallbacks for body copy, the wordmark and page titles. Use Space Grotesk for section headings, figure numbers and table labels. Use JetBrains Mono with Consolas and monospace fallbacks for code, the landing eyebrow and numbered links.
 
 | Role | Desktop size / line height | Weight & styling |
 | --- | --- | --- |
-| Eyebrow label | 12 / 18 px (`0.75rem`) | 700, uppercase, `0.055em` letter-spacing, accent pill with leading dot |
-| Page title (`h1`) | 40 / 46 px (`2.5rem`) | Space Grotesk, 700, `-0.035em` letter-spacing, navy-to-cobalt text gradient |
-| Section heading (`h2`) | 27 / 35 px (`1.6875rem`) | Space Grotesk, 700, `-0.025em` letter-spacing, hairline rule with a short gradient accent |
+| Eyebrow label | 12 / 18 px (`0.75rem`) | 700, uppercase, `0.14em` letter-spacing, plain teal text |
+| Page title (`h1`) | 40 / 46 px (`2.5rem`) | Inter, 700, `-0.04em` letter-spacing, solid ink. Landing title scales to 64px at weight 600 |
+| Section heading (`h2`) | 27 / 35 px (`1.6875rem`) | Space Grotesk, 700, `-0.025em` letter-spacing, hairline rule |
 | Subsection heading (`h3`) | 20 / 28 px (`1.25rem`) | Space Grotesk, 650, `-0.015em` letter-spacing |
 | Small heading (`h4`) | 17 / 24 px (`1.0625rem`) | 650 |
 | Introductory lead (`.lead`) | 19.5 / 32 px (`1.21875rem`) | 400, `--text-secondary` |
@@ -171,13 +194,13 @@ Limit article paragraphs to 65–75 characters per line. Use sentence case for h
 
 Use a 4 px base with the scale `4, 8, 12, 16, 24, 32, 48, 64` px. Use 8 px between an icon and label, 16 px between paragraphs, 24 px inside panels, and 48 px between major article sections. Reduce section gaps to 36 px on mobile.
 
-Use `6px` (`0.375rem`) corner radii for controls, `10px` (`0.625rem`) for callouts and status panels, `12px` (`0.75rem`) for tables and Method first panels, and `16px` (`1rem`) for diagram frames. Page maps have square edges and no elevation. Reserve pill shapes (`999px`) for status badges, figure numbers and eyebrow tags.
+Use `6px` (`0.375rem`) corner radii for controls, `10px` (`0.625rem`) for callouts and status panels, `12px` (`0.75rem`) for tables and Method first panels, and `16px` (`1rem`) for diagram frames. Page maps have square edges and no elevation. Reserve pill shapes (`999px`) for status badges, figure numbers and landing actions.
 
 Pair `1px solid var(--border-subtle)` borders with restrained, sleek elevation tokens:
-- `--shadow-xs`: `0 1px 2px rgba(15, 35, 75, 0.05), 0 1px 1px rgba(14, 165, 233, 0.04)` for cards, inputs and status keys.
-- `--shadow-sm`: `0 8px 22px -8px rgba(15, 35, 75, 0.1), 0 2px 6px -2px rgba(14, 165, 233, 0.07)` for tables, diagram containers and hovered task cards; page maps remain unshadowed.
-- `--shadow-md`: `0 16px 38px -12px rgba(15, 35, 75, 0.14), 0 4px 14px -4px rgba(14, 165, 233, 0.1)` for hovered diagram cards and active interactive focus.
-- `--shadow-3d`: `0 24px 50px -16px rgba(15, 35, 75, 0.18), 0 8px 20px -8px rgba(14, 165, 233, 0.14)` for the isometric diagram canvas.
+- `--shadow-xs`: `0 1px 2px rgba(20, 40, 40, 0.05), 0 1px 1px rgba(21, 149, 135, 0.04)` for cards, inputs and status keys.
+- `--shadow-sm`: `0 8px 22px -8px rgba(20, 40, 40, 0.1), 0 2px 6px -2px rgba(21, 149, 135, 0.07)` for tables, diagram containers and hovered task cards; page maps remain unshadowed.
+- `--shadow-md`: `0 16px 38px -12px rgba(20, 40, 40, 0.14), 0 4px 14px -4px rgba(21, 149, 135, 0.1)` for hovered diagram cards and active interactive focus.
+- `--shadow-3d`: `0 24px 50px -16px rgba(20, 40, 40, 0.18), 0 8px 20px -8px rgba(21, 149, 135, 0.14)` for the isometric diagram canvas.
 
 ## Responsive page layout
 
@@ -189,14 +212,14 @@ Centre the site within a maximum width of `1440px` (`90rem`), including outer pa
 | `1100–1399px` | Collapsible `232px` (`14.5rem`) left sidebar plus flexible article; move "On this page" above the article body in a compact disclosure card. |
 | Below `1100px` | Single column; navigation opens from a labelled disclosure bar at the top; "On this page" stays above the article body. |
 
-Use a `64px` sticky translucent white command header (`rgba(255, 255, 255, 0.94)` to `0.86` with `backdrop-filter: blur(20px) saturate(1.5)`), a `2px` cobalt-to-cyan top border accent, a cobalt identity emblem, an organisation pill, and a dynamic `2px` reading-progress bar (`.reading-progress`) along its bottom edge.
+Use a white sticky header with a dark book mark, AI-SDLC wordmark, organisation name and a 2px teal reading-progress rule. The landing header is 72px high and article headers start at 64px. At widths above 1000px, show primary shortcuts alongside the full guide rail.
 
 ## Information architecture and page templates
 
-Every page across the handbook follows a unified, predictable visual order:
+Use this order for articles. On the landing page the introduction follows the discovery and ideation panels and starts at h2.
 
 1. **Breadcrumb trail** with subtle chevron separators (on all interior pages).
-2. **Article header** (`.article-header`) with an uppercase **Eyebrow badge** (`.eyebrow`), **Page title** (`h1`), **Lead summary** (`.lead`) and supporting context.
+2. **Article header** (`.article-header`) with an uppercase **Eyebrow label** (`.eyebrow`), **Page title** (`h1`), **Lead summary** (`.lead`) and supporting context.
 3. **At-a-glance Page map** (`.page-map`) grouping the main reading destinations with direct links. Its numbers describe reading order, not extra lifecycle stages or approval gates.
 4. **Mobile table of contents** (`details.mobile-contents`) for viewports below `1400px`.
 5. **Article sections** (`section`) with crisp `h2` dividers, structured `.table-scroll` tables, interactive `.concept-figure` SVG diagrams, and distinct `.callout` (Note) and `.example` (Worked example) panels.
@@ -208,36 +231,36 @@ Every page across the handbook follows a unified, predictable visual order:
 
 | Component | Appearance and behaviour |
 | --- | --- |
-| Text link | Royal blue (`--accent`), underlined with subtle offset and `1px` thickness. Darkens on hover with stronger underline. |
-| Sidebar item | Comfortable `42px` row target with `18px` outline icon. Selected item uses a pure white card (`#FFFFFF`), `--accent` text, a `3px` left bar with a vertical `--accent` → `--accent-2` gradient, `--shadow-xs` and `aria-current="page"`. |
-| Page contents | Right-hand sticky rail (`On this page`). Active section uses `--accent` text, font-weight `600`, a `2px` blue left indicator bar and soft blue tint. |
+| Text link | teal (`--accent`), underlined with subtle offset and `1px` thickness. Darkens on hover with stronger underline. |
+| Sidebar item | Use an outline icon and a 42px row. Give the current item a mint background, dark teal text, a solid teal left rule and `aria-current="page"`. |
+| Page contents | Right-hand sticky rail (`On this page`). Active section uses `--accent` text, font-weight `600`, a `2px` teal left indicator bar and soft teal tint. |
 | Page map (`.page-map`) | Editorial ledger with a `1.5px` top rule, `1px` bottom rule, square edges, transparent background and no shadow. Use four columns by default or three for `.page-map--branches`. Hairline dividers separate monospace slate numerals (JetBrains Mono, no pill), bold Space Grotesk headings and direct links. At a reading-container width of `680px` or less, stack items in the same order with horizontal dividers. |
-| Task entry & learning path cards (`.task-entry`, `.discovery-path-card`, `.implementation-path-card`) | Responsive card grids on white-to-alabaster surfaces (`#FFFFFF` → `#F8FAFC`) with `1px` border, subtle shadow, bold title in Space Grotesk with animated trailing arrow, and clear workflow descriptions. Learning path cards use a unified, understated cool-slate palette at rest (soft slate pill kicker, `#CBD5E1` top rule, deep navy-slate heading) that highlights to royal blue on hover/focus. |
-| Note Callout (`.callout`) | White-to-ice-blue panel (`#FFFFFF` to `#F5F8FF`) with `1px solid var(--accent-border)` and a `4px` solid `--accent` left rule. Includes a royal-blue uppercase pill label (`Note`). |
+| Task entry & learning path cards (`.task-entry`, `.discovery-path-card`, `.implementation-path-card`) | Responsive card grids on white-to-alabaster surfaces (`#FFFFFF` → `#F6F9F8`) with `1px` border, subtle shadow, bold title in Space Grotesk with animated trailing arrow, and clear workflow descriptions. Learning path cards use a unified, understated cool-slate palette at rest (soft slate pill kicker, `#CBD5E1` top rule, deep navy-slate heading) that highlights to teal on hover/focus. |
+| Note Callout (`.callout`) | White-to-mint panel with `1px solid var(--accent-border)` and a `4px` solid `--accent` left rule. Includes a teal uppercase pill label (`Note`). |
 | Learning example (`.learning-example`, `.example`, `.worked-example`) | Shared Method first header, pale lavender surface, fine outline, plum left rule and framed book mark. Use the same treatment across every page and related tables and applied diagrams. |
 | Applied example figure (`.concept-figure--example`) | Shared accessible figure structure with the scoped example palette; flat nodes/canvas, descriptive labels and static default presentation. Keep the application caption and illustrative status visible, with sufficient connector contrast. |
 | Sources (`#sources`, `.source-list`) | One final visible numbered list. Keep each work's attribution, adaptation, caveats and links to supported sections inside its canonical entry, not in a separate panel or bibliography. Place the single `.source-check-date` immediately after the Sources heading. Follow [the source-listing standard](writing.md#standardise-source-listings). |
-| Status badge (`.status`) | Pill badge (`999px` radius) with `1px` semantic border and subtle fill: `Core` (slate dark), `HITL` (royal blue), `Planned` (amber), `Optional · Recommended` (dashed blue-slate), `One-time setup` (indigo), `Available` (emerald green). |
-| Table (`.table-scroll`) | Wrapped in a rounded white card (`0.85rem` radius) with a hairline border and `--shadow-sm`. Features a generous first-column width system (`13.5rem`–`17.5rem` minimum widths depending on content, `white-space: nowrap` for code slugs/stage badges, `overflow-wrap: break-word`), a light header band (`#F7FAFF` → `--surface-selected`) with uppercase primary ink (including `thead th:first-child`) and a `1.5px` `--accent-2` bottom rule, and soft blue row hover highlighting. Worked-example tables inside `.learning-example` override the header band back to lavender (`--example-canvas` / `--example-ink`). |
-| Code token (`code`) | Monospace font on pale blue glass (`rgba(219, 234, 254, 0.55)`) with `#0B2454` ink, `1px solid rgba(56, 189, 248, 0.45)` border and `0.35rem` radius. |
-| Next-step panel (`.next-step`) | Rounded call-to-action card with a soft blue-tinted surface, `1px solid var(--accent-border)`, subtle shadow and clear action links. |
+| Status badge (`.status`) | Pill badge (`999px` radius) with `1px` semantic border and subtle fill: `Core` (slate dark), `HITL` (teal), `Planned` (amber), `Optional · Recommended` (dashed teal-slate), `One-time setup` (indigo), `Available` (emerald green). |
+| Table (`.table-scroll`) | Wrapped in a rounded white card (`0.85rem` radius) with a hairline border and `--shadow-sm`. Features a generous first-column width system (`13.5rem`–`17.5rem` minimum widths depending on content, `white-space: nowrap` for code slugs/stage badges, `overflow-wrap: break-word`), a light header band (`#F6FAF9` → `--surface-selected`) with uppercase primary ink (including `thead th:first-child`) and a `1.5px` `--accent-2` bottom rule, and soft teal row hover highlighting. Worked-example tables inside `.learning-example` override the header band back to lavender (`--example-canvas` / `--example-ink`). |
+| Code token (`code`) | Monospace font on pale teal glass (`rgba(212, 238, 233, 0.55)`) with `#123D3A` ink, `1px solid rgba(64, 182, 170, 0.45)` border and `0.35rem` radius. |
+| Next-step panel (`.next-step`) | Rounded call-to-action card with a soft teal-tinted surface, `1px solid var(--accent-border)`, subtle shadow and clear action links. |
 
 ## Diagrams, icons and purposeful motion
 
-A diagram earns its place by making the topic easier to understand. Choose a clear relationship, sequence or decision to explain, then use the smallest readable visual that conveys it. The blue blueprint styling below is reserved for general topic explanations. Fictional applications follow the scoped example specification above, while sharing accessible markup, legible geometry and text equivalents.
+A diagram earns its place by making the topic easier to understand. Choose a clear relationship, sequence or decision to explain, then use the smallest readable visual that conveys it. The teal blueprint styling below is reserved for general topic explanations. Fictional applications follow the scoped example specification above, while sharing accessible markup, legible geometry and text equivalents.
 
 1. **Visual styling of topic SVG diagrams**:
-   - **Figure container (`.concept-figure`)**: Pure white card (`#FFFFFF`) with `16px` border radius, `1px solid var(--border-strong)` border, a `2px` cobalt-to-cyan top rule and `--shadow-sm` (lifting to `--shadow-md` on hover).
-   - **Figure header (`figcaption`)**: White-to-alabaster top bar with an automatic pill badge (`Figure 1`, `Figure 2`, etc. in royal blue), clear title text, and the right-aligned interactive `.figure-toolbar`.
+   - **Figure container (`.concept-figure`)**: Pure white card (`#FFFFFF`) with `16px` border radius, `1px solid var(--border-strong)` border, a `2px` teal top rule and `--shadow-sm` (lifting to `--shadow-md` on hover).
+   - **Figure header (`figcaption`)**: White-to-alabaster top bar with an automatic pill badge (`Figure 1`, `Figure 2`, etc. in teal), clear title text, and the right-aligned interactive `.figure-toolbar`.
    - **Technical canvas (`.figure-scroll`)**: Pure white surface with a delicate `18px` dot grid (`radial-gradient(rgba(100, 116, 139, 0.16) 0.85px, transparent 0.85px)`) and `24px` (`1.5rem`) padding. All SVG `viewBox` dimensions include a safe outer margin so node borders and drop shadows never clip.
-   - **Standard process nodes (`.d-node`)**: Crisp white cards (`url(#d-grad-node)`: `#FFFFFF` to `#F8FAFC`) with `8px` corner radius, `#64748B` border (`1.5px`), and a soft architectural drop shadow.
-   - **Highlighted nodes (`.d-node-accent`)**: Soft blue gradient fill (`url(#d-grad-accent)`: `#EFF6FF` to `#DBEAFE`), `2px` royal blue stroke (`#1D4ED8`), and a subtle pulsing focus glow (`@keyframes d-gate-pulse`).
-   - **Decision gates (`.d-decision`)**: Cut-corner octagon shapes with a dedicated decision fill (`url(#d-grad-decision)`: `#F0F7FF` to `#E0F2FE`) and `2px` `#2563EB` stroke so decision points stand out clearly from standard rectangular steps.
+   - **Standard process nodes (`.d-node`)**: Crisp white cards (`url(#d-grad-node)`: `#FFFFFF` to `#F6F9F8`) with `8px` corner radius, `#64748B` border (`1.5px`), and a soft architectural drop shadow.
+   - **Highlighted nodes (`.d-node-accent`)**: Soft teal gradient fill (`url(#d-grad-accent)`: `#EDFAF7` to `#CCF1E9`), `2px` teal stroke (`#007568`), and a subtle pulsing focus glow (`@keyframes d-gate-pulse`).
+   - **Decision gates (`.d-decision`)**: Cut-corner octagon shapes with a dedicated decision fill (`url(#d-grad-decision)`: `#FBFFEA` to `#EBF9B7`) and `2px` `#007568` stroke so decision points stand out clearly from standard rectangular steps.
    - **Enclosing loops and phase swimlanes (`.d-group`, `.d-boundary`)**: Rounded containers with a tinted fill for groups and a dashed slate border for boundaries, so a dashed line always reads as a boundary rather than a route.
    - **High-contrast SVG typography**:
      - `.d-title`: `15px` bold (`700`) in deep navy-slate (`#0F172A`).
      - `.d-sub`: `13px` medium (`500`) in slate (`#334155`).
-     - `.d-label` and `.d-label-accent`: `12.75px` semi-bold/bold (`#1E293B` / `#1D4ED8`) with a `6px` pure white (`#FFFFFF`) stroke halo (`paint-order: stroke fill`) so connector lines never cut through label text.
+     - `.d-label` and `.d-label-accent`: `12.75px` semi-bold/bold (`#1E293B` / `#007568`) with a `6px` pure white (`#FFFFFF`) stroke halo (`paint-order: stroke fill`) so connector lines never cut through label text.
    - **Connector ink and arrowheads**: Connectors use `#475569` at `1.75px` (`--accent` at `2.25px` for accent routes). Arrowheads take the ink of the line they end, so direction reads as strongly as the route.
    - **Diagram legend footer (`.diagram-key`)**: Explain the line styles, symbols and decision highlights actually used in the figure. Keep the legend concise; do not add decorative keys for relationships the diagram does not contain.
    - **2D legibility floor**: SVG text scales with the drawing, so `site.js` measures the smallest label in each 2D figure and publishes the width that keeps it at `12px` rendered (`--figure-legible-width`, capped at `1.6×` the drawing width). The stylesheet applies it as a screen-only minimum width, so a dense diagram scrolls inside its own `.figure-scroll` frame instead of shrinking its labels. Print resets figure widths.
@@ -248,7 +271,7 @@ A diagram earns its place by making the topic easier to understand. Choose a cle
    - **`3D` view**: Dynamically generates a true 2:1 isometric architecture SVG (`.iso-3d-svg`):
      - A bounded **floor plate** carries a per-figure isometric grid aligned to the plate corner, with a soft plate shadow, so the drawing sits on a defined surface instead of an endless grid.
      - Enclosing zones (`.d-group`, `.d-boundary`, `.frame`) project flat onto the floor with solid group strokes and dashed boundary strokes, mirroring the 2D semantics, plus wrapped zone titles of at most two lines.
-     - Process nodes render as Painter's-algorithm depth-sorted shaded 3D rectangular prisms; highlighted blocks rise higher in cobalt and sky; decision gates render as chamfered 8-sided prisms with a decision badge.
+     - Process nodes render as Painter's-algorithm depth-sorted shaded 3D rectangular prisms; highlighted blocks rise higher in deep teal and mint; decision gates render as chamfered 8-sided prisms with a decision badge.
      - Connectors project onto the floor plane and snap to prism footprint edges, with explicit arrowhead polygons drawn above the prisms so direction is never hidden.
      - Node labels render in upright callout cards with leader pins placed by a cost-ordered slot search, so text stays unskewed, never sits behind a neighbouring prism and never crosses the diagram.
      - A generated **legend** lists only the treatments present in that figure (step, highlighted step, decision gate, planned step, dashed route).
@@ -286,13 +309,16 @@ Target WCAG 2.2 Level AA:
 ```css
 :root {
   color-scheme: light;
-  --background: #fbfcfe;
+  /* White-based canvas: near-white page, pure white reading and diagram surfaces,
+     and one teal accent family used for every interactive and structural cue. */
+  --background: #f8faf9;
+  --signal: #ffbf18;
   --surface-card: #ffffff;
   --surface-canvas: #ffffff;
-  --surface-subtle: #f3f6fb;
-  --surface-muted: #e9eff8;
-  --surface-selected: #e8f0ff;
-  --surface-accent-subtle: #f2f7ff;
+  --surface-subtle: #f0f6f5;
+  --surface-muted: #e5efed;
+  --surface-selected: #dbf2ed;
+  --surface-accent-subtle: #eff9f7;
   --example-surface: #f7f4fc;
   --example-canvas: #f0eaf8;
   --example-card: #ffffff;
@@ -303,28 +329,28 @@ Target WCAG 2.2 Level AA:
   --example-rule: #8056a4;
   --example-line: #786785;
   --surface-example: var(--example-surface);
-  --text-primary: #0a1630;
-  --text-body: #17243f;
-  --text-secondary: #3d5070;
-  --text-muted: #5c6f8f;
-  --border-subtle: rgba(15, 35, 75, 0.1);
-  --border-strong: rgba(15, 35, 75, 0.18);
+  --text-primary: #142023;
+  --text-body: #263638;
+  --text-secondary: #475b5b;
+  --text-muted: #536768;
+  --border-subtle: rgba(20, 40, 40, 0.1);
+  --border-strong: rgba(20, 40, 40, 0.18);
   --border-control: #4a5c7c;
-  --accent: #1d4ed8;
-  --accent-hover: #1e40af;
-  --accent-pressed: #1e3a8a;
-  --accent-2: #0ea5e9;
-  --accent-cyan: #38bdf8;
-  --accent-soft: #dbeafe;
-  --accent-2-soft: #e0f2fe;
-  --accent-border: rgba(29, 78, 216, 0.3);
-  --gradient-accent: linear-gradient(90deg, #1d4ed8 0%, #0ea5e9 55%, #38bdf8 100%);
-  --gradient-surface: linear-gradient(160deg, #ffffff 0%, #f5f9ff 100%);
-  --glow-accent: 0 12px 32px -12px rgba(29, 78, 216, 0.22), 0 0 0 1px rgba(14, 165, 233, 0.18);
+  --accent: #007568;
+  --accent-hover: #005b52;
+  --accent-pressed: #064c46;
+  --accent-2: #159587;
+  --accent-cyan: #40b6aa;
+  --accent-soft: #d4eee9;
+  --accent-2-soft: #def5f1;
+  --accent-border: rgba(0, 117, 104, 0.3);
+  --gradient-accent: linear-gradient(90deg, #007568 0%, #159587 55%, #40b6aa 100%);
+  --gradient-surface: linear-gradient(160deg, #ffffff 0%, #f3faf8 100%);
+  --glow-accent: 0 12px 32px -12px rgba(0, 117, 104, 0.22), 0 0 0 1px rgba(21, 149, 135, 0.18);
   --indigo: #4338ca;
   --indigo-soft: #eef2ff;
   --indigo-border: #c7d2fe;
-  --focus: #2563eb;
+  --focus: #007568;
   --success-text: #166534;
   --success-bg: #f0fdf4;
   --success-border: #bbf7d0;
@@ -339,10 +365,10 @@ Target WCAG 2.2 Level AA:
   --ai-border: #a7d7d9;
   --decision-ink: #7c4a03;
   --check-ink: #4c2d85;
-  --shadow-xs: 0 1px 2px rgba(15, 35, 75, 0.05), 0 1px 1px rgba(14, 165, 233, 0.04);
-  --shadow-sm: 0 8px 22px -8px rgba(15, 35, 75, 0.1), 0 2px 6px -2px rgba(14, 165, 233, 0.07);
-  --shadow-md: 0 16px 38px -12px rgba(15, 35, 75, 0.14), 0 4px 14px -4px rgba(14, 165, 233, 0.1);
-  --shadow-3d: 0 24px 50px -16px rgba(15, 35, 75, 0.18), 0 8px 20px -8px rgba(14, 165, 233, 0.14);
+  --shadow-xs: 0 1px 2px rgba(20, 40, 40, 0.05), 0 1px 1px rgba(21, 149, 135, 0.04);
+  --shadow-sm: 0 8px 22px -8px rgba(20, 40, 40, 0.1), 0 2px 6px -2px rgba(21, 149, 135, 0.07);
+  --shadow-md: 0 16px 38px -12px rgba(20, 40, 40, 0.14), 0 4px 14px -4px rgba(21, 149, 135, 0.1);
+  --shadow-3d: 0 24px 50px -16px rgba(20, 40, 40, 0.18), 0 8px 20px -8px rgba(21, 149, 135, 0.14);
 }
 ```
 
@@ -361,8 +387,9 @@ Each theme lives as its own separate CSS reference inside `site/dist/themes/`, r
 | File | Role |
 | --- | --- |
 | `site/dist/themes/themes.js` | Theme deck manifest defining the admin `activeTheme` flag and the list of available themes (`id`, `label`, `stylesheet`, `greeting`). |
-| `site/dist/themes/main.css` | Default white-glass cobalt-to-cyan header theme (`data-header-theme="main"`). |
-| `site/dist/themes/christmas.css` | White Christmas festive header theme (`data-header-theme="christmas"`): frosted snow-white glass harmonised with the cool cobalt body using ice-blue/liquid-silver snowflakes, berry-crimson (`#BE123C`) identity emblem and `Season's Greetings` pill, champagne-gold (`#D4AF37`) accents on the EDS pill and top/progress rules, and an animated Santa sleigh and winter-slate reindeer accent. |
+| `site/dist/themes/blueprint.css` | Default white header and teal progress bar. Shared page tokens live in `styles.css`. |
+| `site/dist/themes/main.css` | Optional white-glass cobalt-to-cyan header theme (`data-header-theme="main"`). |
+| `site/dist/themes/christmas.css` | White Christmas festive header theme (`data-header-theme="christmas"`): frosted snow-white glass harmonised with the light reading canvas using ice-blue/liquid-silver snowflakes, berry-crimson (`#BE123C`) identity emblem and `Season's Greetings` pill, champagne-gold (`#D4AF37`) accents on the EDS pill and top/progress rules, and an animated Santa sleigh and winter-slate reindeer accent. |
 
 ### Switching and adding themes
 
@@ -374,12 +401,13 @@ Each theme lives as its own separate CSS reference inside `site/dist/themes/`, r
 
 Use this checklist for each changed page; mark items only after verification.
 
+- [ ] Both numbered activities and the supporting evidence link reach the correct sections and retain visible keyboard focus.
 - [ ] The white-based theme explains general topics and processes; each figure improves understanding of the surrounding content.
 - [ ] All worked examples use the shared lavender Method first treatment, visible book mark and label, descriptive topic title and appropriate learning benefit; collapsed headers retain the learning purpose.
 - [ ] Method first headers retain the method/topic and main journey learning benefit when collapsed; supplementary groups preview their contents.
 - [ ] Page maps use the transparent ledger treatment, stack at narrow container widths and link to the intended destinations.
 - [ ] Decorative silver borders are not used for meaningful diagram connectors or essential control boundaries; those elements meet the contrast target.
-- [ ] No example-specific records or invented results appear in a blue topic diagram; mixed visuals are separated.
+- [ ] No example-specific records or invented results appear in a topic diagram; mixed visuals are separated.
 - [ ] Diagram labels, captions, accessible descriptions and links use descriptive names rather than invented pointer codes.
 - [ ] Shared page chrome, navigation, focus indicators and genuine semantic statuses retain their intended roles.
 - [ ] Reading width, typography, wrapping and diagrams remain legible on desktop, tablet, mobile and enlarged text settings.

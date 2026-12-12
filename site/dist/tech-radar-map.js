@@ -396,24 +396,24 @@
     clip.appendChild(svgEl('rect', { x: PLOT.x, y: PLOT.y, width: PLOT.w, height: PLOT.h, rx: 6 }));
     defs.appendChild(clip);
 
-    // Outer band gradient (Hold / Do not use) — handbook --surface-subtle to --surface-selected
+    // Outer band gradient (Hold / Do not use) — handbook --surface-subtle to --surface-muted
     const gOuter = svgEl('linearGradient', { id: 'rw-outer', x1: '0%', y1: '100%', x2: '100%', y2: '0%' });
-    gOuter.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#f3f6fb' }));
-    gOuter.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#e8f0ff' }));
+    gOuter.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#f0f6f5' }));
+    gOuter.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#e5efed' }));
     defs.appendChild(gOuter);
 
-    // Middle band gradient (Emerging) — handbook --accent-soft cobalt-ice
+    // Middle band gradient (Emerging) — light mint
     const gMid = svgEl('radialGradient', { id: 'rw-mid', cx: '100%', cy: '0%', r: '100%' });
-    gMid.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#bfdbfe' }));
-    gMid.appendChild(svgEl('stop', { offset: '65%', 'stop-color': '#cfe5fe' }));
-    gMid.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#dbeafe' }));
+    gMid.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#abe0d6' }));
+    gMid.appendChild(svgEl('stop', { offset: '65%', 'stop-color': '#bce9df' }));
+    gMid.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#ccf1e9' }));
     defs.appendChild(gMid);
 
-    // Inner band gradient (Available) — restrained precision cobalt-to-sky ramp
+    // Inner band gradient (Available) — teal to mint
     const gInner = svgEl('radialGradient', { id: 'rw-inner', cx: '88%', cy: '12%', r: '95%' });
-    gInner.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#2563eb', 'stop-opacity': '0.88' }));
-    gInner.appendChild(svgEl('stop', { offset: '48%', 'stop-color': '#60a5fa', 'stop-opacity': '0.86' }));
-    gInner.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#93c5fd', 'stop-opacity': '0.92' }));
+    gInner.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#007568', 'stop-opacity': '0.88' }));
+    gInner.appendChild(svgEl('stop', { offset: '48%', 'stop-color': '#49b6a7', 'stop-opacity': '0.86' }));
+    gInner.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#87d5c6', 'stop-opacity': '0.92' }));
     defs.appendChild(gInner);
 
     // Subtle architectural micro-grid pattern matching the handbook's 2D diagram canvas
@@ -592,7 +592,7 @@
         cy: node.y,
         r: 7.4,
         fill: '#ffffff',
-        stroke: '#0a1630',
+        stroke: '#142023',
         'stroke-width': 1.85,
       };
       if (node.item.statusKind === 'hold') {

@@ -100,7 +100,7 @@
 <tr><th scope="row">Guest or microVM</th><td>Separates executing code from the host using the chosen isolation design</td><td>Freedom from kernel vulnerabilities, excessive identities or allowed egress</td><td>Record patch ownership, guest-to-host isolation design and denied access using the actual execution role</td></tr>
 <tr><th scope="row">Identity, egress and action policy</th><td>Restricts what credentials, destinations and operations a workload may use</td><td>That generated code is correct or that a release may be approved</td><td>Exercise a denied credential, IP destination and sensitive action, including bypass routes</td></tr>
 </tbody></table></div>
-          <svg class="diagram-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#64748b"/></marker><linearGradient id="d-grad-node" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#f8fafc"/></linearGradient><linearGradient id="d-grad-accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#eff6ff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient></defs></svg>
+          <svg class="diagram-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#64748b"/></marker><linearGradient id="d-grad-node" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#f6f9f8"/></linearGradient><linearGradient id="d-grad-accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#edfaf7"/><stop offset="100%" stop-color="#ccf1e9"/></linearGradient></defs></svg>
           <figure class="concept-figure" id="fig-sandbox-threats" data-diagram="static">
             <figcaption id="fig-sandbox-threats-caption">Figure 1. Illustrative sandbox threat lanes: policy bypass, isolation escape and permitted misuse need different controls. This is not a deployment architecture.</figcaption>
             <details class="figure-reading"><summary>Read as text: Sandbox threat lanes</summary>
@@ -128,7 +128,7 @@
                   <rect class="d-boundary" x="20" y="424" width="860" height="38" rx="7"/><text class="d-sub" x="450" y="448" text-anchor="middle">No single label proves safety: qualify boundary, identity, egress and release path for the task.</text>
                 </svg>
               </div>
-              <p class="diagram-key">Each row pairs a failure path with the control that addresses it and the acceptance check that would expose a bypass. Blue nodes mark the control points; they are not proof of safety by themselves.</p>
+              <p class="diagram-key">Each row pairs a failure path with the control that addresses it and the acceptance check that would expose a bypass. Highlighted nodes mark the control points; they are not proof of safety by themselves.</p>
             </details>
           </figure>
 </section>
@@ -172,7 +172,7 @@
                   <rect class="d-boundary" x="20" y="338" width="840" height="40" rx="7"/><text class="d-sub" x="440" y="363" text-anchor="middle">Isolation reduces risk but is not a guarantee; identity, egress and release approval stay separate.</text>
                 </svg>
               </div>
-              <p class="diagram-key">The blue node is the AWS-first starting point matched to the task. The dashed path shows that a missing capability still needs the same boundary and identity proof before adoption.</p>
+              <p class="diagram-key">The highlighted node is the AWS-first starting point matched to the task. The dashed path shows that a missing capability still needs the same boundary and identity proof before adoption.</p>
             </details>
           </figure>
           <h3>Controls the isolation mechanism does not replace</h3>
