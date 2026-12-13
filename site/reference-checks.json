@@ -3,14 +3,14 @@
   "scope": "Daily maintenance verification on 2026-12-10 found 778 distinct external hrefs and no broken destination; targeted issue #253/#255 corrections preserve superseded records under uncited_replacements",
   "reviewed_base": "cd1209baaabaa96cd5ba88d704bfc5a7c26f96c7",
   "original_unique_urls": 100,
-  "current_unique_urls": 778,
-  "current_unique_hrefs": 784,
+  "current_unique_urls": 779,
+  "current_unique_hrefs": 785,
   "counts": {
     "dynamic_page_no_text": 6,
     "expected_login_redirect": 2,
     "expected_preconnect_root_response": 2,
     "partial_reader_recovery": 10,
-    "retrieved": 752,
+    "retrieved": 753,
     "retrieved_pdf_text": 3,
     "verification_challenge": 3
   },
@@ -9377,32 +9377,26 @@
       ]
     },
     {
-      "url": "https://theleanstartup.com/principles",
+      "url": "https://web.archive.org/web/20261201072415/https://theleanstartup.com/principles",
       "files": [
         "product-discovery.html"
       ],
       "hrefs": [
-        "https://theleanstartup.com/principles"
+        "https://web.archive.org/web/20261201072415/https://theleanstartup.com/principles"
       ],
-      "checked_on": "2026-12-10",
+      "checked_on": "2026-12-13",
+      "targeted_checked_on": "2026-12-13",
       "result": "retrieved",
       "http_status": 200,
-      "final_url": "https://theleanstartup.com/principles",
+      "final_url": "https://web.archive.org/web/20261201072415/https://theleanstartup.com/principles",
       "method": "direct HTTP GET",
       "claim_reviews": [
         {
           "file": "product-discovery.html",
           "outcome": "supported",
-          "scope": "Build\u2013Measure\u2013Learn, minimum credible learning and pivot/persevere decisions.",
+          "scope": "Build–Measure–Learn, minimum credible learning and pivot/persevere decisions.",
           "evidence_summary": "The originating methodology describes figuring out the problem, building an MVP, measuring response and using validated learning to pivot or persevere.",
-          "limitation": "The guide\u2019s controls, decision record and delivery handoff are adaptations. MVP status does not waive data, security or release obligations."
-        }
-      ],
-      "evidence_digests": [
-        {
-          "sha256": "11244f7c7cf2bcc4e878a132f2652a68b480e26a56e6c4d28b7d57e9555d2837",
-          "format": "readable primary-source text",
-          "source_url": "https://theleanstartup.com/principles"
+          "limitation": "The guide’s controls, decision record and delivery handoff are adaptations. MVP status does not waive data, security or release obligations."
         }
       ],
       "source_entries": [
@@ -29160,7 +29154,8 @@
           "id": "source-87"
         }
       ]
-    }
+    },
+    {"url":"https://arxiv.org/abs/2612.13254v1","files":["ai-pdlc.html"],"hrefs":["https://arxiv.org/abs/2612.13254v1"],"checked_on":"2026-12-12","targeted_checked_on":"2026-12-12","result":"retrieved","http_status":200,"method":"arXiv pre-print abstract and HTML","claim_reviews":[{"file":"ai-pdlc.html","outcome":"supported","scope":"Best configuration passed 73.2% of capabilities and resolved 8.7% of tasks in empty-workspace specification-driven generation; not a production defect rate."}],"source_entries":[{"file":"ai-pdlc.html","id":"source-10"}]}
   ],
   "evidence_policy": "Portable source URLs, page-specific scope, limitations, supporting paraphrases and evidence hashes are retained here. Copyrighted full-source captures remain outside the published repository. Historical records are preserved without relabelling their dates.",
   "maintenance_record": "tech-scan-refinement-review-2026-11-12.md",
@@ -30823,6 +30818,50 @@
             "sha256": "151bfa21bf416c9df98dabb23e8dc5c778c1c4bb8da55c8fd1bdb46f0fb70afb",
             "format": "direct HTTP response",
             "source_url": "https://github.com/gvisor/gvisor/releases/tag/release-20261130.0"
+          }
+        ]
+      }
+    },
+    {
+      "removed_on": "2026-12-13",
+      "reason": "The original site's TLS certificate expired on 11 December 2026, so the cited link no longer verifies. Replaced on product-discovery.html by the Internet Archive copy of the same page (snapshot of 1 December 2026).",
+      "replaced_by": "https://web.archive.org/web/20261201072415/https://theleanstartup.com/principles",
+      "no_longer_cited_from": [
+        "product-discovery.html"
+      ],
+      "record": {
+        "url": "https://theleanstartup.com/principles",
+        "files": [
+          "product-discovery.html"
+        ],
+        "hrefs": [
+          "https://theleanstartup.com/principles"
+        ],
+        "checked_on": "2026-12-10",
+        "result": "retrieved",
+        "http_status": 200,
+        "final_url": "https://theleanstartup.com/principles",
+        "method": "direct HTTP GET",
+        "claim_reviews": [
+          {
+            "file": "product-discovery.html",
+            "outcome": "supported",
+            "scope": "Build–Measure–Learn, minimum credible learning and pivot/persevere decisions.",
+            "evidence_summary": "The originating methodology describes figuring out the problem, building an MVP, measuring response and using validated learning to pivot or persevere.",
+            "limitation": "The guide’s controls, decision record and delivery handoff are adaptations. MVP status does not waive data, security or release obligations."
+          }
+        ],
+        "evidence_digests": [
+          {
+            "sha256": "11244f7c7cf2bcc4e878a132f2652a68b480e26a56e6c4d28b7d57e9555d2837",
+            "format": "readable primary-source text",
+            "source_url": "https://theleanstartup.com/principles"
+          }
+        ],
+        "source_entries": [
+          {
+            "file": "product-discovery.html",
+            "id": "source-11"
           }
         ]
       }
