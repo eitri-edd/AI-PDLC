@@ -105,7 +105,8 @@ class FollowupInventoryTests(unittest.TestCase):
         # (page-wide checked_on advance only).
         # Re-pinned again by the daily reference check on 10 December 2026
         # (page-wide checked_on advance only).
-        self.assertEqual(digest(prior), 'a61f890b885dcba56cfcd2045de88429e1f0a99ecee79cd348cb499ece93cef9')
+        # Issue #257 updates the OpenAI catalogue and adds three Astra sources.
+        self.assertEqual(digest(prior), 'd961f9c37a183fe645efe3088ec5d2e00957b407a6344e788ef119d451405a00')
         self.assertEqual(digest(inv['history']), '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab')
         p = inv['page_passes'][PAGE]
         self.assertEqual(p['checked_on'], '2026-12-10')

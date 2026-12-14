@@ -78,7 +78,8 @@ def inherited_records_valid(inventory):
     # (page-wide checked_on advance only).
     # Re-pinned again by the daily reference check on 10 December 2026
     # (page-wide checked_on advance only).
-    return (digest(old) == 'dc4f406d84206f6ef5a011a027fd2045c6a4e04d18dd272b557f08bbd889ab6d'
+    # Issue #257 updates the OpenAI catalogue and adds three Astra sources.
+    return (digest(old) == 'b3b3c515a431e497700a727de023dd6b90068f5d7d0a873f6a633cd94ae8cbad'
             and digest(inventory['history']) == '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab'
             and digest(inventory['uncited_replacements']) == '15cc42a25a1fb18de9e1b907b19f45b5c221c86b46e4c9f85a175764169f0176')
 
