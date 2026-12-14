@@ -79,9 +79,13 @@ def inherited_records_valid(inventory):
     # Re-pinned again by the daily reference check on 10 December 2026
     # (page-wide checked_on advance only).
     # Issue #257 updates the OpenAI catalogue and adds three Astra sources.
-    return (digest(old) == 'b3b3c515a431e497700a727de023dd6b90068f5d7d0a873f6a633cd94ae8cbad'
+    # Re-pinned again on 13 December 2026 for the Lean Startup citation
+    # replacement (archived copy; the original site's TLS certificate expired,
+    # so the old record moved to uncited_replacements), then for the merge
+    # union retaining the legitimately published SpecBench record.
+    return (digest(old) == '442cdbf843ee92fdcdf469abfd33794fa95f1db8b67aeed77f2e1e206ccb9f69'
             and digest(inventory['history']) == '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab'
-            and digest(inventory['uncited_replacements']) == '15cc42a25a1fb18de9e1b907b19f45b5c221c86b46e4c9f85a175764169f0176')
+            and digest(inventory['uncited_replacements']) == '5b61638fa835b9b3dcf3ec12e1dd3cd3e803ac8f8bfddeffe9f22c281c5ee726')
 
 
 class Issue207InventoryTests(unittest.TestCase):

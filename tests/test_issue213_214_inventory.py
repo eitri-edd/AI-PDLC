@@ -106,7 +106,10 @@ class FollowupInventoryTests(unittest.TestCase):
         # Re-pinned again by the daily reference check on 10 December 2026
         # (page-wide checked_on advance only).
         # Issue #257 updates the OpenAI catalogue and adds three Astra sources.
-        self.assertEqual(digest(prior), 'd961f9c37a183fe645efe3088ec5d2e00957b407a6344e788ef119d451405a00')
+        # Re-pinned again on 13 December 2026 for the Lean Startup citation
+        # replacement (archived copy; original TLS certificate expired), then
+        # for the merge union retaining the legitimately published SpecBench record.
+        self.assertEqual(digest(prior), '55d450f72d7e3b0dc72aefebd87cba2fb1a0d7b2906eeaa42459ab142790d872')
         self.assertEqual(digest(inv['history']), '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab')
         p = inv['page_passes'][PAGE]
         self.assertEqual(p['checked_on'], '2026-12-10')
