@@ -3514,13 +3514,53 @@ h1, .article-header > h2 {
 
 /* Software Factory Blueprint */
 body:has(.landing) { background: white; }
-.landing, body:has(.landing) .header-inner {
+.landing > *, body:has(.landing) .header-inner {
   width: min(88%, 78rem);
   margin-inline: auto;
   padding-inline: 0;
 }
 body:has(.landing) .header-inner { min-height: 4.5rem; }
-.landing { --text-primary: #102743; margin-bottom: 4rem; }
+body:has(.landing) .site-header[data-header-theme="blueprint"] {
+  background: rgb(250 255 255 / 82%);
+  border-bottom-color: white;
+  box-shadow: 0 4px 24px #1649570d;
+}
+.landing {
+  --text-primary: #102743;
+  --glass-shadow: inset 0 1px 2px #fff, inset 0 -1px 3px #ffffff80,
+    0 12px 36px -12px #214c6533, 0 2px 5px #214c6508;
+  padding-block: clamp(1.25rem, 2.5vw, 2.5rem) 4rem;
+  background:
+    linear-gradient(transparent 72%, white 98%),
+    radial-gradient(ellipse at 6% 65%, #72dfcc, transparent 42%),
+    radial-gradient(ellipse at 92% 75%, #ffd886, transparent 43%),
+    radial-gradient(ellipse at 76% 0%, #91d8e6, transparent 52%),
+    linear-gradient(130deg, #c5f0e9, #ecf5ff 54%, #ffefd2);
+}
+.factory-intro, .phase-pair .phase, .phase-pair .refine {
+  border: 1px solid #ffffffdc;
+  box-shadow: var(--glass-shadow);
+  background: var(--solid, white);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .factory-intro, .phase-pair .phase, .phase-pair .refine {
+    background: linear-gradient(120deg, #ffffffb8, #ffffff40 65%, #ffffff80),
+      var(--tint, #ffffff42);
+  }
+  /* A filter on the hero would isolate the illustration from the page colours. */
+  .phase-pair .phase, .phase-pair .refine {
+    -webkit-backdrop-filter: blur(24px) saturate(120%);
+    backdrop-filter: blur(24px) saturate(120%);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .factory-intro, .phase-pair .phase, .phase-pair .refine,
+  body:has(.landing) .site-header[data-header-theme="blueprint"] {
+    background: var(--solid, white);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
 .landing svg {
   width: 1.25rem;
   height: 1.25rem;
@@ -3533,10 +3573,13 @@ body:has(.landing) .header-inner { min-height: 4.5rem; }
 .landing a { color: var(--text-primary); text-decoration: none; font-size: .9375rem; font-weight: 600; }
 .landing a:hover { color: var(--accent); }
 .factory-intro {
+  --tint: #ffffff66;
   display: grid;
   grid-template-columns: 45% 55%;
   align-items: center;
-  padding-block: clamp(2.25rem, 4vw, 4rem);
+  padding: clamp(1.25rem, 3vw, 3rem);
+  margin-bottom: 1.25rem;
+  border-radius: 2rem;
 }
 .factory-copy .kicker, .phase-name {
   font: 600 .78rem/1.5 "JetBrains Mono", Consolas, monospace;
@@ -3572,10 +3615,11 @@ body:has(.landing) .header-inner { min-height: 4.5rem; }
 }
 .actions { flex-wrap: wrap; }
 .actions a { padding: .85rem 1.35rem; border-radius: 2rem; background: var(--accent); color: white; border: 1px solid transparent; }
-.actions a + a { color: var(--text-primary); border-color: #a8bdbd; background: white; }
+.actions a { box-shadow: inset 0 1px 1px #ffffff66, 0 5px 14px #005a5026; }
+.actions a + a { color: var(--text-primary); border-color: white; background: #ffffff94; }
 .actions a:hover { background: var(--text-primary); color: white; }
 
-.workshop { width: 94%; height: auto; justify-self: end; }
+.workshop { width: 98%; height: auto; justify-self: end; mix-blend-mode: multiply; }
 
 /* Discovery and ideation are peers. Evidence informs both. */
 .phase-pair {
@@ -3588,14 +3632,15 @@ body:has(.landing) .header-inner { min-height: 4.5rem; }
   display: flex;
   flex-direction: column;
   padding: clamp(1.6rem, 2.8vw, 2.6rem);
-  background: #eaf8f5;
+  --solid: #eaf8f5;
+  --tint: #d4fff440;
   border-radius: 1.4rem;
   color: var(--text-secondary);
   font-weight: 400;
   font-size: 1rem;
   line-height: 1.55;
 }
-.phase-pair .phase:last-child { background: #fff7e4; }
+.phase-pair .phase:last-child { --solid: #fff7e4; --tint: #fff1cb52; }
 .phase-name, .phase-link, .evidence, .path-links {
   display: flex;
   align-items: center;
@@ -3606,7 +3651,7 @@ body:has(.landing) .header-inner { min-height: 4.5rem; }
 .phase-name svg { width: 1.6rem; height: 1.6rem; }
 .phase strong { font-size: clamp(1.35rem, 1.9vw, 1.8rem); letter-spacing: -.035em; line-height: 1.25; margin: 1rem 0 .65rem; }
 .phase-link { color: var(--accent-hover); font-weight: 650; margin-top: auto; padding-top: 1.4rem; gap: .45rem; }
-.phase-pair .phase:hover { color: var(--text-body); }
+.phase-pair .phase:hover { color: var(--text-body); background-color: #ffffff80; }
 .phase:hover .phase-link, .evidence a:hover, .path-links a:hover { text-decoration: underline; }
 .phase-pair .refine {
   position: absolute;
@@ -3617,7 +3662,8 @@ body:has(.landing) .header-inner { min-height: 4.5rem; }
   height: 3.25rem;
   padding: .85rem;
   border-radius: 50%;
-  background: white;
+  --tint: #ffffffac;
+  z-index: 1;
   color: var(--text-primary);
   pointer-events: none;
 }
@@ -3631,6 +3677,9 @@ body:has(.landing) .header-inner { min-height: 4.5rem; }
 @media (max-width: 1099px) {
   .actions a { padding: .75rem .9rem; font-size: .875rem; }
 }
+@media (min-width: 901px) and (max-width: 1000px) {
+  .actions a { padding-inline: .6rem; gap: .35rem; }
+}
 @media (max-width: 900px) {
   .factory-intro { grid-template-columns: 100%; gap: 2rem; }
   .factory-copy .summary { max-width: 32rem; margin-bottom: 1.4rem; }
@@ -3638,7 +3687,8 @@ body:has(.landing) .header-inner { min-height: 4.5rem; }
   .factory-copy h1 span { display: inline; }
 }
 @media (max-width: 700px) {
-  .landing, body:has(.landing) .header-inner { width: 90%; }
+  .landing > *, body:has(.landing) .header-inner { width: 90%; }
+  .factory-intro { border-radius: 1.4rem; }
   .factory-copy h1 { font-size: min(11vw, 3.5rem); margin-bottom: 1rem; }
   .factory-copy h1 span { display: block; }
   .factory-copy .kicker { font-size: .7rem; margin-bottom: 1rem; }
@@ -3650,4 +3700,7 @@ body:has(.landing) .header-inner { min-height: 4.5rem; }
   .evidence { display: grid; grid-template-columns: auto 1fr; gap: .8rem; align-items: start; }
   .evidence a { grid-column: 2; }
   .path-links { gap: 1rem; }
+}
+@media (max-width: 370px) {
+  .factory-intro .actions a { width: 100%; justify-content: center; }
 }
