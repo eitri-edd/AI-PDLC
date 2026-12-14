@@ -71,6 +71,7 @@ class FollowupInventoryTests(unittest.TestCase):
     def test_historical_records_and_dates_preserved(self):
         inv = self.inventory
         later_urls = {'https://ae.studio/research/notes/agent-secrets', 'https://www.anthropic.com/research/agents-judgment-calls', 'https://aistudio.google.com/docs/models/gemini-decision-1'}
+        later_urls.add('https://arxiv.org/abs/2612.13254v1')
         prior = [r for r in inv['references'] if r['url'] not in NEW_URLS and r['url'] not in later_urls]
         # Prior-records digest re-pinned by the daily reference check on
         # 2 December 2026 (page-wide checked_on advance only), and again by
@@ -104,9 +105,11 @@ class FollowupInventoryTests(unittest.TestCase):
         # (page-wide checked_on advance only).
         # Re-pinned again by the daily reference check on 10 December 2026
         # (page-wide checked_on advance only).
+        # Issue #257 updates the OpenAI catalogue and adds three Astra sources.
         # Re-pinned again on 13 December 2026 for the Lean Startup citation
-        # replacement (archived copy; original TLS certificate expired).
-        self.assertEqual(digest(prior), 'f090d34502a9b6ed0434b13eb649440c8b7c894e37e867608ef80a9cc48c545d')
+        # replacement (archived copy; original TLS certificate expired), then
+        # for the merge union retaining the legitimately published SpecBench record.
+        self.assertEqual(digest(prior), '55d450f72d7e3b0dc72aefebd87cba2fb1a0d7b2906eeaa42459ab142790d872')
         self.assertEqual(digest(inv['history']), '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab')
         p = inv['page_passes'][PAGE]
         self.assertEqual(p['checked_on'], '2026-12-10')

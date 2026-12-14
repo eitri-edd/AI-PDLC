@@ -286,6 +286,7 @@ class ADEInventoryTests(unittest.TestCase):
             'https://arxiv.org/abs/2601.10338',
         }
         new_urls |= {'https://ae.studio/research/notes/agent-secrets', 'https://www.anthropic.com/research/agents-judgment-calls', 'https://aistudio.google.com/docs/models/gemini-decision-1'}
+        new_urls.add('https://arxiv.org/abs/2612.13254v1')
         baseline = {'page_passes': {k: v for k, v in self.inventory['page_passes'].items() if k not in later_pages},
                     'history': self.inventory['history'],
                     'reviews': {r['url']: [v for v in r['claim_reviews']

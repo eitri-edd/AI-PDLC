@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A playbook for EDS product and engineering teams: AI-assisted development principles, decisions, evidence and Forge implementation guidance.">
-  <title>Introduction · AI-SDLC</title>
+  <title>Handbook · AI-SDLC</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,9 +20,56 @@
       <span class="organisation"><span class="organisation-full">Enterprise Digital Services (EDS)</span><span class="organisation-short">EDS</span></span>
     </div>
   </header>
+  <div class="landing">
+    <div class="factory-intro">
+      <div class="factory-copy">
+        <p class="kicker">AI-SDLC Handbook</p>
+        <h1>From product discovery <span>to ideation</span></h1>
+        <p class="summary">Start with what people are trying to do. Use AI to explore different ways to help, then test the most promising ideas with users.</p>
+        <div class="actions">
+          <a href="product-discovery.html#discovery-loop">Start discovery <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          <a href="#overview-video"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8v8l6-4z" fill="currentColor"/></svg>Watch overview</a>
+        </div>
+      </div>
+      <img class="workshop" src="assets/discovery-workshop.webp" width="1536" height="1024" alt="Two teammates turn interview notes into sketches of two possible app designs." fetchpriority="high">
+    </div>
+    <nav class="discovery-path" aria-label="Product discovery and ideation">
+      <div class="phase-pair">
+        <a class="phase" href="product-discovery.html#product-thesis">
+          <span class="phase-name">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
+            01 &nbsp; Product discovery
+          </span>
+          <strong>What problem is worth solving?</strong>
+          Watch users work and ask where they get stuck. Describe the need in their words.
+          <span class="phase-link">Frame the problem <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+        </a>
+        <svg class="refine" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17l-4-4m5 12H4l4 4"/></svg>
+        <a class="phase" href="product-discovery.html#explore-and-challenge">
+          <span class="phase-name">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zm1 3h4M12 18v-7m-2-2 2 2 2-2"/></svg>
+            02 &nbsp; Product ideation
+          </span>
+          <strong>What could work better?</strong>
+          Sketch different solutions to the same need. Compare them with what users do today.
+          <span class="phase-link">Explore alternatives <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+        </a>
+      </div>
+      <div class="evidence">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>
+        <p><strong>Signals refine both.</strong> Feedback and usage patterns can reveal a different problem. Prototype tests show which ideas need work.</p>
+        <a href="ai-pdlc.html#feedback">Read the signals <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="path-links">
+        <a href="product-discovery.html#experiment-design">Design an experiment</a>
+        <a href="ai-pdlc.html#two-loops">Full AI-SDLC</a>
+        <a href="#guide-navigation">All topics</a>
+      </div>
+    </nav>
+  </div>
   <div class="page-layout">
     <aside class="sidebar">
-      <details class="site-navigation" open>
+      <details class="site-navigation" id="guide-navigation" open>
         <summary>Guide Navigation</summary>
         <nav aria-label="Guide">
           <p class="nav-label">Development Guide</p>
@@ -55,12 +102,12 @@
       <article>
         <header class="article-header">
           <p class="eyebrow">Development Guide</p>
-          <h1>Introduction</h1>
+          <h2>Introduction</h2>
           <p class="lead">This playbook explains how product and engineering teams use AI to move from uncertain needs to verified software and operational learning. It describes the decisions, evidence and accountability to agree, then shows how Forge (Formerly EITRI) supports the workflow.</p>
           <p>The AI-Software Development Lifecycle (AI-SDLC) covers Project Discovery, implementation, release and learning from use. AI-assisted development means work supported by AI tools, whether or not the resulting product contains AI.</p>
-			<div class="video-container">
+			<div class="video-container" id="overview-video">
   <iframe
-    class="overview-video"
+    class="overview-video" loading="lazy"
     src="https://drive.google.com/file/d/1BxLFoaeKiTPLfciZ7Vr8qHABsJ9bbvrTrDWEs0OEZsk/preview"
     title="EDS AI-SDLC overview video"
     allow="autoplay; fullscreen"
@@ -93,10 +140,10 @@
         </details>
         <svg class="diagram-defs" width="0" height="0" aria-hidden="true" focusable="false">
           <defs>
-            <linearGradient id="d-grad-node" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#f8fafc"/></linearGradient>
-            <linearGradient id="d-grad-accent" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#eff6ff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient>
+            <linearGradient id="d-grad-node" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#f6f9f8"/></linearGradient>
+            <linearGradient id="d-grad-accent" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#edfaf7"/><stop offset="100%" stop-color="#ccf1e9"/></linearGradient>
             <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#64748b"/></marker>
-            <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#1d4ed8"/></marker>
+            <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#007568"/></marker>
           </defs>
         </svg>
         <section id="choose-task" class="task-entry"><h2>Start with your task</h2><p>Choose the closest task. Each route gives a minimum starting workflow; the accountable owner confirms the applicable controls, evidence and approvals. Add the high-risk route when a feature or defect affects sensitive data, access, public interfaces, major architecture or a hard-to-reverse action.</p><ul>
@@ -148,7 +195,7 @@
                 <path class="d-line d-line-accent d-dash" d="M632 176V204H4V44H12" marker-end="url(#arrow-accent)"/>
                 <text class="d-label d-label-accent" x="350" y="230" text-anchor="middle">Evidence from users returns after most of the investment is made</text>
               </svg></div>
-    <p class="diagram-key">Solid arrows show forward flow; labelled dashed arrows show feedback or rework. Cut-corner shapes mark decisions. Blue highlights learning after launch.</p>
+    <p class="diagram-key">Solid arrows show forward flow; labelled dashed arrows show feedback or rework. Cut-corner shapes mark decisions. A teal outline highlights learning after launch.</p>
   </details>
   </figure>
           <p>The diagram shows work passing through requirements, design, build, test, approval and launch before user learning returns. Each handoff can introduce waiting or lost context. The dashed path shows the cost of postponing feedback.</p>
@@ -204,7 +251,7 @@
   <details class="figure-reading"><summary>Read as text: Flow and branches</summary><ol><li>Generate options and assess them against agreed criteria; assessment is a potential bottleneck.</li><li>Discard weaker options or combine useful parts and test the result.</li><li>Pass: choose what to build. Fail: return the evidence to assessment and revise or discard the option.</li></ol></details>
   <details class="diagram-detail" open><summary>Diagram <span class="diagram-hint">— expand for the detailed view</span></summary>
     <div class="figure-scroll" tabindex="0" role="region" aria-label="Assess generated options; scroll horizontally if needed"><svg viewBox="0 0 680 305" role="img" aria-labelledby="fig-evaluate-title" aria-describedby="fig-evaluate-title-desc"><title id="fig-evaluate-title">Assess generated options</title><desc id="fig-evaluate-title-desc">Generate options and assess them against agreed criteria; assessment is a potential bottleneck. Discard weaker options or combine useful parts and test the result. Pass: choose what to build. Fail: return the evidence to assessment and revise or discard the option.</desc><rect class="d-node" x="10" y="36" width="180" height="92" rx="8"/><text class="d-title" x="100" y="74" text-anchor="middle">Generate</text><text class="d-sub" x="100" y="97" text-anchor="middle">Options A, B, C, D</text><path class="d-line" d="M190 82H240" marker-end="url(#arrow)"/><rect class="d-node d-node-accent" x="245" y="36" width="200" height="92" rx="8"/><text class="d-title" x="345" y="65" text-anchor="middle">Assess</text><text class="d-sub" x="345" y="88" text-anchor="middle">Against agreed criteria</text><text class="d-sub" x="345" y="109" text-anchor="middle">(Potential bottleneck)</text><path class="d-line" d="M445 82H495" marker-end="url(#arrow)"/><text class="d-label" x="470" y="68" text-anchor="middle">discard</text><rect class="d-node" x="500" y="36" width="170" height="92" rx="8"/><text class="d-title" x="585" y="74" text-anchor="middle">Discard</text><text class="d-sub" x="585" y="97" text-anchor="middle">Weaker options</text><path class="d-line" d="M345 128V195" marker-end="url(#arrow)"/><text class="d-label" x="382" y="168" text-anchor="middle">combine</text><rect class="d-node" x="245" y="200" width="200" height="74" rx="8"/><text class="d-title" x="345" y="232" text-anchor="middle">Test</text><text class="d-sub" x="345" y="254" text-anchor="middle">Combined approach</text><path class="d-line" d="M445 237H495" marker-end="url(#arrow)"/><text class="d-label" x="470" y="223" text-anchor="middle">pass</text><polygon class="d-node d-decision" points="510,200 660,200 670,210 670,264 660,274 510,274 500,264 500,210"/><text class="d-title" x="585" y="232" text-anchor="middle">Choose</text><text class="d-sub" x="585" y="254" text-anchor="middle">What to build</text><path class="d-line d-dash" d="M245 237H212V98H239" marker-end="url(#arrow)"/><text class="d-label" x="154" y="176" text-anchor="middle">fail: reassess</text></svg></div>
-    <p class="diagram-key">Solid arrows show forward flow; labelled dashed arrows show feedback or rework. Cut-corner shapes mark decisions. Blue highlights assessment.</p>
+    <p class="diagram-key">Solid arrows show forward flow; labelled dashed arrows show feedback or rework. Cut-corner shapes mark decisions. A teal outline highlights assessment.</p>
   </details>
 </figure>
               <p>Define the expected behaviour and checks before the agent starts. When a check fails, use the result to correct the work or reconsider the approach.</p>
@@ -233,7 +280,7 @@
                     <text class="d-sub" x="320" y="129" text-anchor="middle">Time and cost to turn</text>
                     <text class="d-sub" x="320" y="146" text-anchor="middle">uncertainty into evidence</text>
                     <text class="d-label" x="108" y="125" text-anchor="middle">refine</text></svg></div>
-    <p class="diagram-key">Solid arrows show forward flow; labelled dashed arrows show feedback or rework. Cut-corner shapes mark decisions. Blue highlights the learning cycle.</p>
+    <p class="diagram-key">Solid arrows show forward flow; labelled dashed arrows show feedback or rework. Cut-corner shapes mark decisions. A teal outline highlights the learning cycle.</p>
   </details>
   </figure>
               <p>Use each decision to choose the next experiment. Check whether AI is helping the team reach useful decisions sooner and whether the resulting changes improve users' experience.</p>

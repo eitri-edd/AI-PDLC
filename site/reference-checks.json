@@ -3,14 +3,14 @@
   "scope": "Daily maintenance verification on 2026-12-10 found 778 distinct external hrefs and no broken destination; targeted issue #253/#255 corrections preserve superseded records under uncited_replacements",
   "reviewed_base": "cd1209baaabaa96cd5ba88d704bfc5a7c26f96c7",
   "original_unique_urls": 100,
-  "current_unique_urls": 778,
-  "current_unique_hrefs": 784,
+  "current_unique_urls": 782,
+  "current_unique_hrefs": 788,
   "counts": {
     "dynamic_page_no_text": 6,
     "expected_login_redirect": 2,
     "expected_preconnect_root_response": 2,
     "partial_reader_recovery": 10,
-    "retrieved": 752,
+    "retrieved": 756,
     "retrieved_pdf_text": 3,
     "verification_challenge": 3
   },
@@ -19077,8 +19077,8 @@
       "hrefs": [
         "https://developers.openai.com/api/docs/models"
       ],
-      "checked_on": "2026-12-10",
-      "targeted_checked_on": "2026-11-20",
+      "checked_on": "2026-12-14",
+      "targeted_checked_on": "2026-12-14",
       "result": "retrieved",
       "http_status": 200,
       "final_url": "https://developers.openai.com/api/docs/models",
@@ -19087,14 +19087,14 @@
         {
           "file": "tech-radar.html",
           "outcome": "supported",
-          "scope": "Names GPT-6.2 Astra as the flagship for complex reasoning and coding, GPT-6.2 Sol to balance intelligence and cost, and GPT-6 Luna for cost-sensitive, high-volume work.",
-          "evidence_summary": "Targeted models sub-group check on 2026-11-20; the cited page states each claim.",
-          "followup": "issue136"
+          "scope": "Identifies GPT-6.3 Astra as the flagship for complex reasoning and coding and compares it with GPT-6.2 Sol and GPT-6 Luna.",
+          "checked_on": "2026-12-14",
+          "followup": "issue257"
         }
       ],
       "evidence_digests": [
         {
-          "sha256": "e0037b081dd821903ddb620f582ce24dc20f8dee8c4120705e83ad17614563f5",
+          "sha256": "cf10061d02cd56564b728fe8de6bce979d8e8ac7e4993201c43efe2229218ba4",
           "format": "direct HTTP response",
           "source_url": "https://developers.openai.com/api/docs/models"
         }
@@ -29152,6 +29152,118 @@
         {
           "file": "concept.html",
           "id": "source-87"
+        }
+      ]
+    },
+    {"url":"https://arxiv.org/abs/2612.13254v1","files":["ai-pdlc.html"],"hrefs":["https://arxiv.org/abs/2612.13254v1"],"checked_on":"2026-12-12","targeted_checked_on":"2026-12-12","result":"retrieved","http_status":200,"method":"arXiv pre-print abstract and HTML","claim_reviews":[{"file":"ai-pdlc.html","outcome":"supported","scope":"Best configuration passed 73.2% of capabilities and resolved 8.7% of tasks in empty-workspace specification-driven generation; not a production defect rate."}],"source_entries":[{"file":"ai-pdlc.html","id":"source-10"}]},
+    {
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-3-astra.html",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-3-astra.html"
+      ],
+      "checked_on": "2026-12-14",
+      "targeted_checked_on": "2026-12-14",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-3-astra.html",
+      "method": "direct HTTP GET",
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "outcome": "supported",
+          "scope": "Lists only Global cross-Region inference from Singapore. The model accepts text and images on Bedrock. The card does not confirm support for persistent reasoning.",
+          "checked_on": "2026-12-14",
+          "followup": "issue257"
+        }
+      ],
+      "evidence_digests": [
+        {
+          "sha256": "0fb50db4ffc3eb94743bde84e8692bbc2c184a3a36709da314d46439cd90e244",
+          "format": "direct HTTP response",
+          "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-3-astra.html"
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-320"
+        }
+      ]
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+      ],
+      "checked_on": "2026-12-14",
+      "targeted_checked_on": "2026-12-14",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "method": "direct HTTP GET",
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "outcome": "supported",
+          "scope": "Documents audio input, tool calling and persistent reasoning through the OpenAI Responses API.",
+          "checked_on": "2026-12-14",
+          "followup": "issue257"
+        }
+      ],
+      "evidence_digests": [
+        {
+          "sha256": "21969c196b1bec30f729c5e8668d6508fe5f03473dcaa1d9ac4fb780a633b5bc",
+          "format": "direct HTTP response",
+          "source_url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-321"
+        }
+      ]
+    },
+    {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock/",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock/"
+      ],
+      "checked_on": "2026-12-14",
+      "targeted_checked_on": "2026-12-14",
+      "result": "retrieved",
+      "http_status": 200,
+      "final_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock/",
+      "method": "direct HTTP GET",
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "outcome": "supported",
+          "scope": "Announces general availability on 11 December 2026. Check the model card for regional limits.",
+          "checked_on": "2026-12-14",
+          "followup": "issue257"
+        }
+      ],
+      "evidence_digests": [
+        {
+          "sha256": "ba107ae42feb5ee38f262d29b5fdff116a1b18aa33304f2d6b7fba2e1066e9e7",
+          "format": "direct HTTP response",
+          "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock/"
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-322"
         }
       ]
     }

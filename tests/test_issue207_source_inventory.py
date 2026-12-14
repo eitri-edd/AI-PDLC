@@ -24,7 +24,7 @@ def inherited_records_valid(inventory):
     # snapshot; retain every earlier field, including empty lists and history.
     old = []
     for record in inventory['references']:
-        if record['url'] in SOURCES.values() or record['url'] in {'https://ae.studio/research/notes/agent-secrets', 'https://www.anthropic.com/research/agents-judgment-calls', 'https://aistudio.google.com/docs/models/gemini-decision-1'} or set(record['files']) == {'knowledge-factory.html'}:
+        if record['url'] in SOURCES.values() or record['url'] in {'https://ae.studio/research/notes/agent-secrets', 'https://www.anthropic.com/research/agents-judgment-calls', 'https://aistudio.google.com/docs/models/gemini-decision-1', 'https://arxiv.org/abs/2612.13254v1'} or set(record['files']) == {'knowledge-factory.html'}:
             continue
         record = copy.deepcopy(record)
         record['files'] = [f for f in record['files'] if f != 'knowledge-factory.html']
@@ -77,11 +77,13 @@ def inherited_records_valid(inventory):
     # Re-pinned again by the daily reference check on 9 December 2026
     # (page-wide checked_on advance only).
     # Re-pinned again by the daily reference check on 10 December 2026
-    # (page-wide checked_on advance only). Re-pinned again on
-    # 13 December 2026 for the Lean Startup citation replacement
-    # (archived copy; the original site's TLS certificate expired, so
-    # the old record moved to uncited_replacements).
-    return (digest(old) == '8339bc0b6ce88ae59762f89fbe4821bbd31cbbc9a197671e907198af30e0f58e'
+    # (page-wide checked_on advance only).
+    # Issue #257 updates the OpenAI catalogue and adds three Astra sources.
+    # Re-pinned again on 13 December 2026 for the Lean Startup citation
+    # replacement (archived copy; the original site's TLS certificate expired,
+    # so the old record moved to uncited_replacements), then for the merge
+    # union retaining the legitimately published SpecBench record.
+    return (digest(old) == '442cdbf843ee92fdcdf469abfd33794fa95f1db8b67aeed77f2e1e206ccb9f69'
             and digest(inventory['history']) == '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab'
             and digest(inventory['uncited_replacements']) == '5b61638fa835b9b3dcf3ec12e1dd3cd3e803ac8f8bfddeffe9f22c281c5ee726')
 

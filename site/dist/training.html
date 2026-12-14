@@ -95,14 +95,14 @@
         <svg class="diagram-defs" width="0" height="0" aria-hidden="true" focusable="false">
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#64748b"/></marker>
-            <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#1d4ed8"/></marker>
+            <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#007568"/></marker>
             <linearGradient id="d-grad-node" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#ffffff"/>
-              <stop offset="100%" stop-color="#f8fafc"/>
+              <stop offset="100%" stop-color="#f6f9f8"/>
             </linearGradient>
             <linearGradient id="d-grad-accent" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#eff6ff"/>
-              <stop offset="100%" stop-color="#dbeafe"/>
+              <stop offset="0%" stop-color="#edfaf7"/>
+              <stop offset="100%" stop-color="#ccf1e9"/>
             </linearGradient>
           </defs>
         </svg>
@@ -139,7 +139,7 @@
                 <text class="d-label" x="602" y="106" text-anchor="middle">fit it to your team</text>
               </svg>
             </div>
-            <p class="diagram-key">Solid arrows show the recommended sequence of course modules; blue highlights the starting Prerequisites module.</p>
+            <p class="diagram-key">Solid arrows show the recommended sequence of course modules; a teal outline highlights the starting Prerequisites module.</p>
           </figure>
           <div class="table-scroll" tabindex="0" role="region" aria-label="The four modules of the training; scroll horizontally if needed"><table class="wide-table wide-col-first"><caption>The four modules of the training</caption><thead><tr><th scope="col">Module</th><th scope="col">Main audience</th><th scope="col">What you learn</th></tr></thead><tbody>
             <tr><th scope="row">Prerequisites: foundations of agentic engineering</th><td>Everyone</td><td>Matt Pocock’s baseline workflow, practised hands-on, and four foundation topics: how models behave, agentic engineering, development principles and multi-agent patterns</td></tr>
@@ -201,9 +201,9 @@
                 <text class="d-label" x="340" y="254" text-anchor="middle">not met: reason again</text>
               </svg>
             </div>
-            <p class="diagram-key">Solid arrows show the Reason–Act–Observe cycle and exit path; the dashed arrow shows loop continuation when the machine-verifiable convergence check (cut-corner blue decision) is not yet met.</p>
+            <p class="diagram-key">Solid arrows show the Reason–Act–Observe cycle and exit path; the dashed arrow shows loop continuation when the machine-verifiable convergence check (cut-corner decision) is not yet met.</p>
           </figure>
-          <p>The top row runs left to right: reason, act, observe. The convergence check, highlighted in blue, then asks whether a machine-verifiable condition holds, such as all tests passing with no must-fix findings. If it does, the loop exits; if not, the agent reasons again. Without success and stop conditions, a loop can continue beyond its useful budget. Retain progress and distinguish a passing result from a stop for limits or help. <a href="concept.html#loop-engineering">Read about loop engineering</a>.</p>
+          <p>The top row runs left to right: reason, act, observe. The convergence check, outlined in teal, then asks whether a machine-verifiable condition holds, such as all tests passing with no must-fix findings. If it does, the loop exits; if not, the agent reasons again. Without success and stop conditions, a loop can continue beyond its useful budget. Retain progress and distinguish a passing result from a stop for limits or help. <a href="concept.html#loop-engineering">Read about loop engineering</a>.</p>
           <h3>Plan before you build</h3>
           <p>Resolve important questions and plan a bounded change before implementation. The training calls its sequence Questions, Research, Structure, Plan, Implement (QRSPI). Treat it as a workflow choice: a prototype or technical spike may be needed to resolve an unknown, and implementation evidence can reopen a design decision. Record the finding and update the plan before dependent work continues.</p>
           <h3>Package procedures as skills</h3>
@@ -294,7 +294,7 @@
                 <rect class="d-node d-node-accent" x="4" y="170" width="148" height="64" rx="8"/><text class="d-title" x="78" y="196" text-anchor="middle">Accept</text><text class="d-sub" x="78" y="220" text-anchor="middle">Then next story</text>
               </svg>
             </div>
-            <p class="diagram-key">Solid arrows show the five-phase sequence from architecture to story acceptance; cut-corner blue shapes mark the two mandatory human-in-the-loop (HITL) sign-off gates.</p>
+            <p class="diagram-key">Solid arrows show the five-phase sequence from architecture to story acceptance; cut-corner shapes mark the two mandatory human-in-the-loop (HITL) sign-off gates.</p>
           </figure>
           <p>Read the top row from left to right and the bottom row from right to left. Architecture sequences the stories; specification produces the technical requirements document (TRD) and audits it. Human-in-the-loop gate 1 (HITL 1), highlighted, signs off the TRD. Decomposition produces checked tickets, and HITL 2 signs them off as ready. Implementation runs the self-correcting loop, closeout adds boundary tests and acceptance evidence, and the accepted story makes way for the next.</p>
           <div class="table-scroll" tabindex="0" role="region" aria-label="Gaps in the baseline workflow and the Forge skill that closes each, as the training describes them; scroll horizontally if needed"><table class="wide-table"><caption>Gaps in the baseline workflow and the Forge skill that closes each, as the training describes them</caption><thead><tr><th scope="col">Gap</th><th scope="col">Skill</th><th scope="col">Phase</th><th scope="col">What it adds</th></tr></thead><tbody>
