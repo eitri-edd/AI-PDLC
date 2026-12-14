@@ -24,8 +24,8 @@
     <div class="factory-intro">
       <div class="factory-copy">
         <p class="kicker">AI-SDLC Handbook</p>
-        <h1>From product discovery <span>to ideation</span></h1>
-        <p class="summary">Start with what people are trying to do. Use AI to explore different ways to help, then test the most promising ideas with users.</p>
+        <h1>From product discovery <span>to product implementation</span></h1>
+        <p class="summary">Product, Design and Engineering investigate user needs and test possible solutions. At handoff, they agree what to build and how to judge the result. After release, they check what changed for users.</p>
         <div class="actions">
           <a href="product-discovery.html#discovery-loop">Start discovery <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           <a href="#overview-video"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8v8l6-4z" fill="currentColor"/></svg>Watch overview</a>
@@ -33,31 +33,39 @@
       </div>
       <img class="workshop" src="assets/discovery-workshop.webp" width="1536" height="1024" alt="Two teammates turn interview notes into sketches of two possible app designs." fetchpriority="high">
     </div>
-    <nav class="discovery-path" aria-label="Product discovery and ideation">
-      <div class="phase-pair">
-        <a class="phase" href="product-discovery.html#product-thesis">
+    <nav class="discovery-path" aria-label="AI-SDLC loops and handoff">
+      <div class="lifecycle-steps">
+        <a class="phase" href="product-discovery.html#discovery-loop">
           <span class="phase-name">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
-            01 &nbsp; Product discovery
+            Project Discovery
           </span>
           <strong>What problem is worth solving?</strong>
-          Watch users work and ask where they get stuck. Describe the need in their words.
-          <span class="phase-link">Frame the problem <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+          Observe users, compare options and test the riskiest assumption. Use the evidence to decide whether to proceed, test again or stop.
+          <span class="phase-link">Explore discovery <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
         </a>
-        <svg class="refine" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17l-4-4m5 12H4l4 4"/></svg>
-        <a class="phase" href="product-discovery.html#explore-and-challenge">
+        <a class="phase" href="ai-pdlc.html#handoff">
           <span class="phase-name">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zm1 3h4M12 18v-7m-2-2 2 2 2-2"/></svg>
-            02 &nbsp; Product ideation
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H4v16h16V5h-4M8 3h8v4H8zm0 11 3 3 5-6"/></svg>
+            Handoff
           </span>
-          <strong>What could work better?</strong>
-          Sketch different solutions to the same need. Compare them with what users do today.
-          <span class="phase-link">Explore alternatives <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+          <strong>What can the team start?</strong>
+          Record the scope, exclusions, evidence and acceptance criteria. The authorised owner confirms what can start. Release needs separate approval.
+          <span class="phase-link">Check the handoff <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+        </a>
+        <a class="phase" href="product-implementation.html#implementation-loop">
+          <span class="phase-name">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
+            Product Implementation
+          </span>
+          <strong>Does the change work?</strong>
+          Plan small tasks, build the change and verify it against the acceptance criteria. After an approved release, observe how people use it.
+          <span class="phase-link">Explore implementation <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
         </a>
       </div>
       <div class="evidence">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>
-        <p><strong>Signals refine both.</strong> Feedback and usage patterns can reveal a different problem. Prototype tests show which ideas need work.</p>
+        <p><strong>Feedback informs both loops.</strong> Fix defects in implementation. Revisit discovery when evidence challenges the original need or expected value.</p>
         <a href="ai-pdlc.html#feedback">Read the signals <span aria-hidden="true">→</span></a>
       </div>
       <div class="path-links">
