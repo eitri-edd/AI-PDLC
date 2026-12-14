@@ -391,7 +391,9 @@ class ADEInventoryTests(unittest.TestCase):
         # left the inherited baseline for uncited_replacements,
         # thirty-two inherited claim scopes were refreshed, and the
         # tech-radar page-pass scope gained the targeted-pass sentence.
-        self.assertEqual(digest, '797e40eec800361886127e8a6c889d82167dce5e2da8e173c17dd39982e53a0e')
+        # Advanced again by the daily reference check on 14 December 2026
+        # (page-wide checked_on advance only).
+        self.assertEqual(digest, '64d4a2410bcff021c7fb9b660ec482a453b4afa9f447855d76155eaeccadcbb1')
         # Compare inherited retrieval metadata and source mappings to a digest
         # of the PR's original inventory. New page mappings are excluded only
         # from the one inherited URL to which this follow-up adds entries.
@@ -444,12 +446,13 @@ class ADEInventoryTests(unittest.TestCase):
         # 9 December 2026 with the daily reference check, and again on
         # 10 December 2026 with the daily reference check, and again on
         # 13 December 2026 for the Lean Startup citation replacement
-        # (archived copy; original TLS certificate expired).
+        # (archived copy; original TLS certificate expired), and again on
+        # 14 December 2026 with the daily reference check.
         # Issues 217/218 pass on 3 December 2026: the two inherited OpenAI model
         # documentation URLs moved to uncited_replacements when the Concepts
         # examples advanced to GPT-6.2, so this metadata digest advances. The
         # new replacement URLs are excluded above.
-        self.assertEqual(actual, 'da71af4be30e8fc5de59bcd18383d5c3356ee2a1a76a74760601e9e1ae27e061')
+        self.assertEqual(actual, 'b024a3a44914001a08ca7a0c8bb60dd5bb96fedc40e784bd2c7e2b3413ea9de0')
 
     def test_misidentified_issue101_review_scopes_match_source_entries(self):
         for url, source_id in [('https://x.com/aparnadhinak/status/2109040646627721384', 'source-41'), ('https://claude.com/resources/articles/auto-mode-default-in-claude-code', 'source-42')]:
