@@ -11,18 +11,19 @@ This is a project design system. Use the handbook name and book mark until EDS s
 
 ### Landing page and lifecycle
 
-The opening follows a product team from discovery to ideation. The split composition takes inspiration from [Warp’s Open Factory Spec](https://www.warp.dev/open-source/open-factory-spec). The original workshop scene draws on [Storyset’s teamwork illustrations](https://storyset.com/illustration/team/amico). Interview notes and alternative sketches carry the story even when the text is hidden.
+The opening follows a product team from discovery through handoff to implementation. The split composition takes inspiration from [Warp’s Open Factory Spec](https://www.warp.dev/open-source/open-factory-spec). The original workshop scene draws on [Storyset’s teamwork illustrations](https://storyset.com/illustration/team/amico). Interview notes and alternative sketches carry the story even when the text is hidden.
 
 | Reader’s question | Visual cue | Destination |
 | --- | --- | --- |
-| What problem is worth solving? | 01 Product discovery, magnifier and mint panel | [Frame the problem](site/dist/product-discovery.html#product-thesis) |
-| What could work better? | 02 Product ideation, light bulb and honey panel | [Compare solutions](site/dist/product-discovery.html#explore-and-challenge) |
+| What problem is worth solving? | Project Discovery, magnifier and mint panel | [Explore discovery](site/dist/product-discovery.html#discovery-loop) |
+| What can the team start? | Handoff and checklist | [Check the handoff](site/dist/ai-pdlc.html#handoff) |
+| Does the change work? | Product Implementation, code brackets and honey panel | [Explore implementation](site/dist/product-implementation.html#implementation-loop) |
 
-Ideation sits within the handbook’s Project Discovery loop. Present the two activities with equal weight. A two-way arrow shows that an idea can expose a misunderstanding of the need. Keep [feedback and usage signals](site/dist/ai-pdlc.html#feedback) in one quieter, unnumbered row beneath both activities. Teams can use this evidence to refine the problem or revise an idea. They can also begin discovery before they have production data.
+The handoff connects the two loops. Show what the team agrees and distinguish permission to start from release approval. Keep [feedback and usage signals](site/dist/ai-pdlc.html#feedback) in a quieter row below the panels. Evidence from use can prompt an implementation fix or reopen discovery.
 
 - Centre the landing page within 78rem. Give the copy 45% of the row and the illustration 55%. Use navy and teal for the title. The primary action opens the discovery loop. The outlined action jumps to the overview video.
-- Keep the 3:2 workshop WebP on white. Use descriptive alt text and keep the phase names, questions and links in HTML. Mint (#EAF8F5) and honey (#FFF7E4) distinguish activities and carry no status meaning.
-- Stack the illustration below the copy at 900px and the two activities at 700px. Rotate the arrow with the layout. Verify the links and text at 320px and with enlarged fonts.
+- Blend the 3:2 workshop WebP into the frosted panel. Use descriptive alt text and keep the phase names, questions and links in HTML. Mint (#EAF8F5) and honey (#FFF7E4) distinguish activities and carry no status meaning.
+- At 900px, stack the illustration below the copy and show the three panels in a single column. Verify the links and text at 320px and with enlarged fonts.
 - Keep the experiment guide, full lifecycle and all topics accessible beneath the evidence row. Retain the introduction and guide navigation below the landing section.
 
 ### Ideas to test next
@@ -216,7 +217,7 @@ Use a white sticky header with a dark book mark, AI-SDLC wordmark, organisation 
 
 ## Information architecture and page templates
 
-Use this order for articles. On the landing page the introduction follows the discovery and ideation panels and starts at h2.
+Use this order for articles. On the landing page the introduction follows the lifecycle panels and starts at h2.
 
 1. **Breadcrumb trail** with subtle chevron separators (on all interior pages).
 2. **Article header** (`.article-header`) with an uppercase **Eyebrow label** (`.eyebrow`), **Page title** (`h1`), **Lead summary** (`.lead`) and supporting context.

@@ -3537,24 +3537,24 @@ body:has(.landing) .site-header[data-header-theme="blueprint"] {
     radial-gradient(ellipse at 76% 0%, #91d8e6, transparent 52%),
     linear-gradient(130deg, #c5f0e9, #ecf5ff 54%, #ffefd2);
 }
-.factory-intro, .phase-pair .phase, .phase-pair .refine {
+.factory-intro, .lifecycle-steps .phase {
   border: 1px solid #ffffffdc;
   box-shadow: var(--glass-shadow);
   background: var(--solid, white);
 }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  .factory-intro, .phase-pair .phase, .phase-pair .refine {
+  .factory-intro, .lifecycle-steps .phase {
     background: linear-gradient(120deg, #ffffffb8, #ffffff40 65%, #ffffff80),
       var(--tint, #ffffff42);
   }
   /* A filter on the hero would isolate the illustration from the page colours. */
-  .phase-pair .phase, .phase-pair .refine {
+  .lifecycle-steps .phase {
     -webkit-backdrop-filter: blur(24px) saturate(120%);
     backdrop-filter: blur(24px) saturate(120%);
   }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .factory-intro, .phase-pair .phase, .phase-pair .refine,
+  .factory-intro, .lifecycle-steps .phase,
   body:has(.landing) .site-header[data-header-theme="blueprint"] {
     background: var(--solid, white);
     -webkit-backdrop-filter: none;
@@ -3594,7 +3594,7 @@ body:has(.landing) .site-header[data-header-theme="blueprint"] {
   background: var(--signal);
 }
 .factory-copy h1 {
-  font-size: clamp(2.9rem, 4.5vw, 4rem);
+  font-size: clamp(2.5rem, 4vw, 3.6rem);
   font-weight: 700;
   letter-spacing: -.055em;
   line-height: 1.06;
@@ -3621,17 +3621,16 @@ body:has(.landing) .site-header[data-header-theme="blueprint"] {
 
 .workshop { width: 98%; height: auto; justify-self: end; mix-blend-mode: multiply; }
 
-/* Discovery and ideation are peers. Evidence informs both. */
-.phase-pair {
-  position: relative;
+/* The handoff connects the two loops. */
+.lifecycle-steps {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
 }
-.phase-pair .phase {
+.lifecycle-steps .phase {
   display: flex;
   flex-direction: column;
-  padding: clamp(1.6rem, 2.8vw, 2.6rem);
+  padding: clamp(1.25rem, 2vw, 2rem);
   --solid: #eaf8f5;
   --tint: #d4fff440;
   border-radius: 1.4rem;
@@ -3640,7 +3639,7 @@ body:has(.landing) .site-header[data-header-theme="blueprint"] {
   font-size: 1rem;
   line-height: 1.55;
 }
-.phase-pair .phase:last-child { --solid: #fff7e4; --tint: #fff1cb52; }
+.lifecycle-steps .phase:last-child { --solid: #fff7e4; --tint: #fff1cb52; }
 .phase-name, .phase-link, .evidence, .path-links {
   display: flex;
   align-items: center;
@@ -3648,25 +3647,11 @@ body:has(.landing) .site-header[data-header-theme="blueprint"] {
 }
 .phase-name { color: var(--accent-hover); }
 .phase:last-child .phase-name { color: #825000; }
-.phase-name svg { width: 1.6rem; height: 1.6rem; }
+.phase-name svg { flex: none; width: 1.6rem; height: 1.6rem; }
 .phase strong { font-size: clamp(1.35rem, 1.9vw, 1.8rem); letter-spacing: -.035em; line-height: 1.25; margin: 1rem 0 .65rem; }
 .phase-link { color: var(--accent-hover); font-weight: 650; margin-top: auto; padding-top: 1.4rem; gap: .45rem; }
-.phase-pair .phase:hover { color: var(--text-body); background-color: #ffffff80; }
+.lifecycle-steps .phase:hover { color: var(--text-body); background-color: #ffffff80; }
 .phase:hover .phase-link, .evidence a:hover, .path-links a:hover { text-decoration: underline; }
-.phase-pair .refine {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 3.25rem;
-  height: 3.25rem;
-  padding: .85rem;
-  border-radius: 50%;
-  --tint: #ffffffac;
-  z-index: 1;
-  color: var(--text-primary);
-  pointer-events: none;
-}
 .evidence { padding: 1.55rem 2%; gap: 1.35rem; }
 .evidence svg { flex: none; width: 1.7rem; height: 1.7rem; color: var(--accent); }
 .evidence p { margin: 0; color: var(--text-secondary); font-size: .95rem; line-height: 1.55; }
@@ -3685,18 +3670,18 @@ body:has(.landing) .site-header[data-header-theme="blueprint"] {
   .factory-copy .summary { max-width: 32rem; margin-bottom: 1.4rem; }
   .workshop { width: min(100%, 35rem); justify-self: center; }
   .factory-copy h1 span { display: inline; }
+  .lifecycle-steps { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
   .landing > *, body:has(.landing) .header-inner { width: 90%; }
   .factory-intro { border-radius: 1.4rem; }
-  .factory-copy h1 { font-size: min(11vw, 3.5rem); margin-bottom: 1rem; }
+  .factory-copy h1 { font-size: min(9.6vw, 3.5rem); margin-bottom: 1rem; }
   .factory-copy h1 span { display: block; }
   .factory-copy .kicker { font-size: .7rem; margin-bottom: 1rem; }
   .actions { gap: .45rem; }
   .actions a { padding: .75rem .55rem; font-size: .8rem; gap: .35rem; }
   .actions svg { width: 1rem; height: 1rem; }
-  .phase-pair { grid-template-columns: 1fr; grid-auto-rows: 1fr; }
-  .phase-pair .refine { transform: translate(-50%, -50%) rotate(90deg); }
+
   .evidence { display: grid; grid-template-columns: auto 1fr; gap: .8rem; align-items: start; }
   .evidence a { grid-column: 2; }
   .path-links { gap: 1rem; }
