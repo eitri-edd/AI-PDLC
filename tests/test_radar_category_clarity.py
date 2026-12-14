@@ -57,7 +57,8 @@ TABLE_DIGESTS = {
     # the Claude Code, Kiro CLI, Droid and Copilot CLI version cells
     # (issue-radar-refresh, 1 December 2026).
     # Moved again for issue #239 (C1 AWS AI Factories, C5 Pydantic Pax, 6 Dec 2026).
-    'models-access': '1e57074538d71d20d3e57aa71b2515bde32dd7cdf945fa457c6010fdb4ecf4f7',
+    # Issue #257 updates GPT and OpenAI API for Astra and clarifies the two table dates.
+    'models-access': '332144bea3c6c6194a88f9a5cc5dcd7dddfe9fe1bfc859ad1e4d6f153d83f44d',
     # Moved when Teleport Machine & Workload Identity and Google Cloud Model
     # Armor rows were added (issue #199, 30 November 2026). Moved again when
     # the agentgateway version cell was refreshed to v1.8.0
