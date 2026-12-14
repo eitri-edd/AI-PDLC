@@ -109,7 +109,14 @@ class FollowupInventoryTests(unittest.TestCase):
         # Re-pinned again on 13 December 2026 for the Lean Startup citation
         # replacement (archived copy; original TLS certificate expired), then
         # for the merge union retaining the legitimately published SpecBench record.
-        self.assertEqual(digest(prior), '55d450f72d7e3b0dc72aefebd87cba2fb1a0d7b2906eeaa42459ab142790d872')
+        # Re-pinned again on 14 December 2026 for the Tech Radar
+        # status-review fixes (three status changes, security floors,
+        # condition fixes and version refreshes; twelve new source records
+        # 323-334, nine superseded pinned-release replacements, thirty-two
+        # claim scopes refreshed; history unchanged). Re-pinned once more
+        # after rebasing over PR #275 (Astra sources 320-322 retained;
+        # radar sources renumbered 323-334).
+        self.assertEqual(digest(prior), '43cc1f428fa08c4e805dd4217920f87c15d0d435782f53a51b54cac998810c95')
         self.assertEqual(digest(inv['history']), '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab')
         p = inv['page_passes'][PAGE]
         self.assertEqual(p['checked_on'], '2026-12-10')

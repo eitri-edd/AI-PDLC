@@ -287,6 +287,36 @@ class ADEInventoryTests(unittest.TestCase):
         }
         new_urls |= {'https://ae.studio/research/notes/agent-secrets', 'https://www.anthropic.com/research/agents-judgment-calls', 'https://aistudio.google.com/docs/models/gemini-decision-1'}
         new_urls.add('https://arxiv.org/abs/2612.13254v1')
+        # Tech Radar status-review fixes, 14 December 2026: twelve new
+        # source records (323-334, renumbered after PR #275 took 320-322)
+        # and nine replacement pinned-release
+        # records are targeted additions, excluded from the inherited
+        # baseline; the nine superseded records left the inventory for
+        # uncited_replacements and thirty-two inherited claim scopes were
+        # refreshed, which advances both digests below.
+        new_urls |= {
+            'https://github.com/NousResearch/hermes-agent/releases',
+            'https://thehackernews.com/2026/12/researchers-chain-four-gvisor-flaws-to.html',
+            'https://github.com/vllm-project/vllm/security/advisories/GHSA-4fjg-j32f-7j47',
+            'https://github.com/pydantic/pydantic-ai/security/advisories/GHSA-7rc6-jpf2-2wcw',
+            'https://github.com/pgvector/pgvector/issues/1036',
+            'https://github.github.io/gh-aw/blog/2026-12-05-release-notes-v1-4-8/',
+            'https://www.cve.org/CVERecord?id=CVE-2026-115726',
+            'https://blog.github.com/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/',
+            'https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/',
+            'https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/',
+            'https://github.com/ag2ai/ag2',
+            'https://help.gitkraken.com/kepler/release-notes-current/',
+            'https://pypi.org/project/google-adk/2.16.1/',
+            'https://github.com/IBM/mcp-context-forge/releases/tag/v1.1.3',
+            'https://github.com/gvisor/gvisor/releases/tag/release-20261207.3',
+            'https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0',
+            'https://github.com/aaif-goose/goose/releases/tag/v1.63.0',
+            'https://github.com/github/spec-kit/releases/tag/v1.5.0',
+            'https://github.com/entireio/cli/releases/tag/v0.13.7',
+            'https://github.com/pingdotgg/t3code/releases/tag/v0.1.16',
+            'https://github.com/anthropics/claude-code/releases/tag/v2.1.346',
+        }
         baseline = {'page_passes': {k: v for k, v in self.inventory['page_passes'].items() if k not in later_pages},
                     'history': self.inventory['history'],
                     'reviews': {r['url']: [v for v in r['claim_reviews']
@@ -356,7 +386,12 @@ class ADEInventoryTests(unittest.TestCase):
         # merged into the inherited review baseline. Issue #255 on
         # 8 December 2026 extends the Concepts page-pass scope for the
         # component-supply-chain guidance and advances this digest.
-        self.assertEqual(digest, '028b6b4a798eb515dd5188216978eb0c144b7a524a6cffc1dff8a8da169418db')
+        # Advanced again on 14 December 2026 by the Tech Radar
+        # status-review fixes: nine superseded pinned-release records
+        # left the inherited baseline for uncited_replacements,
+        # thirty-two inherited claim scopes were refreshed, and the
+        # tech-radar page-pass scope gained the targeted-pass sentence.
+        self.assertEqual(digest, '797e40eec800361886127e8a6c889d82167dce5e2da8e173c17dd39982e53a0e')
         # Compare inherited retrieval metadata and source mappings to a digest
         # of the PR's original inventory. New page mappings are excluded only
         # from the one inherited URL to which this follow-up adds entries.
