@@ -41,6 +41,18 @@ CATEGORIES = {
 # Issue #253 (8 December 2026) refreshed the affected version rows. The
 # models-access product count is corrected from a stale 49 to the actual 51;
 # no product rows were added in that pass.
+# All twelve categories moved again on 14 December 2026 when the Tech
+# Radar status-review fixes applied the 11 December 2026 review: three
+# Emerging-to-Available status changes (Redis Iris, Hermes Agent,
+# Vercel Labs skills CLI; Amazon Ergo and Devin Bots stay Emerging),
+# security floors (gVisor, vLLM, Pydantic AI Harness, GitHub Agentic
+# Workflows), condition fixes, and version refreshes re-verified live
+# on 14 December 2026. No product rows were added or removed.
+# Eight categories moved once more when the fixes were rebased over
+# PR #275: the new radar sources were renumbered 323-334 (Astra took
+# 320-322) and the two table-date captions kept the 'unless the row
+# gives a later date' qualifier; gateways, observability, delivery
+# and skill-packs were unchanged by the rebase.
 TABLE_DIGESTS = {
     # Moved when the Hermes Agent release date was corrected 23 Nov to
     # 24 Nov 2026 (issue #179, 27 November 2026). Moved again when the
@@ -48,7 +60,7 @@ TABLE_DIGESTS = {
     # Moved again when the full product refresh updated the OpenClaw
     # version cell to v2026.11.13 (issue-radar-refresh, 1 December 2026).
     # Moved again for issue #239 (Devin Security Bot update R5, 6 Dec 2026).
-    'persistent-agents': 'a76cebb1602e480f205385c090699b17553cfb8ab9220e12f68c867db7aa871b',
+    'persistent-agents': '27ab7b1d090dbb6c2fbc001860343e0a593b6152f54a3e6f6b6823f58dadee0a',
     # Moved when Models and model access split into LLM model, coding tool,
     # provider and decision-model tables (20 November 2026).
     # Moved again when the Antigravity Carbon tier was corrected from
@@ -58,28 +70,28 @@ TABLE_DIGESTS = {
     # (issue-radar-refresh, 1 December 2026).
     # Moved again for issue #239 (C1 AWS AI Factories, C5 Pydantic Pax, 6 Dec 2026).
     # Issue #257 updates GPT and OpenAI API for Astra and clarifies the two table dates.
-    'models-access': '332144bea3c6c6194a88f9a5cc5dcd7dddfe9fe1bfc859ad1e4d6f153d83f44d',
+    'models-access': '63a0d441c509c4208ef1bd638c1630a0ea595253e05cfe5f0f616cafe6b82ad7',
     # Moved when Teleport Machine & Workload Identity and Google Cloud Model
     # Armor rows were added (issue #199, 30 November 2026). Moved again when
     # the agentgateway version cell was refreshed to v1.8.0
     # (issue-radar-refresh, 1 December 2026).
     # Moved again for issue #239 (R1 LiteLLM GHSA-mr5r-2ffj-28wp, R2 Docker MCP
     # Gateway sourcing condition, C9 Microsoft MCP Gateway, 6 Dec 2026).
-    'gateways': '666198b7e551bce0874e0d82bdad6318d0ba1e0b0242dc896c629fe05ff0f552',
+    'gateways': 'd0ac8bf070e0d32c140372587a7362beb881874ffe1330ebf7e78bb5f4c69a14',
     # Moved when the Context7 version cell was refreshed to 4.9.2
     # (issue-radar-refresh, 1 December 2026).
     # Moved again for issue #239 (C11 Redis Iris Context Gateway and Agent Memory, 6 Dec 2026).
-    'context-memory': 'ec55ecb69982856603c0211bbcaacf16fa3a4144d56dc181cc39270997ab7791',
+    'context-memory': 'e4377c817c4452b8abbf37f736ed240558b4da68f63096b043c9113840eb0627',
     # Moved when the Microsoft Agent Framework row gained its pin condition (issue #133).
     # Moved again when the AI SDK, OpenAI Agents SDK, CrewAI and Claude Agent
     # SDK version cells were refreshed (issue-radar-refresh, 1 December 2026).
     # Moved again for issue #239 (Langfuse/Phoenix split to Observability, R3 OpenAI
     # Agents SDK 1.0 alpha, R4 Pydantic AI Harness condition, C3 Anthropic Terraform
     # provider, C4 Mistral Managed Agents, 6 Dec 2026).
-    'harness-frameworks': 'd935cf929ed961349c36b393c6b6dccf7d62769f7f336e48bd6d697d82cb5798',
+    'harness-frameworks': '71d57386438b970636729fefd2a05efc9b4326bf45a28e3f47798f15f5eb3785',
     # Added for issue #239 (6 December 2026): split out of Harness and agent
     # frameworks with Langfuse, Arize Phoenix and C6 Grafana agento11y.
-    'observability': '2ee2d2bb3a4ae17db793c5d0e203696d147a31fbbb4a89d25bf9bba20f04c2dc',
+    'observability': '7276fe6201cd74cc81729934e2d2f97e599cd8c06be9ebf8523de9a27adcf41d',
     # Moved when eight ADE products were added (Orca, T3 Code, Paradev, Paseo,
     # Orchestrator, Traycer, OpenChamber, Kepler) on 25 November 2026.
     # Moved again when the Orca, Paradev, Paseo, OpenChamber and Kepler
@@ -88,13 +100,13 @@ TABLE_DIGESTS = {
     # cloud-workspaces condition (4 December 2026).
     # Moved again when the issue #233 fix corrected the Paradev
     # cloud-workspaces GA date from 19 Nov to 8 Nov 2026 (5 December 2026).
-    'agentic-development-environments': 'fad1d573a8a46e469e54b2174c2495c496bed2456ad2abc23e855e276ffbc0b3',
+    'agentic-development-environments': 'd786208ba7a101ba19aec2879d18a5e495a925cd7c45c343cea872f0b3d0292b',
     # Moved when the SonarQube Server row was added (issue #199, 30 November 2026).
     # Moved again when the Cisco MCP Scanner and Apache DevLake version cells
     # were refreshed (issue-radar-refresh, 1 December 2026).
     # Moved again for issue #239 (AI code review sub-group with C2 GitHub Copilot
     # code review, 6 Dec 2026).
-    'verification': '6dfb56d7913c3ea794699010619d105ac7b2a53447919515f8d315a700a7bd17',
+    'verification': 'fcab9d746ca3ad200fbd8bc03f1452a6ff248ef89a25dd806133b4685d579a4d',
     # Moved when the Azure Container Apps Sandboxes and Dynamic Sessions row
     # was added (issue #199, 30 November 2026). Moved again when the E2B and
     # Modal version cells were refreshed (issue-radar-refresh, 1 December 2026).
@@ -102,7 +114,7 @@ TABLE_DIGESTS = {
     # Sandboxes and Dynamic Sessions status from Emerging to Available
     # (4 December 2026).
     # Moved again for issue #239 (C10 OpenShell, 6 Dec 2026).
-    'sandbox': 'b84fcf61a124d9bdff13a01fa9b8e36416b385d9f8c8b65894b751afef4a1277',
+    'sandbox': '084166305f34d33981a3d4e0a4743cd47c8577f0833fc291ed730e1b5cd43986',
     # Moved when the issue #189 conditions were added to Claude Code GitHub
     # Action, GitHub Agentic Workflows and Claude Ship (29 November 2026).
     # Moved again when the Atlassian Jira Coding Agent row was added
@@ -111,17 +123,17 @@ TABLE_DIGESTS = {
     # (issue-radar-refresh, 1 December 2026).
     # Moved again for issue #239 (R6 Copilot cloud agent untrusted-input condition
     # and Claude Ship cross-reference to AI code review, 6 Dec 2026).
-    'software-factories': '86c0b2d60f93998a98e772cfcb12d5425286506a95383045692c28549449b87d',
+    'software-factories': '995327ee6deda449fb4e134fe58ec2176eb4ace75d5464421eb339f9900bc9a2',
     # Moved when the Git AI version cell was refreshed to v1.7.7
     # (issue-radar-refresh, 1 December 2026).
     # Moved again for issue #239 (widened to Delivery and operations with C7
     # Honeycomb Goal Agents and Personal Agents and C8 Traversal Workers, 6 Dec 2026).
-    'delivery': '79ac5cc38d7f66d6df1483fa868671e799d640617697695743d62add514046ac',
+    'delivery': 'ed4dad1e23f55fb10835c44322fc1b61589b5bf501f88d74a604d4547107e540',
     # Moved when the Agent Package Manager version cell was refreshed to
     # v0.39.2 (issue-radar-refresh, 1 December 2026).
     # Moved again for issue #239 (R2 Skills over MCP sourcing condition, C12 NVIDIA
     # SkillEvaluator, C13 Vercel Labs skills CLI, 6 Dec 2026).
-    'skill-packs': '71b0481da6f26ec2e0ab144048a1e672791d9be99e24ecf03b707fa1cb45ce1c',
+    'skill-packs': '1d35510c77f550cf1426b5d7c0e5dfcf4bdd6096b82d0c85a0f9e24e1edf5250',
 }
 
 

@@ -83,9 +83,19 @@ def inherited_records_valid(inventory):
     # replacement (archived copy; the original site's TLS certificate expired,
     # so the old record moved to uncited_replacements), then for the merge
     # union retaining the legitimately published SpecBench record.
-    return (digest(old) == '442cdbf843ee92fdcdf469abfd33794fa95f1db8b67aeed77f2e1e206ccb9f69'
+    # Re-pinned again on 14 December 2026 for the Tech Radar status-review
+    # fixes: three status changes, security floors, condition fixes and
+    # version refreshes from the 11 December 2026 review, re-verified live
+    # on 14 December 2026; twelve new source records (323-334, renumbered
+    # after PR #275 took 320-322) joined the inventory, nine superseded
+    # pinned-release records moved to uncited_replacements with replacement
+    # records added, and thirty-two claim scopes were refreshed; history
+    # is unchanged. Re-pinned once more after rebasing over PR #275,
+    # which had taken sources 320-322 for GPT-6.3 Astra; the radar
+    # sources were renumbered 323-334 and the Astra records retained.
+    return (digest(old) == '1f6692414f85e605261dba5b07b4db7628b4a97e0476e6b89ba40cb9faa8b1d4'
             and digest(inventory['history']) == '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab'
-            and digest(inventory['uncited_replacements']) == '5b61638fa835b9b3dcf3ec12e1dd3cd3e803ac8f8bfddeffe9f22c281c5ee726')
+            and digest(inventory['uncited_replacements']) == '2342568dc80d4a0050bb1978fecefa1b2277d62e4357144d76b2f98510f790c6')
 
 
 class Issue207InventoryTests(unittest.TestCase):
