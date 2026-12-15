@@ -93,7 +93,10 @@ def inherited_records_valid(inventory):
     # is unchanged. Re-pinned once more after rebasing over PR #275,
     # which had taken sources 320-322 for GPT-6.3 Astra; the radar
     # sources were renumbered 323-334 and the Astra records retained.
-    return (digest(old) == '1f6692414f85e605261dba5b07b4db7628b4a97e0476e6b89ba40cb9faa8b1d4'
+    # Re-pinned again by the daily reference check on 14 December 2026
+    # (page-wide checked_on advance only; history and
+    # uncited_replacements unchanged).
+    return (digest(old) == '7aa889c728144e493d0738dfa799ec5d6d1dd5ecc89fd36d48cd9ffe532b6fad'
             and digest(inventory['history']) == '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab'
             and digest(inventory['uncited_replacements']) == '2342568dc80d4a0050bb1978fecefa1b2277d62e4357144d76b2f98510f790c6')
 
@@ -123,7 +126,7 @@ class Issue207InventoryTests(unittest.TestCase):
 
     def test_targeted_not_pagewide_review_and_counts(self):
         p = self.inventory['page_passes'][PAGE]
-        self.assertEqual(p['checked_on'], '2026-12-10')
+        self.assertEqual(p['checked_on'], '2026-12-14')
         self.assertEqual(p['source_entries'], 25)
         self.assertEqual(p['unique_fetch_destinations'], 28)
         followup = self.inventory['issue207_targeted_followup']
