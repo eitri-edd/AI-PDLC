@@ -429,7 +429,9 @@ class ADEInventoryTests(unittest.TestCase):
         # citation URLs are excluded above, while shared non-radar records,
         # revalidated archived evidence and the gateway/agents/models page
         # passes advance the inherited baseline.
-        self.assertEqual(digest, '165b9c73dee6f6773c09138649baaf499916eb4ddaf988f5343a7317857e22e8')
+        # Advanced again by the daily reference check on 16 December 2026
+        # (page-wide checked_on advance only).
+        self.assertEqual(digest, 'bdc7009c3ccb3b4b554d6bf8efba010c17bc7550872efc51715062c0b61faa19')
         # Compare inherited retrieval metadata and source mappings to a digest
         # of the PR's original inventory. New page mappings are excluded only
         # from the one inherited URL to which this follow-up adds entries.
@@ -496,7 +498,9 @@ class ADEInventoryTests(unittest.TestCase):
         # metadata and evidence captures for inherited non-radar sources were
         # refreshed; the new Tech Scan models mapping on the inherited Strands
         # README is excluded above rather than merged into the projection.
-        self.assertEqual(actual, '7294ed9d8eb09a977f402c71473d9c412c7f1add21a3d6b01818e2f929f556d0')
+        # Advanced again by the daily reference check on 16 December 2026
+        # (page-wide checked_on advance only).
+        self.assertEqual(actual, '563ab68aeeec6d2a7a37562fc42b5861cf60e32819466b4ba4ef25ef086d5e9b')
 
     def test_misidentified_issue101_review_scopes_match_source_entries(self):
         for url, source_id in [('https://x.com/aparnadhinak/status/2109040646627721384', 'source-41'), ('https://claude.com/resources/articles/auto-mode-default-in-claude-code', 'source-42')]:
