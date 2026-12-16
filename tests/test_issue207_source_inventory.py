@@ -15,6 +15,30 @@ SOURCES = {
 }
 
 
+DRIFT_2026_12_16_URLS = {
+    'https://apps.apple.com/us/app/cue-your-personal-ai-agent/id6808613358',
+    'https://developer.konghq.com/ai-gateway/changelog/',
+    'https://developers.openai.com/api/docs/guides/promptfoo-codex',
+    'https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-encryption.html',
+    'https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-migrate.html',
+    'https://github.com/Kong/mcp-konnect/security/advisories/GHSA-7767-3m3w-2p44',
+    'https://github.com/anomalyco/opencode/releases/tag/v2.5.0',
+    'https://github.com/anthropics/claude-code/releases/tag/v2.1.348',
+    'https://github.com/argoproj/argo-rollouts/releases/tag/v1.11.0',
+    'https://github.com/e2b-dev/e2b/releases/tag/e2b%402.68.0',
+    'https://github.com/entireio/cli/releases/tag/v0.14.1',
+    'https://github.com/git-ai-project/git-ai/releases/tag/v1.7.8',
+    'https://github.com/github/spec-kit/releases/tag/v1.5.1',
+    'https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.0',
+    'https://github.com/gvisor/gvisor/releases/tag/release-20261207.4',
+    'https://github.com/promptfoo/promptfoo/releases/tag/0.128.0',
+    'https://hermesagent.com/docs',
+    'https://hermesagent.com/docs/user-guide/security',
+    'https://hermesagent.com/open-source-ai-agent',
+    'https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214',
+    'https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/'
+}
+
 def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
@@ -24,7 +48,7 @@ def inherited_records_valid(inventory):
     # snapshot; retain every earlier field, including empty lists and history.
     old = []
     for record in inventory['references']:
-        if record['url'] in SOURCES.values() or record['url'] in {'https://ae.studio/research/notes/agent-secrets', 'https://www.anthropic.com/research/agents-judgment-calls', 'https://aistudio.google.com/docs/models/gemini-decision-1', 'https://arxiv.org/abs/2612.13254v1'} or set(record['files']) == {'knowledge-factory.html'}:
+        if record['url'] in SOURCES.values() or record['url'] in DRIFT_2026_12_16_URLS or record['url'] in {'https://ae.studio/research/notes/agent-secrets', 'https://www.anthropic.com/research/agents-judgment-calls', 'https://aistudio.google.com/docs/models/gemini-decision-1', 'https://arxiv.org/abs/2612.13254v1'} or set(record['files']) == {'knowledge-factory.html'}:
             continue
         record = copy.deepcopy(record)
         record['files'] = [f for f in record['files'] if f != 'knowledge-factory.html']
@@ -95,10 +119,15 @@ def inherited_records_valid(inventory):
     # sources were renumbered 323-334 and the Astra records retained.
     # Re-pinned again by the daily reference check on 14 December 2026
     # (page-wide checked_on advance only; history and
-    # uncited_replacements unchanged).
-    return (digest(old) == '7aa889c728144e493d0738dfa799ec5d6d1dd5ecc89fd36d48cd9ffe532b6fad'
+    # uncited_replacements unchanged). Re-pinned again on 16 December 2026
+    # for the accumulated source-drift pass: the 21 replacement or genuinely
+    # new citation URLs are excluded above, inherited shared records were
+    # refreshed for the corrected Cue/dots/Strands/Langfuse/gateway claims,
+    # superseded records were appended to uncited_replacements, and history
+    # is unchanged.
+    return (digest(old) == 'a3d318b5b2d97c57c8c14ec2a2d681fba2ee1eaebe8aada997b3747ae5ed22af'
             and digest(inventory['history']) == '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab'
-            and digest(inventory['uncited_replacements']) == '2342568dc80d4a0050bb1978fecefa1b2277d62e4357144d76b2f98510f790c6')
+            and digest(inventory['uncited_replacements']) == '33748e7c0f566b7b5a38b1751f4c8ce9bf5cb222a3401c390b4825bd68f5ed44')
 
 
 class Issue207InventoryTests(unittest.TestCase):
