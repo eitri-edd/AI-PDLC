@@ -317,6 +317,32 @@ class ADEInventoryTests(unittest.TestCase):
             'https://github.com/pingdotgg/t3code/releases/tag/v0.1.16',
             'https://github.com/anthropics/claude-code/releases/tag/v2.1.346',
         }
+        # Accumulated source drift, 16 December 2026: replacement and genuinely
+        # new citations are targeted additions; superseded records remain in
+        # uncited_replacements rather than being deleted.
+        new_urls |= {
+            'https://apps.apple.com/us/app/cue-your-personal-ai-agent/id6808613358',
+            'https://developer.konghq.com/ai-gateway/changelog/',
+            'https://developers.openai.com/api/docs/guides/promptfoo-codex',
+            'https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-encryption.html',
+            'https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-migrate.html',
+            'https://github.com/Kong/mcp-konnect/security/advisories/GHSA-7767-3m3w-2p44',
+            'https://github.com/anomalyco/opencode/releases/tag/v2.5.0',
+            'https://github.com/anthropics/claude-code/releases/tag/v2.1.348',
+            'https://github.com/argoproj/argo-rollouts/releases/tag/v1.11.0',
+            'https://github.com/e2b-dev/e2b/releases/tag/e2b%402.68.0',
+            'https://github.com/entireio/cli/releases/tag/v0.14.1',
+            'https://github.com/git-ai-project/git-ai/releases/tag/v1.7.8',
+            'https://github.com/github/spec-kit/releases/tag/v1.5.1',
+            'https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.0',
+            'https://github.com/gvisor/gvisor/releases/tag/release-20261207.4',
+            'https://github.com/promptfoo/promptfoo/releases/tag/0.128.0',
+            'https://hermesagent.com/docs',
+            'https://hermesagent.com/docs/user-guide/security',
+            'https://hermesagent.com/open-source-ai-agent',
+            'https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214',
+            'https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/',
+        }
         baseline = {'page_passes': {k: v for k, v in self.inventory['page_passes'].items() if k not in later_pages},
                     'history': self.inventory['history'],
                     'reviews': {r['url']: [v for v in r['claim_reviews']
@@ -328,6 +354,12 @@ class ADEInventoryTests(unittest.TestCase):
             v for v in baseline['reviews']['https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/']
             if v.get('file') != 'concept.html']
         baseline['reviews']['https://orca.dev/docs/model/worktrees'] = [v for v in baseline['reviews']['https://orca.dev/docs/model/worktrees'] if v.get('followup') != 'ade-tech-scan']
+        # The 16 December drift pass maps the already inherited Strands README
+        # to tech-scan-models.html. Remove only that later per-page review so
+        # the shared inherited record stays pinned.
+        baseline['reviews']['https://raw.githubusercontent.com/strands-labs/strands-decider/main/README.md'] = [
+            v for v in baseline['reviews']['https://raw.githubusercontent.com/strands-labs/strands-decider/main/README.md']
+            if v.get('file') != 'tech-scan-models.html']
         digest = hashlib.sha256(json.dumps(baseline, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
         # Digests advanced by the daily reference check on 28 November 2026,
         # which legitimately advances page_passes dates and per-entry
@@ -392,8 +424,12 @@ class ADEInventoryTests(unittest.TestCase):
         # thirty-two inherited claim scopes were refreshed, and the
         # tech-radar page-pass scope gained the targeted-pass sentence.
         # Advanced again by the daily reference check on 14 December 2026
-        # (page-wide checked_on advance only).
-        self.assertEqual(digest, '64d4a2410bcff021c7fb9b660ec482a453b4afa9f447855d76155eaeccadcbb1')
+        # (page-wide checked_on advance only). Advanced again on 16 December
+        # 2026 by the accumulated source-drift pass: replacement/genuinely new
+        # citation URLs are excluded above, while shared non-radar records,
+        # revalidated archived evidence and the gateway/agents/models page
+        # passes advance the inherited baseline.
+        self.assertEqual(digest, '165b9c73dee6f6773c09138649baaf499916eb4ddaf988f5343a7317857e22e8')
         # Compare inherited retrieval metadata and source mappings to a digest
         # of the PR's original inventory. New page mappings are excluded only
         # from the one inherited URL to which this follow-up adds entries.
@@ -427,6 +463,10 @@ class ADEInventoryTests(unittest.TestCase):
         # The new overview adds one mapping to this inherited source only.
         metadata['https://www.anthropic.com/research/building-effective-agents']['source_entries'].remove(
             {'file': 'agentic-development-overview.html', 'id': 'source-1'})
+        # The same 16 December drift pass adds only this per-page mapping to
+        # the already inherited Strands README; remove it for the projection.
+        metadata['https://raw.githubusercontent.com/strands-labs/strands-decider/main/README.md']['source_entries'].remove(
+            {'file': 'tech-scan-models.html', 'id': 'source-12'})
         actual = hashlib.sha256(json.dumps(metadata, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
         # Advanced by the 24 November 2026 archive and developer harness
         # redesign; see the notes above. Advanced again by the daily
@@ -451,8 +491,12 @@ class ADEInventoryTests(unittest.TestCase):
         # Issues 217/218 pass on 3 December 2026: the two inherited OpenAI model
         # documentation URLs moved to uncited_replacements when the Concepts
         # examples advanced to GPT-6.2, so this metadata digest advances. The
-        # new replacement URLs are excluded above.
-        self.assertEqual(actual, 'b024a3a44914001a08ca7a0c8bb60dd5bb96fedc40e784bd2c7e2b3413ea9de0')
+        # new replacement URLs are excluded above. Advanced again on
+        # 16 December 2026 by the accumulated source-drift pass: retrieval
+        # metadata and evidence captures for inherited non-radar sources were
+        # refreshed; the new Tech Scan models mapping on the inherited Strands
+        # README is excluded above rather than merged into the projection.
+        self.assertEqual(actual, '7294ed9d8eb09a977f402c71473d9c412c7f1add21a3d6b01818e2f929f556d0')
 
     def test_misidentified_issue101_review_scopes_match_source_entries(self):
         for url, source_id in [('https://x.com/aparnadhinak/status/2109040646627721384', 'source-41'), ('https://claude.com/resources/articles/auto-mode-default-in-claude-code', 'source-42')]:

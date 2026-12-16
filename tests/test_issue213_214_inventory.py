@@ -72,6 +72,29 @@ class FollowupInventoryTests(unittest.TestCase):
         inv = self.inventory
         later_urls = {'https://ae.studio/research/notes/agent-secrets', 'https://www.anthropic.com/research/agents-judgment-calls', 'https://aistudio.google.com/docs/models/gemini-decision-1'}
         later_urls.add('https://arxiv.org/abs/2612.13254v1')
+        later_urls |= {
+            'https://apps.apple.com/us/app/cue-your-personal-ai-agent/id6808613358',
+            'https://developer.konghq.com/ai-gateway/changelog/',
+            'https://developers.openai.com/api/docs/guides/promptfoo-codex',
+            'https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-encryption.html',
+            'https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-migrate.html',
+            'https://github.com/Kong/mcp-konnect/security/advisories/GHSA-7767-3m3w-2p44',
+            'https://github.com/anomalyco/opencode/releases/tag/v2.5.0',
+            'https://github.com/anthropics/claude-code/releases/tag/v2.1.348',
+            'https://github.com/argoproj/argo-rollouts/releases/tag/v1.11.0',
+            'https://github.com/e2b-dev/e2b/releases/tag/e2b%402.68.0',
+            'https://github.com/entireio/cli/releases/tag/v0.14.1',
+            'https://github.com/git-ai-project/git-ai/releases/tag/v1.7.8',
+            'https://github.com/github/spec-kit/releases/tag/v1.5.1',
+            'https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.0',
+            'https://github.com/gvisor/gvisor/releases/tag/release-20261207.4',
+            'https://github.com/promptfoo/promptfoo/releases/tag/0.128.0',
+            'https://hermesagent.com/docs',
+            'https://hermesagent.com/docs/user-guide/security',
+            'https://hermesagent.com/open-source-ai-agent',
+            'https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214',
+            'https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/'
+        }
         prior = [r for r in inv['references'] if r['url'] not in NEW_URLS and r['url'] not in later_urls]
         # Prior-records digest re-pinned by the daily reference check on
         # 2 December 2026 (page-wide checked_on advance only), and again by
@@ -117,8 +140,11 @@ class FollowupInventoryTests(unittest.TestCase):
         # after rebasing over PR #275 (Astra sources 320-322 retained;
         # radar sources renumbered 323-334).
         # Re-pinned again by the daily reference check on 14 December 2026
-        # (page-wide checked_on advance only).
-        self.assertEqual(digest(prior), '7982bfcc3c033403d018846f9bf5a9d4eeac6042ecf5b9bc11745555c1597bd0')
+        # (page-wide checked_on advance only). Re-pinned again on 16 December
+        # 2026 for the accumulated source-drift pass: replacement/genuinely new
+        # citation URLs are excluded above, while inherited shared records and
+        # revalidated archived evidence were refreshed; history is unchanged.
+        self.assertEqual(digest(prior), '11c4d40141a164360f9ef43ed020d605a40af5637b8862dfc120f8bc1103059b')
         self.assertEqual(digest(inv['history']), '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab')
         p = inv['page_passes'][PAGE]
         self.assertEqual(p['checked_on'], '2026-12-14')

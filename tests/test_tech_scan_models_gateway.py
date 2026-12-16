@@ -47,12 +47,12 @@ LEGACY_URLS = {
     ],
 }
 # "References last checked" / "Last editorial review" per page.
-# Check dates moved to 14 December 2026 with the daily reference check;
+# Check dates moved to 16 December 2026 with the accumulated source-drift pass;
 # gateway was 13 November 2026 after the issue #81 source replacement.
 # Editorial review dates stay where the last edit left them.
 CHECK_DATES = {
-    "models": ("14 December 2026", "2026-12-14"),
-    "gateway": ("14 December 2026", "2026-12-14"),
+    "models": ("16 December 2026", "2026-12-16"),
+    "gateway": ("16 December 2026", "2026-12-16"),
 }
 EDITORIAL_DATES = {
     "models": "2026-11-12",
@@ -126,9 +126,9 @@ class ModelsGatewayTests(unittest.TestCase):
     def test_langfuse_gateway_beta_separates_current_features_from_roadmap(self):
         doc = document("gateway")
         research = by_id(doc, "research-only")
-        claim = paragraph(research, "Langfuse now documents a separate AI Gateway in public beta.")
+        claim = paragraph(research, "Langfuse documents a separate AI Gateway whose lifecycle is between beta and GA")
         self.assert_cited(claim, 19)
-        roadmap = paragraph(research, "Provider fallbacks, hard spend caps and automatic task-based model routing are roadmap items, not implemented features.")
+        roadmap = paragraph(research, "Automatic task-based model routing and custom providers remain roadmap items, not implemented features.")
         self.assert_cited(roadmap, 19)
         self.assertIn("Keep this option research-only", normalise(research.text()))
         self.assertNotIn("Langfuse is observability, not a gateway", doc.root.text())
@@ -153,7 +153,7 @@ class ModelsGatewayTests(unittest.TestCase):
         details = list(research.elements("details"))
         self.assertTrue(details, "Additional candidates belong in optional detail")
         extra = " ".join(n.text() for n in details)
-        for name in ["Strands Decider 2B", "Cloudflare Clef", "Convai Laya", "Liquid AI d1", "Perplexity pplx-decider", "Mapika decider-2b"]:
+        for name in ["Strands Decider", "Cloudflare Clef", "Convai Laya", "Liquid AI d1", "Perplexity pplx-decider", "Mapika decider-2b"]:
             self.assertIn(name, extra)
         self.assertIn("A fixed output shape", text)
         self.assertIn("does not establish accuracy or calibrated confidence", text)
@@ -258,7 +258,7 @@ class ModelsGatewayTests(unittest.TestCase):
                 self.assert_inherited_contract("models", broken)
 
     def test_sources_stay_final_visible_and_citation_numbers_follow_list_order(self):
-        for page, count in [("models", 11), ("gateway", 43)]:
+        for page, count in [("models", 12), ("gateway", 44)]:
             with self.subTest(page=page):
                 doc = document(page)
                 source = by_id(doc, "sources")
@@ -305,7 +305,7 @@ class ModelsGatewayTests(unittest.TestCase):
             ("gateway", "Every fallback destination still needs approval.",
              "Not every fallback destination still needs approval.",
              self.test_agentcore_inference_routing_is_not_confused_with_tool_targets),
-            ("gateway", "are roadmap items, not implemented features.",
+            ("gateway", "remain roadmap items, not implemented features.",
              "are implemented features, not roadmap items.",
              self.test_langfuse_gateway_beta_separates_current_features_from_roadmap),
         ]
