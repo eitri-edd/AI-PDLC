@@ -126,8 +126,10 @@ def inherited_records_valid(inventory):
     # superseded records were appended to uncited_replacements, and history
     # is unchanged.
     # Re-pinned again by the daily reference check on 16 December 2026
+    # (page-wide checked_on advance only). Re-pinned again by the
+    # daily reference check on 17 December 2026
     # (page-wide checked_on advance only).
-    return (digest(old) == '70074cc3a1dba7840539683141ec64744ea19a364f845979c998abb3238571e7'
+    return (digest(old) == '7a72c0477e4b111ab96d254f2424499e702e95e48e22950da88bd35885f02a35'
             and digest(inventory['history']) == '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab'
             and digest(inventory['uncited_replacements']) == '33748e7c0f566b7b5a38b1751f4c8ce9bf5cb222a3401c390b4825bd68f5ed44')
 
@@ -157,7 +159,7 @@ class Issue207InventoryTests(unittest.TestCase):
 
     def test_targeted_not_pagewide_review_and_counts(self):
         p = self.inventory['page_passes'][PAGE]
-        self.assertEqual(p['checked_on'], '2026-12-16')
+        self.assertEqual(p['checked_on'], '2026-12-17')
         self.assertEqual(p['source_entries'], 25)
         self.assertEqual(p['unique_fetch_destinations'], 28)
         followup = self.inventory['issue207_targeted_followup']
