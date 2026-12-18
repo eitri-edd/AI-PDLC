@@ -148,7 +148,14 @@ class FollowupInventoryTests(unittest.TestCase):
         # (page-wide checked_on advance only). Re-pinned again by the
         # daily reference check on 17 December 2026 (page-wide checked_on
         # advance only).
-        self.assertEqual(digest(prior), 'a9567d7b32ce895daf5f6bc66c7c5cec34abd1c5acdefedebd595ff94eda8193')
+        # Re-pinned again on 18 December 2026 for the Tech Radar
+        # status-review fixes (Cline, Nitro Enclaves and OpenShell
+        # Conditions flags, security and condition refreshes, 22
+        # version/text mismatch fixes and 15-18 December version
+        # refreshes; eighteen new source records 342-359, seven superseded
+        # pinned-citation replacements and refreshed claim scopes;
+        # history unchanged).
+        self.assertEqual(digest(prior), '148138e311e69f945771fee588595e6e1b1a51d642940bb9e5d8670b707a5d21')
         self.assertEqual(digest(inv['history']), '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab')
         p = inv['page_passes'][PAGE]
         self.assertEqual(p['checked_on'], '2026-12-17')

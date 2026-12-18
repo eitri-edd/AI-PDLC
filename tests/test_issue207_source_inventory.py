@@ -129,9 +129,19 @@ def inherited_records_valid(inventory):
     # (page-wide checked_on advance only). Re-pinned again by the
     # daily reference check on 17 December 2026
     # (page-wide checked_on advance only).
-    return (digest(old) == '7a72c0477e4b111ab96d254f2424499e702e95e48e22950da88bd35885f02a35'
+    # Re-pinned again on 18 December 2026 for the Tech Radar status-review
+    # fixes: the Cline Conditions flag after the Replit acquisition, Nitro
+    # Enclaves and OpenShell Conditions flags, security and condition
+    # refreshes, 22 version/text mismatch fixes and 15-18 December version
+    # refreshes re-verified live on 18 December 2026; eighteen new source
+    # records (342-359) joined the inventory, the Kong AI Gateway changelog
+    # record gained the tech-radar source-360 mapping, seven superseded
+    # pinned citations moved to uncited_replacements with replacement
+    # records updated in place, and the refreshed claim scopes were
+    # recorded; history is unchanged.
+    return (digest(old) == '822f704ab8c3967bbd1e12cb6a4164d8f9e9ae22625b878406089829ef5b9207'
             and digest(inventory['history']) == '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab'
-            and digest(inventory['uncited_replacements']) == '33748e7c0f566b7b5a38b1751f4c8ce9bf5cb222a3401c390b4825bd68f5ed44')
+            and digest(inventory['uncited_replacements']) == 'a7114e96987add5b7d0bd05783c3430fc87638aba2776e3a4e8e4a4c666d40a9')
 
 
 class Issue207InventoryTests(unittest.TestCase):
