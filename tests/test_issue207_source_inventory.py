@@ -48,6 +48,8 @@ def inherited_records_valid(inventory):
     # snapshot; retain every earlier field, including empty lists and history.
     old = []
     for record in inventory['references']:
+        if record['url'] == 'https://arxiv.org/abs/2612.22175v2':  # Added for issue 286.
+            continue
         if record['url'] in SOURCES.values() or record['url'] in DRIFT_2026_12_16_URLS or record['url'] in {'https://ae.studio/research/notes/agent-secrets', 'https://www.anthropic.com/research/agents-judgment-calls', 'https://aistudio.google.com/docs/models/gemini-decision-1', 'https://arxiv.org/abs/2612.13254v1'} or set(record['files']) == {'knowledge-factory.html'}:
             continue
         record = copy.deepcopy(record)
