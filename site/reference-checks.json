@@ -28464,23 +28464,27 @@
       ]
     },
     {
-      "url": "https://arxiv.org/abs/2612.22175",
+      "url": "https://arxiv.org/abs/2612.22175v2",
       "files": [
         "ai-pdlc.html"
       ],
       "hrefs": [
-        "https://arxiv.org/abs/2612.22175"
+        "https://arxiv.org/abs/2612.22175v2"
       ],
       "checked_on": "2026-12-19",
       "targeted_checked_on": "2026-12-19",
       "result": "retrieved",
       "http_status": 200,
-      "method": "arXiv pre-print abstract",
+      "method": "arXiv pre-print v2, abstract and live-session results",
       "claim_reviews": [
         {
           "file": "ai-pdlc.html",
           "outcome": "supported",
-          "scope": "422 of 2,639 audited public hook scripts (16.0%) fail-open-prone; bare guards wrote a canary file in 31 of 31 invoked live runs while blocking the tool call; pre-print audit, not production prevalence."
+          "scope": "A hook can change a file even when it denies the proposed action.",
+          "evidence_summary": "Across three coding tools, unconfined hooks wrote the test file in 31 of 31 invoked trigger sessions.",
+          "limitation": "Two hooks on Linux. The write count does not establish the number of denials or production prevalence.",
+          "checked_on": "2026-12-19",
+          "followup": "issue286"
         }
       ],
       "source_entries": [

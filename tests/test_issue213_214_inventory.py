@@ -72,6 +72,7 @@ class FollowupInventoryTests(unittest.TestCase):
         inv = self.inventory
         later_urls = {'https://ae.studio/research/notes/agent-secrets', 'https://www.anthropic.com/research/agents-judgment-calls', 'https://aistudio.google.com/docs/models/gemini-decision-1'}
         later_urls.add('https://arxiv.org/abs/2612.13254v1')
+        later_urls.add('https://arxiv.org/abs/2612.22175v2')
         later_urls |= {
             'https://apps.apple.com/us/app/cue-your-personal-ai-agent/id6808613358',
             'https://developer.konghq.com/ai-gateway/changelog/',
