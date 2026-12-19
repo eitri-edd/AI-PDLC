@@ -287,6 +287,7 @@ class ADEInventoryTests(unittest.TestCase):
         }
         new_urls |= {'https://ae.studio/research/notes/agent-secrets', 'https://www.anthropic.com/research/agents-judgment-calls', 'https://aistudio.google.com/docs/models/gemini-decision-1'}
         new_urls.add('https://arxiv.org/abs/2612.13254v1')
+        new_urls.add('https://arxiv.org/abs/2612.22175v2')
         # Tech Radar status-review fixes, 14 December 2026: twelve new
         # source records (323-334, renumbered after PR #275 took 320-322)
         # and nine replacement pinned-release
