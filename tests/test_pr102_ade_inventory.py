@@ -287,6 +287,7 @@ class ADEInventoryTests(unittest.TestCase):
         }
         new_urls |= {'https://ae.studio/research/notes/agent-secrets', 'https://www.anthropic.com/research/agents-judgment-calls', 'https://aistudio.google.com/docs/models/gemini-decision-1'}
         new_urls.add('https://arxiv.org/abs/2612.13254v1')
+        new_urls.add('https://arxiv.org/abs/2612.22175v2')
         # Tech Radar status-review fixes, 14 December 2026: twelve new
         # source records (323-334, renumbered after PR #275 took 320-322)
         # and nine replacement pinned-release
@@ -432,8 +433,9 @@ class ADEInventoryTests(unittest.TestCase):
         # Advanced again by the daily reference check on 16 December 2026
         # (page-wide checked_on advance only). Advanced again by the
         # daily reference check on 17 December 2026 (page-wide checked_on
-        # advance only).
-        self.assertEqual(digest, '83f74bc06bba6607b26e8d52e43fae30a55014cfc0dce8d7a8c29dff5e779cc1')
+        # advance only). Advanced again by the daily reference check on
+        # 19 December 2026 (page-wide checked_on advance only).
+        self.assertEqual(digest, 'd0161f3abf1a6539480a0bdc9abc6de5244de088581f5eddfe808f053dfcea4a')
         # Compare inherited retrieval metadata and source mappings to a digest
         # of the PR's original inventory. New page mappings are excluded only
         # from the one inherited URL to which this follow-up adds entries.
@@ -503,8 +505,9 @@ class ADEInventoryTests(unittest.TestCase):
         # Advanced again by the daily reference check on 16 December 2026
         # (page-wide checked_on advance only). Advanced again by the
         # daily reference check on 17 December 2026 (page-wide checked_on
-        # advance only).
-        self.assertEqual(actual, '9800b62b6a4c98b37ee2c9ca0a54052cbab90e8fc9fbccc5323dd5cd5ee3caee')
+        # advance only). Advanced again by the daily reference check on
+        # 19 December 2026 (page-wide checked_on advance only).
+        self.assertEqual(actual, '8c4fbe88321368eee64d5d66355d025520f15587460c238abdee1cc988336a06')
 
     def test_misidentified_issue101_review_scopes_match_source_entries(self):
         for url, source_id in [('https://x.com/aparnadhinak/status/2109040646627721384', 'source-41'), ('https://claude.com/resources/articles/auto-mode-default-in-claude-code', 'source-42')]:
