@@ -40,7 +40,7 @@ class FollowupInventoryTests(unittest.TestCase):
         for number, (url, terms) in enumerate(zip(NEW_URLS, claims), 10):
             with self.subTest(url=url):
                 r = refs[url]
-                self.assertEqual(r['checked_on'], '2026-12-17')
+                self.assertEqual(r['checked_on'], '2026-12-19')
                 self.assertEqual(r['targeted_checked_on'], '2026-12-05')
                 self.assertEqual(r['http_status'], 200)
                 self.assertEqual(r['result'], 'retrieved')
@@ -155,11 +155,12 @@ class FollowupInventoryTests(unittest.TestCase):
         # version/text mismatch fixes and 15-18 December version
         # refreshes; eighteen new source records 342-359, seven superseded
         # pinned-citation replacements and refreshed claim scopes;
-        # history unchanged).
-        self.assertEqual(digest(prior), '148138e311e69f945771fee588595e6e1b1a51d642940bb9e5d8670b707a5d21')
+        # history unchanged). Re-pinned again by the daily reference
+        # check on 19 December 2026 (page-wide checked_on advance only).
+        self.assertEqual(digest(prior), '92f9c496c90c89fd67062aa60d1c1db338ad7f02918674c83d7482df41289a9e')
         self.assertEqual(digest(inv['history']), '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab')
         p = inv['page_passes'][PAGE]
-        self.assertEqual(p['checked_on'], '2026-12-17')
+        self.assertEqual(p['checked_on'], '2026-12-19')
         self.assertIn('targeted', p['scope'].lower())
         self.assertIn('2 December 2026', p['scope'])
         self.assertIn('whole-page', p['scope'])
