@@ -1,17 +1,19 @@
 /**
- * Festive Header Theme Deck
+ * Festive Theme Deck (Header + Landing Page)
  *
  * Each theme is a separate CSS reference stored in this `themes/` folder and
- * scoped strictly to `.site-header` so the rest of the handbook stays unchanged.
+ * scoped strictly to `.site-header` (`data-header-theme`) and `.landing`
+ * (`data-festive-theme`) so article reading and diagram pages stay unchanged.
  *
  * ADMIN SWITCH:
- * Change `activeTheme` below to switch the site-wide header theme across all
- * pages (e.g. 'main' -> 'christmas').
+ * Change `activeTheme` below to switch the site-wide festive theme across all
+ * pages (e.g. 'blueprint' -> 'christmas', and back to 'blueprint' after).
  *
  * To add a new festive theme (for example: chinese-new-year, hari-raya,
  * national-day, deepavali):
  *   1. Create `themes/<id>.css` with all rules scoped under
- *      `.site-header[data-header-theme="<id>"]`.
+ *      `.site-header[data-header-theme="<id>"]` and/or
+ *      `.landing[data-festive-theme="<id>"]`.
  *   2. Register its entry in `themes` below pointing to `themes/<id>.css`.
  *   3. Set `activeTheme` to `<id>` when ready to activate it.
  */
@@ -32,7 +34,7 @@
         label: 'White Christmas',
         stylesheet: 'themes/christmas.css',
         greeting: "Season's Greetings",
-        description: 'Frosted snow-white glass header matching Blueprint translucency with drifting snowflakes, crimson holly, frosted pills and evergreen accents.',
+        description: 'Snowy frosted-glass Christmas theme across both the header and landing page, with falling snow, frosted pine silhouettes, crimson-and-evergreen accents and Blueprint translucency.',
       },
       {
         id: 'new-year-2027',

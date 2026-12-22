@@ -1,11 +1,10 @@
 /* ==========================================================================
-   Header Theme: Frosted White Christmas
+   Festive Theme: Snowy Frosted White Christmas (Header + Landing Page)
    Scope: Strictly `.site-header[data-header-theme="christmas"]` and
-   descendants. Harmonised with the Software Factory Blueprint frosted-glass
-   surface (`backdrop-filter: blur(24px) saturate(120%)`, specular white
-   borders and layered glass elevation) so the rest of the handbook stays
-   completely unchanged and Blueprint remains intact for post-Christmas
-   rollback.
+   `.landing[data-festive-theme="christmas"]` and their descendants.
+   Transforms both the sticky header and the landing page into a snowy
+   frosted-glass winter wonderland while keeping Blueprint (`blueprint.css`)
+   and all handbook article/diagram pages completely unchanged.
    ========================================================================== */
 
 @keyframes xmas-snow-fall {
@@ -14,6 +13,15 @@
   }
   100% {
     background-position: 96px 128px;
+  }
+}
+
+@keyframes xmas-landing-snow {
+  0% {
+    background-position: 0 0, 0 0;
+  }
+  100% {
+    background-position: 140px 260px, -90px 180px;
   }
 }
 
@@ -46,6 +54,10 @@
   }
 }
 
+/* --------------------------------------------------------------------------
+   1. Frosted Snow-Glass Sticky Header
+   -------------------------------------------------------------------------- */
+
 .site-header[data-header-theme="christmas"] {
   border-top: 2px solid transparent;
   border-image: linear-gradient(90deg, #be123c 0%, #94a3b8 28%, #bae6fd 50%, #94a3b8 72%, #047857 100%) 1;
@@ -62,7 +74,6 @@
   backdrop-filter: blur(24px) saturate(120%);
 }
 
-/* Gentle falling ice crystals & snowflakes across the frosted glass */
 .site-header[data-header-theme="christmas"] .header-theme-decor {
   display: block;
   position: absolute;
@@ -76,7 +87,6 @@
   animation: xmas-snow-fall 18s linear infinite;
 }
 
-/* Soft translucent ice-blue snowdrift along the lower edge */
 .site-header[data-header-theme="christmas"] .header-theme-decor::before {
   content: "";
   position: absolute;
@@ -92,7 +102,6 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='16' viewBox='0 0 420 16' fill='none'%3E%3Cpath d='M0 16V10C58 3 128 2.5 210 9C286 15 352 4.5 420 10V16H0Z' fill='%23dce8f6' fill-opacity='0.52'/%3E%3Cpath d='M0 10C58 3 128 2.5 210 9C286 15 352 4.5 420 10' stroke='%23ffffff' stroke-opacity='0.75' stroke-width='0.9'/%3E%3C/svg%3E");
 }
 
-/* Foreground frosted snowdrift rim */
 .site-header[data-header-theme="christmas"] .header-theme-decor::after {
   content: "";
   position: absolute;
@@ -108,7 +117,6 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='11' viewBox='0 0 320 11' fill='none'%3E%3Cpath d='M0 11V6.8C48 1.8 112 2.2 168 6C224 9.8 276 2.4 320 6.8V11H0Z' fill='%23ffffff' fill-opacity='0.66'/%3E%3Cpath d='M0 6.8C48 1.8 112 2.2 168 6C224 9.8 276 2.4 320 6.8' stroke='%23cbdcf0' stroke-opacity='0.55' stroke-width='0.8'/%3E%3C/svg%3E");
 }
 
-/* Centre-gutter scene container: masked cleanly away from left brand & right pills */
 .site-header[data-header-theme="christmas"] .header-theme-accent {
   position: absolute;
   inset: 0;
@@ -119,7 +127,6 @@
   mask-image: linear-gradient(90deg, transparent 0%, transparent 24%, #000 32%, #000 68%, transparent 76%, transparent 100%);
 }
 
-/* Santa sleigh & reindeer gliding quietly along the upper frosted edge */
 .site-header[data-header-theme="christmas"] .header-theme-accent::before {
   content: "";
   position: absolute;
@@ -137,7 +144,6 @@
   animation: xmas-santa-glide 24s linear infinite;
 }
 
-/* Snowman & frosted pine trees appear in the open centre gutter once shortcuts collapse */
 .site-header[data-header-theme="christmas"] .header-theme-accent::after {
   content: "";
   display: none;
@@ -241,6 +247,202 @@
   box-shadow: 0 0 8px rgba(96, 165, 250, 0.42);
 }
 
+/* --------------------------------------------------------------------------
+   2. Snowy Frosted-Glass Christmas Landing Page
+   -------------------------------------------------------------------------- */
+
+.landing[data-festive-theme="christmas"] {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(transparent 74%, #ffffff 99%),
+    radial-gradient(ellipse 60% 52% at 10% 18%, rgba(147, 197, 253, 0.78), transparent 62%),
+    radial-gradient(ellipse 52% 48% at 88% 12%, rgba(167, 243, 208, 0.56), transparent 58%),
+    radial-gradient(ellipse 50% 44% at 84% 72%, rgba(254, 205, 211, 0.58), transparent 56%),
+    radial-gradient(ellipse 46% 42% at 14% 76%, rgba(186, 230, 253, 0.78), transparent 58%),
+    linear-gradient(155deg, #d7ecff 0%, #eef6ff 48%, #f8fbff 100%);
+}
+
+/* Multi-depth animated snowfall across the entire landing canvas */
+.landing[data-festive-theme="christmas"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: repeat, repeat;
+  background-size: 320px 260px, 220px 180px;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='260' viewBox='0 0 320 260' fill='none'%3E%3Cg stroke='%23ffffff' stroke-opacity='0.82' stroke-width='1.35' stroke-linecap='round'%3E%3Cpath d='M52 28v16M45 32l14 8M59 32l-14 8'/%3E%3Cpath d='M218 76v18M210 80.5l16 9M226 80.5l-16 9'/%3E%3Cpath d='M124 188v14M118 191.5l12 7M130 191.5l-12 7'/%3E%3Cpath d='M276 212v14M270 215.5l12 7M282 215.5l-12 7'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='24' cy='96' r='2.6' fill-opacity='0.85'/%3E%3Ccircle cx='144' cy='42' r='2.2' fill-opacity='0.78'/%3E%3Ccircle cx='278' cy='38' r='2.8' fill-opacity='0.82'/%3E%3Ccircle cx='88' cy='138' r='2.4' fill-opacity='0.75'/%3E%3Ccircle cx='196' cy='158' r='3' fill-opacity='0.82'/%3E%3Ccircle cx='294' cy='134' r='2.1' fill-opacity='0.72'/%3E%3Ccircle cx='42' cy='224' r='2.5' fill-opacity='0.78'/%3E%3Ccircle cx='178' cy='238' r='2' fill-opacity='0.7'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='180' viewBox='0 0 220 180' fill='none'%3E%3Cg fill='%23bae6fd'%3E%3Ccircle cx='34' cy='26' r='1.7' fill-opacity='0.72'/%3E%3Ccircle cx='118' cy='54' r='2' fill-opacity='0.68'/%3E%3Ccircle cx='186' cy='24' r='1.6' fill-opacity='0.65'/%3E%3Ccircle cx='68' cy='108' r='1.9' fill-opacity='0.7'/%3E%3Ccircle cx='158' cy='128' r='1.7' fill-opacity='0.64'/%3E%3Ccircle cx='24' cy='158' r='1.5' fill-opacity='0.62'/%3E%3Ccircle cx='202' cy='162' r='1.8' fill-opacity='0.68'/%3E%3C/g%3E%3C/svg%3E");
+  animation: xmas-landing-snow 26s linear infinite;
+}
+
+/* Layered snowy pine silhouette & snowdrift horizon along the bottom of the landing band */
+.landing[data-festive-theme="christmas"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 150px;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-size: 960px 150px;
+  background-position: bottom center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='150' viewBox='0 0 960 150' fill='none'%3E%3Cpath d='M0 150V108C120 76 240 82 360 104C480 126 620 70 760 94C840 108 908 112 960 102V150H0Z' fill='%23dceeff' fill-opacity='0.72'/%3E%3Cg opacity='0.52'%3E%3Cpath d='M78 44 54 88h48L78 44Zm0 18-30 48h60L78 62Z' fill='%23059669'/%3E%3Cpath d='M78 44 66 66h24L78 44Z' fill='%23ffffff' fill-opacity='0.82'/%3E%3Cpath d='M132 62 114 96h36l-18-34Zm0 14-22 36h44l-22-36Z' fill='%23047857'/%3E%3Cpath d='M132 62 123 79h18l-9-17Z' fill='%23ffffff' fill-opacity='0.82'/%3E%3Cpath d='M516 56 496 94h40l-20-38Zm0 16-24 40h48l-24-40Z' fill='%23059669'/%3E%3Cpath d='M516 56 506 75h20l-10-19Z' fill='%23ffffff' fill-opacity='0.82'/%3E%3Cpath d='M844 42 820 88h48l-24-46Zm0 18-30 48h60l-30-48Z' fill='%23047857'/%3E%3Cpath d='M844 42 832 65h24l-12-23Z' fill='%23ffffff' fill-opacity='0.85'/%3E%3Cpath d='M894 64 878 96h32l-16-32Zm0 14-20 34h40l-20-34Z' fill='%23059669'/%3E%3Cpath d='M894 64 886 80h16l-8-16Z' fill='%23ffffff' fill-opacity='0.82'/%3E%3C/g%3E%3Cpath d='M0 150V120C140 94 280 96 440 118C600 140 760 92 960 116V150H0Z' fill='%23ffffff' fill-opacity='0.94'/%3E%3Cpath d='M0 120C140 94 280 96 440 118C600 140 760 92 960 116' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+.landing[data-festive-theme="christmas"] > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Frosted snow-glass hero card */
+.landing[data-festive-theme="christmas"] .factory-intro {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160' fill='none'%3E%3Cg stroke='%2393c5fd' stroke-opacity='0.34' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M124 14v32M110.1 22l27.8 16M137.9 22l-27.8 16M118 19l6 6 6-6M118 41l6-6 6 6'/%3E%3C/g%3E%3Ccircle cx='102' cy='28' r='2' fill='%23be123c' fill-opacity='0.28'/%3E%3Ccircle cx='144' cy='50' r='2.2' fill='%23047857' fill-opacity='0.28'/%3E%3C/svg%3E") right 1rem top 0.75rem / 140px 140px no-repeat,
+    linear-gradient(125deg, rgba(255, 255, 255, 0.86), rgba(240, 249, 255, 0.56) 62%, rgba(255, 255, 255, 0.82));
+  box-shadow:
+    inset 0 2px 3px #ffffff,
+    inset 0 -2px 6px rgba(186, 230, 253, 0.35),
+    0 18px 42px -14px rgba(16, 39, 67, 0.2),
+    0 2px 8px rgba(16, 39, 67, 0.05);
+}
+
+.landing[data-festive-theme="christmas"] .factory-copy .kicker {
+  color: #065f46;
+}
+
+.landing[data-festive-theme="christmas"] .factory-copy .kicker::before {
+  width: 2.25rem;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #be123c 0%, #d97706 100%);
+}
+
+.landing[data-festive-theme="christmas"] .factory-copy h1 {
+  color: #0f2744;
+}
+
+.landing[data-festive-theme="christmas"] .factory-copy h1 span {
+  color: #be123c;
+}
+
+.landing[data-festive-theme="christmas"] .actions a {
+  background: linear-gradient(135deg, #be123c 0%, #9f1239 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    0 8px 18px -6px rgba(190, 18, 60, 0.42);
+}
+
+.landing[data-festive-theme="christmas"] .actions a:hover {
+  background: #064e3b;
+  color: #ffffff;
+}
+
+.landing[data-festive-theme="christmas"] .actions a + a {
+  background: rgba(255, 255, 255, 0.84);
+  color: #0f2744;
+  border-color: rgba(190, 18, 60, 0.24);
+  box-shadow:
+    inset 0 1px 1px #ffffff,
+    0 4px 12px -4px rgba(16, 39, 67, 0.14);
+}
+
+.landing[data-festive-theme="christmas"] .actions a + a:hover {
+  background: #0f2744;
+  border-color: #0f2744;
+  color: #ffffff;
+}
+
+/* Three frosted-glass Christmas phase cards */
+.landing[data-festive-theme="christmas"] .lifecycle-steps .phase {
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(24px) saturate(120%);
+  backdrop-filter: blur(24px) saturate(120%);
+  box-shadow:
+    inset 0 1px 2px #ffffff,
+    inset 0 -1px 3px rgba(255, 255, 255, 0.6),
+    0 14px 34px -14px rgba(16, 39, 67, 0.2),
+    0 2px 6px rgba(16, 39, 67, 0.05);
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.landing[data-festive-theme="christmas"] .lifecycle-steps .phase:nth-child(1) {
+  background: linear-gradient(130deg, rgba(255, 255, 255, 0.82), rgba(236, 253, 245, 0.62) 60%, rgba(255, 255, 255, 0.78));
+}
+
+.landing[data-festive-theme="christmas"] .lifecycle-steps .phase:nth-child(1) .phase-name,
+.landing[data-festive-theme="christmas"] .lifecycle-steps .phase:nth-child(1) .phase-link {
+  color: #047857;
+}
+
+.landing[data-festive-theme="christmas"] .lifecycle-steps .phase:nth-child(2) {
+  background: linear-gradient(130deg, rgba(255, 255, 255, 0.84), rgba(224, 242, 254, 0.64) 60%, rgba(255, 255, 255, 0.8));
+}
+
+.landing[data-festive-theme="christmas"] .lifecycle-steps .phase:nth-child(2) .phase-name,
+.landing[data-festive-theme="christmas"] .lifecycle-steps .phase:nth-child(2) .phase-link {
+  color: #0f4c81;
+}
+
+.landing[data-festive-theme="christmas"] .lifecycle-steps .phase:nth-child(3) {
+  background: linear-gradient(130deg, rgba(255, 255, 255, 0.82), rgba(255, 241, 242, 0.64) 60%, rgba(255, 255, 255, 0.78));
+}
+
+.landing[data-festive-theme="christmas"] .lifecycle-steps .phase:nth-child(3) .phase-name,
+.landing[data-festive-theme="christmas"] .lifecycle-steps .phase:nth-child(3) .phase-link {
+  color: #be123c;
+}
+
+.landing[data-festive-theme="christmas"] .lifecycle-steps .phase:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 2px #ffffff,
+    0 18px 40px -14px rgba(16, 39, 67, 0.24),
+    0 4px 10px rgba(16, 39, 67, 0.06);
+}
+
+/* Frosted snow-glass evidence banner & quick links */
+.landing[data-festive-theme="christmas"] .evidence {
+  margin-top: 1.25rem;
+  margin-bottom: 1.1rem;
+  padding: 1.15rem 1.5rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.82), rgba(240, 249, 255, 0.66));
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  backdrop-filter: blur(18px) saturate(120%);
+  box-shadow:
+    inset 0 1px 1px #ffffff,
+    0 8px 24px -12px rgba(16, 39, 67, 0.16);
+}
+
+.landing[data-festive-theme="christmas"] .evidence svg {
+  color: #047857;
+}
+
+.landing[data-festive-theme="christmas"] .evidence a {
+  color: #be123c;
+}
+
+.landing[data-festive-theme="christmas"] .path-links {
+  border-top-color: rgba(16, 39, 67, 0.12);
+}
+
+.landing[data-festive-theme="christmas"] .path-links a:hover {
+  color: #be123c;
+}
+
+/* --------------------------------------------------------------------------
+   3. Responsive & Accessibility Overrides
+   -------------------------------------------------------------------------- */
+
 @media (max-width: 1000px) {
   .site-header[data-header-theme="christmas"] .header-theme-accent {
     -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 32%, #000 39%, #000 66%, transparent 74%, transparent 100%);
@@ -276,9 +478,7 @@
 @media (prefers-reduced-transparency: reduce) {
   .site-header[data-header-theme="christmas"] {
     background-color: #f8fafc;
-    background-image:
-      linear-gradient(180deg, #ffffff 0%, #f8fafc 100%),
-      linear-gradient(90deg, #be123c 0%, #94a3b8 28%, #bae6fd 50%, #94a3b8 72%, #047857 100%);
+    background-image: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
     border-bottom-color: #cbd9ea;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -289,16 +489,36 @@
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
+  .landing[data-festive-theme="christmas"] .factory-intro,
+  .landing[data-festive-theme="christmas"] .lifecycle-steps .phase,
+  .landing[data-festive-theme="christmas"] .evidence {
+    background: #ffffff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .landing[data-festive-theme="christmas"] .lifecycle-steps .phase:nth-child(1) {
+    background: #ecfdf5;
+  }
+  .landing[data-festive-theme="christmas"] .lifecycle-steps .phase:nth-child(2) {
+    background: #eff6ff;
+  }
+  .landing[data-festive-theme="christmas"] .lifecycle-steps .phase:nth-child(3) {
+    background: #fff1f2;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .site-header[data-header-theme="christmas"] .header-theme-decor,
   .site-header[data-header-theme="christmas"] .header-theme-accent::before,
-  .site-header[data-header-theme="christmas"] .header-theme-accent::after {
+  .site-header[data-header-theme="christmas"] .header-theme-accent::after,
+  .landing[data-festive-theme="christmas"]::before {
     animation: none;
   }
   .site-header[data-header-theme="christmas"] .header-theme-accent::before {
     left: 38%;
     opacity: 0.65;
+  }
+  .landing[data-festive-theme="christmas"] .lifecycle-steps .phase {
+    transition: none;
   }
 }

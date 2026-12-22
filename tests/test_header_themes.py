@@ -52,20 +52,23 @@ class HeaderThemesTests(unittest.TestCase):
         self.assertIn("christmas", registered_ids)
         self.assertIn("new-year-2027", registered_ids)
 
-    def test_every_theme_stylesheet_is_strictly_scoped_to_site_header(self):
+    def test_every_theme_stylesheet_is_strictly_scoped_to_site_header_or_landing(self):
         stylesheets = sorted(THEMES_DIR.glob("*.css"))
         self.assertGreaterEqual(len(stylesheets), 2)
         for path in stylesheets:
             theme_id = path.stem
-            expected_prefix = f'.site-header[data-header-theme="{theme_id}"]'
+            allowed_prefixes = (
+                f'.site-header[data-header-theme="{theme_id}"]',
+                f'.landing[data-festive-theme="{theme_id}"]',
+            )
             css = path.read_text(encoding="utf-8")
             selectors = extract_style_selectors(css)
-            self.assertGreater(len(selectors), 0, f"{path.name} must define header theme rules")
+            self.assertGreater(len(selectors), 0, f"{path.name} must define header/landing theme rules")
             for selector in selectors:
                 with self.subTest(file=path.name, selector=selector):
                     self.assertTrue(
-                        selector.startswith(expected_prefix),
-                        f"{path.name} selector {selector!r} must be scoped under {expected_prefix!r}",
+                        any(selector.startswith(prefix) for prefix in allowed_prefixes),
+                        f"{path.name} selector {selector!r} must be scoped under one of {allowed_prefixes!r}",
                     )
             self.assertNotIn(":root", strip_css_comments(css), f"{path.name} must not override :root tokens")
 
@@ -73,11 +76,12 @@ class HeaderThemesTests(unittest.TestCase):
         css = (THEMES_DIR / "christmas.css").read_text(encoding="utf-8")
         self.assertIn("prefers-reduced-motion: reduce", css)
 
-    def test_christmas_theme_uses_blueprint_frosted_glass_and_supports_shortcuts(self):
+    def test_christmas_theme_uses_blueprint_frosted_glass_and_styles_landing(self):
         css = (THEMES_DIR / "christmas.css").read_text(encoding="utf-8")
         self.assertIn("backdrop-filter: blur(", css)
         self.assertIn("prefers-reduced-transparency: reduce", css)
         self.assertIn(".shortcuts", css)
+        self.assertIn('.landing[data-festive-theme="christmas"]', css)
         manifest = (THEMES_DIR / "themes.js").read_text(encoding="utf-8")
         self.assertIn("blueprint", re.findall(r"id\s*:\s*['\"]([a-z0-9-]+)['\"]", manifest))
 
@@ -104,6 +108,7 @@ class HeaderThemesTests(unittest.TestCase):
         site_js = (DIST / "site.js").read_text(encoding="utf-8")
         self.assertIn("themes/themes.js", site_js)
         self.assertIn("data-header-theme", site_js)
+        self.assertIn("data-festive-theme", site_js)
         self.assertIn("header-theme-stylesheet", site_js)
         self.assertIn("deck.activeTheme", site_js)
         self.assertNotIn("header-theme-select", site_js)

@@ -373,13 +373,13 @@ Target WCAG 2.2 Level AA:
 }
 ```
 
-## Festive header themes
+## Festive themes (header and landing page)
 
-To celebrate seasonal and cultural occasions (such as Christmas, Chinese New Year, Hari Raya, Singapore National Day and Deepavali) without disturbing long-form reading or diagram legibility, the handbook supports a modular **header-only theme deck** stored in `site/dist/themes/`.
+To celebrate seasonal and cultural occasions (such as Christmas, Chinese New Year, Hari Raya, Singapore National Day and Deepavali) without disturbing long-form reading or diagram legibility, the handbook supports a modular **header-and-landing theme deck** stored in `site/dist/themes/`.
 
 ### Isolation rule
 
-Every festive theme **must only affect `.site-header` and its descendants** (`.header-theme-decor`, `.header-inner`, `.identity`, `.identity-icon`, `.shortcuts`, `.header-festive-tag`, `.organisation`, `.reading-progress`). Theme stylesheets must never override `:root`, `body`, `main`, `.sidebar`, `.page-layout`, cards, tables, diagrams or worked examples.
+Every festive theme **must only affect `.site-header` (`data-header-theme`) and `.landing` (`data-festive-theme`) and their descendants** (`.header-theme-decor`, `.header-inner`, `.identity`, `.identity-icon`, `.shortcuts`, `.header-festive-tag`, `.organisation`, `.reading-progress`, `.factory-intro`, `.lifecycle-steps`, `.evidence`, `.path-links`). Theme stylesheets must never override `:root`, `body`, `main`, `.sidebar`, `.page-layout`, article cards, tables, diagrams or worked examples.
 
 ### Folder structure and separate references
 
@@ -388,15 +388,15 @@ Each theme lives as its own separate CSS reference inside `site/dist/themes/`, r
 | File | Role |
 | --- | --- |
 | `site/dist/themes/themes.js` | Theme deck manifest defining the admin `activeTheme` flag and the list of available themes (`id`, `label`, `stylesheet`, `greeting`). |
-| `site/dist/themes/blueprint.css` | Default white header and teal progress bar. Shared page tokens live in `styles.css`. |
+| `site/dist/themes/blueprint.css` | Default white header and teal progress bar. Shared landing and page tokens live in `styles.css`. |
 | `site/dist/themes/main.css` | Optional white-glass cobalt-to-cyan header theme (`data-header-theme="main"`). |
-| `site/dist/themes/christmas.css` | White Christmas festive header theme (`data-header-theme="christmas"`): frosted snow-white glass (`backdrop-filter: blur(24px) saturate(120%)`) matching the Software Factory Blueprint surface, with drifting snowflakes, frosted snowdrifts, berry-crimson (`#BE123C`) identity emblem and frosted `Season's Greetings` pill, evergreen (`#047857`) EDS indicator, unobstructed desktop `.shortcuts`, and `prefers-reduced-transparency` / `prefers-reduced-motion` fallbacks. |
+| `site/dist/themes/christmas.css` | Snowy White Christmas festive theme (`data-header-theme="christmas"` and `.landing[data-festive-theme="christmas"]`): frosted snow-white glass (`backdrop-filter: blur(24px) saturate(120%)`) across both the sticky header and landing page, with falling snow, frosted pine snowdrifts, berry-crimson (`#BE123C`) hero headline/CTA/emblem, frosted `Season's Greetings` pill, evergreen (`#047857`) discovery & EDS accents, unobstructed desktop `.shortcuts`, and `prefers-reduced-transparency` / `prefers-reduced-motion` fallbacks. |
 
 ### Switching and adding themes
 
 1. **Admin code flag switch:** Change `activeTheme` in `site/dist/themes/themes.js` (for example, `'blueprint'` → `'christmas'`, and back to `'blueprint'` after Christmas). All handbook pages pick it up automatically via `site.js` without editing HTML files or showing any theme selector UI to readers.
 2. **Admin URL preview:** Before flipping `activeTheme`, admins can preview any registered theme on any page via `?theme=<id>` (for example, `?theme=christmas`).
-3. **Adding a new festive theme:** Create `site/dist/themes/<id>.css` with every selector scoped under `.site-header[data-header-theme="<id>"]` (honouring `prefers-reduced-motion: reduce` for any decorative motion), then register it in `site/dist/themes/themes.js`.
+3. **Adding a new festive theme:** Create `site/dist/themes/<id>.css` with every selector scoped under `.site-header[data-header-theme="<id>"]` and/or `.landing[data-festive-theme="<id>"]` (honouring `prefers-reduced-motion: reduce` and `prefers-reduced-transparency: reduce`), then register it in `site/dist/themes/themes.js`.
 
 ## Design acceptance checklist
 
