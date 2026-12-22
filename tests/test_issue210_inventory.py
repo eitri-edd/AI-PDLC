@@ -51,7 +51,7 @@ def issue207_projection_valid(inventory):
         r['source_entries'] = [v for v in r['source_entries'] if v.get('file') != PAGE]
         records.append(r)
     digest = hashlib.sha256(json.dumps(records, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
-    return digest == '3d087e7fe483495c10e128747ee626f6691a0df05d63b78a78e01862c963ad14'
+    return digest == '0c7fe52ad41fc603ff443144741cc95b85b82064289f7e3affe50609e4a7f341'
 
 
 class Issue210InventoryTests(unittest.TestCase):
@@ -85,7 +85,7 @@ class Issue210InventoryTests(unittest.TestCase):
 
     def test_pass_date_and_exact_external_census(self):
         p = self.inventory['page_passes'][PAGE]
-        self.assertEqual(p['checked_on'], '2026-12-21')
+        self.assertEqual(p['checked_on'], '2026-12-22')
         self.assertEqual(p['source_entries'], len(URLS) + 6)
         external = {urldefrag(node.attrs[attr])[0]
                     for node in self.doc.root.elements() for attr in ('href', 'src')
@@ -102,7 +102,7 @@ class Issue210InventoryTests(unittest.TestCase):
     def test_prior_source_history_projection_and_mutations(self):
         self.assertTrue(inherited_records_valid(self.inventory))
         self.assertTrue(issue207_projection_valid(self.inventory))
-        self.assertEqual(self.inventory['page_passes']['agentic-development.html']['checked_on'], '2026-12-21')
+        self.assertEqual(self.inventory['page_passes']['agentic-development.html']['checked_on'], '2026-12-22')
         altered = copy.deepcopy(self.inventory)
         r = next(r for r in altered['references'] if r['url'] == URLS[0])
         r['source_entries'].remove({'file': 'agentic-development.html', 'id': 'source-22'})
