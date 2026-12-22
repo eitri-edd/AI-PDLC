@@ -73,6 +73,14 @@ class HeaderThemesTests(unittest.TestCase):
         css = (THEMES_DIR / "christmas.css").read_text(encoding="utf-8")
         self.assertIn("prefers-reduced-motion: reduce", css)
 
+    def test_christmas_theme_uses_blueprint_frosted_glass_and_supports_shortcuts(self):
+        css = (THEMES_DIR / "christmas.css").read_text(encoding="utf-8")
+        self.assertIn("backdrop-filter: blur(", css)
+        self.assertIn("prefers-reduced-transparency: reduce", css)
+        self.assertIn(".shortcuts", css)
+        manifest = (THEMES_DIR / "themes.js").read_text(encoding="utf-8")
+        self.assertIn("blueprint", re.findall(r"id\s*:\s*['\"]([a-z0-9-]+)['\"]", manifest))
+
     def test_new_year_2027_theme_is_isolated_and_handles_countdown_and_2027_message(self):
         css = (THEMES_DIR / "new-year-2027.css").read_text(encoding="utf-8")
         self.assertIn("prefers-reduced-motion: reduce", css)

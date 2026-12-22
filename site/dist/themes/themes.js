@@ -17,7 +17,7 @@
  */
 (function registerHeaderThemeDeck(global) {
   global.AISDLC_HEADER_THEMES = {
-    activeTheme: 'blueprint',
+    activeTheme: 'christmas',
     themes: [
       { id: 'blueprint', label: 'Software Factory Blueprint', stylesheet: 'themes/blueprint.css', greeting: '' },
       {
@@ -32,7 +32,7 @@
         label: 'White Christmas',
         stylesheet: 'themes/christmas.css',
         greeting: "Season's Greetings",
-        description: 'Frosted snow-white glass header with silver-ice snowflakes, crimson holly, champagne gold and evergreen accents.',
+        description: 'Frosted snow-white glass header matching Blueprint translucency with drifting snowflakes, crimson holly, frosted pills and evergreen accents.',
       },
       {
         id: 'new-year-2027',

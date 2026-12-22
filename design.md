@@ -379,7 +379,7 @@ To celebrate seasonal and cultural occasions (such as Christmas, Chinese New Yea
 
 ### Isolation rule
 
-Every festive theme **must only affect `.site-header` and its descendants** (`.header-theme-decor`, `.header-inner`, `.identity`, `.identity-icon`, `.header-festive-tag`, `.organisation`, `.reading-progress`). Theme stylesheets must never override `:root`, `body`, `main`, `.sidebar`, `.page-layout`, cards, tables, diagrams or worked examples.
+Every festive theme **must only affect `.site-header` and its descendants** (`.header-theme-decor`, `.header-inner`, `.identity`, `.identity-icon`, `.shortcuts`, `.header-festive-tag`, `.organisation`, `.reading-progress`). Theme stylesheets must never override `:root`, `body`, `main`, `.sidebar`, `.page-layout`, cards, tables, diagrams or worked examples.
 
 ### Folder structure and separate references
 
@@ -390,11 +390,11 @@ Each theme lives as its own separate CSS reference inside `site/dist/themes/`, r
 | `site/dist/themes/themes.js` | Theme deck manifest defining the admin `activeTheme` flag and the list of available themes (`id`, `label`, `stylesheet`, `greeting`). |
 | `site/dist/themes/blueprint.css` | Default white header and teal progress bar. Shared page tokens live in `styles.css`. |
 | `site/dist/themes/main.css` | Optional white-glass cobalt-to-cyan header theme (`data-header-theme="main"`). |
-| `site/dist/themes/christmas.css` | White Christmas festive header theme (`data-header-theme="christmas"`): frosted snow-white glass harmonised with the light reading canvas using ice-blue/liquid-silver snowflakes, berry-crimson (`#BE123C`) identity emblem and `Season's Greetings` pill, champagne-gold (`#D4AF37`) accents on the EDS pill and top/progress rules, and an animated Santa sleigh and winter-slate reindeer accent. |
+| `site/dist/themes/christmas.css` | White Christmas festive header theme (`data-header-theme="christmas"`): frosted snow-white glass (`backdrop-filter: blur(24px) saturate(120%)`) matching the Software Factory Blueprint surface, with drifting snowflakes, frosted snowdrifts, berry-crimson (`#BE123C`) identity emblem and frosted `Season's Greetings` pill, evergreen (`#047857`) EDS indicator, unobstructed desktop `.shortcuts`, and `prefers-reduced-transparency` / `prefers-reduced-motion` fallbacks. |
 
 ### Switching and adding themes
 
-1. **Admin code flag switch:** Change `activeTheme` in `site/dist/themes/themes.js` (for example, `'main'` → `'christmas'`). All handbook pages pick it up automatically via `site.js` without editing HTML files or showing any theme selector UI to readers.
+1. **Admin code flag switch:** Change `activeTheme` in `site/dist/themes/themes.js` (for example, `'blueprint'` → `'christmas'`, and back to `'blueprint'` after Christmas). All handbook pages pick it up automatically via `site.js` without editing HTML files or showing any theme selector UI to readers.
 2. **Admin URL preview:** Before flipping `activeTheme`, admins can preview any registered theme on any page via `?theme=<id>` (for example, `?theme=christmas`).
 3. **Adding a new festive theme:** Create `site/dist/themes/<id>.css` with every selector scoped under `.site-header[data-header-theme="<id>"]` (honouring `prefers-reduced-motion: reduce` for any decorative motion), then register it in `site/dist/themes/themes.js`.
 
