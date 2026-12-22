@@ -2,9 +2,12 @@
    Festive Theme: Snowy Frosted White Christmas (Header + Landing Page)
    Scope: Strictly `.site-header[data-header-theme="christmas"]` and
    `.landing[data-festive-theme="christmas"]` and their descendants.
-   Transforms both the sticky header and the landing page into a snowy
-   frosted-glass winter wonderland while keeping Blueprint (`blueprint.css`)
-   and all handbook article/diagram pages completely unchanged.
+   Unified palette:
+     - Snow & Glacier Frost: #FFFFFF, #F4F8FC, #E2EFFB, #CFE4F7
+     - Winter Pine-Navy Ink: #0F2438, #1E3A52
+     - Holly Crimson:        #B91C1C / #991B1B
+     - Alpine Evergreen:     #15803D / #166534
+     - Champagne Gold:       #B45309 / #D97706
    ========================================================================== */
 
 @keyframes xmas-snow-fall {
@@ -60,16 +63,16 @@
 
 .site-header[data-header-theme="christmas"] {
   border-top: 2px solid transparent;
-  border-image: linear-gradient(90deg, #be123c 0%, #94a3b8 28%, #bae6fd 50%, #94a3b8 72%, #047857 100%) 1;
+  border-image: linear-gradient(90deg, #b91c1c 0%, #d97706 32%, #cbd5e1 50%, #15803d 100%) 1;
   border-image-width: 2px 0 0 0;
   background-color: transparent;
-  background-image: linear-gradient(120deg, rgba(255, 255, 255, 0.82), rgba(240, 249, 255, 0.62) 65%, rgba(255, 255, 255, 0.78));
-  border-bottom: 1px solid rgba(255, 255, 255, 0.88);
+  background-image: linear-gradient(120deg, rgba(255, 255, 255, 0.84), rgba(240, 247, 255, 0.66) 65%, rgba(255, 255, 255, 0.82));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow:
     inset 0 1px 2px #ffffff,
     inset 0 -1px 3px rgba(255, 255, 255, 0.55),
-    0 12px 32px -14px rgba(33, 76, 101, 0.2),
-    0 2px 6px rgba(33, 76, 101, 0.05);
+    0 12px 32px -14px rgba(15, 36, 56, 0.18),
+    0 2px 6px rgba(15, 36, 56, 0.04);
   -webkit-backdrop-filter: blur(24px) saturate(120%);
   backdrop-filter: blur(24px) saturate(120%);
 }
@@ -83,7 +86,7 @@
   z-index: 0;
   background-repeat: repeat;
   background-size: 240px 128px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='128' viewBox='0 0 240 128' fill='none'%3E%3Cg stroke='%2364748b' stroke-opacity='0.28' stroke-width='1.15' stroke-linecap='round'%3E%3Cpath d='M36 16v12M30.8 19l10.4 6M41.2 19l-10.4 6'/%3E%3Cpath d='M162 52v14M155.9 55.5l12.2 7M168.1 55.5l-12.2 7'/%3E%3Cpath d='M98 96v10M93.7 98.5l8.6 5M102.3 98.5l-8.6 5'/%3E%3C/g%3E%3Cg fill='%237d9ab8'%3E%3Ccircle cx='14' cy='28' r='1.4' fill-opacity='0.38'/%3E%3Ccircle cx='78' cy='22' r='1.7' fill-opacity='0.34'/%3E%3Ccircle cx='128' cy='40' r='1.3' fill-opacity='0.36'/%3E%3Ccircle cx='206' cy='24' r='1.6' fill-opacity='0.35'/%3E%3Ccircle cx='52' cy='82' r='1.5' fill-opacity='0.32'/%3E%3Ccircle cx='188' cy='92' r='1.4' fill-opacity='0.34'/%3E%3Ccircle cx='226' cy='66' r='1.2' fill-opacity='0.3'/%3E%3C/g%3E%3Ccircle cx='116' cy='16' r='1.35' fill='%2360a5fa' fill-opacity='0.36'/%3E%3Ccircle cx='212' cy='102' r='1.25' fill='%2360a5fa' fill-opacity='0.3'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='128' viewBox='0 0 240 128' fill='none'%3E%3Cg stroke='%2364748b' stroke-opacity='0.24' stroke-width='1.15' stroke-linecap='round'%3E%3Cpath d='M36 16v12M30.8 19l10.4 6M41.2 19l-10.4 6'/%3E%3Cpath d='M162 52v14M155.9 55.5l12.2 7M168.1 55.5l-12.2 7'/%3E%3Cpath d='M98 96v10M93.7 98.5l8.6 5M102.3 98.5l-8.6 5'/%3E%3C/g%3E%3Cg fill='%2394a3b8'%3E%3Ccircle cx='14' cy='28' r='1.4' fill-opacity='0.34'/%3E%3Ccircle cx='78' cy='22' r='1.7' fill-opacity='0.3'/%3E%3Ccircle cx='128' cy='40' r='1.3' fill-opacity='0.32'/%3E%3Ccircle cx='206' cy='24' r='1.6' fill-opacity='0.31'/%3E%3Ccircle cx='52' cy='82' r='1.5' fill-opacity='0.28'/%3E%3Ccircle cx='188' cy='92' r='1.4' fill-opacity='0.3'/%3E%3Ccircle cx='226' cy='66' r='1.2' fill-opacity='0.26'/%3E%3C/g%3E%3Ccircle cx='116' cy='16' r='1.35' fill='%2360a5fa' fill-opacity='0.32'/%3E%3Ccircle cx='212' cy='102' r='1.25' fill='%2360a5fa' fill-opacity='0.28'/%3E%3C/svg%3E");
   animation: xmas-snow-fall 18s linear infinite;
 }
 
@@ -99,7 +102,7 @@
   background-repeat: repeat-x;
   background-size: 420px 16px;
   background-position: bottom center;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='16' viewBox='0 0 420 16' fill='none'%3E%3Cpath d='M0 16V10C58 3 128 2.5 210 9C286 15 352 4.5 420 10V16H0Z' fill='%23dce8f6' fill-opacity='0.52'/%3E%3Cpath d='M0 10C58 3 128 2.5 210 9C286 15 352 4.5 420 10' stroke='%23ffffff' stroke-opacity='0.75' stroke-width='0.9'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='16' viewBox='0 0 420 16' fill='none'%3E%3Cpath d='M0 16V10C58 3 128 2.5 210 9C286 15 352 4.5 420 10V16H0Z' fill='%23dce8f6' fill-opacity='0.52'/%3E%3Cpath d='M0 10C58 3 128 2.5 210 9C286 15 352 4.5 420 10' stroke='%23ffffff' stroke-opacity='0.78' stroke-width='0.9'/%3E%3C/svg%3E");
 }
 
 .site-header[data-header-theme="christmas"] .header-theme-decor::after {
@@ -114,7 +117,7 @@
   background-repeat: repeat-x;
   background-size: 320px 11px;
   background-position: bottom center;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='11' viewBox='0 0 320 11' fill='none'%3E%3Cpath d='M0 11V6.8C48 1.8 112 2.2 168 6C224 9.8 276 2.4 320 6.8V11H0Z' fill='%23ffffff' fill-opacity='0.66'/%3E%3Cpath d='M0 6.8C48 1.8 112 2.2 168 6C224 9.8 276 2.4 320 6.8' stroke='%23cbdcf0' stroke-opacity='0.55' stroke-width='0.8'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='11' viewBox='0 0 320 11' fill='none'%3E%3Cpath d='M0 11V6.8C48 1.8 112 2.2 168 6C224 9.8 276 2.4 320 6.8V11H0Z' fill='%23ffffff' fill-opacity='0.68'/%3E%3Cpath d='M0 6.8C48 1.8 112 2.2 168 6C224 9.8 276 2.4 320 6.8' stroke='%23cbdcf0' stroke-opacity='0.52' stroke-width='0.8'/%3E%3C/svg%3E");
 }
 
 .site-header[data-header-theme="christmas"] .header-theme-accent {
@@ -138,8 +141,8 @@
   background-repeat: no-repeat;
   background-size: contain;
   background-position: center;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 224 48' fill='none'%3E%3Cg fill='%23fde68a' fill-opacity='0.88'%3E%3Ccircle cx='8' cy='25' r='1.5'/%3E%3Ccircle cx='16' cy='20' r='1.1'/%3E%3Cpath d='M12 13l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9.9-2.3Z'/%3E%3C/g%3E%3Cpath d='M75 24c18 5 38 6 58 2 18-3 36-3 56-4' stroke='%23fde68a' stroke-opacity='0.82' stroke-width='1.15' stroke-linecap='round' stroke-dasharray='3 2'/%3E%3Cg%3E%3Cpath d='M25 38h52c4 0 7-2.5 8-6' stroke='%23fbbf24' stroke-width='2.1' stroke-linecap='round'/%3E%3Cpath d='M34 38l2-5M62 38l-1-5' stroke='%23fbbf24' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M27 25c2 8 9 10 22 10h21c6 0 11-4 12-9h-9c-2 3-5 4-9 4H46c-4 0-7-2-8-6l-11 1Z' fill='%23e11d48'/%3E%3Ccircle cx='59' cy='18' r='4.2' fill='%23fef3c7'/%3E%3Cpath d='M52 29c1-6 4-9 8-9s7 3 8 9H52Z' fill='%23f43f5e'/%3E%3Cpath d='M55 15c1-4 5-6 9-4l2 3-11 1Z' fill='%23f43f5e'/%3E%3Ccircle cx='66' cy='14' r='1.7' fill='%23ffffff'/%3E%3Cpath d='M60 19.5c2 0 3.5 1.2 3.5 3.2-1.8 1-3.8 1-5 0 .2-1.6.7-3.2 1.5-3.2Z' fill='%23ffffff'/%3E%3C/g%3E%3Cg transform='translate(106 8)'%3E%3Cpath d='M8 20c5-3 14-3 20-1l6-6c1-1 3-1 4 0l2 2c.6.6.4 1.6-.4 2l-4 1.5-3 6.5 4 7c.4.8-.2 1.7-1.1 1.6l-1.3-.2-4.2-6-6 1-5 6.5c-.6.7-1.7.6-2-.3l-.2-1.1 3.8-6.4-6.4 2.6-5.2 4.8c-.7.6-1.8.2-1.9-.7l-.1-.9 4.7-5.8c-1.8-.4-2.9-1.6-2.8-3.1 0-1.2.8-2.2 2-2.8Z' fill='%23e2e8f0'/%3E%3Cpath d='M34 12l2-5m-1 2.5 3-1.5m-4 4 4-1' stroke='%23fde68a' stroke-width='1.3' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(162 4)'%3E%3Cpath d='M8 20c5-3 14-3 20-1l6-6c1-1 3-1 4 0l2 2c.6.6.4 1.6-.4 2l-4 1.5-3 6.5 4 7c.4.8-.2 1.7-1.1 1.6l-1.3-.2-4.2-6-6 1-5 6.5c-.6.7-1.7.6-2-.3l-.2-1.1 3.8-6.4-6.4 2.6-5.2 4.8c-.7.6-1.8.2-1.9-.7l-.1-.9 4.7-5.8c-1.8-.4-2.9-1.6-2.8-3.1 0-1.2.8-2.2 2-2.8Z' fill='%23f8fafc'/%3E%3Cpath d='M34 12l2-5m-1 2.5 3-1.5m-4 4 4-1' stroke='%23fde68a' stroke-width='1.3' stroke-linecap='round'/%3E%3Ccircle cx='40.8' cy='15.6' r='2.1' fill='%23fb7185'/%3E%3Ccircle cx='40.8' cy='15.6' r='4.2' fill='%23fb7185' fill-opacity='0.35'/%3E%3C/g%3E%3C/svg%3E");
-  filter: drop-shadow(0 1px 1.5px rgba(30, 58, 95, 0.28));
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 224 48' fill='none'%3E%3Cg fill='%23fde68a' fill-opacity='0.88'%3E%3Ccircle cx='8' cy='25' r='1.5'/%3E%3Ccircle cx='16' cy='20' r='1.1'/%3E%3Cpath d='M12 13l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9.9-2.3Z'/%3E%3C/g%3E%3Cpath d='M75 24c18 5 38 6 58 2 18-3 36-3 56-4' stroke='%23fde68a' stroke-opacity='0.82' stroke-width='1.15' stroke-linecap='round' stroke-dasharray='3 2'/%3E%3Cg%3E%3Cpath d='M25 38h52c4 0 7-2.5 8-6' stroke='%23d97706' stroke-width='2.1' stroke-linecap='round'/%3E%3Cpath d='M34 38l2-5M62 38l-1-5' stroke='%23d97706' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M27 25c2 8 9 10 22 10h21c6 0 11-4 12-9h-9c-2 3-5 4-9 4H46c-4 0-7-2-8-6l-11 1Z' fill='%23b91c1c'/%3E%3Ccircle cx='59' cy='18' r='4.2' fill='%23fef3c7'/%3E%3Cpath d='M52 29c1-6 4-9 8-9s7 3 8 9H52Z' fill='%23dc2626'/%3E%3Cpath d='M55 15c1-4 5-6 9-4l2 3-11 1Z' fill='%23dc2626'/%3E%3Ccircle cx='66' cy='14' r='1.7' fill='%23ffffff'/%3E%3Cpath d='M60 19.5c2 0 3.5 1.2 3.5 3.2-1.8 1-3.8 1-5 0 .2-1.6.7-3.2 1.5-3.2Z' fill='%23ffffff'/%3E%3C/g%3E%3Cg transform='translate(106 8)'%3E%3Cpath d='M8 20c5-3 14-3 20-1l6-6c1-1 3-1 4 0l2 2c.6.6.4 1.6-.4 2l-4 1.5-3 6.5 4 7c.4.8-.2 1.7-1.1 1.6l-1.3-.2-4.2-6-6 1-5 6.5c-.6.7-1.7.6-2-.3l-.2-1.1 3.8-6.4-6.4 2.6-5.2 4.8c-.7.6-1.8.2-1.9-.7l-.1-.9 4.7-5.8c-1.8-.4-2.9-1.6-2.8-3.1 0-1.2.8-2.2 2-2.8Z' fill='%23e2e8f0'/%3E%3Cpath d='M34 12l2-5m-1 2.5 3-1.5m-4 4 4-1' stroke='%23d97706' stroke-width='1.3' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(162 4)'%3E%3Cpath d='M8 20c5-3 14-3 20-1l6-6c1-1 3-1 4 0l2 2c.6.6.4 1.6-.4 2l-4 1.5-3 6.5 4 7c.4.8-.2 1.7-1.1 1.6l-1.3-.2-4.2-6-6 1-5 6.5c-.6.7-1.7.6-2-.3l-.2-1.1 3.8-6.4-6.4 2.6-5.2 4.8c-.7.6-1.8.2-1.9-.7l-.1-.9 4.7-5.8c-1.8-.4-2.9-1.6-2.8-3.1 0-1.2.8-2.2 2-2.8Z' fill='%23f8fafc'/%3E%3Cpath d='M34 12l2-5m-1 2.5 3-1.5m-4 4 4-1' stroke='%23d97706' stroke-width='1.3' stroke-linecap='round'/%3E%3Ccircle cx='40.8' cy='15.6' r='2.1' fill='%23dc2626'/%3E%3Ccircle cx='40.8' cy='15.6' r='4.2' fill='%23dc2626' fill-opacity='0.35'/%3E%3C/g%3E%3C/svg%3E");
+  filter: drop-shadow(0 1px 1.5px rgba(15, 36, 56, 0.25));
   will-change: transform;
   animation: xmas-santa-glide 24s linear infinite;
 }
@@ -158,8 +161,8 @@
   background-repeat: no-repeat;
   background-size: contain;
   background-position: bottom center;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 176 54' fill='none'%3E%3Cpath d='M4 54c18-9 42-12 84-12s66 3 84 12H4Z' fill='%23ffffff' fill-opacity='0.22'/%3E%3Cg transform='translate(28 18)'%3E%3Crect x='11' y='24' width='4' height='7' rx='1' fill='%2392400e'/%3E%3Cpath d='M13 2 2 17h22L13 2Z' fill='%2310b981' fill-opacity='0.72'/%3E%3Cpath d='M13 9 0 25h26L13 9Z' fill='%23059669' fill-opacity='0.82'/%3E%3Ccircle cx='10' cy='15' r='1.3' fill='%23fb7185'/%3E%3Ccircle cx='16' cy='20' r='1.3' fill='%23fde68a'/%3E%3C/g%3E%3Cg transform='translate(122 22)'%3E%3Crect x='9' y='21' width='3.5' height='6' rx='1' fill='%2392400e'/%3E%3Cpath d='M11 2 2 14h18L11 2Z' fill='%2310b981' fill-opacity='0.72'/%3E%3Cpath d='M11 8 0 22h22L11 8Z' fill='%23059669' fill-opacity='0.82'/%3E%3Ccircle cx='13' cy='14' r='1.2' fill='%23fb7185'/%3E%3Ccircle cx='8' cy='18' r='1.2' fill='%23fde68a'/%3E%3C/g%3E%3Cg transform='translate(68 4)'%3E%3Cpath d='M8 29 1 23m3 2.5-3-1M32 29l7-6m-3 2.5 3-1' stroke='%23d6b28d' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='38' r='11.2' fill='%23ffffff'/%3E%3Ccircle cx='20' cy='25' r='8' fill='%23ffffff'/%3E%3Ccircle cx='20' cy='14.5' r='6' fill='%23ffffff'/%3E%3Ccircle cx='20' cy='34.5' r='1.25' fill='%23113128'/%3E%3Ccircle cx='20' cy='39' r='1.25' fill='%23113128'/%3E%3Ccircle cx='20' cy='26.5' r='1.15' fill='%23113128'/%3E%3Crect x='13.2' y='19.2' width='13.6' height='3.2' rx='1.6' fill='%23e11d48'/%3E%3Cpath d='M23.5 21.5 27.5 28.5 24 29.5 21 22.5Z' fill='%23be123c'/%3E%3Ccircle cx='17.8' cy='13.2' r='0.95' fill='%230f172a'/%3E%3Ccircle cx='22.2' cy='13.2' r='0.95' fill='%230f172a'/%3E%3Cpath d='M20 14.7 26.5 16 20 16.9Z' fill='%23f97316'/%3E%3Cpath d='M17.5 17.5c1.5 1.1 3.5 1.1 5 0' stroke='%230f172a' stroke-width='0.9' stroke-linecap='round'/%3E%3Crect x='12.5' y='8.2' width='15' height='2' rx='1' fill='%230f172a'/%3E%3Crect x='15.2' y='1.8' width='9.6' height='7' rx='1.2' fill='%231e293b'/%3E%3Crect x='15.2' y='6.4' width='9.6' height='1.8' fill='%23e11d48'/%3E%3C/g%3E%3C/svg%3E");
-  filter: drop-shadow(0 1px 1.6px rgba(30, 58, 95, 0.28));
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 176 54' fill='none'%3E%3Cpath d='M4 54c18-9 42-12 84-12s66 3 84 12H4Z' fill='%23ffffff' fill-opacity='0.22'/%3E%3Cg transform='translate(28 18)'%3E%3Crect x='11' y='24' width='4' height='7' rx='1' fill='%2378350f'/%3E%3Cpath d='M13 2 2 17h22L13 2Z' fill='%2315803d' fill-opacity='0.78'/%3E%3Cpath d='M13 9 0 25h26L13 9Z' fill='%23166534' fill-opacity='0.88'/%3E%3Ccircle cx='10' cy='15' r='1.3' fill='%23b91c1c'/%3E%3Ccircle cx='16' cy='20' r='1.3' fill='%23fde68a'/%3E%3C/g%3E%3Cg transform='translate(122 22)'%3E%3Crect x='9' y='21' width='3.5' height='6' rx='1' fill='%2378350f'/%3E%3Cpath d='M11 2 2 14h18L11 2Z' fill='%2315803d' fill-opacity='0.78'/%3E%3Cpath d='M11 8 0 22h22L11 8Z' fill='%23166534' fill-opacity='0.88'/%3E%3Ccircle cx='13' cy='14' r='1.2' fill='%23b91c1c'/%3E%3Ccircle cx='8' cy='18' r='1.2' fill='%23fde68a'/%3E%3C/g%3E%3Cg transform='translate(68 4)'%3E%3Cpath d='M8 29 1 23m3 2.5-3-1M32 29l7-6m-3 2.5 3-1' stroke='%23d6b28d' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='38' r='11.2' fill='%23ffffff'/%3E%3Ccircle cx='20' cy='25' r='8' fill='%23ffffff'/%3E%3Ccircle cx='20' cy='14.5' r='6' fill='%23ffffff'/%3E%3Ccircle cx='20' cy='34.5' r='1.25' fill='%230f2438'/%3E%3Ccircle cx='20' cy='39' r='1.25' fill='%230f2438'/%3E%3Ccircle cx='20' cy='26.5' r='1.15' fill='%230f2438'/%3E%3Crect x='13.2' y='19.2' width='13.6' height='3.2' rx='1.6' fill='%23b91c1c'/%3E%3Cpath d='M23.5 21.5 27.5 28.5 24 29.5 21 22.5Z' fill='%23991b1b'/%3E%3Ccircle cx='17.8' cy='13.2' r='0.95' fill='%230f2438'/%3E%3Ccircle cx='22.2' cy='13.2' r='0.95' fill='%230f2438'/%3E%3Cpath d='M20 14.7 26.5 16 20 16.9Z' fill='%23d97706'/%3E%3Cpath d='M17.5 17.5c1.5 1.1 3.5 1.1 5 0' stroke='%230f2438' stroke-width='0.9' stroke-linecap='round'/%3E%3Crect x='12.5' y='8.2' width='15' height='2' rx='1' fill='%230f2438'/%3E%3Crect x='15.2' y='1.8' width='9.6' height='7' rx='1.2' fill='%231e3a52'/%3E%3Crect x='15.2' y='6.4' width='9.6' height='1.8' fill='%23b91c1c'/%3E%3C/g%3E%3C/svg%3E");
+  filter: drop-shadow(0 1px 1.6px rgba(15, 36, 56, 0.25));
   animation: xmas-snowman-bob 5.5s ease-in-out infinite;
 }
 
@@ -169,49 +172,49 @@
 }
 
 .site-header[data-header-theme="christmas"] .identity {
-  color: #102743;
+  color: #0f2438;
 }
 
 .site-header[data-header-theme="christmas"] .identity:hover {
-  color: #9f1239;
+  color: #991b1b;
 }
 
 .site-header[data-header-theme="christmas"] .identity-icon {
-  background: linear-gradient(135deg, #be123c 0%, #e11d48 100%);
-  border: 1px solid rgba(159, 18, 57, 0.38);
+  background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+  border: 1px solid rgba(153, 27, 27, 0.42);
   color: #ffffff;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    0 6px 14px -6px rgba(190, 18, 60, 0.42);
+    0 6px 14px -6px rgba(185, 28, 28, 0.42);
 }
 
 .site-header[data-header-theme="christmas"] .identity:hover .identity-icon {
-  border-color: #9f1239;
+  border-color: #991b1b;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    0 8px 18px -6px rgba(190, 18, 60, 0.55);
+    0 8px 18px -6px rgba(185, 28, 28, 0.55);
 }
 
 .site-header[data-header-theme="christmas"] .shortcuts a {
-  color: #1e3a5f;
+  color: #1e3a52;
 }
 
 .site-header[data-header-theme="christmas"] .shortcuts a:hover,
 .site-header[data-header-theme="christmas"] .shortcuts a[aria-current] {
-  color: #be123c;
-  box-shadow: 0 2px #be123c;
+  color: #b91c1c;
+  box-shadow: 0 2px #b91c1c;
 }
 
 .site-header[data-header-theme="christmas"] .header-festive-tag {
   display: inline-flex;
-  background: rgba(255, 255, 255, 0.74);
+  background: rgba(255, 255, 255, 0.78);
   -webkit-backdrop-filter: blur(12px) saturate(120%);
   backdrop-filter: blur(12px) saturate(120%);
-  border-color: rgba(190, 18, 60, 0.28);
-  color: #9f1239;
+  border-color: rgba(185, 28, 28, 0.26);
+  color: #991b1b;
   box-shadow:
     inset 0 1px 1px #ffffff,
-    0 2px 10px -4px rgba(33, 76, 101, 0.16);
+    0 2px 10px -4px rgba(15, 36, 56, 0.14);
 }
 
 .site-header[data-header-theme="christmas"] .header-festive-tag::before {
@@ -221,30 +224,30 @@
   flex-shrink: 0;
   background-repeat: no-repeat;
   background-size: contain;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M8 1.2v13.6M2.1 4.6l11.8 6.8M13.9 4.6L2.1 11.4M6.2 2.7L8 4.4l1.8-1.7M6.2 13.3L8 11.6l1.8 1.7M2.6 6.8l2.2-.7-.7-2.2M13.4 9.2l-2.2.7.7 2.2M13.4 6.8l-2.2-.7.7-2.2M2.6 9.2l2.2.7-.7 2.2' stroke='%23be123c' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M8 1.2v13.6M2.1 4.6l11.8 6.8M13.9 4.6L2.1 11.4M6.2 2.7L8 4.4l1.8-1.7M6.2 13.3L8 11.6l1.8 1.7M2.6 6.8l2.2-.7-.7-2.2M13.4 9.2l-2.2.7.7 2.2M13.4 6.8l-2.2-.7.7-2.2M2.6 9.2l2.2.7-.7 2.2' stroke='%23b91c1c' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 .site-header[data-header-theme="christmas"] .organisation {
   padding: 0.24rem 0.78rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.74);
+  background: rgba(255, 255, 255, 0.78);
   -webkit-backdrop-filter: blur(12px) saturate(120%);
   backdrop-filter: blur(12px) saturate(120%);
   border: 1px solid rgba(255, 255, 255, 0.92);
-  color: #102743;
+  color: #0f2438;
   box-shadow:
     inset 0 1px 1px #ffffff,
-    0 2px 10px -4px rgba(33, 76, 101, 0.14);
+    0 2px 10px -4px rgba(15, 36, 56, 0.12);
 }
 
 .site-header[data-header-theme="christmas"] .organisation::before {
-  background: #047857;
-  box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.16);
+  background: #15803d;
+  box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.16);
 }
 
 .site-header[data-header-theme="christmas"] .reading-progress {
-  background: linear-gradient(90deg, #be123c 0%, #60a5fa 52%, #059669 100%);
-  box-shadow: 0 0 8px rgba(96, 165, 250, 0.42);
+  background: linear-gradient(90deg, #b91c1c 0%, #d97706 50%, #15803d 100%);
+  box-shadow: 0 0 8px rgba(185, 28, 28, 0.28);
 }
 
 /* --------------------------------------------------------------------------
@@ -254,13 +257,14 @@
 .landing[data-festive-theme="christmas"] {
   position: relative;
   overflow: hidden;
+  --text-primary: #0f2438;
   background:
     linear-gradient(transparent 74%, #ffffff 99%),
-    radial-gradient(ellipse 60% 52% at 10% 18%, rgba(147, 197, 253, 0.78), transparent 62%),
-    radial-gradient(ellipse 52% 48% at 88% 12%, rgba(167, 243, 208, 0.56), transparent 58%),
-    radial-gradient(ellipse 50% 44% at 84% 72%, rgba(254, 205, 211, 0.58), transparent 56%),
-    radial-gradient(ellipse 46% 42% at 14% 76%, rgba(186, 230, 253, 0.78), transparent 58%),
-    linear-gradient(155deg, #d7ecff 0%, #eef6ff 48%, #f8fbff 100%);
+    radial-gradient(ellipse 62% 52% at 12% 14%, rgba(186, 220, 252, 0.85), transparent 64%),
+    radial-gradient(ellipse 52% 46% at 88% 16%, rgba(187, 247, 208, 0.34), transparent 58%),
+    radial-gradient(ellipse 54% 46% at 54% 58%, rgba(254, 243, 199, 0.52), transparent 60%),
+    radial-gradient(ellipse 46% 42% at 86% 74%, rgba(254, 226, 226, 0.42), transparent 58%),
+    linear-gradient(160deg, #cfe4f7 0%, #e8f1fa 48%, #f8fbff 100%);
 }
 
 /* Multi-depth animated snowfall across the entire landing canvas */
@@ -273,12 +277,12 @@
   background-repeat: repeat, repeat;
   background-size: 320px 260px, 220px 180px;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='260' viewBox='0 0 320 260' fill='none'%3E%3Cg stroke='%23ffffff' stroke-opacity='0.82' stroke-width='1.35' stroke-linecap='round'%3E%3Cpath d='M52 28v16M45 32l14 8M59 32l-14 8'/%3E%3Cpath d='M218 76v18M210 80.5l16 9M226 80.5l-16 9'/%3E%3Cpath d='M124 188v14M118 191.5l12 7M130 191.5l-12 7'/%3E%3Cpath d='M276 212v14M270 215.5l12 7M282 215.5l-12 7'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='24' cy='96' r='2.6' fill-opacity='0.85'/%3E%3Ccircle cx='144' cy='42' r='2.2' fill-opacity='0.78'/%3E%3Ccircle cx='278' cy='38' r='2.8' fill-opacity='0.82'/%3E%3Ccircle cx='88' cy='138' r='2.4' fill-opacity='0.75'/%3E%3Ccircle cx='196' cy='158' r='3' fill-opacity='0.82'/%3E%3Ccircle cx='294' cy='134' r='2.1' fill-opacity='0.72'/%3E%3Ccircle cx='42' cy='224' r='2.5' fill-opacity='0.78'/%3E%3Ccircle cx='178' cy='238' r='2' fill-opacity='0.7'/%3E%3C/g%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='180' viewBox='0 0 220 180' fill='none'%3E%3Cg fill='%23bae6fd'%3E%3Ccircle cx='34' cy='26' r='1.7' fill-opacity='0.72'/%3E%3Ccircle cx='118' cy='54' r='2' fill-opacity='0.68'/%3E%3Ccircle cx='186' cy='24' r='1.6' fill-opacity='0.65'/%3E%3Ccircle cx='68' cy='108' r='1.9' fill-opacity='0.7'/%3E%3Ccircle cx='158' cy='128' r='1.7' fill-opacity='0.64'/%3E%3Ccircle cx='24' cy='158' r='1.5' fill-opacity='0.62'/%3E%3Ccircle cx='202' cy='162' r='1.8' fill-opacity='0.68'/%3E%3C/g%3E%3C/svg%3E");
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='260' viewBox='0 0 320 260' fill='none'%3E%3Cg stroke='%23ffffff' stroke-opacity='0.85' stroke-width='1.35' stroke-linecap='round'%3E%3Cpath d='M52 28v16M45 32l14 8M59 32l-14 8'/%3E%3Cpath d='M218 76v18M210 80.5l16 9M226 80.5l-16 9'/%3E%3Cpath d='M124 188v14M118 191.5l12 7M130 191.5l-12 7'/%3E%3Cpath d='M276 212v14M270 215.5l12 7M282 215.5l-12 7'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='24' cy='96' r='2.6' fill-opacity='0.88'/%3E%3Ccircle cx='144' cy='42' r='2.2' fill-opacity='0.8'/%3E%3Ccircle cx='278' cy='38' r='2.8' fill-opacity='0.85'/%3E%3Ccircle cx='88' cy='138' r='2.4' fill-opacity='0.78'/%3E%3Ccircle cx='196' cy='158' r='3' fill-opacity='0.84'/%3E%3Ccircle cx='294' cy='134' r='2.1' fill-opacity='0.74'/%3E%3Ccircle cx='42' cy='224' r='2.5' fill-opacity='0.8'/%3E%3Ccircle cx='178' cy='238' r='2' fill-opacity='0.72'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='180' viewBox='0 0 220 180' fill='none'%3E%3Cg fill='%23dbeafe'%3E%3Ccircle cx='34' cy='26' r='1.7' fill-opacity='0.75'/%3E%3Ccircle cx='118' cy='54' r='2' fill-opacity='0.7'/%3E%3Ccircle cx='186' cy='24' r='1.6' fill-opacity='0.68'/%3E%3Ccircle cx='68' cy='108' r='1.9' fill-opacity='0.72'/%3E%3Ccircle cx='158' cy='128' r='1.7' fill-opacity='0.66'/%3E%3Ccircle cx='24' cy='158' r='1.5' fill-opacity='0.64'/%3E%3Ccircle cx='202' cy='162' r='1.8' fill-opacity='0.7'/%3E%3C/g%3E%3C/svg%3E");
   animation: xmas-landing-snow 26s linear infinite;
 }
 
-/* Layered snowy pine silhouette & snowdrift horizon along the bottom of the landing band */
+/* Layered snowy alpine pine silhouette & snowdrift horizon */
 .landing[data-festive-theme="christmas"]::after {
   content: "";
   position: absolute;
@@ -291,7 +295,7 @@
   background-repeat: repeat-x;
   background-size: 960px 150px;
   background-position: bottom center;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='150' viewBox='0 0 960 150' fill='none'%3E%3Cpath d='M0 150V108C120 76 240 82 360 104C480 126 620 70 760 94C840 108 908 112 960 102V150H0Z' fill='%23dceeff' fill-opacity='0.72'/%3E%3Cg opacity='0.52'%3E%3Cpath d='M78 44 54 88h48L78 44Zm0 18-30 48h60L78 62Z' fill='%23059669'/%3E%3Cpath d='M78 44 66 66h24L78 44Z' fill='%23ffffff' fill-opacity='0.82'/%3E%3Cpath d='M132 62 114 96h36l-18-34Zm0 14-22 36h44l-22-36Z' fill='%23047857'/%3E%3Cpath d='M132 62 123 79h18l-9-17Z' fill='%23ffffff' fill-opacity='0.82'/%3E%3Cpath d='M516 56 496 94h40l-20-38Zm0 16-24 40h48l-24-40Z' fill='%23059669'/%3E%3Cpath d='M516 56 506 75h20l-10-19Z' fill='%23ffffff' fill-opacity='0.82'/%3E%3Cpath d='M844 42 820 88h48l-24-46Zm0 18-30 48h60l-30-48Z' fill='%23047857'/%3E%3Cpath d='M844 42 832 65h24l-12-23Z' fill='%23ffffff' fill-opacity='0.85'/%3E%3Cpath d='M894 64 878 96h32l-16-32Zm0 14-20 34h40l-20-34Z' fill='%23059669'/%3E%3Cpath d='M894 64 886 80h16l-8-16Z' fill='%23ffffff' fill-opacity='0.82'/%3E%3C/g%3E%3Cpath d='M0 150V120C140 94 280 96 440 118C600 140 760 92 960 116V150H0Z' fill='%23ffffff' fill-opacity='0.94'/%3E%3Cpath d='M0 120C140 94 280 96 440 118C600 140 760 92 960 116' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='150' viewBox='0 0 960 150' fill='none'%3E%3Cpath d='M0 150V108C120 76 240 82 360 104C480 126 620 70 760 94C840 108 908 112 960 102V150H0Z' fill='%23dceeff' fill-opacity='0.75'/%3E%3Cg opacity='0.48'%3E%3Cpath d='M78 44 54 88h48L78 44Zm0 18-30 48h60L78 62Z' fill='%23166534'/%3E%3Cpath d='M78 44 66 66h24L78 44Z' fill='%23ffffff' fill-opacity='0.85'/%3E%3Cpath d='M132 62 114 96h36l-18-34Zm0 14-22 36h44l-22-36Z' fill='%2315803d'/%3E%3Cpath d='M132 62 123 79h18l-9-17Z' fill='%23ffffff' fill-opacity='0.85'/%3E%3Cpath d='M516 56 496 94h40l-20-38Zm0 16-24 40h48l-24-40Z' fill='%23166534'/%3E%3Cpath d='M516 56 506 75h20l-10-19Z' fill='%23ffffff' fill-opacity='0.85'/%3E%3Cpath d='M844 42 820 88h48l-24-46Zm0 18-30 48h60l-30-48Z' fill='%2315803d'/%3E%3Cpath d='M844 42 832 65h24l-12-23Z' fill='%23ffffff' fill-opacity='0.88'/%3E%3Cpath d='M894 64 878 96h32l-16-32Zm0 14-20 34h40l-20-34Z' fill='%23166534'/%3E%3Cpath d='M894 64 886 80h16l-8-16Z' fill='%23ffffff' fill-opacity='0.85'/%3E%3C/g%3E%3Cpath d='M0 150V120C140 94 280 96 440 118C600 140 760 92 960 116V150H0Z' fill='%23ffffff' fill-opacity='0.95'/%3E%3Cpath d='M0 120C140 94 280 96 440 118C600 140 760 92 960 116' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E");
 }
 
 .landing[data-festive-theme="christmas"] > * {
@@ -304,63 +308,63 @@
   position: relative;
   border: 1px solid rgba(255, 255, 255, 0.94);
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160' fill='none'%3E%3Cg stroke='%2393c5fd' stroke-opacity='0.34' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M124 14v32M110.1 22l27.8 16M137.9 22l-27.8 16M118 19l6 6 6-6M118 41l6-6 6 6'/%3E%3C/g%3E%3Ccircle cx='102' cy='28' r='2' fill='%23be123c' fill-opacity='0.28'/%3E%3Ccircle cx='144' cy='50' r='2.2' fill='%23047857' fill-opacity='0.28'/%3E%3C/svg%3E") right 1rem top 0.75rem / 140px 140px no-repeat,
-    linear-gradient(125deg, rgba(255, 255, 255, 0.86), rgba(240, 249, 255, 0.56) 62%, rgba(255, 255, 255, 0.82));
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160' fill='none'%3E%3Cg stroke='%2393c5fd' stroke-opacity='0.36' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M124 14v32M110.1 22l27.8 16M137.9 22l-27.8 16M118 19l6 6 6-6M118 41l6-6 6 6'/%3E%3C/g%3E%3Ccircle cx='102' cy='28' r='2' fill='%23b91c1c' fill-opacity='0.32'/%3E%3Ccircle cx='144' cy='50' r='2.2' fill='%2315803d' fill-opacity='0.32'/%3E%3Ccircle cx='124' cy='58' r='1.8' fill='%23d97706' fill-opacity='0.34'/%3E%3C/svg%3E") right 1rem top 0.75rem / 140px 140px no-repeat,
+    linear-gradient(125deg, rgba(255, 255, 255, 0.88), rgba(240, 247, 255, 0.58) 62%, rgba(255, 255, 255, 0.84));
   box-shadow:
     inset 0 2px 3px #ffffff,
-    inset 0 -2px 6px rgba(186, 230, 253, 0.35),
-    0 18px 42px -14px rgba(16, 39, 67, 0.2),
-    0 2px 8px rgba(16, 39, 67, 0.05);
+    inset 0 -2px 6px rgba(186, 220, 252, 0.35),
+    0 18px 42px -14px rgba(15, 36, 56, 0.18),
+    0 2px 8px rgba(15, 36, 56, 0.04);
 }
 
 .landing[data-festive-theme="christmas"] .factory-copy .kicker {
-  color: #065f46;
+  color: #166534;
 }
 
 .landing[data-festive-theme="christmas"] .factory-copy .kicker::before {
   width: 2.25rem;
   height: 3px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #be123c 0%, #d97706 100%);
+  background: linear-gradient(90deg, #b91c1c 0%, #d97706 100%);
 }
 
 .landing[data-festive-theme="christmas"] .factory-copy h1 {
-  color: #0f2744;
+  color: #0f2438;
 }
 
 .landing[data-festive-theme="christmas"] .factory-copy h1 span {
-  color: #be123c;
+  color: #b91c1c;
 }
 
 .landing[data-festive-theme="christmas"] .actions a {
-  background: linear-gradient(135deg, #be123c 0%, #9f1239 100%);
+  background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
   color: #ffffff;
   box-shadow:
     inset 0 1px 1px rgba(255, 255, 255, 0.45),
-    0 8px 18px -6px rgba(190, 18, 60, 0.42);
+    0 8px 18px -6px rgba(185, 28, 28, 0.42);
 }
 
 .landing[data-festive-theme="christmas"] .actions a:hover {
-  background: #064e3b;
+  background: #166534;
   color: #ffffff;
 }
 
 .landing[data-festive-theme="christmas"] .actions a + a {
-  background: rgba(255, 255, 255, 0.84);
-  color: #0f2744;
-  border-color: rgba(190, 18, 60, 0.24);
+  background: rgba(255, 255, 255, 0.86);
+  color: #0f2438;
+  border-color: rgba(185, 28, 28, 0.22);
   box-shadow:
     inset 0 1px 1px #ffffff,
-    0 4px 12px -4px rgba(16, 39, 67, 0.14);
+    0 4px 12px -4px rgba(15, 36, 56, 0.12);
 }
 
 .landing[data-festive-theme="christmas"] .actions a + a:hover {
-  background: #0f2744;
-  border-color: #0f2744;
+  background: #0f2438;
+  border-color: #0f2438;
   color: #ffffff;
 }
 
-/* Three frosted-glass Christmas phase cards */
+/* Three frosted-glass Christmas phase cards: Evergreen, Champagne Gold & Holly Crimson */
 .landing[data-festive-theme="christmas"] .lifecycle-steps .phase {
   border: 1px solid rgba(255, 255, 255, 0.92);
   -webkit-backdrop-filter: blur(24px) saturate(120%);
@@ -368,44 +372,44 @@
   box-shadow:
     inset 0 1px 2px #ffffff,
     inset 0 -1px 3px rgba(255, 255, 255, 0.6),
-    0 14px 34px -14px rgba(16, 39, 67, 0.2),
-    0 2px 6px rgba(16, 39, 67, 0.05);
+    0 14px 34px -14px rgba(15, 36, 56, 0.18),
+    0 2px 6px rgba(15, 36, 56, 0.04);
   transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
 }
 
 .landing[data-festive-theme="christmas"] .lifecycle-steps .phase:nth-child(1) {
-  background: linear-gradient(130deg, rgba(255, 255, 255, 0.82), rgba(236, 253, 245, 0.62) 60%, rgba(255, 255, 255, 0.78));
+  background: linear-gradient(130deg, rgba(255, 255, 255, 0.84), rgba(240, 253, 244, 0.66) 60%, rgba(255, 255, 255, 0.8));
 }
 
 .landing[data-festive-theme="christmas"] .lifecycle-steps .phase:nth-child(1) .phase-name,
 .landing[data-festive-theme="christmas"] .lifecycle-steps .phase:nth-child(1) .phase-link {
-  color: #047857;
+  color: #166534;
 }
 
 .landing[data-festive-theme="christmas"] .lifecycle-steps .phase:nth-child(2) {
-  background: linear-gradient(130deg, rgba(255, 255, 255, 0.84), rgba(224, 242, 254, 0.64) 60%, rgba(255, 255, 255, 0.8));
+  background: linear-gradient(130deg, rgba(255, 255, 255, 0.86), rgba(255, 251, 235, 0.68) 60%, rgba(255, 255, 255, 0.82));
 }
 
 .landing[data-festive-theme="christmas"] .lifecycle-steps .phase:nth-child(2) .phase-name,
 .landing[data-festive-theme="christmas"] .lifecycle-steps .phase:nth-child(2) .phase-link {
-  color: #0f4c81;
+  color: #9a5b00;
 }
 
 .landing[data-festive-theme="christmas"] .lifecycle-steps .phase:nth-child(3) {
-  background: linear-gradient(130deg, rgba(255, 255, 255, 0.82), rgba(255, 241, 242, 0.64) 60%, rgba(255, 255, 255, 0.78));
+  background: linear-gradient(130deg, rgba(255, 255, 255, 0.84), rgba(254, 242, 242, 0.66) 60%, rgba(255, 255, 255, 0.8));
 }
 
 .landing[data-festive-theme="christmas"] .lifecycle-steps .phase:nth-child(3) .phase-name,
 .landing[data-festive-theme="christmas"] .lifecycle-steps .phase:nth-child(3) .phase-link {
-  color: #be123c;
+  color: #b91c1c;
 }
 
 .landing[data-festive-theme="christmas"] .lifecycle-steps .phase:hover {
   transform: translateY(-2px);
   box-shadow:
     inset 0 1px 2px #ffffff,
-    0 18px 40px -14px rgba(16, 39, 67, 0.24),
-    0 4px 10px rgba(16, 39, 67, 0.06);
+    0 18px 40px -14px rgba(15, 36, 56, 0.22),
+    0 4px 10px rgba(15, 36, 56, 0.06);
 }
 
 /* Frosted snow-glass evidence banner & quick links */
@@ -414,29 +418,29 @@
   margin-bottom: 1.1rem;
   padding: 1.15rem 1.5rem;
   border-radius: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  background: linear-gradient(120deg, rgba(255, 255, 255, 0.82), rgba(240, 249, 255, 0.66));
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.84), rgba(244, 248, 252, 0.7));
   -webkit-backdrop-filter: blur(18px) saturate(120%);
   backdrop-filter: blur(18px) saturate(120%);
   box-shadow:
     inset 0 1px 1px #ffffff,
-    0 8px 24px -12px rgba(16, 39, 67, 0.16);
+    0 8px 24px -12px rgba(15, 36, 56, 0.14);
 }
 
 .landing[data-festive-theme="christmas"] .evidence svg {
-  color: #047857;
+  color: #166534;
 }
 
 .landing[data-festive-theme="christmas"] .evidence a {
-  color: #be123c;
+  color: #b91c1c;
 }
 
 .landing[data-festive-theme="christmas"] .path-links {
-  border-top-color: rgba(16, 39, 67, 0.12);
+  border-top-color: rgba(15, 36, 56, 0.12);
 }
 
 .landing[data-festive-theme="christmas"] .path-links a:hover {
-  color: #be123c;
+  color: #b91c1c;
 }
 
 /* --------------------------------------------------------------------------
@@ -497,13 +501,13 @@
     backdrop-filter: none;
   }
   .landing[data-festive-theme="christmas"] .lifecycle-steps .phase:nth-child(1) {
-    background: #ecfdf5;
+    background: #f0fdf4;
   }
   .landing[data-festive-theme="christmas"] .lifecycle-steps .phase:nth-child(2) {
-    background: #eff6ff;
+    background: #fffbeb;
   }
   .landing[data-festive-theme="christmas"] .lifecycle-steps .phase:nth-child(3) {
-    background: #fff1f2;
+    background: #fef2f2;
   }
 }
 
