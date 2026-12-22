@@ -2143,12 +2143,13 @@ if (siteHeader && !reducedMotionQuery.matches) {
   siteHeader.appendChild(progressBar);
 }
 
-// Festive top-header theme loader (scoped strictly to .site-header).
+// Festive theme loader (scoped strictly to .site-header and .landing).
 // Switched by admins via the `activeTheme` flag in `themes/themes.js`.
 (function initHeaderThemeSystem() {
   if (!siteHeader) return;
   const headerInner = siteHeader.querySelector('.header-inner');
   if (!headerInner) return;
+  const landingEl = document.querySelector('.landing');
 
   const STYLESHEET_ID = 'header-theme-stylesheet';
   const scriptEl = document.querySelector('script[src*="site.js"]');
@@ -2262,6 +2263,9 @@ if (siteHeader && !reducedMotionQuery.matches) {
       if (!theme) return;
 
       siteHeader.setAttribute('data-header-theme', theme.id);
+      if (landingEl) {
+        landingEl.setAttribute('data-festive-theme', theme.id);
+      }
       if (festiveTagEl) {
         festiveTagEl.textContent = theme.greeting || '';
       }
