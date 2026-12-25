@@ -442,8 +442,9 @@ class ADEInventoryTests(unittest.TestCase):
         # reference check on 23 December 2026 (page-wide checked_on
         # advance only). Advanced again by the daily reference
         # check on 24 December 2026 (page-wide checked_on advance
-        # only).
-        self.assertEqual(digest, '6265a5824ab01325e6ad7607d59f367f5d6670246a54e7a79590a4c0d99d6927')
+        # only). Advanced again by the daily reference check on
+        # 25 December 2026 (page-wide checked_on advance only).
+        self.assertEqual(digest, '778e8ba362a23f36de9f1504dc34652cf6057c95abb4222cf005e2204826aa14')
         # Compare inherited retrieval metadata and source mappings to a digest
         # of the PR's original inventory. New page mappings are excluded only
         # from the one inherited URL to which this follow-up adds entries.
@@ -522,8 +523,9 @@ class ADEInventoryTests(unittest.TestCase):
         # reference check on 23 December 2026 (page-wide checked_on
         # advance only). Advanced again by the daily reference
         # check on 24 December 2026 (page-wide checked_on advance
-        # only).
-        self.assertEqual(actual, '427f11915bb4d8426edc33c0ffb57fa26e20750c4a4333a6d2c45122371cf137')
+        # only). Advanced again by the daily reference check on
+        # 25 December 2026 (page-wide checked_on advance only).
+        self.assertEqual(actual, '35167c94b7cb32f27d3139207cfdd7da986017679f87233c8c6c2c251b1f03f2')
 
     def test_misidentified_issue101_review_scopes_match_source_entries(self):
         for url, source_id in [('https://x.com/aparnadhinak/status/2109040646627721384', 'source-41'), ('https://claude.com/resources/articles/auto-mode-default-in-claude-code', 'source-42')]:
