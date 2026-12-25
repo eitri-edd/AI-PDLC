@@ -51,8 +51,8 @@ LEGACY_URLS = {
 # gateway was 13 November 2026 after the issue #81 source replacement.
 # Editorial review dates stay where the last edit left them.
 CHECK_DATES = {
-    "models": ("24 December 2026", "2026-12-24"),
-    "gateway": ("24 December 2026", "2026-12-24"),
+    "models": ("25 December 2026", "2026-12-25"),
+    "gateway": ("25 December 2026", "2026-12-25"),
 }
 EDITORIAL_DATES = {
     "models": "2026-11-12",

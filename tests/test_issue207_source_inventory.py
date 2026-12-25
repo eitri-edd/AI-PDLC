@@ -149,8 +149,10 @@ def inherited_records_valid(inventory):
     # daily reference check on 23 December 2026 (page-wide
     # checked_on advance only). Re-pinned again by the daily
     # reference check on 24 December 2026 (page-wide checked_on
-    # advance only).
-    return (digest(old) == 'e3acd8cf36896065f166fc5fccb9d5eb221b5c559d741e2f87919ec143cacd56'
+    # advance only). Re-pinned again by the daily reference
+    # check on 25 December 2026 (page-wide checked_on advance
+    # only).
+    return (digest(old) == '53427cbe426dc549496c332e5f21526060136bdd1e18b2c5b67267a521a206f0'
             and digest(inventory['history']) == '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab'
             and digest(inventory['uncited_replacements']) == 'a7114e96987add5b7d0bd05783c3430fc87638aba2776e3a4e8e4a4c666d40a9')
 
@@ -180,7 +182,7 @@ class Issue207InventoryTests(unittest.TestCase):
 
     def test_targeted_not_pagewide_review_and_counts(self):
         p = self.inventory['page_passes'][PAGE]
-        self.assertEqual(p['checked_on'], '2026-12-24')
+        self.assertEqual(p['checked_on'], '2026-12-25')
         self.assertEqual(p['source_entries'], 25)
         self.assertEqual(p['unique_fetch_destinations'], 28)
         followup = self.inventory['issue207_targeted_followup']
