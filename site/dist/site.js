@@ -2144,7 +2144,8 @@ if (siteHeader && !reducedMotionQuery.matches) {
 }
 
 // Festive theme loader (scoped strictly to .site-header and .landing).
-// Switched by admins via the `activeTheme` flag in `themes/themes.js`.
+// Resolved automatically from the GMT+8 schedule in `themes/themes.js` and
+// updated live across scheduled boundaries without reloading the page.
 (function initHeaderThemeSystem() {
   if (!siteHeader) return;
   const headerInner = siteHeader.querySelector('.header-inner');
@@ -2152,6 +2153,7 @@ if (siteHeader && !reducedMotionQuery.matches) {
   const landingEl = document.querySelector('.landing');
 
   const STYLESHEET_ID = 'header-theme-stylesheet';
+  const MAX_TIMEOUT_MS = 2147483647;
   const scriptEl = document.querySelector('script[src*="site.js"]');
   const assetBase = scriptEl ? scriptEl.src : window.location.href;
   const resolveAsset = (relativePath) => new URL(relativePath, assetBase).href;
@@ -2174,10 +2176,14 @@ if (siteHeader && !reducedMotionQuery.matches) {
         ? rawDeck
         : fallbackDeck;
     const themeMap = new Map(deck.themes.map((t) => [t.id, t]));
-    const configuredId = deck.activeTheme || deck.defaultTheme;
-    const activeId = themeMap.has(configuredId)
-      ? configuredId
-      : deck.themes[0].id;
+
+    function resolveScheduledThemeId(nowMs) {
+      const configuredId =
+        typeof deck.resolveActiveTheme === 'function'
+          ? deck.resolveActiveTheme(nowMs)
+          : deck.activeTheme || deck.defaultTheme;
+      return themeMap.has(configuredId) ? configuredId : deck.themes[0].id;
+    }
 
     // Decorative backdrop layer confined to .site-header
     let decorEl = siteHeader.querySelector('.header-theme-decor');
@@ -2215,6 +2221,8 @@ if (siteHeader && !reducedMotionQuery.matches) {
     }
 
     let activeThemeCleanup = null;
+    let appliedThemeId = null;
+    let boundaryTimerId = 0;
     const THEME_SCRIPT_ID = 'header-theme-script';
 
     function runThemeScript(theme) {
@@ -2259,8 +2267,10 @@ if (siteHeader && !reducedMotionQuery.matches) {
     }
 
     function applyTheme(themeId) {
-      const theme = themeMap.get(themeId) || themeMap.get(activeId);
+      const theme = themeMap.get(themeId) || themeMap.get(resolveScheduledThemeId());
       if (!theme) return;
+      if (appliedThemeId === theme.id) return;
+      appliedThemeId = theme.id;
 
       siteHeader.setAttribute('data-header-theme', theme.id);
       if (landingEl) {
@@ -2270,9 +2280,10 @@ if (siteHeader && !reducedMotionQuery.matches) {
         festiveTagEl.textContent = theme.greeting || '';
       }
 
+      const existingLinkEl = document.getElementById(STYLESHEET_ID);
       if (theme.stylesheet) {
         const href = resolveAsset(theme.stylesheet);
-        let linkEl = document.getElementById(STYLESHEET_ID);
+        let linkEl = existingLinkEl;
         if (!linkEl) {
           linkEl = document.createElement('link');
           linkEl.id = STYLESHEET_ID;
@@ -2282,18 +2293,56 @@ if (siteHeader && !reducedMotionQuery.matches) {
         if (linkEl.href !== href) {
           linkEl.href = href;
         }
+      } else if (existingLinkEl) {
+        existingLinkEl.remove();
       }
 
       runThemeScript(theme);
     }
 
-    // Allow optional `?theme=<id>` query override for admin previewing before flipping `activeTheme`
+    function clearBoundaryTimer() {
+      if (boundaryTimerId) {
+        window.clearTimeout(boundaryTimerId);
+        boundaryTimerId = 0;
+      }
+    }
+
+    function scheduleNextBoundaryCheck() {
+      clearBoundaryTimer();
+      if (typeof deck.nextTransitionAt !== 'function') return;
+      const nowMs = Date.now();
+      const nextBoundaryMs = deck.nextTransitionAt(nowMs);
+      if (typeof nextBoundaryMs !== 'number' || !Number.isFinite(nextBoundaryMs)) return;
+      const delayMs = Math.min(MAX_TIMEOUT_MS, Math.max(1, nextBoundaryMs - nowMs));
+      boundaryTimerId = window.setTimeout(() => {
+        boundaryTimerId = 0;
+        syncScheduledTheme();
+      }, delayMs);
+    }
+
+    function syncScheduledTheme() {
+      applyTheme(resolveScheduledThemeId());
+      scheduleNextBoundaryCheck();
+    }
+
+    // Allow optional `?theme=<id>` query override for admin previewing
     const params = new URLSearchParams(window.location.search);
     const previewTheme = params.get('theme');
-    const resolvedTheme =
-      (previewTheme && themeMap.has(previewTheme) && previewTheme) || activeId;
+    if (previewTheme && themeMap.has(previewTheme)) {
+      applyTheme(previewTheme);
+      return;
+    }
 
-    applyTheme(resolvedTheme);
+    syncScheduledTheme();
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        syncScheduledTheme();
+      }
+    });
+    window.addEventListener('focus', syncScheduledTheme);
+    window.addEventListener('pageshow', syncScheduledTheme);
+    window.addEventListener('pagehide', clearBoundaryTimer);
   }
 
   if (window.AISDLC_HEADER_THEMES) {

@@ -1,7 +1,10 @@
 """Regression tests for the festive header-only theme deck."""
 
+import json
+import os
 from pathlib import Path
 import re
+import subprocess
 import unittest
 
 
@@ -41,9 +44,30 @@ class HeaderThemesTests(unittest.TestCase):
     def test_themes_manifest_has_valid_active_theme_and_registers_starter_deck(self):
         manifest = (THEMES_DIR / "themes.js").read_text(encoding="utf-8")
         registered_ids = re.findall(r"id\s*:\s*['\"]([a-z0-9-]+)['\"]", manifest)
-        match = re.search(r"activeTheme\s*:\s*['\"]([a-z0-9-]+)['\"]", manifest)
-        self.assertIsNotNone(match, "themes.js must define an activeTheme flag")
-        self.assertIn(match.group(1), registered_ids, "activeTheme must match a registered theme id")
+        # Re-pinned from a static activeTheme literal to the GMT+8 scheduler:
+        # defaultTheme and every active schedule rule must target registered ids,
+        # and activeTheme must resolve dynamically via the explicit UTC->GMT+8 scheduler.
+        default_match = re.search(r"const\s+DEFAULT_THEME\s*=\s*['\"]([a-z0-9-]+)['\"]", manifest)
+        self.assertIsNotNone(default_match, "themes.js must define DEFAULT_THEME")
+        self.assertEqual(default_match.group(1), "main")
+        self.assertIn(default_match.group(1), registered_ids, "DEFAULT_THEME must match a registered theme id")
+        self.assertIn("GMT8_OFFSET_MS = 8 * 60 * 60 * 1000", manifest)
+        self.assertIn("Date.UTC(", manifest)
+        self.assertIn("THEME_SCHEDULE", manifest)
+        self.assertIn("2026-12-26T00:00:00+08:00", manifest)
+        self.assertIn("resolveActiveTheme", manifest)
+        self.assertIn("nextTransitionAt", manifest)
+        self.assertIn("'activeTheme'", manifest)
+        schedule_block = re.search(
+            r"const\s+THEME_SCHEDULE\s*=\s*\[(.*?)\];",
+            strip_css_comments(manifest),
+            flags=re.S,
+        )
+        self.assertIsNotNone(schedule_block, "themes.js must define THEME_SCHEDULE")
+        scheduled_themes = re.findall(r"theme\s*:\s*['\"]([a-z0-9-]+)['\"]", schedule_block.group(1))
+        self.assertEqual(scheduled_themes, ["christmas"], "THEME_SCHEDULE must hold the active Christmas window")
+        for theme_id in scheduled_themes:
+            self.assertIn(theme_id, registered_ids, f"Scheduled theme {theme_id!r} must match a registered theme id")
         self.assertIn("themes/main.css", manifest)
         self.assertIn("themes/christmas.css", manifest)
         self.assertIn("themes/new-year-2027.css", manifest)
@@ -51,6 +75,72 @@ class HeaderThemesTests(unittest.TestCase):
         self.assertIn("main", registered_ids)
         self.assertIn("christmas", registered_ids)
         self.assertIn("new-year-2027", registered_ids)
+
+    def test_theme_scheduler_resolves_gmt8_cutoff_independent_of_local_timezone(self):
+        harness = """
+const fs = require('fs');
+const vm = require('vm');
+const code = fs.readFileSync(process.argv[1], 'utf8');
+const sandbox = { window: {}, Date, Number, String, Set, Array, Object, Error, Math };
+sandbox.window = sandbox;
+vm.runInNewContext(code, sandbox);
+const deck = sandbox.AISDLC_HEADER_THEMES;
+const registered = new Set(deck.themes.map((t) => t.id));
+const cutoffUtc = Date.UTC(2026, 11, 25, 16, 0, 0);
+
+const samples = {
+  parsedCutoff: deck.parseGmt8ToUtcMs('2026-12-26T00:00:00+08:00'),
+  beforeCutoffTheme: deck.resolveActiveTheme(cutoffUtc - 1),
+  beforeCutoffNext: deck.nextTransitionAt(cutoffUtc - 1),
+  atCutoffTheme: deck.resolveActiveTheme(cutoffUtc),
+  atCutoffNext: deck.nextTransitionAt(cutoffUtc),
+  afterCutoffTheme: deck.resolveActiveTheme(cutoffUtc + 3600000),
+  afterCutoffNext: deck.nextTransitionAt(cutoffUtc + 3600000),
+};
+
+const origNow = Date.now;
+try {
+  Date.now = () => cutoffUtc - 5000;
+  samples.getterBefore = deck.activeTheme;
+  Date.now = () => cutoffUtc;
+  samples.getterAt = deck.activeTheme;
+} finally {
+  Date.now = origNow;
+}
+
+samples.allRegistered = [
+  samples.beforeCutoffTheme,
+  samples.atCutoffTheme,
+  samples.afterCutoffTheme,
+  samples.getterBefore,
+  samples.getterAt,
+].every((id) => registered.has(id));
+samples.expectedCutoff = cutoffUtc;
+console.log(JSON.stringify(samples));
+"""
+        themes_js_path = str(THEMES_DIR / "themes.js")
+        for tz in ("UTC", "America/New_York", "Pacific/Honolulu", "Asia/Singapore"):
+            with self.subTest(tz=tz):
+                env = os.environ.copy()
+                env["TZ"] = tz
+                result = subprocess.run(
+                    ["node", "-e", harness, themes_js_path],
+                    capture_output=True,
+                    text=True,
+                    check=True,
+                    env=env,
+                )
+                data = json.loads(result.stdout)
+                self.assertEqual(data["parsedCutoff"], data["expectedCutoff"])
+                self.assertEqual(data["beforeCutoffTheme"], "christmas")
+                self.assertEqual(data["beforeCutoffNext"], data["expectedCutoff"])
+                self.assertEqual(data["atCutoffTheme"], "main")
+                self.assertIsNone(data["atCutoffNext"])
+                self.assertEqual(data["afterCutoffTheme"], "main")
+                self.assertIsNone(data["afterCutoffNext"])
+                self.assertEqual(data["getterBefore"], "christmas")
+                self.assertEqual(data["getterAt"], "main")
+                self.assertTrue(data["allRegistered"])
 
     def test_every_theme_stylesheet_is_strictly_scoped_to_site_header_or_landing(self):
         stylesheets = sorted(THEMES_DIR.glob("*.css"))
@@ -111,6 +201,11 @@ class HeaderThemesTests(unittest.TestCase):
         self.assertIn("data-festive-theme", site_js)
         self.assertIn("header-theme-stylesheet", site_js)
         self.assertIn("deck.activeTheme", site_js)
+        self.assertIn("deck.resolveActiveTheme", site_js)
+        self.assertIn("deck.nextTransitionAt", site_js)
+        self.assertIn("visibilitychange", site_js)
+        self.assertIn("window.addEventListener('focus'", site_js)
+        self.assertIn("window.setTimeout", site_js)
         self.assertNotIn("header-theme-select", site_js)
         self.assertNotIn("header-theme-switcher", site_js)
 
