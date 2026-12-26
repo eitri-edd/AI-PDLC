@@ -52,7 +52,7 @@
       stylesheet: 'themes/new-year-2027.css',
       script: 'themes/new-year-2027.js',
       greeting: 'Countdown to 2027',
-      description: 'Pearl-white header with a midnight firework centrepiece and a quiet built-in countdown readout to 2027 that switches to Happy New Year 2027! once 2027 arrives.',
+      description: 'Midnight-gala header and landing page with live fireworks, monumental countdown stage to 2027, and Happy New Year 2027! celebration mode.',
     },
     /*
      * Future festive deck examples (uncomment after adding themes/<id>.css):
@@ -101,14 +101,11 @@
       theme: 'christmas',
       until: '2026-12-26T00:00:00+08:00',
     },
-    /*
-     * Example future window (uncomment and adjust dates when ready):
-     * {
-     *   theme: 'new-year-2027',
-     *   from: '2026-12-30T00:00:00+08:00',
-     *   until: '2027-01-04T00:00:00+08:00',
-     * },
-     */
+    {
+      theme: 'new-year-2027',
+      from: '2026-12-26T00:00:00+08:00',
+      until: '2027-01-05T00:00:00+08:00',
+    },
   ];
 
   const REGISTERED_IDS = new Set(THEMES.map((theme) => theme.id));
