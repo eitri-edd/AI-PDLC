@@ -65,7 +65,11 @@ class HeaderThemesTests(unittest.TestCase):
         )
         self.assertIsNotNone(schedule_block, "themes.js must define THEME_SCHEDULE")
         scheduled_themes = re.findall(r"theme\s*:\s*['\"]([a-z0-9-]+)['\"]", schedule_block.group(1))
-        self.assertEqual(scheduled_themes, ["christmas"], "THEME_SCHEDULE must hold the active Christmas window")
+        self.assertEqual(
+            scheduled_themes,
+            ["christmas", "new-year-2027"],
+            "THEME_SCHEDULE must hold the Christmas and New Year 2027 windows",
+        )
         for theme_id in scheduled_themes:
             self.assertIn(theme_id, registered_ids, f"Scheduled theme {theme_id!r} must match a registered theme id")
         self.assertIn("themes/main.css", manifest)
@@ -87,15 +91,17 @@ vm.runInNewContext(code, sandbox);
 const deck = sandbox.AISDLC_HEADER_THEMES;
 const registered = new Set(deck.themes.map((t) => t.id));
 const cutoffUtc = Date.UTC(2026, 11, 25, 16, 0, 0);
+const newYearEndUtc = Date.UTC(2027, 0, 4, 16, 0, 0);
 
 const samples = {
   parsedCutoff: deck.parseGmt8ToUtcMs('2026-12-26T00:00:00+08:00'),
+  parsedNewYearEnd: deck.parseGmt8ToUtcMs('2027-01-05T00:00:00+08:00'),
   beforeCutoffTheme: deck.resolveActiveTheme(cutoffUtc - 1),
   beforeCutoffNext: deck.nextTransitionAt(cutoffUtc - 1),
   atCutoffTheme: deck.resolveActiveTheme(cutoffUtc),
   atCutoffNext: deck.nextTransitionAt(cutoffUtc),
-  afterCutoffTheme: deck.resolveActiveTheme(cutoffUtc + 3600000),
-  afterCutoffNext: deck.nextTransitionAt(cutoffUtc + 3600000),
+  afterEndTheme: deck.resolveActiveTheme(newYearEndUtc),
+  afterEndNext: deck.nextTransitionAt(newYearEndUtc),
 };
 
 const origNow = Date.now;
@@ -104,6 +110,8 @@ try {
   samples.getterBefore = deck.activeTheme;
   Date.now = () => cutoffUtc;
   samples.getterAt = deck.activeTheme;
+  Date.now = () => newYearEndUtc;
+  samples.getterAfterEnd = deck.activeTheme;
 } finally {
   Date.now = origNow;
 }
@@ -111,11 +119,13 @@ try {
 samples.allRegistered = [
   samples.beforeCutoffTheme,
   samples.atCutoffTheme,
-  samples.afterCutoffTheme,
+  samples.afterEndTheme,
   samples.getterBefore,
   samples.getterAt,
+  samples.getterAfterEnd,
 ].every((id) => registered.has(id));
 samples.expectedCutoff = cutoffUtc;
+samples.expectedNewYearEnd = newYearEndUtc;
 console.log(JSON.stringify(samples));
 """
         themes_js_path = str(THEMES_DIR / "themes.js")
@@ -132,14 +142,16 @@ console.log(JSON.stringify(samples));
                 )
                 data = json.loads(result.stdout)
                 self.assertEqual(data["parsedCutoff"], data["expectedCutoff"])
+                self.assertEqual(data["parsedNewYearEnd"], data["expectedNewYearEnd"])
                 self.assertEqual(data["beforeCutoffTheme"], "christmas")
                 self.assertEqual(data["beforeCutoffNext"], data["expectedCutoff"])
-                self.assertEqual(data["atCutoffTheme"], "main")
-                self.assertIsNone(data["atCutoffNext"])
-                self.assertEqual(data["afterCutoffTheme"], "main")
-                self.assertIsNone(data["afterCutoffNext"])
+                self.assertEqual(data["atCutoffTheme"], "new-year-2027")
+                self.assertEqual(data["atCutoffNext"], data["expectedNewYearEnd"])
+                self.assertEqual(data["afterEndTheme"], "main")
+                self.assertIsNone(data["afterEndNext"])
                 self.assertEqual(data["getterBefore"], "christmas")
-                self.assertEqual(data["getterAt"], "main")
+                self.assertEqual(data["getterAt"], "new-year-2027")
+                self.assertEqual(data["getterAfterEnd"], "main")
                 self.assertTrue(data["allRegistered"])
 
     def test_every_theme_stylesheet_is_strictly_scoped_to_site_header_or_landing(self):
@@ -178,11 +190,15 @@ console.log(JSON.stringify(samples));
     def test_new_year_2027_theme_is_isolated_and_handles_countdown_and_2027_message(self):
         css = (THEMES_DIR / "new-year-2027.css").read_text(encoding="utf-8")
         self.assertIn("prefers-reduced-motion: reduce", css)
+        self.assertIn("prefers-reduced-transparency: reduce", css)
+        self.assertIn('.landing[data-festive-theme="new-year-2027"]', css)
+        self.assertIn(".ny-hero-stage", css)
         js = (THEMES_DIR / "new-year-2027.js").read_text(encoding="utf-8")
         self.assertIn("new-year-2027", js)
         self.assertIn("2027", js)
         self.assertIn("Happy New Year 2027!", js)
         self.assertIn("data-header-theme", js)
+        self.assertIn("ny-hero-stage", js)
         # Ensure main and christmas theme entries do not attach any theme script
         manifest = (THEMES_DIR / "themes.js").read_text(encoding="utf-8")
         for static_id in ("main", "christmas"):

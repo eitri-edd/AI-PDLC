@@ -1,11 +1,13 @@
 /* ==========================================================================
-   Header Theme: New Year 2027 Countdown
+   Festive Theme: New Year 2027 Countdown & Midnight Gala (Header + Landing)
    Scope: Strictly `.site-header[data-header-theme="new-year-2027"]` and
-   descendants. Pearl-white header harmonised with the handbook's white-based
-   cobalt palette (midnight sapphire #1E3A8A, royal cobalt #1D4ED8, sky sparkle
-   #38BDF8, champagne gold #D4AF37), now anchored by a midnight "night sky"
-   centrepiece with fireworks in the centre gutter and a segmented LED
-   countdown module. The rest of the page stays completely unchanged.
+   `.landing[data-festive-theme="new-year-2027"]` and their descendants.
+   Unified palette:
+     - Midnight Observatory: #050A18, #0B1636, #11224D
+     - Champagne Gold:       #F5D77F, #D4AF37, #B48A1E
+     - Sky Sparkle:          #7DD3FC, #38BDF8
+     - Emerald Signal:       #34D399
+     - Pearl Ivory Ink:      #F8FAFC, #CBD5E1
    ========================================================================== */
 
 @keyframes ny2027-confetti-drift {
@@ -26,6 +28,15 @@
   }
 }
 
+@keyframes ny2027-landing-stars {
+  0% {
+    background-position: 0 0, 0 0;
+  }
+  100% {
+    background-position: 220px -160px, -160px 180px;
+  }
+}
+
 @keyframes ny2027-border-shimmer {
   0% {
     background-position: 0 0, 0 0, 0 0;
@@ -38,17 +49,17 @@
 @keyframes ny2027-burst {
   0% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(0.25);
+    transform: translate(-50%, -50%) scale(0.22);
   }
   16% {
     opacity: 1;
   }
   68% {
-    opacity: 0.82;
+    opacity: 0.86;
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(1.08);
+    transform: translate(-50%, -50%) scale(1.12);
   }
 }
 
@@ -65,7 +76,41 @@
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(1.7);
+    transform: translate(-50%, -50%) scale(1.75);
+  }
+}
+
+@keyframes ny2027-stage-firework {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.18) rotate(0deg);
+  }
+  18% {
+    opacity: 0.95;
+  }
+  62% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.35) rotate(18deg);
+  }
+}
+
+@keyframes ny2027-stage-firework-final {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.15) rotate(-10deg);
+  }
+  15% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.85) rotate(24deg);
   }
 }
 
@@ -86,7 +131,7 @@
 
 @keyframes ny2027-numeral-glow {
   0%, 100% {
-    opacity: 0.8;
+    opacity: 0.85;
   }
   50% {
     opacity: 1;
@@ -106,28 +151,37 @@
 
 @keyframes ny2027-final-pulse {
   0%, 100% {
-    border-color: rgba(180, 138, 30, 0.4);
+    border-color: rgba(245, 215, 127, 0.48);
+    box-shadow: 0 0 0 1px rgba(245, 215, 127, 0.14), 0 12px 28px -10px rgba(212, 175, 55, 0.25);
   }
   50% {
-    border-color: rgba(180, 138, 30, 0.85);
+    border-color: rgba(245, 215, 127, 0.95);
+    box-shadow: 0 0 0 2px rgba(245, 215, 127, 0.28), 0 14px 36px -8px rgba(212, 175, 55, 0.5);
   }
 }
 
+/* --------------------------------------------------------------------------
+   1. Midnight-Glass Sticky Header (Unified with Landing Observatory)
+   -------------------------------------------------------------------------- */
+
 .site-header[data-header-theme="new-year-2027"] {
   border-top: 2px solid transparent;
+  background-color: #070e24;
   background-image:
-    radial-gradient(38rem 8rem at 50% 0%, rgba(212, 175, 55, 0.16), transparent 74%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(248, 250, 252, 0.88)),
+    radial-gradient(40rem 8.5rem at 50% 0%, rgba(212, 175, 55, 0.22), transparent 74%),
+    linear-gradient(180deg, rgba(7, 14, 36, 0.94), rgba(11, 22, 54, 0.88)),
     linear-gradient(90deg, #1e3a8a 0%, #d4af37 26%, #38bdf8 50%, #d4af37 74%, #1e3a8a 100%);
   background-repeat: no-repeat, no-repeat, repeat-x;
   background-size: auto, auto, 200% 100%;
   background-position: 0 0, 0 0, 0 0;
   background-origin: padding-box, padding-box, border-box;
   background-clip: padding-box, padding-box, border-box;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.42);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.38);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  backdrop-filter: blur(20px) saturate(135%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.98),
-    0 10px 28px -18px rgba(15, 35, 75, 0.24);
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 12px 32px -14px rgba(2, 6, 23, 0.65);
   animation: ny2027-border-shimmer 9s linear infinite;
 }
 
@@ -141,22 +195,22 @@
   z-index: 0;
   background-repeat: repeat;
   background-size: 240px 120px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120' fill='none'%3E%3Cg fill='%23d4af37' fill-opacity='0.55'%3E%3Cpath d='M36 14l2 5.4 5.4 2-5.4 2-2 5.4-2-5.4-5.4-2 5.4-2 2-5.4Z'/%3E%3Cpath d='M174 58l1.7 4.6 4.6 1.7-4.6 1.7-1.7 4.6-1.7-4.6-4.6-1.7 4.6-1.7 1.7-4.6Z'/%3E%3Ccircle cx='106' cy='28' r='1.9'/%3E%3Ccircle cx='216' cy='24' r='1.6'/%3E%3Ccircle cx='78' cy='96' r='1.7'/%3E%3C/g%3E%3Cg stroke='%230ea5e9' stroke-opacity='0.42' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M138 18l5 5M143 18l-5 5'/%3E%3Cpath d='M28 86l4 4M32 86l-4 4'/%3E%3Cpath d='M202 88l5 5M207 88l-5 5'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120' fill='none'%3E%3Cg fill='%23f5d77f' fill-opacity='0.52'%3E%3Cpath d='M36 14l2 5.4 5.4 2-5.4 2-2 5.4-2-5.4-5.4-2 5.4-2 2-5.4Z'/%3E%3Cpath d='M174 58l1.7 4.6 4.6 1.7-4.6 1.7-1.7 4.6-1.7-4.6-4.6-1.7 4.6-1.7 1.7-4.6Z'/%3E%3Ccircle cx='106' cy='28' r='1.8'/%3E%3Ccircle cx='216' cy='24' r='1.5'/%3E%3Ccircle cx='78' cy='96' r='1.6'/%3E%3C/g%3E%3Cg stroke='%2338bdf8' stroke-opacity='0.45' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M138 18l5 5M143 18l-5 5'/%3E%3Cpath d='M28 86l4 4M32 86l-4 4'/%3E%3Cpath d='M202 88l5 5M207 88l-5 5'/%3E%3C/g%3E%3C/svg%3E");
   animation: ny2027-confetti-drift 20s linear infinite;
 }
 
-/* Layer 2: Soft sapphire & champagne-gold micro-sparkles drifting across */
+/* Layer 2: Soft sky & champagne-gold micro-sparkles drifting across */
 .site-header[data-header-theme="new-year-2027"] .header-theme-decor::before {
   content: "";
   position: absolute;
   inset: 0;
   background-repeat: repeat;
   background-size: 180px 120px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='120' viewBox='0 0 180 120' fill='none'%3E%3Cg fill='%231d4ed8' fill-opacity='0.32'%3E%3Cpath d='M48 44l1.3 3.5 3.5 1.3-3.5 1.3-1.3 3.5-1.3-3.5-3.5-1.3 3.5-1.3 1.3-3.5Z'/%3E%3Ccircle cx='132' cy='32' r='1.5'/%3E%3Ccircle cx='96' cy='88' r='1.4'/%3E%3C/g%3E%3Cg fill='%23d4af37' fill-opacity='0.52'%3E%3Ccircle cx='18' cy='22' r='1.3'/%3E%3Ccircle cx='158' cy='76' r='1.6'/%3E%3Crect x='74' y='18' width='5' height='2.2' rx='1' transform='rotate(24 74 18)'/%3E%3Crect x='124' y='92' width='5' height='2.2' rx='1' transform='rotate(-22 124 92)'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='120' viewBox='0 0 180 120' fill='none'%3E%3Cg fill='%237dd3fc' fill-opacity='0.34'%3E%3Cpath d='M48 44l1.3 3.5 3.5 1.3-3.5 1.3-1.3 3.5-1.3-3.5-3.5-1.3 3.5-1.3 1.3-3.5Z'/%3E%3Ccircle cx='132' cy='32' r='1.4'/%3E%3Ccircle cx='96' cy='88' r='1.3'/%3E%3C/g%3E%3Cg fill='%23f5d77f' fill-opacity='0.48'%3E%3Ccircle cx='18' cy='22' r='1.2'/%3E%3Ccircle cx='158' cy='76' r='1.5'/%3E%3Crect x='74' y='18' width='5' height='2.2' rx='1' transform='rotate(24 74 18)'/%3E%3Crect x='124' y='92' width='5' height='2.2' rx='1' transform='rotate(-22 124 92)'/%3E%3C/g%3E%3C/svg%3E");
   animation: ny2027-sparkles-float 16s linear infinite;
 }
 
-/* Centre-gutter scene container: masked cleanly away from left brand & right pills */
+/* Centre-gutter scene container */
 .site-header[data-header-theme="new-year-2027"] .header-theme-accent {
   position: absolute;
   inset: 0;
@@ -164,15 +218,13 @@
   overflow: hidden;
 }
 
-/* Midnight "night sky" capsule with fireworks and the 2027 numeral (built by the theme script) */
-/* Sits in the free gutter between the brand and the clock module (module is right-aligned) */
+/* Midnight "night sky" firework accent positioned behind the right-side header controls */
 .site-header[data-header-theme="new-year-2027"] .ny-sky {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 46%;
-  width: 17rem;
-  transform: translateX(-50%);
+  right: 1.5%;
+  width: 18rem;
   pointer-events: none;
 }
 
@@ -184,7 +236,7 @@
   width: 100%;
   height: 3.1rem;
   transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, rgba(11, 20, 55, 0.92) 0%, rgba(23, 43, 112, 0.76) 52%, rgba(30, 58, 138, 0.34) 78%, rgba(30, 58, 138, 0) 100%);
+  background: radial-gradient(closest-side, rgba(212, 175, 55, 0.24) 0%, rgba(56, 189, 248, 0.14) 55%, rgba(11, 20, 55, 0) 100%);
 }
 
 .site-header[data-header-theme="new-year-2027"] .ny-burst {
@@ -228,19 +280,7 @@
 }
 
 .site-header[data-header-theme="new-year-2027"] .ny-numeral {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  padding-left: 0.34em;
-  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
-  font-size: 1.2rem;
-  font-weight: 700;
-  letter-spacing: 0.34em;
-  color: #f5d77f;
-  text-shadow: 0 0 10px rgba(245, 215, 127, 0.55), 0 1px 0 rgba(0, 0, 0, 0.35);
-  white-space: nowrap;
-  animation: ny2027-numeral-glow 4.2s ease-in-out infinite;
+  display: none;
 }
 
 /* Midnight celebration burst when the countdown reaches 2027 */
@@ -266,45 +306,57 @@
 }
 
 .site-header[data-header-theme="new-year-2027"] .identity {
-  color: #0a1630;
+  color: #f8fafc;
 }
 
 .site-header[data-header-theme="new-year-2027"] .identity:hover {
-  color: #1d4ed8;
+  color: #f5d77f;
 }
 
 .site-header[data-header-theme="new-year-2027"] .identity-icon {
-  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 58%, #b48a1e 100%);
-  border-color: rgba(212, 175, 55, 0.72);
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #d4af37 100%);
+  border-color: rgba(245, 215, 127, 0.72);
   color: #ffffff;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    0 6px 14px -6px rgba(30, 58, 138, 0.55);
+    0 6px 16px -6px rgba(212, 175, 55, 0.45);
 }
 
 .site-header[data-header-theme="new-year-2027"] .identity:hover .identity-icon {
-  border-color: #d4af37;
+  border-color: #f5d77f;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.52),
-    0 10px 20px -8px rgba(212, 175, 55, 0.62);
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 10px 22px -8px rgba(245, 215, 127, 0.68);
 }
 
-/* Segmented countdown readout: built into the header bar, not a glowing widget on top of it */
+.site-header[data-header-theme="new-year-2027"] .shortcuts a {
+  color: #cbd5e1;
+}
+
+.site-header[data-header-theme="new-year-2027"] .shortcuts a:hover,
+.site-header[data-header-theme="new-year-2027"] .shortcuts a[aria-current] {
+  color: #f5d77f;
+  box-shadow: 0 2px #f5d77f;
+}
+
+/* Segmented countdown readout built into the midnight header bar */
 .site-header[data-header-theme="new-year-2027"] .header-festive-tag {
   display: inline-flex;
   align-items: center;
-  padding: 0.2rem 0.5rem;
+  padding: 0.22rem 0.52rem;
   border-radius: 0.55rem;
-  border: 1px solid rgba(30, 58, 138, 0.14);
-  background: rgba(255, 255, 255, 0.62);
-  color: #1e3a5f;
+  border: 1px solid rgba(212, 175, 55, 0.36);
+  background: rgba(15, 29, 68, 0.76);
+  color: #f8fafc;
   font-family: "JetBrains Mono", "Inter", system-ui, monospace;
   font-size: 0.75rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
   white-space: nowrap;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 4px 12px -4px rgba(2, 6, 23, 0.55);
 }
 
 .site-header[data-header-theme="new-year-2027"] .ny-module {
@@ -322,11 +374,11 @@
 .site-header[data-header-theme="new-year-2027"] .ny-label {
   display: inline-flex;
   align-items: center;
-  padding: 0.06rem 0.3rem;
+  padding: 0.06rem 0.32rem;
   border-radius: 0.28rem;
-  border: 1px solid rgba(212, 175, 55, 0.32);
-  background: rgba(212, 175, 55, 0.12);
-  color: #8a6a17;
+  border: 1px solid rgba(245, 215, 127, 0.4);
+  background: rgba(212, 175, 55, 0.16);
+  color: #f5d77f;
   font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
   font-size: 0.55rem;
   font-weight: 700;
@@ -354,8 +406,8 @@
   width: 0.72rem;
   height: 1.02rem;
   border-radius: 0.2rem;
-  background: rgba(255, 255, 255, 0.78);
-  box-shadow: inset 0 0 0 1px rgba(30, 58, 138, 0.16);
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 0 0 1px rgba(245, 215, 127, 0.22);
   overflow: hidden;
 }
 
@@ -365,7 +417,7 @@
 
 .site-header[data-header-theme="new-year-2027"] .ny-digit {
   display: block;
-  color: #1e3a5f;
+  color: #ffffff;
   line-height: 1;
 }
 
@@ -381,7 +433,7 @@
   font-weight: 700;
   letter-spacing: 0.05em;
   line-height: 1;
-  color: #9a7b1f;
+  color: #f5d77f;
 }
 
 .site-header[data-header-theme="new-year-2027"] .ny-sep {
@@ -392,7 +444,7 @@
   width: 0.24rem;
   height: 1.02rem;
   align-self: center;
-  opacity: 0.4;
+  opacity: 0.45;
 }
 
 .site-header[data-header-theme="new-year-2027"] .ny-sep::before {
@@ -401,7 +453,7 @@
   width: 0.16rem;
   height: 0.16rem;
   border-radius: 999px;
-  background: #b48a1e;
+  background: #f5d77f;
 }
 
 .site-header[data-header-theme="new-year-2027"] .ny-sep::after {
@@ -410,8 +462,8 @@
   width: 0.18rem;
   height: 0.18rem;
   border-radius: 999px;
-  background: #f5d77f;
-  box-shadow: 0 0 4px rgba(245, 215, 127, 0.8);
+  background: #7dd3fc;
+  box-shadow: 0 0 4px rgba(125, 211, 252, 0.85);
 }
 
 .site-header[data-header-theme="new-year-2027"] .ny-clock[data-ny-blink="on"] .ny-sep {
@@ -423,7 +475,7 @@
   display: block;
   height: 2px;
   border-radius: 999px;
-  background: rgba(30, 58, 138, 0.1);
+  background: rgba(255, 255, 255, 0.14);
   overflow: hidden;
 }
 
@@ -432,51 +484,570 @@
   width: 0%;
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #c9a227 0%, #b48a1e 100%);
+  background: linear-gradient(90deg, #f5d77f 0%, #38bdf8 100%);
 }
 
-/* Final ten seconds: the readout warms to gold without glowing */
+/* Final ten seconds: the readout warms to radiant gold */
 .site-header[data-header-theme="new-year-2027"] .header-festive-tag[data-ny-phase="final"] {
-  border-color: rgba(180, 138, 30, 0.45);
-  background: rgba(255, 252, 240, 0.9);
+  border-color: rgba(245, 215, 127, 0.85);
+  background: rgba(45, 32, 6, 0.88);
   animation: ny2027-final-pulse 1s ease-in-out infinite;
 }
 
 .site-header[data-header-theme="new-year-2027"] .header-festive-tag[data-ny-phase="final"] .ny-digit {
-  color: #7a5a10;
+  color: #fde68a;
 }
 
 .site-header[data-header-theme="new-year-2027"] .header-festive-tag[data-ny-state="celebrating"] {
-  padding: 0.3rem 0.8rem;
+  padding: 0.32rem 0.85rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, #fffdf4 0%, #fef3c7 100%);
-  border-color: rgba(180, 138, 30, 0.68);
-  color: #713f12;
+  background: linear-gradient(135deg, #fef3c7 0%, #f5d77f 55%, #d4af37 100%);
+  border-color: rgba(255, 251, 235, 0.9);
+  color: #070e24;
   font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 4px 12px -4px rgba(180, 138, 30, 0.35);
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 4px 16px -2px rgba(245, 215, 127, 0.55);
 }
 
 .site-header[data-header-theme="new-year-2027"] .organisation {
-  background: rgba(255, 255, 255, 0.94);
-  border-color: rgba(212, 175, 55, 0.45);
-  color: #1e3a5f;
-  box-shadow: var(--shadow-xs);
+  background: rgba(15, 29, 68, 0.82);
+  border-color: rgba(212, 175, 55, 0.42);
+  color: #f8fafc;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .site-header[data-header-theme="new-year-2027"] .organisation::before {
-  background: #d4af37;
-  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.24);
+  background: #f5d77f;
+  box-shadow: 0 0 0 3px rgba(245, 215, 127, 0.25);
 }
 
 .site-header[data-header-theme="new-year-2027"] .reading-progress {
-  background: linear-gradient(90deg, #1e3a8a 0%, #d4af37 50%, #38bdf8 100%);
-  box-shadow: 0 0 8px rgba(212, 175, 55, 0.46);
+  background: linear-gradient(90deg, #1d4ed8 0%, #f5d77f 50%, #38bdf8 100%);
+  box-shadow: 0 0 10px rgba(245, 215, 127, 0.55);
 }
+
+/* --------------------------------------------------------------------------
+   2. Drastic Midnight Gala & Fireworks Landing Page
+   -------------------------------------------------------------------------- */
+
+.landing[data-festive-theme="new-year-2027"] {
+  position: relative;
+  overflow: hidden;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-body: #e2e8f0;
+  --accent: #f5d77f;
+  --accent-hover: #fde68a;
+  --signal: #38bdf8;
+  --border-subtle: rgba(245, 215, 127, 0.22);
+  background:
+    linear-gradient(transparent 84%, #ffffff 100%),
+    radial-gradient(ellipse 68% 48% at 50% 6%, rgba(212, 175, 55, 0.22), transparent 62%),
+    radial-gradient(ellipse 52% 44% at 14% 24%, rgba(56, 189, 248, 0.18), transparent 58%),
+    radial-gradient(ellipse 52% 46% at 86% 28%, rgba(245, 215, 127, 0.16), transparent 58%),
+    radial-gradient(ellipse 60% 48% at 50% 68%, rgba(29, 78, 216, 0.26), transparent 64%),
+    linear-gradient(175deg, #050a18 0%, #0b1636 42%, #11224d 78%, #1a3066 92%, #ffffff 100%);
+}
+
+/* Multi-depth animated starfield & champagne-gold confetti across the canvas */
+.landing[data-festive-theme="new-year-2027"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: repeat, repeat;
+  background-size: 320px 240px, 220px 180px;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='240' viewBox='0 0 320 240' fill='none'%3E%3Cg fill='%23f5d77f'%3E%3Cpath d='M48 26l2.2 5.8 5.8 2.2-5.8 2.2-2.2 5.8-2.2-5.8-5.8-2.2 5.8-2.2 2.2-5.8Z' fill-opacity='0.65'/%3E%3Cpath d='M238 82l1.8 4.8 4.8 1.8-4.8 1.8-1.8 4.8-1.8-4.8-4.8-1.8 4.8-1.8 1.8-4.8Z' fill-opacity='0.58'/%3E%3Ccircle cx='144' cy='46' r='2' fill-opacity='0.5'/%3E%3Ccircle cx='286' cy='34' r='1.8' fill-opacity='0.48'/%3E%3Ccircle cx='88' cy='168' r='2.1' fill-opacity='0.45'/%3E%3Ccircle cx='196' cy='198' r='1.7' fill-opacity='0.52'/%3E%3C/g%3E%3Cg fill='%237dd3fc'%3E%3Ccircle cx='26' cy='112' r='1.6' fill-opacity='0.5'/%3E%3Ccircle cx='178' cy='132' r='1.9' fill-opacity='0.46'/%3E%3Ccircle cx='292' cy='162' r='1.5' fill-opacity='0.44'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='180' viewBox='0 0 220 180' fill='none'%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='34' cy='28' r='1.3' fill-opacity='0.55'/%3E%3Ccircle cx='128' cy='54' r='1.5' fill-opacity='0.45'/%3E%3Ccircle cx='192' cy='24' r='1.2' fill-opacity='0.5'/%3E%3Ccircle cx='72' cy='118' r='1.4' fill-opacity='0.42'/%3E%3Ccircle cx='164' cy='144' r='1.6' fill-opacity='0.48'/%3E%3C/g%3E%3C/svg%3E");
+  animation: ny2027-landing-stars 32s linear infinite;
+}
+
+/* Luminous city-skyline & celebration horizon fading into the white article below */
+.landing[data-festive-theme="new-year-2027"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 120px;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.72) 55%, #ffffff 100%);
+}
+
+.landing[data-festive-theme="new-year-2027"] > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Monumental New Year 2027 Countdown & Fireworks Stage */
+.landing[data-festive-theme="new-year-2027"] .ny-hero-stage {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1.4rem;
+  padding: clamp(1.5rem, 3.2vw, 2.75rem) clamp(1.25rem, 3vw, 2.75rem);
+  border-radius: 2rem;
+  border: 1px solid rgba(245, 215, 127, 0.42);
+  background:
+    radial-gradient(ellipse 65% 80% at 50% 0%, rgba(212, 175, 55, 0.2), transparent 68%),
+    radial-gradient(ellipse 50% 70% at 15% 100%, rgba(56, 189, 248, 0.16), transparent 65%),
+    linear-gradient(145deg, rgba(8, 16, 42, 0.92) 0%, rgba(15, 31, 74, 0.86) 55%, rgba(9, 19, 48, 0.94) 100%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  backdrop-filter: blur(22px) saturate(135%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(245, 215, 127, 0.18),
+    0 24px 60px -18px rgba(2, 6, 23, 0.78);
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-stage-fireworks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-stage-burst {
+  position: absolute;
+  width: 9rem;
+  height: 9rem;
+  opacity: 0;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cg stroke-width='2.2'%3E%3Cpath d='M32 3v14M32 47v14M3 32h14M47 32h14M11.5 11.5l10 10M42.5 42.5l10 10M11.5 52.5l10-10M42.5 21.5l10-10'/%3E%3C/g%3E%3Cg stroke-width='1.5'%3E%3Cpath d='M32 19v6M32 39v6M19 32h6M39 32h6M22.8 22.8l4.2 4.2M37 37l4.2 4.2M22.8 41.2l4.2-4.2M37 27l4.2-4.2'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='3' fill='%23000' stroke='none'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cg stroke-width='2.2'%3E%3Cpath d='M32 3v14M32 47v14M3 32h14M47 32h14M11.5 11.5l10 10M42.5 42.5l10 10M11.5 52.5l10-10M42.5 21.5l10-10'/%3E%3C/g%3E%3Cg stroke-width='1.5'%3E%3Cpath d='M32 19v6M32 39v6M19 32h6M39 32h6M22.8 22.8l4.2 4.2M37 37l4.2 4.2M22.8 41.2l4.2-4.2M37 27l4.2-4.2'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='3' fill='%23000' stroke='none'/%3E%3C/svg%3E");
+  animation: ny2027-stage-firework 4.4s ease-out infinite;
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-stage-burst-1 {
+  top: 24%;
+  left: 11%;
+  background: radial-gradient(circle, #fffbeb 0%, #f5d77f 45%, #d4af37 100%);
+  animation-delay: 0s;
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-stage-burst-2 {
+  top: 22%;
+  left: 88%;
+  width: 10rem;
+  height: 10rem;
+  background: radial-gradient(circle, #f0f9ff 0%, #7dd3fc 45%, #38bdf8 100%);
+  animation-delay: 1.2s;
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-stage-burst-3 {
+  top: 76%;
+  left: 20%;
+  width: 7rem;
+  height: 7rem;
+  background: radial-gradient(circle, #fff1f2 0%, #fda4af 45%, #fb7185 100%);
+  animation-delay: 2.3s;
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-stage-burst-4 {
+  top: 72%;
+  left: 79%;
+  width: 7.5rem;
+  height: 7.5rem;
+  background: radial-gradient(circle, #fffbeb 0%, #fde68a 50%, #f59e0b 100%);
+  animation-delay: 3.1s;
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-stage-burst-5 {
+  top: 16%;
+  left: 52%;
+  width: 6.5rem;
+  height: 6.5rem;
+  background: radial-gradient(circle, #ffffff 0%, #bae6fd 55%, #38bdf8 100%);
+  animation-delay: 1.8s;
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-hero-stage[data-ny-burst="true"] .ny-stage-burst {
+  animation: ny2027-stage-firework-final 2.4s ease-out infinite;
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-stage-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.5rem 2.5rem;
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-stage-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.65rem;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f5d77f;
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-stage-eyebrow::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: #38bdf8;
+  box-shadow: 0 0 10px #38bdf8;
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-stage-title {
+  margin: 0 0 0.45rem;
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+  font-size: clamp(1.75rem, 3.1vw, 2.65rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-stage-subtitle {
+  margin: 0;
+  max-width: 34rem;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-stage-clock-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.85rem;
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-stage-clock {
+  display: flex;
+  align-items: stretch;
+  gap: 0.7rem;
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-stage-unit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 5.2rem;
+  padding: 0.85rem 0.75rem 0.7rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(245, 215, 127, 0.32);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(15, 29, 68, 0.78) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 12px 28px -12px rgba(2, 6, 23, 0.75);
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-stage-unit::after {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  top: 46%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-stage-val {
+  font-family: "Space Grotesk", "JetBrains Mono", system-ui, sans-serif;
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(56, 189, 248, 0.28);
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-stage-val.ny-roll {
+  animation: ny2027-digit-roll 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-stage-unit-label {
+  margin-top: 0.35rem;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f5d77f;
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-stage-progress {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-stage-year {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-stage-year-target {
+  color: #f5d77f;
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-stage-bar {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-stage-bar-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8 0%, #f5d77f 100%);
+  box-shadow: 0 0 10px rgba(245, 215, 127, 0.55);
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-stage-pct {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #f8fafc;
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-hero-stage[data-ny-phase="final"] .ny-stage-unit {
+  border-color: rgba(245, 215, 127, 0.88);
+  animation: ny2027-final-pulse 1s ease-in-out infinite;
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-hero-stage[data-ny-phase="final"] .ny-stage-val {
+  color: #fde68a;
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-stage-celebration {
+  display: none;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-radius: 1.2rem;
+  border: 1px solid rgba(255, 251, 235, 0.65);
+  background: linear-gradient(135deg, rgba(245, 215, 127, 0.24), rgba(56, 189, 248, 0.16));
+  box-shadow: 0 14px 36px -10px rgba(245, 215, 127, 0.45);
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-hero-stage[data-ny-state="celebrating"] .ny-stage-clock,
+.landing[data-festive-theme="new-year-2027"] .ny-hero-stage[data-ny-state="celebrating"] .ny-stage-progress {
+  display: none;
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-hero-stage[data-ny-state="celebrating"] .ny-stage-celebration {
+  display: inline-flex;
+}
+
+.landing[data-festive-theme="new-year-2027"] .ny-stage-celebration-badge {
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fef3c7;
+  text-shadow: 0 2px 16px rgba(212, 175, 55, 0.65);
+}
+
+/* Midnight Glass Hero Card (.factory-intro) */
+.landing[data-festive-theme="new-year-2027"] .factory-intro {
+  border: 1px solid rgba(245, 215, 127, 0.28);
+  background:
+    radial-gradient(ellipse 50% 60% at 90% 10%, rgba(245, 215, 127, 0.12), transparent 65%),
+    linear-gradient(135deg, rgba(11, 21, 51, 0.84) 0%, rgba(17, 34, 77, 0.72) 100%);
+  -webkit-backdrop-filter: blur(22px) saturate(130%);
+  backdrop-filter: blur(22px) saturate(130%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 22px 52px -18px rgba(2, 6, 23, 0.72);
+}
+
+.landing[data-festive-theme="new-year-2027"] .factory-copy .kicker {
+  color: #f5d77f;
+}
+
+.landing[data-festive-theme="new-year-2027"] .factory-copy .kicker::before {
+  width: 2.25rem;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f5d77f 0%, #38bdf8 100%);
+}
+
+.landing[data-festive-theme="new-year-2027"] .factory-copy h1 {
+  color: #ffffff;
+}
+
+.landing[data-festive-theme="new-year-2027"] .factory-copy h1 span {
+  color: #7dd3fc;
+}
+
+.landing[data-festive-theme="new-year-2027"] .factory-copy .summary {
+  color: #cbd5e1;
+}
+
+.landing[data-festive-theme="new-year-2027"] .actions a {
+  background: linear-gradient(135deg, #f5d77f 0%, #d4af37 100%);
+  color: #070e24;
+  font-weight: 700;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.6),
+    0 10px 24px -6px rgba(212, 175, 55, 0.5);
+}
+
+.landing[data-festive-theme="new-year-2027"] .actions a:hover {
+  background: #ffffff;
+  color: #070e24;
+}
+
+.landing[data-festive-theme="new-year-2027"] .actions a + a {
+  background: rgba(255, 255, 255, 0.09);
+  color: #f8fafc;
+  border-color: rgba(245, 215, 127, 0.36);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.landing[data-festive-theme="new-year-2027"] .actions a + a:hover {
+  background: rgba(245, 215, 127, 0.2);
+  border-color: #f5d77f;
+  color: #ffffff;
+}
+
+/* Frame the light-background workshop illustration crisply on the midnight card */
+.landing[data-festive-theme="new-year-2027"] .workshop {
+  mix-blend-mode: normal;
+  background: #ffffff;
+  border-radius: 1.25rem;
+  padding: 0.45rem;
+  box-shadow:
+    0 20px 48px -14px rgba(2, 6, 23, 0.72),
+    0 0 0 1px rgba(245, 215, 127, 0.35);
+}
+
+/* Three Midnight-Glass Phase Cards: Sky Cyan, Champagne Gold & Emerald */
+.landing[data-festive-theme="new-year-2027"] .lifecycle-steps .phase {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(155deg, rgba(12, 24, 58, 0.84) 0%, rgba(18, 36, 82, 0.72) 100%);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  backdrop-filter: blur(20px) saturate(130%);
+  color: #cbd5e1;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 18px 40px -16px rgba(2, 6, 23, 0.72);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.landing[data-festive-theme="new-year-2027"] .lifecycle-steps .phase strong {
+  color: #ffffff;
+}
+
+.landing[data-festive-theme="new-year-2027"] .lifecycle-steps .phase:nth-child(1) {
+  border-top: 2px solid rgba(56, 189, 248, 0.75);
+}
+
+.landing[data-festive-theme="new-year-2027"] .lifecycle-steps .phase:nth-child(1) .phase-name,
+.landing[data-festive-theme="new-year-2027"] .lifecycle-steps .phase:nth-child(1) .phase-link {
+  color: #7dd3fc;
+}
+
+.landing[data-festive-theme="new-year-2027"] .lifecycle-steps .phase:nth-child(2) {
+  border-top: 2px solid rgba(245, 215, 127, 0.85);
+}
+
+.landing[data-festive-theme="new-year-2027"] .lifecycle-steps .phase:nth-child(2) .phase-name,
+.landing[data-festive-theme="new-year-2027"] .lifecycle-steps .phase:nth-child(2) .phase-link {
+  color: #f5d77f;
+}
+
+.landing[data-festive-theme="new-year-2027"] .lifecycle-steps .phase:nth-child(3) {
+  border-top: 2px solid rgba(52, 211, 153, 0.78);
+}
+
+.landing[data-festive-theme="new-year-2027"] .lifecycle-steps .phase:nth-child(3) .phase-name,
+.landing[data-festive-theme="new-year-2027"] .lifecycle-steps .phase:nth-child(3) .phase-link {
+  color: #6ee7b7;
+}
+
+.landing[data-festive-theme="new-year-2027"] .lifecycle-steps .phase:hover {
+  transform: translateY(-3px);
+  color: #f8fafc;
+  border-color: rgba(245, 215, 127, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 24px 48px -16px rgba(2, 6, 23, 0.85);
+}
+
+/* Midnight Glass Evidence Banner & Quick Links */
+.landing[data-festive-theme="new-year-2027"] .evidence {
+  margin-top: 1.25rem;
+  margin-bottom: 1.1rem;
+  padding: 1.15rem 1.5rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(245, 215, 127, 0.28);
+  background: rgba(11, 21, 51, 0.78);
+  -webkit-backdrop-filter: blur(16px) saturate(125%);
+  backdrop-filter: blur(16px) saturate(125%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 12px 30px -14px rgba(2, 6, 23, 0.65);
+}
+
+.landing[data-festive-theme="new-year-2027"] .evidence p {
+  color: #e2e8f0;
+}
+
+.landing[data-festive-theme="new-year-2027"] .evidence svg {
+  color: #f5d77f;
+}
+
+.landing[data-festive-theme="new-year-2027"] .evidence a {
+  color: #7dd3fc;
+}
+
+.landing[data-festive-theme="new-year-2027"] .path-links {
+  border-top-color: rgba(15, 23, 42, 0.18);
+  padding-bottom: 0.5rem;
+}
+
+.landing[data-festive-theme="new-year-2027"] .path-links a {
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.86);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+}
+
+.landing[data-festive-theme="new-year-2027"] .path-links a:hover {
+  color: #070e24;
+  background: #f5d77f;
+  border-color: #d4af37;
+}
+
+/* --------------------------------------------------------------------------
+   3. Responsive & Accessibility Overrides
+   -------------------------------------------------------------------------- */
 
 /* Below 1280px the centre gutter is taken by the clock module, so the sky is dropped */
 @media (max-width: 1279px) {
@@ -485,13 +1056,21 @@
   }
 }
 
-/* Laptop widths: keep the header on a single row next to the wider LED module */
 @media (max-width: 1120px) {
   .site-header[data-header-theme="new-year-2027"] .identity {
     font-size: 0.9rem;
   }
   .site-header[data-header-theme="new-year-2027"] .header-inner {
     gap: 1rem;
+  }
+}
+
+@media (max-width: 1020px) {
+  .landing[data-festive-theme="new-year-2027"] .ny-stage-inner {
+    grid-template-columns: 1fr;
+  }
+  .landing[data-festive-theme="new-year-2027"] .ny-stage-clock-wrap {
+    align-items: flex-start;
   }
 }
 
@@ -515,8 +1094,6 @@
   }
 }
 
-/* Phone widths: drop the days segment and shorten the organisation pill so the
-   header row stays inside the viewport next to the countdown readout */
 @media (max-width: 620px) {
   .site-header[data-header-theme="new-year-2027"] .ny-group[data-ny-unit="days"] {
     display: none;
@@ -530,6 +1107,22 @@
   .site-header[data-header-theme="new-year-2027"] .organisation-short {
     display: inline;
   }
+  .landing[data-festive-theme="new-year-2027"] .ny-hero-stage {
+    border-radius: 1.4rem;
+  }
+  .landing[data-festive-theme="new-year-2027"] .ny-stage-clock {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    gap: 0.45rem;
+  }
+  .landing[data-festive-theme="new-year-2027"] .ny-stage-unit {
+    min-width: 0;
+    padding: 0.7rem 0.35rem 0.55rem;
+  }
+  .landing[data-festive-theme="new-year-2027"] .ny-stage-clock-wrap {
+    width: 100%;
+  }
 }
 
 @media (max-width: 520px) {
@@ -541,11 +1134,26 @@
   }
 }
 
-/* Ultra-narrow screens (folded / legacy phones): the readout is dropped so the
-   brand and organisation pill always stay on screen */
 @media (max-width: 340px) {
   .site-header[data-header-theme="new-year-2027"] .header-festive-tag {
     display: none !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .site-header[data-header-theme="new-year-2027"] {
+    background-color: #070e24;
+    background-image: linear-gradient(180deg, #070e24 0%, #0b1636 100%);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .landing[data-festive-theme="new-year-2027"] .ny-hero-stage,
+  .landing[data-festive-theme="new-year-2027"] .factory-intro,
+  .landing[data-festive-theme="new-year-2027"] .lifecycle-steps .phase,
+  .landing[data-festive-theme="new-year-2027"] .evidence {
+    background: #0b1636;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 
@@ -556,13 +1164,23 @@
   .site-header[data-header-theme="new-year-2027"] .ny-burst,
   .site-header[data-header-theme="new-year-2027"] .ny-numeral,
   .site-header[data-header-theme="new-year-2027"] .ny-digit.ny-roll,
-  .site-header[data-header-theme="new-year-2027"] .header-festive-tag[data-ny-phase="final"] {
+  .site-header[data-header-theme="new-year-2027"] .header-festive-tag[data-ny-phase="final"],
+  .landing[data-festive-theme="new-year-2027"]::before,
+  .landing[data-festive-theme="new-year-2027"] .ny-stage-burst,
+  .landing[data-festive-theme="new-year-2027"] .ny-stage-val.ny-roll,
+  .landing[data-festive-theme="new-year-2027"] .ny-hero-stage[data-ny-phase="final"] .ny-stage-unit {
     animation: none;
   }
   .site-header[data-header-theme="new-year-2027"] .ny-burst {
-    opacity: 0.5;
+    opacity: 0.55;
   }
   .site-header[data-header-theme="new-year-2027"] .ny-burst-white {
+    opacity: 0.4;
+  }
+  .landing[data-festive-theme="new-year-2027"] .ny-stage-burst {
     opacity: 0.35;
+  }
+  .landing[data-festive-theme="new-year-2027"] .lifecycle-steps .phase {
+    transition: none;
   }
 }
