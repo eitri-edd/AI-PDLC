@@ -40,7 +40,7 @@ class FollowupInventoryTests(unittest.TestCase):
         for number, (url, terms) in enumerate(zip(NEW_URLS, claims), 10):
             with self.subTest(url=url):
                 r = refs[url]
-                self.assertEqual(r['checked_on'], '2026-12-25')
+                self.assertEqual(r['checked_on'], '2026-12-27')
                 self.assertEqual(r['targeted_checked_on'], '2026-12-05')
                 self.assertEqual(r['http_status'], 200)
                 self.assertEqual(r['result'], 'retrieved')
@@ -95,6 +95,36 @@ class FollowupInventoryTests(unittest.TestCase):
             'https://hermesagent.com/open-source-ai-agent',
             'https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214',
             'https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/'
+        }
+        # Open-issue backlog additions and replacements, 27 December 2026.
+        later_urls |= {
+            'https://claude.com/changelog/skills-from-mcp-servers-are-generally-available',
+            'https://docs.aws.amazon.com/codebuild/latest/userguide/lambda-microvm.html',
+            'https://docs.grok.com/build/agents-window/cloud-agent',
+            'https://docs.grok.com/developers/models',
+            'https://docs.grok.com/grok-bot/approvals-security-and-privacy',
+            'https://docs.grok.com/grok-bot/computer-and-apps',
+            'https://docs.grok.com/grok-bot/how-grok-bot-works',
+            'https://docs.grok.com/grok-bot/team-bots',
+            'https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/whats_new-red_hat_openshift_ai_3_6_release_notes',
+            'https://docs.tabnine.com/main/administering-tabnine/release-notes',
+            'https://docs.tabnine.com/main/getting-started/tabnine-cli',
+            'https://github.com/Arize-ai/phoenix/security/advisories/GHSA-xffh-vgvr-5fpf',
+            'https://github.com/Fission-AI/OpenSpec/releases/tag/v2.4.2',
+            'https://github.com/IBM/mcp-context-forge/releases/tag/v1.1.4',
+            'https://github.com/QwenLM/qwen-code',
+            'https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0',
+            'https://github.com/docker/mcp-gateway',
+            'https://github.com/pingdotgg/t3code/releases/tag/v0.1.18',
+            'https://grok.com/news/grok-bot-and-x',
+            'https://grok.com/pricing',
+            'https://huggingface.co/zai-org/GLM-5.4',
+            'https://my.f5.com/manage/s/article/K000163962',
+            'https://platform.claude.com/docs/en/models/opus-5-6/overview',
+            'https://pydantic.dev/articles/pax-harness-1-0',
+            'https://www.jetbrains.com/help/ai-assistant/switch-to-air.html',
+            'https://www.linkedin.com/posts/minimax-ai_minimax-minimaxm4-activity-7540617463739305984-Nai6',
+            'https://www.redhat.com/en/about/press-releases/red-hat-brings-autonomous-ai-agents-under-enterprise-control-red-hat-ai-36',
         }
         prior = [r for r in inv['references'] if r['url'] not in NEW_URLS and r['url'] not in later_urls]
         # Prior-records digest re-pinned by the daily reference check on
@@ -165,11 +195,12 @@ class FollowupInventoryTests(unittest.TestCase):
         # advance only). Re-pinned again by the daily reference
         # check on 24 December 2026 (page-wide checked_on advance
         # only). Re-pinned again by the daily reference check on
-        # 25 December 2026 (page-wide checked_on advance only).
-        self.assertEqual(digest(prior), '837b6b2235283ce3b232bfab999bdc6020053c16e157e936a4313882ad536c5e')
+        # 27 December 2026 (page-wide checked_on advance only), including
+        # the open-issue backlog pass with new/replacement URLs excluded.
+        self.assertEqual(digest(prior), '80d31a51f341d07fbd5db01eb40f893869b6793757476087a61acffd10aebcbe')
         self.assertEqual(digest(inv['history']), '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab')
         p = inv['page_passes'][PAGE]
-        self.assertEqual(p['checked_on'], '2026-12-25')
+        self.assertEqual(p['checked_on'], '2026-12-27')
         self.assertIn('targeted', p['scope'].lower())
         self.assertIn('2 December 2026', p['scope'])
         self.assertIn('whole-page', p['scope'])

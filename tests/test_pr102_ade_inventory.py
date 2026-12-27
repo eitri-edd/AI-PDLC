@@ -344,6 +344,39 @@ class ADEInventoryTests(unittest.TestCase):
             'https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214',
             'https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/',
         }
+        # Open-issue backlog pass, 27 December 2026: weekly-radar candidate
+        # sources, drift replacements and evidence corrections are targeted
+        # additions; superseded citations remain in uncited_replacements.
+        new_urls |= {
+            'https://claude.com/changelog/skills-from-mcp-servers-are-generally-available',
+            'https://docs.aws.amazon.com/codebuild/latest/userguide/lambda-microvm.html',
+            'https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/whats_new-red_hat_openshift_ai_3_6_release_notes',
+            'https://docs.tabnine.com/main/administering-tabnine/release-notes',
+            'https://docs.tabnine.com/main/getting-started/tabnine-cli',
+            'https://github.com/Arize-ai/phoenix/security/advisories/GHSA-xffh-vgvr-5fpf',
+            'https://github.com/Fission-AI/OpenSpec/releases/tag/v2.4.2',
+            'https://github.com/IBM/mcp-context-forge/releases/tag/v1.1.4',
+            'https://github.com/QwenLM/qwen-code',
+            'https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0',
+            'https://github.com/docker/mcp-gateway',
+            'https://github.com/pingdotgg/t3code/releases/tag/v0.1.18',
+            'https://huggingface.co/zai-org/GLM-5.4',
+            'https://my.f5.com/manage/s/article/K000163962',
+            'https://platform.claude.com/docs/en/models/opus-5-6/overview',
+            'https://pydantic.dev/articles/pax-harness-1-0',
+            'https://www.jetbrains.com/help/ai-assistant/switch-to-air.html',
+            'https://www.linkedin.com/posts/minimax-ai_minimax-minimaxm4-activity-7540617463739305984-Nai6',
+            'https://www.redhat.com/en/about/press-releases/red-hat-brings-autonomous-ai-agents-under-enterprise-control-red-hat-ai-36',
+            # Cursor/xAI rebrand canonical moves.
+            'https://docs.grok.com/build/agents-window/cloud-agent',
+            'https://docs.grok.com/developers/models',
+            'https://docs.grok.com/grok-bot/approvals-security-and-privacy',
+            'https://docs.grok.com/grok-bot/computer-and-apps',
+            'https://docs.grok.com/grok-bot/how-grok-bot-works',
+            'https://docs.grok.com/grok-bot/team-bots',
+            'https://grok.com/news/grok-bot-and-x',
+            'https://grok.com/pricing',
+        }
         baseline = {'page_passes': {k: v for k, v in self.inventory['page_passes'].items() if k not in later_pages},
                     'history': self.inventory['history'],
                     'reviews': {r['url']: [v for v in r['claim_reviews']
@@ -443,8 +476,10 @@ class ADEInventoryTests(unittest.TestCase):
         # advance only). Advanced again by the daily reference
         # check on 24 December 2026 (page-wide checked_on advance
         # only). Advanced again by the daily reference check on
-        # 25 December 2026 (page-wide checked_on advance only).
-        self.assertEqual(digest, '778e8ba362a23f36de9f1504dc34652cf6057c95abb4222cf005e2204826aa14')
+        # 25 December 2026 (page-wide checked_on advance only). Advanced
+        # again by the daily reference check on 27 December 2026 and by
+        # the open-issue backlog pass (new/replacement URLs excluded above).
+        self.assertEqual(digest, '969d0b5c196a2cfb543a519f12b2b78bffc56ad9305231e5f9fdba0afeca6655')
         # Compare inherited retrieval metadata and source mappings to a digest
         # of the PR's original inventory. New page mappings are excluded only
         # from the one inherited URL to which this follow-up adds entries.
@@ -524,8 +559,10 @@ class ADEInventoryTests(unittest.TestCase):
         # advance only). Advanced again by the daily reference
         # check on 24 December 2026 (page-wide checked_on advance
         # only). Advanced again by the daily reference check on
-        # 25 December 2026 (page-wide checked_on advance only).
-        self.assertEqual(actual, '35167c94b7cb32f27d3139207cfdd7da986017679f87233c8c6c2c251b1f03f2')
+        # 25 December 2026 (page-wide checked_on advance only). Advanced
+        # again by the daily reference check on 27 December 2026 and the
+        # open-issue backlog evidence refresh.
+        self.assertEqual(actual, '6e37f11c59ef04e8e67fc4acb3ddcb24f63087bf3ab1ac6914902e67d4741f91')
 
     def test_misidentified_issue101_review_scopes_match_source_entries(self):
         for url, source_id in [('https://x.com/aparnadhinak/status/2109040646627721384', 'source-41'), ('https://claude.com/resources/articles/auto-mode-default-in-claude-code', 'source-42')]:
