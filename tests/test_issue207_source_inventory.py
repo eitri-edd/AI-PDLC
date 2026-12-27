@@ -91,6 +91,10 @@ def inherited_records_valid(inventory):
             record['claim_reviews'] = [r for r in record['claim_reviews'] if r.get('file') != 'knowledge-factory.html']
         if 'source_entries' in record:
             record['source_entries'] = [e for e in record['source_entries'] if e.get('file') != 'knowledge-factory.html']
+        if record['url'] == 'https://aws.amazon.com/about-aws/whats-new/2026/08/lambda-microvms-5-additional-regions/':
+            record['files'] = [f for f in record['files'] if f != 'tech-scan-sandbox.html']
+            record['claim_reviews'] = [r for r in record['claim_reviews'] if r.get('followup') != 'issue261']
+            record['source_entries'] = [e for e in record['source_entries'] if e != {'file': 'tech-scan-sandbox.html', 'id': 'source-32'}]
         old.append(record)
     # Re-pinned for the 1 December 2026 full Tech Radar product refresh:
     # twenty references records were refreshed in place, four superseded

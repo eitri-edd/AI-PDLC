@@ -1,4 +1,5 @@
 """Targeted follow-up and inherited source-inventory regression contracts."""
+import copy
 import hashlib
 import json
 from pathlib import Path
@@ -129,7 +130,16 @@ class FollowupInventoryTests(unittest.TestCase):
             'https://github.com/vllm-project/vllm/releases/tag/v0.36.0',
             'https://prtimes.com/main/html/rd/p/000000142.000077879.html',
         }
-        prior = [r for r in inv['references'] if r['url'] not in NEW_URLS and r['url'] not in later_urls]
+        prior = []
+        for record in inv['references']:
+            if record['url'] in NEW_URLS or record['url'] in later_urls:
+                continue
+            record = copy.deepcopy(record)
+            if record['url'] == 'https://aws.amazon.com/about-aws/whats-new/2026/08/lambda-microvms-5-additional-regions/':
+                record['files'] = [f for f in record['files'] if f != 'tech-scan-sandbox.html']
+                record['claim_reviews'] = [r for r in record['claim_reviews'] if r.get('followup') != 'issue261']
+                record['source_entries'] = [e for e in record['source_entries'] if e != {'file': 'tech-scan-sandbox.html', 'id': 'source-32'}]
+            prior.append(record)
         # Prior-records digest re-pinned by the daily reference check on
         # 2 December 2026 (page-wide checked_on advance only), and again by
         # the targeted issue #218 source refresh on 3 December 2026, and

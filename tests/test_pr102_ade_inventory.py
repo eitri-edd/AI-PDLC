@@ -100,6 +100,7 @@ class ADEInventoryTests(unittest.TestCase):
         # Verification or Workflows, or were previously only on the radar.
         new_urls |= {
             'https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-microvms-x86-architecture/',
+            'https://aws.amazon.com/about-aws/whats-new/2026/08/lambda-microvms-5-additional-regions/',
             'https://docs.aws.amazon.com/codeguru/latest/reviewer-ug/codeguru-reviewer-availability-change.html',
             'https://docs.aws.amazon.com/codecatalyst/latest/userguide/migration.html',
             'https://github.com/Aider-AI/aider',
@@ -385,6 +386,11 @@ class ADEInventoryTests(unittest.TestCase):
                     'reviews': {r['url']: [v for v in r['claim_reviews']
                                            if v.get('followup') not in {'pr102', 'issue136'} and v.get('file') not in later_pages]
                                 for r in self.inventory['references'] if r['url'] not in new_urls}}
+        sandbox_pass = copy.deepcopy(baseline['page_passes']['tech-scan-sandbox.html'])
+        sandbox_pass['scope'] = sandbox_pass['scope'].replace(' A targeted issue #261 re-check on 27 December 2026 added the Lambda MicroVMs Singapore availability source.', '')
+        sandbox_pass['source_entries'] -= 1
+        sandbox_pass['unique_fetch_destinations'] -= 1
+        baseline['page_passes']['tech-scan-sandbox.html'] = sandbox_pass
         # Issue 188: the Builders' Library retry guidance is newly cited from
         # concept.html; keep the inherited product-implementation review pinned.
         baseline['reviews']['https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/'] = [

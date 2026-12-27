@@ -148,10 +148,10 @@
     },
     "tech-scan-sandbox.html": {
       "checked_on": "2026-12-27",
-      "scope": "Daily maintenance verification on 2026-12-25: every cited link re-fetched live and new/changed claims checked; whole-page claim review retained from 12 November 2026 (see maintenance record). A targeted issue #199 pass on 30 November 2026 added 2 sources for the Azure Container Apps sessions-versus-sandboxes comparison; the whole-page review is unchanged.",
+      "scope": "Daily maintenance verification on 2026-12-25: every cited link re-fetched live and new/changed claims checked; whole-page claim review retained from 12 November 2026 (see maintenance record). A targeted issue #199 pass on 30 November 2026 added 2 sources for the Azure Container Apps sessions-versus-sandboxes comparison; the whole-page review is unchanged. A targeted issue #261 re-check on 27 December 2026 added the Lambda MicroVMs Singapore availability source.",
       "status": "completed with explicit limitations",
-      "source_entries": 24,
-      "unique_fetch_destinations": 28,
+      "source_entries": 25,
+      "unique_fetch_destinations": 29,
       "maintenance_record": "tech-scan-refinement-review-2026-11-12.md",
       "followup_scope": "Original page-wide date retained; targeted primary-source refinement and inherited-source limitations recorded separately."
     },
@@ -15797,7 +15797,8 @@
     {
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/08/lambda-microvms-5-additional-regions/",
       "files": [
-        "tech-radar.html"
+        "tech-radar.html",
+        "tech-scan-sandbox.html"
       ],
       "hrefs": [
         "https://aws.amazon.com/about-aws/whats-new/2026/08/lambda-microvms-5-additional-regions/"
@@ -15813,12 +15814,24 @@
           "outcome": "supported",
           "scope": "On 19 August 2026 Lambda MicroVMs reached five more regions, including Asia Pacific (Singapore), for 10 regions in total.",
           "evidence_summary": "The What's New post is dated 19 August 2026 and names Singapore among the five regions."
+        },
+        {
+          "file": "tech-scan-sandbox.html",
+          "outcome": "supported",
+          "scope": "Lambda MicroVMs are available in Asia Pacific (Singapore): AWS added Singapore on 19 August 2026, after the June launch.",
+          "evidence_summary": "The What's New post is dated 19 August 2026 and names Singapore among the five added regions.",
+          "followup": "issue261",
+          "checked_on": "2026-12-27"
         }
       ],
       "source_entries": [
         {
           "file": "tech-radar.html",
           "id": "source-57"
+        },
+        {
+          "file": "tech-scan-sandbox.html",
+          "id": "source-32"
         }
       ]
     },
