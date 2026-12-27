@@ -19,7 +19,7 @@ class AboutGrokTests(unittest.TestCase):
         self.assertIn('credit the original author', scouting)
         self.assertIn('human review', scouting)
         self.assertIn('href="#source-6"', scouting)
-        self.assertRegex(html, r'<li id="source-6">.*x\.ai/news/grok-bot-and-x.*href="#scouting"')
+        self.assertRegex(html, r'<li id="source-6">.*grok\.com/news/grok-bot-and-x.*href="#scouting"')
 
     def test_curation_diagram_names_grok_bot_as_scouting_lead_source(self):
         html = ABOUT.read_text(encoding="utf-8")

@@ -51,8 +51,8 @@ LEGACY_URLS = {
 # gateway was 13 November 2026 after the issue #81 source replacement.
 # Editorial review dates stay where the last edit left them.
 CHECK_DATES = {
-    "models": ("25 December 2026", "2026-12-25"),
-    "gateway": ("25 December 2026", "2026-12-25"),
+    "models": ("27 December 2026", "2026-12-27"),
+    "gateway": ("27 December 2026", "2026-12-27"),
 }
 EDITORIAL_DATES = {
     "models": "2026-11-12",
@@ -258,7 +258,7 @@ class ModelsGatewayTests(unittest.TestCase):
                 self.assert_inherited_contract("models", broken)
 
     def test_sources_stay_final_visible_and_citation_numbers_follow_list_order(self):
-        for page, count in [("models", 12), ("gateway", 44)]:
+        for page, count in [("models", 12), ("gateway", 45)]:
             with self.subTest(page=page):
                 doc = document(page)
                 source = by_id(doc, "sources")

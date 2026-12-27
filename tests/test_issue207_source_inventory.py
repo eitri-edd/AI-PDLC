@@ -39,6 +39,39 @@ DRIFT_2026_12_16_URLS = {
     'https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/'
 }
 
+BACKLOG_2026_12_27_URLS = {
+    'https://claude.com/changelog/skills-from-mcp-servers-are-generally-available',
+    'https://docs.aws.amazon.com/codebuild/latest/userguide/lambda-microvm.html',
+    'https://docs.grok.com/build/agents-window/cloud-agent',
+    'https://docs.grok.com/developers/models',
+    'https://docs.grok.com/grok-bot/approvals-security-and-privacy',
+    'https://docs.grok.com/grok-bot/computer-and-apps',
+    'https://docs.grok.com/grok-bot/how-grok-bot-works',
+    'https://docs.grok.com/grok-bot/team-bots',
+    'https://docs.redhat.com/en/documentation/red_hat_openshift_ai/3.6/whats_new-red_hat_openshift_ai_3_6_release_notes',
+    'https://docs.tabnine.com/main/administering-tabnine/release-notes',
+    'https://docs.tabnine.com/main/getting-started/tabnine-cli',
+    'https://github.com/Arize-ai/phoenix/security/advisories/GHSA-xffh-vgvr-5fpf',
+    'https://github.com/Fission-AI/OpenSpec/releases/tag/v2.4.2',
+    'https://github.com/IBM/mcp-context-forge/releases/tag/v1.1.4',
+    'https://github.com/QwenLM/qwen-code',
+    'https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0',
+    'https://github.com/docker/mcp-gateway',
+    'https://github.com/pingdotgg/t3code/releases/tag/v0.1.18',
+    'https://grok.com/news/grok-bot-and-x',
+    'https://grok.com/pricing',
+    'https://huggingface.co/zai-org/GLM-5.4',
+    'https://my.f5.com/manage/s/article/K000163962',
+    'https://platform.claude.com/docs/en/models/opus-5-6/overview',
+    'https://pydantic.dev/articles/pax-harness-1-0',
+    'https://www.jetbrains.com/help/ai-assistant/switch-to-air.html',
+    'https://www.linkedin.com/posts/minimax-ai_minimax-minimaxm4-activity-7540617463739305984-Nai6',
+    'https://www.redhat.com/en/about/press-releases/red-hat-brings-autonomous-ai-agents-under-enterprise-control-red-hat-ai-36',
+    'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/',
+    'https://github.com/vllm-project/vllm/releases/tag/v0.36.0',
+    'https://prtimes.com/main/html/rd/p/000000142.000077879.html',
+}
+
 def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
@@ -50,7 +83,7 @@ def inherited_records_valid(inventory):
     for record in inventory['references']:
         if record['url'] == 'https://arxiv.org/abs/2612.22175v2':  # Added for issue 286.
             continue
-        if record['url'] in SOURCES.values() or record['url'] in DRIFT_2026_12_16_URLS or record['url'] in {'https://ae.studio/research/notes/agent-secrets', 'https://www.anthropic.com/research/agents-judgment-calls', 'https://aistudio.google.com/docs/models/gemini-decision-1', 'https://arxiv.org/abs/2612.13254v1'} or set(record['files']) == {'knowledge-factory.html'}:
+        if record['url'] in SOURCES.values() or record['url'] in DRIFT_2026_12_16_URLS or record['url'] in BACKLOG_2026_12_27_URLS or record['url'] in {'https://ae.studio/research/notes/agent-secrets', 'https://www.anthropic.com/research/agents-judgment-calls', 'https://aistudio.google.com/docs/models/gemini-decision-1', 'https://arxiv.org/abs/2612.13254v1'} or set(record['files']) == {'knowledge-factory.html'}:
             continue
         record = copy.deepcopy(record)
         record['files'] = [f for f in record['files'] if f != 'knowledge-factory.html']
@@ -58,6 +91,10 @@ def inherited_records_valid(inventory):
             record['claim_reviews'] = [r for r in record['claim_reviews'] if r.get('file') != 'knowledge-factory.html']
         if 'source_entries' in record:
             record['source_entries'] = [e for e in record['source_entries'] if e.get('file') != 'knowledge-factory.html']
+        if record['url'] == 'https://aws.amazon.com/about-aws/whats-new/2026/08/lambda-microvms-5-additional-regions/':
+            record['files'] = [f for f in record['files'] if f != 'tech-scan-sandbox.html']
+            record['claim_reviews'] = [r for r in record['claim_reviews'] if r.get('followup') != 'issue261']
+            record['source_entries'] = [e for e in record['source_entries'] if e != {'file': 'tech-scan-sandbox.html', 'id': 'source-32'}]
         old.append(record)
     # Re-pinned for the 1 December 2026 full Tech Radar product refresh:
     # twenty references records were refreshed in place, four superseded
@@ -150,11 +187,16 @@ def inherited_records_valid(inventory):
     # checked_on advance only). Re-pinned again by the daily
     # reference check on 24 December 2026 (page-wide checked_on
     # advance only). Re-pinned again by the daily reference
-    # check on 25 December 2026 (page-wide checked_on advance
-    # only).
-    return (digest(old) == '53427cbe426dc549496c332e5f21526060136bdd1e18b2c5b67267a521a206f0'
+    # check on 27 December 2026 (page-wide checked_on advance
+    # only). Re-pinned for the 27 December 2026 open-issue backlog pass;
+    # its new and replacement URLs are excluded above, while six
+    # superseded citations, eight rebrand moves and the PRTimes canonical
+    # move entered uncited_replacements; shared Unkey/Agent Framework,
+    # Todoist, Gemini, ContextForge and related evidence records were
+    # refreshed for the remaining findings.
+    return (digest(old) == '9eab364e62c5572aafaa28808205be87c9955d86e6b10d1b7a4a79bee1b7b5a9'
             and digest(inventory['history']) == '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab'
-            and digest(inventory['uncited_replacements']) == 'a7114e96987add5b7d0bd05783c3430fc87638aba2776e3a4e8e4a4c666d40a9')
+            and digest(inventory['uncited_replacements']) == '79182cbc8f9fce593d5930c5111c08e1009959a6fd268d670be904043e1c585b')
 
 
 class Issue207InventoryTests(unittest.TestCase):
@@ -182,7 +224,7 @@ class Issue207InventoryTests(unittest.TestCase):
 
     def test_targeted_not_pagewide_review_and_counts(self):
         p = self.inventory['page_passes'][PAGE]
-        self.assertEqual(p['checked_on'], '2026-12-25')
+        self.assertEqual(p['checked_on'], '2026-12-27')
         self.assertEqual(p['source_entries'], 25)
         self.assertEqual(p['unique_fetch_destinations'], 28)
         followup = self.inventory['issue207_targeted_followup']
