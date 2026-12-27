@@ -376,6 +376,9 @@ class ADEInventoryTests(unittest.TestCase):
             'https://docs.grok.com/grok-bot/team-bots',
             'https://grok.com/news/grok-bot-and-x',
             'https://grok.com/pricing',
+            'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/',
+            'https://github.com/vllm-project/vllm/releases/tag/v0.36.0',
+            'https://prtimes.com/main/html/rd/p/000000142.000077879.html',
         }
         baseline = {'page_passes': {k: v for k, v in self.inventory['page_passes'].items() if k not in later_pages},
                     'history': self.inventory['history'],
@@ -479,7 +482,7 @@ class ADEInventoryTests(unittest.TestCase):
         # 25 December 2026 (page-wide checked_on advance only). Advanced
         # again by the daily reference check on 27 December 2026 and by
         # the open-issue backlog pass (new/replacement URLs excluded above).
-        self.assertEqual(digest, '969d0b5c196a2cfb543a519f12b2b78bffc56ad9305231e5f9fdba0afeca6655')
+        self.assertEqual(digest, '10b0d1c013224acdbf0a5f21aa42cdf3e876d785bdae4949034157ee89106394')
         # Compare inherited retrieval metadata and source mappings to a digest
         # of the PR's original inventory. New page mappings are excluded only
         # from the one inherited URL to which this follow-up adds entries.
@@ -562,7 +565,7 @@ class ADEInventoryTests(unittest.TestCase):
         # 25 December 2026 (page-wide checked_on advance only). Advanced
         # again by the daily reference check on 27 December 2026 and the
         # open-issue backlog evidence refresh.
-        self.assertEqual(actual, '6e37f11c59ef04e8e67fc4acb3ddcb24f63087bf3ab1ac6914902e67d4741f91')
+        self.assertEqual(actual, '3924099b8bb46ff3d4daaa20ebe7d7b1427555ca33a9f7eec606125680b21ace')
 
     def test_misidentified_issue101_review_scopes_match_source_entries(self):
         for url, source_id in [('https://x.com/aparnadhinak/status/2109040646627721384', 'source-41'), ('https://claude.com/resources/articles/auto-mode-default-in-claude-code', 'source-42')]:

@@ -67,6 +67,9 @@ BACKLOG_2026_12_27_URLS = {
     'https://www.jetbrains.com/help/ai-assistant/switch-to-air.html',
     'https://www.linkedin.com/posts/minimax-ai_minimax-minimaxm4-activity-7540617463739305984-Nai6',
     'https://www.redhat.com/en/about/press-releases/red-hat-brings-autonomous-ai-agents-under-enterprise-control-red-hat-ai-36',
+    'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/',
+    'https://github.com/vllm-project/vllm/releases/tag/v0.36.0',
+    'https://prtimes.com/main/html/rd/p/000000142.000077879.html',
 }
 
 def digest(value):
@@ -183,11 +186,13 @@ def inherited_records_valid(inventory):
     # check on 27 December 2026 (page-wide checked_on advance
     # only). Re-pinned for the 27 December 2026 open-issue backlog pass;
     # its new and replacement URLs are excluded above, while six
-    # superseded citations and eight rebrand moves entered
-    # uncited_replacements.
-    return (digest(old) == '97854372de5deb306695b895990bc35adfb292be53e23e98d17f5e9d88db76a4'
+    # superseded citations, eight rebrand moves and the PRTimes canonical
+    # move entered uncited_replacements; shared Unkey/Agent Framework,
+    # Todoist, Gemini, ContextForge and related evidence records were
+    # refreshed for the remaining findings.
+    return (digest(old) == '9eab364e62c5572aafaa28808205be87c9955d86e6b10d1b7a4a79bee1b7b5a9'
             and digest(inventory['history']) == '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab'
-            and digest(inventory['uncited_replacements']) == '909e810ec588d0a06f648c9e65572d372367eef2c4fc02d3c120b17dd8d982ed')
+            and digest(inventory['uncited_replacements']) == '79182cbc8f9fce593d5930c5111c08e1009959a6fd268d670be904043e1c585b')
 
 
 class Issue207InventoryTests(unittest.TestCase):

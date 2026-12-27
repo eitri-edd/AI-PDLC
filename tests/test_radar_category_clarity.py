@@ -71,7 +71,7 @@ CATEGORIES = {
 # Eleven categories moved again on 27 December 2026 for the open-issue
 # backlog pass: Qwen Code joined models-access, F5 AI Guardrails/AI Red Team
 # and Red Hat AI 3.6 joined gateways, and live drift/security corrections
-# refreshed the other affected rows; the same pass applied the Cursor/xAI canonical move and naming correction. Delivery and operations was unchanged.
+# refreshed the other affected rows; the same pass applied the Cursor/xAI canonical move and naming correction; a follow-up completed the Gemini Helium, vLLM, ContextForge and Devin Bot corrections. Delivery and operations was unchanged.
 TABLE_DIGESTS = {
     # Moved when the Hermes Agent release date was corrected 23 Nov to
     # 24 Nov 2026 (issue #179, 27 November 2026). Moved again when the
@@ -79,7 +79,7 @@ TABLE_DIGESTS = {
     # Moved again when the full product refresh updated the OpenClaw
     # version cell to v2026.11.13 (issue-radar-refresh, 1 December 2026).
     # Moved again for issue #239 (Devin Security Bot update R5, 6 Dec 2026).
-    'persistent-agents': '1638faddc8dcc8a9c7e8073392cf8e82043040266a52ce1490d8032ac762eedc',
+    'persistent-agents': 'fd0d3e192bf3cd6af2bc38e2781c9169bd6a333d05f92a3bd44cc1097b210b1f',
     # Moved when Models and model access split into LLM model, coding tool,
     # provider and decision-model tables (20 November 2026).
     # Moved again when the Antigravity Carbon tier was corrected from
@@ -89,14 +89,14 @@ TABLE_DIGESTS = {
     # (issue-radar-refresh, 1 December 2026).
     # Moved again for issue #239 (C1 AWS AI Factories, C5 Pydantic Pax, 6 Dec 2026).
     # Issue #257 updates GPT and OpenAI API for Astra and clarifies the two table dates.
-    'models-access': 'dcbc71a8cbfb0d210c1d29e2bc5a0a46f04ff35695252d4b763932ac9aa34cdf',
+    'models-access': 'bc32a6192908381e57669a470dc328a31e1c1a4d86bd2d6047ef303dcd1ffa4f',
     # Moved when Teleport Machine & Workload Identity and Google Cloud Model
     # Armor rows were added (issue #199, 30 November 2026). Moved again when
     # the agentgateway version cell was refreshed to v1.8.0
     # (issue-radar-refresh, 1 December 2026).
     # Moved again for issue #239 (R1 LiteLLM GHSA-mr5r-2ffj-28wp, R2 Docker MCP
     # Gateway sourcing condition, C9 Microsoft MCP Gateway, 6 Dec 2026).
-    'gateways': 'd065ae64049a50dc8494dad4a7a8f6e3ed06dccc180d44bd636808dab66fde43',
+    'gateways': 'f6e6f39db8879bbfafc5357073ed69d5cc8bba7b41482ccc3df60fbe3e692aa3',
     # Moved when the Context7 version cell was refreshed to 4.9.2
     # (issue-radar-refresh, 1 December 2026).
     # Moved again for issue #239 (C11 Redis Iris Context Gateway and Agent Memory, 6 Dec 2026).
@@ -107,7 +107,7 @@ TABLE_DIGESTS = {
     # Moved again for issue #239 (Langfuse/Phoenix split to Observability, R3 OpenAI
     # Agents SDK 1.0 alpha, R4 Pydantic AI Harness condition, C3 Anthropic Terraform
     # provider, C4 Mistral Managed Agents, 6 Dec 2026).
-    'harness-frameworks': 'af1a58417438f48b3f47b587ae8d4c4d13de046e889023a71c7dd49c654d7e54',
+    'harness-frameworks': '0812320092ce7ce8517f02a7d31083c9eb513c254b22f84a9224ea17406a77a1',
     # Added for issue #239 (6 December 2026): split out of Harness and agent
     # frameworks with Langfuse, Arize Phoenix and C6 Grafana agento11y.
     'observability': 'c9330b3eb509d10cb86633b2e219b4104bc18c3bca9dc194de922cdf814bd4a2',

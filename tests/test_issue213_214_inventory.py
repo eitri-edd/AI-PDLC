@@ -125,6 +125,9 @@ class FollowupInventoryTests(unittest.TestCase):
             'https://www.jetbrains.com/help/ai-assistant/switch-to-air.html',
             'https://www.linkedin.com/posts/minimax-ai_minimax-minimaxm4-activity-7540617463739305984-Nai6',
             'https://www.redhat.com/en/about/press-releases/red-hat-brings-autonomous-ai-agents-under-enterprise-control-red-hat-ai-36',
+            'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/',
+            'https://github.com/vllm-project/vllm/releases/tag/v0.36.0',
+            'https://prtimes.com/main/html/rd/p/000000142.000077879.html',
         }
         prior = [r for r in inv['references'] if r['url'] not in NEW_URLS and r['url'] not in later_urls]
         # Prior-records digest re-pinned by the daily reference check on
@@ -197,7 +200,7 @@ class FollowupInventoryTests(unittest.TestCase):
         # only). Re-pinned again by the daily reference check on
         # 27 December 2026 (page-wide checked_on advance only), including
         # the open-issue backlog pass with new/replacement URLs excluded.
-        self.assertEqual(digest(prior), '80d31a51f341d07fbd5db01eb40f893869b6793757476087a61acffd10aebcbe')
+        self.assertEqual(digest(prior), '906f2fbfb08f024b99a84c91995fb6bcb5789709926031cc14dd832719ed96d9')
         self.assertEqual(digest(inv['history']), '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab')
         p = inv['page_passes'][PAGE]
         self.assertEqual(p['checked_on'], '2026-12-27')

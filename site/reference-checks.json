@@ -3,14 +3,14 @@
   "scope": "Daily maintenance verification on 2026-12-25 found 821 distinct external hrefs and no broken destination; targeted issue #253/#255 corrections preserve superseded records under uncited_replacements. Targeted accumulated source-drift maintenance on 2026-12-16 added eight net new destinations, replaced thirteen superseded or moved citations, and re-verified the edited claims live.",
   "reviewed_base": "372a2c0cc5169ec7dbea037824f106caeb68841b",
   "original_unique_urls": 100,
-  "current_unique_urls": 834,
-  "current_unique_hrefs": 840,
+  "current_unique_urls": 836,
+  "current_unique_hrefs": 842,
   "counts": {
     "dynamic_page_no_text": 6,
     "expected_login_redirect": 2,
     "expected_preconnect_root_response": 2,
     "partial_reader_recovery": 10,
-    "retrieved": 807,
+    "retrieved": 809,
     "retrieved_pdf_text": 3,
     "verification_challenge": 4
   },
@@ -7255,16 +7255,18 @@
         {
           "file": "tech-scan-agents.html",
           "outcome": "limited",
-          "scope": "Auto may route to active models outside the approved list; block Auto and select an approved default to limit processing. Auto does not route to Experimental models; open-weight models listed include Grok 4.7, Kimi K3, MiniMax, DeepSeek and Qwen. Fable 5.1 is US East only and Enterprise only, with all traffic retained up to 30 days.",
-          "evidence_summary": "Kiro available models, Auto section; canonical browser body inspected on 13 November 2026; entry promoted to source 12 the same day.",
-          "limitation": "Vendor documentation; actual routing and enforcement in local configuration not tested."
+          "scope": "Auto may route to active models outside the approved list; block Auto and select an approved default to limit processing. Auto does not route to Experimental models; open-weight models listed include Grok 4.7, Kimi K3, MiniMax, DeepSeek and Qwen. Fable 5.1 is available only in the US geography and Enterprise only, with all traffic retained up to 30 days.",
+          "evidence_summary": "Verified live on 27 December 2026 from Kiro available-models documentation.",
+          "limitation": "Vendor documentation; actual routing and enforcement in local configuration not tested.",
+          "checked_on": "2026-12-27"
         },
         {
           "file": "tech-scan-workflows-factories.html",
           "outcome": "limited",
-          "scope": "Auto may route to active models outside the approved list; block Auto and select an approved default to limit processing.",
-          "evidence_summary": "Kiro available models, Auto section; canonical browser body inspected on 13 November 2026.",
-          "limitation": "Vendor documentation; actual routing and enforcement in local configuration not tested."
+          "scope": "Auto may route to active models outside the approved list; block Auto and select an approved default to limit processing. Fable 5.1 is generally available to Kiro Enterprise organizations only in the US geography, with traffic retained up to 30 days.",
+          "evidence_summary": "Verified live on 27 December 2026 from Kiro available-models documentation.",
+          "limitation": "Vendor documentation; actual routing and enforcement in local configuration not tested.",
+          "checked_on": "2026-12-27"
         }
       ],
       "source_entries": [
@@ -7278,7 +7280,8 @@
         }
       ],
       "http_status": 200,
-      "final_url": "https://kiro.dev/docs/models/available-models/"
+      "final_url": "https://kiro.dev/docs/models/available-models/",
+      "targeted_checked_on": "2026-12-27"
     },
     {
       "url": "https://kiro.dev/docs/privacy-and-security/data-protection/",
@@ -10940,10 +10943,11 @@
         {
           "file": "tech-scan-gateway.html",
           "outcome": "supported",
-          "scope": "Unkey's current licence is FSL-1.1-ALv2 (source-available); each version additionally becomes Apache 2.0 on its second anniversary; no AGPLv3 licence applies.",
-          "evidence_summary": "Self-hosting section: the source is public, and most of it is licensed under FSL-1.1-ALv2, so you can fork and run it under those terms.",
-          "limitation": "The second-anniversary Apache 2.0 conversion is the FSL-1.1-ALv2 mechanism as defined by the licence steward (fsl.software), not stated on the Unkey page itself. The GitHub LICENSE link on the Unkey page returned 404 when checked live on 12 November 2026, so it is not cited.",
-          "review_kind": "targeted primary-source follow-up"
+          "scope": "Unkey platform documentation describes the hosted Compute and API Management platform and no longer publishes the former public-source FSL licensing statement.",
+          "evidence_summary": "Verified live on 27 December 2026: the page documents platform capabilities, not public-source licensing; the private-repository status is evidenced by the Unkey changelog.",
+          "limitation": "The page itself does not state the licence position; confirm terms with the vendor before adoption.",
+          "review_kind": "targeted primary-source follow-up",
+          "checked_on": "2026-12-27"
         }
       ],
       "evidence_digests": [
@@ -10958,7 +10962,8 @@
           "file": "tech-scan-gateway.html",
           "id": "source-21"
         }
-      ]
+      ],
+      "targeted_checked_on": "2026-12-27"
     },
     {
       "url": "https://x.com/ericzakariasson/status/2102853511637774551",
@@ -15068,7 +15073,8 @@
     {
       "url": "https://www.unkey.com/changelog",
       "files": [
-        "tech-radar.html"
+        "tech-radar.html",
+        "tech-scan-gateway.html"
       ],
       "hrefs": [
         "https://www.unkey.com/changelog"
@@ -15085,15 +15091,26 @@
           "scope": "Unkey is a hosted API management platform with an actively maintained changelog.",
           "evidence_summary": "The changelog lists hosted product changes to 27 November 2026.",
           "limitation": "The licence detail comes from the repository licence file, not the changelog; check it before relying on the label."
+        },
+        {
+          "file": "tech-scan-gateway.html",
+          "outcome": "supported",
+          "scope": "Unkey vendor changelog entries in November 2026 call the main repository now-private, so public-source self-hosting is no longer available.",
+          "checked_on": "2026-12-27",
+          "evidence_summary": "Verified live on 27 December 2026 for the open-issue backlog follow-up."
         }
       ],
       "source_entries": [
         {
           "file": "tech-radar.html",
           "id": "source-30"
+        },
+        {
+          "file": "tech-scan-gateway.html",
+          "id": "source-45"
         }
       ],
-      "targeted_checked_on": "2026-12-05"
+      "targeted_checked_on": "2026-12-27"
     },
     {
       "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
@@ -15576,18 +15593,18 @@
       ]
     },
     {
-      "url": "https://prtimes.jp/main/html/rd/p/000000142.000077879.html",
+      "url": "https://prtimes.com/main/html/rd/p/000000142.000077879.html",
       "files": [
         "tech-radar.html",
         "tech-scan-gateway.html"
       ],
       "hrefs": [
-        "https://prtimes.jp/main/html/rd/p/000000142.000077879.html"
+        "https://prtimes.com/main/html/rd/p/000000142.000077879.html"
       ],
       "checked_on": "2026-12-27",
       "result": "retrieved",
       "http_status": 200,
-      "final_url": "https://prtimes.jp/main/html/rd/p/000000142.000077879.html",
+      "final_url": "https://prtimes.com/main/html/rd/p/000000142.000077879.html",
       "method": "direct HTTP GET",
       "claim_reviews": [
         {
@@ -15612,7 +15629,8 @@
           "file": "tech-scan-gateway.html",
           "id": "source-27"
         }
-      ]
+      ],
+      "targeted_checked_on": "2026-12-27"
     },
     {
       "url": "https://developers.openai.com/codex/cloud",
@@ -17414,7 +17432,7 @@
         "https://pypi.org/pypi/agent-framework/json"
       ],
       "checked_on": "2026-12-27",
-      "targeted_checked_on": "2026-12-16",
+      "targeted_checked_on": "2026-12-27",
       "result": "retrieved",
       "http_status": 200,
       "final_url": "https://pypi.org/pypi/agent-framework/json",
@@ -17423,17 +17441,17 @@
         {
           "file": "tech-radar.html",
           "outcome": "supported",
-          "scope": "PyPI, agent-framework release data. PyPI release data lists 1.28.0, uploaded 15 December 2026, as the newest release; the handbook still pins 1.26.0 until a later release is checked.",
-          "evidence_summary": "PyPI JSON checked on 16 December 2026 records agent-framework 1.28.0 uploaded on 15 December 2026. The handbook retains the 1.26.0 pin because 1.27.0/1.28.0 have not been security-assessed here and 1.27.0 included breaking path-validation changes.",
-          "checked_on": "2026-12-16",
+          "scope": "PyPI, agent-framework release data. PyPI release data lists 1.29.0, uploaded 18 December 2026, as the newest release; the handbook still pins 1.26.0 until a later release is checked.",
+          "evidence_summary": "PyPI JSON checked on 16 December 2026 records agent-framework 1.29.0 uploaded on 15 December 2026. The handbook retains the 1.26.0 pin because 1.27.0/1.29.0 have not been security-assessed here and 1.27.0 included breaking path-validation changes.",
+          "checked_on": "2026-12-27",
           "limitation": "The presence of a newer official PyPI release is not evidence that it has been security-assessed; retain the pin until a later release is checked."
         },
         {
           "file": "tech-scan-harness.html",
           "outcome": "supported",
-          "scope": "PyPI, agent-framework release data. PyPI release data lists 1.28.0, uploaded 15 December 2026, as the newest release; the handbook still pins 1.26.0 until a later release is checked.",
-          "evidence_summary": "PyPI JSON checked on 16 December 2026 records agent-framework 1.28.0 uploaded on 15 December 2026. The handbook retains the 1.26.0 pin because 1.27.0/1.28.0 have not been security-assessed here and 1.27.0 included breaking path-validation changes.",
-          "checked_on": "2026-12-16",
+          "scope": "PyPI, agent-framework release data. PyPI release data lists 1.29.0, uploaded 18 December 2026, as the newest release; the handbook still pins 1.26.0 until a later release is checked.",
+          "evidence_summary": "PyPI JSON checked on 16 December 2026 records agent-framework 1.29.0 uploaded on 15 December 2026. The handbook retains the 1.26.0 pin because 1.27.0/1.29.0 have not been security-assessed here and 1.27.0 included breaking path-validation changes.",
+          "checked_on": "2026-12-27",
           "limitation": "The presence of a newer official PyPI release is not evidence that it has been security-assessed; retain the pin until a later release is checked."
         }
       ],
@@ -18568,7 +18586,7 @@
         "https://deepmind.google/models/gemini/"
       ],
       "checked_on": "2026-12-27",
-      "targeted_checked_on": "2026-12-18",
+      "targeted_checked_on": "2026-12-27",
       "result": "retrieved",
       "http_status": 200,
       "final_url": "https://deepmind.google/models/gemini/",
@@ -18577,10 +18595,10 @@
         {
           "file": "tech-radar.html",
           "outcome": "supported",
-          "scope": "Gemini 4 Argon, Carbon, Hydrogen and Neon were announced in October–November 2026; Gemini Live 1 and Live Duplex 1 followed on 16 December 2026 (see source-343).",
-          "evidence_summary": "Verified live on 18 December 2026 during the weekly Tech Radar status review fixes; the cited page states the claim used on the page.",
+          "scope": "Gemini 4 Argon, Carbon, Hydrogen and Neon were announced in October–November 2026; Gemini Live 1 and Live Duplex 1 followed on 16 December 2026; Gemini Helium was announced on 18 December 2026.",
+          "evidence_summary": "Verified live on 27 December 2026; the model page includes Helium among the current Gemini announcements.",
           "followup": "issue136",
-          "checked_on": "2026-12-18"
+          "checked_on": "2026-12-27"
         }
       ],
       "source_entries": [
@@ -19506,7 +19524,7 @@
         "https://www.tricentis.com/news/tricentis-acquires-tabnine"
       ],
       "checked_on": "2026-12-27",
-      "targeted_checked_on": "2026-12-18",
+      "targeted_checked_on": "2026-12-27",
       "result": "retrieved",
       "http_status": null,
       "final_url": "https://www.tricentis.com/news/tricentis-acquires-tabnine",
@@ -19515,9 +19533,9 @@
         {
           "file": "tech-radar.html",
           "outcome": "supported",
-          "scope": "Tricentis acquired Tabnine on 30 July 2026; Tabnine Enterprise v6.7.34 was released on 3 December 2026 and the old CLI receives critical fixes only until 31 December 2026.",
-          "evidence_summary": "Verified live on 18 December 2026 during the weekly Tech Radar status review fixes; the cited page states the claim used on the page.",
-          "checked_on": "2026-12-18"
+          "scope": "Tricentis announced on 30 July 2026 that it acquired Tabnine and will integrate its Enterprise Context Engine into the Tricentis Agentic Quality Engineering Platform.",
+          "evidence_summary": "Verified live on 27 December 2026; the article does not state the later Enterprise v6.7.34 or CLI-support lifecycle facts, which are evidenced by Tabnine documentation.",
+          "checked_on": "2026-12-27"
         }
       ],
       "source_entries": [
@@ -22200,16 +22218,17 @@
         "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more"
       ],
       "checked_on": "2026-12-27",
-      "targeted_checked_on": "2026-12-05",
+      "targeted_checked_on": "2026-12-27",
       "result": "retrieved",
       "method": "direct HTTP GET",
       "claim_reviews": [
         {
           "file": "tech-radar.html",
           "outcome": "limited",
-          "scope": "Skills over MCP public beta and server-updated skill behaviour.",
-          "evidence_summary": "Anthropic skills-over-MCP announcement returned 200 and states that MCP servers can ship skills which update with the server. HTTP status 200; page title: 'MCP servers can now ship skills, run tasks, and more with Claude | Claude by Anthropic'.",
-          "limitation": "Targeted issue #175 pass verified the cited claim against the live page, release record or machine-readable source on 26 November 2026; no independent product runtime, detection-rate or security testing was performed."
+          "scope": "The article announced server-delivered skills in public beta, explains that they update with the MCP server, and now carries an 18 December update that Skills over MCP is generally available.",
+          "evidence_summary": "Verified live on 27 December 2026; detailed default-availability behaviour is evidenced by the Anthropic changelog.",
+          "limitation": "Targeted issue #175 pass verified the cited claim against the live page, release record or machine-readable source on 26 November 2026; no independent product runtime, detection-rate or security testing was performed.",
+          "checked_on": "2026-12-27"
         }
       ],
       "source_entries": [
@@ -24066,23 +24085,26 @@
         {
           "file": "concept.html",
           "outcome": "supported",
-          "scope": "Doist, Security incident in November 2026 (Todoist Help Centre, last updated 26 November 2026). First-party report: a stolen version-control credential was used to modify automated workflows in three repositories and obtain further credentials; customer records were downloaded from cloud infrastructure and no application-code changes were found.",
-          "evidence_summary": "Targeted issue-189 check on 2026-11-29 returned HTTP 200; the fetched page states each claim.",
-          "limitation": "First-party incident report; the company's leading theory for how the credential was stolen (a compromised employee device) is unconfirmed, and figures may change as the investigation continues."
+          "scope": "Doist, Security incident in November 2026 (Todoist Help Centre, last updated 21 December 2026). First-party report: a stolen version-control credential was used to modify automated workflows in three repositories and obtain further credentials; customer records were downloaded from cloud infrastructure and no application-code changes were found; the 21 December update adds guidance for people whose Todoist account was deleted after the incident.",
+          "evidence_summary": "Verified live on 27 December 2026: the page header says last updated 21 December 2026 and its update log adds the deleted-account section.",
+          "limitation": "First-party incident report; the company's leading theory for how the credential was stolen (a compromised employee device) is unconfirmed, and figures may change as the investigation continues.",
+          "checked_on": "2026-12-27"
         },
         {
           "file": "concept-maturity.html",
           "outcome": "supported",
-          "scope": "Doist, Security incident in November 2026 (Todoist Help Centre, last updated 26 November 2026). First-party report: a stolen version-control credential was used to modify automated workflows in three repositories and obtain further credentials; customer records were downloaded from cloud infrastructure and no application-code changes were found.",
-          "evidence_summary": "Targeted issue-189 check on 2026-11-29 returned HTTP 200; the fetched page states each claim.",
-          "limitation": "First-party incident report; the company's leading theory for how the credential was stolen (a compromised employee device) is unconfirmed, and figures may change as the investigation continues."
+          "scope": "Doist, Security incident in November 2026 (Todoist Help Centre, last updated 21 December 2026). First-party report: a stolen version-control credential was used to modify automated workflows in three repositories and obtain further credentials; customer records were downloaded from cloud infrastructure and no application-code changes were found; the 21 December update adds guidance for people whose Todoist account was deleted after the incident.",
+          "evidence_summary": "Verified live on 27 December 2026: the page header says last updated 21 December 2026 and its update log adds the deleted-account section.",
+          "limitation": "First-party incident report; the company's leading theory for how the credential was stolen (a compromised employee device) is unconfirmed, and figures may change as the investigation continues.",
+          "checked_on": "2026-12-27"
         },
         {
           "file": "tech-radar.html",
           "outcome": "supported",
-          "scope": "Doist, Security incident in November 2026 (Todoist Help Centre, last updated 26 November 2026). First-party report: a stolen version-control credential was used to modify automated workflows in three repositories and obtain further credentials; customer records were downloaded from cloud infrastructure and no application-code changes were found.",
-          "evidence_summary": "Targeted issue-189 check on 2026-11-29 returned HTTP 200; the fetched page states each claim.",
-          "limitation": "First-party incident report; the company's leading theory for how the credential was stolen (a compromised employee device) is unconfirmed, and figures may change as the investigation continues."
+          "scope": "Doist, Security incident in November 2026 (Todoist Help Centre, last updated 21 December 2026). First-party report: a stolen version-control credential was used to modify automated workflows in three repositories and obtain further credentials; customer records were downloaded from cloud infrastructure and no application-code changes were found; the 21 December update adds guidance for people whose Todoist account was deleted after the incident.",
+          "evidence_summary": "Verified live on 27 December 2026: the page header says last updated 21 December 2026 and its update log adds the deleted-account section.",
+          "limitation": "First-party incident report; the company's leading theory for how the credential was stolen (a compromised employee device) is unconfirmed, and figures may change as the investigation continues.",
+          "checked_on": "2026-12-27"
         }
       ],
       "evidence_digests": [
@@ -24106,7 +24128,7 @@
           "id": "source-269"
         }
       ],
-      "targeted_checked_on": "2026-11-29"
+      "targeted_checked_on": "2026-12-27"
     },
     {
       "url": "https://www.doist.dev/inside-doistbots-review-pipeline",
@@ -26957,7 +26979,7 @@
         "https://pydantic.dev/articles/pax-harness-beta"
       ],
       "checked_on": "2026-12-27",
-      "targeted_checked_on": "2026-12-06",
+      "targeted_checked_on": "2026-12-27",
       "result": "retrieved",
       "http_status": 200,
       "final_url": "https://pydantic.dev/articles/pax-harness-beta",
@@ -26972,11 +26994,11 @@
       "claim_reviews": [
         {
           "file": "tech-radar.html",
-          "checked_on": "2026-12-06",
+          "checked_on": "2026-12-27",
           "followup": "issue239",
           "outcome": "supported",
-          "scope": "source-304: Pydantic announcement (25 Nov 2026) of Pax terminal coding agent and Pydantic AI Harness beta.",
-          "evidence_summary": "Direct HTTP GET returned HTTP 200; PyPI packages verified at 0.79.0 (4 Dec 2026).",
+          "scope": "The November 2026 post introduced Pax and Pydantic AI Harness beta and now carries an update that both 1.0 releases have shipped.",
+          "evidence_summary": "Verified live on 27 December 2026; source-374 is the detailed GA evidence.",
           "limitation": "Vendor announcement; vendor benchmark runs not cited."
         }
       ],
@@ -30169,8 +30191,9 @@
         {
           "file": "tech-radar.html",
           "outcome": "supported",
-          "scope": "ContextForge MCP Gateway v1.1.4 release published 22 December 2026.",
-          "checked_on": "2026-12-27"
+          "scope": "ContextForge MCP Gateway v1.1.4 released 22 December 2026, including breaking nullable-A2A-reachable, creator-scoped task, OAuth client-credential and server-scoped completion changes plus session-revocation and DNS-rebinding hardening.",
+          "checked_on": "2026-12-27",
+          "evidence_summary": "Verified live on 27 December 2026 from the GitHub release notes."
         }
       ],
       "source_entries": [
@@ -30907,6 +30930,80 @@
         {
           "file": "tech-radar.html",
           "id": "source-140"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://github.com/vllm-project/vllm/releases/tag/v0.36.0"
+      ],
+      "checked_on": "2026-12-27",
+      "targeted_checked_on": "2026-12-27",
+      "result": "retrieved",
+      "method": "direct HTTP GET plus live upstream verification",
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "outcome": "supported",
+          "scope": "vLLM v0.36.0 stable release published 25 December 2026; the release notes do not identify it as fixing CVE-2026-154355.",
+          "checked_on": "2026-12-27",
+          "evidence_summary": "Verified live on 27 December 2026 for the open-issue backlog follow-up."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-375"
+        }
+      ],
+      "final_url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+      "http_status": 200,
+      "evidence_digests": [
+        {
+          "sha256": "ac1e87021f3b335413ff140dc5653566b1798c5c47fd3d83a7eaaf71258af7be",
+          "format": "direct HTTP response",
+          "source_url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0"
+        }
+      ]
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "files": [
+        "tech-radar.html"
+      ],
+      "hrefs": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+      ],
+      "checked_on": "2026-12-27",
+      "targeted_checked_on": "2026-12-27",
+      "result": "retrieved",
+      "method": "direct HTTP GET plus live upstream verification",
+      "claim_reviews": [
+        {
+          "file": "tech-radar.html",
+          "outcome": "supported",
+          "scope": "Gemini Helium announced 18 December 2026 for high-volume workloads, parallel subagents and coding, with Gemini API, AI Studio, Antigravity, Gemini for business, app and Search availability.",
+          "checked_on": "2026-12-27",
+          "evidence_summary": "Verified live on 27 December 2026 for the open-issue backlog follow-up."
+        }
+      ],
+      "source_entries": [
+        {
+          "file": "tech-radar.html",
+          "id": "source-376"
+        }
+      ],
+      "final_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "http_status": 200,
+      "evidence_digests": [
+        {
+          "sha256": "b2ee39e37595e43516b60786e584e6fd80b1bd660726314592d832a9a106ce53",
+          "format": "direct HTTP response",
+          "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
         }
       ]
     }
@@ -34516,6 +34613,54 @@
           {
             "file": "tech-radar.html",
             "id": "source-140"
+          }
+        ]
+      }
+    },
+    {
+      "removed_on": "2026-12-27",
+      "reason": "Permanent canonical domain move from prtimes.jp to prtimes.com; replaced during the 27 December 2026 issue-backlog follow-up.",
+      "replaced_by": "https://prtimes.com/main/html/rd/p/000000142.000077879.html",
+      "no_longer_cited_from": [
+        "tech-radar.html",
+        "tech-scan-gateway.html"
+      ],
+      "record": {
+        "url": "https://prtimes.jp/main/html/rd/p/000000142.000077879.html",
+        "files": [
+          "tech-radar.html",
+          "tech-scan-gateway.html"
+        ],
+        "hrefs": [
+          "https://prtimes.jp/main/html/rd/p/000000142.000077879.html"
+        ],
+        "checked_on": "2026-12-27",
+        "result": "retrieved",
+        "http_status": 200,
+        "final_url": "https://prtimes.jp/main/html/rd/p/000000142.000077879.html",
+        "method": "direct HTTP GET",
+        "claim_reviews": [
+          {
+            "file": "tech-radar.html",
+            "outcome": "supported",
+            "scope": "Stripe Japan reported on 16 November 2026 that Stripe completed the acquisition of OpenRouter on 10 November 2026 (US time).",
+            "evidence_summary": "The press release states the completion date as 10 November 2026, US time, and is dated 16 November 2026."
+          },
+          {
+            "file": "tech-scan-gateway.html",
+            "outcome": "supported",
+            "scope": "Stripe Japan reported on 16 November 2026 that Stripe completed the acquisition of OpenRouter on 10 November 2026 (US time).",
+            "evidence_summary": "The press release states the completion date as 10 November 2026, US time, and is dated 16 November 2026."
+          }
+        ],
+        "source_entries": [
+          {
+            "file": "tech-radar.html",
+            "id": "source-61"
+          },
+          {
+            "file": "tech-scan-gateway.html",
+            "id": "source-27"
           }
         ]
       }
