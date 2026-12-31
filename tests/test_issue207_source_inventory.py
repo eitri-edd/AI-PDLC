@@ -194,7 +194,7 @@ def inherited_records_valid(inventory):
     # move entered uncited_replacements; shared Unkey/Agent Framework,
     # Todoist, Gemini, ContextForge and related evidence records were
     # refreshed for the remaining findings.
-    return (digest(old) == '61ad3c0496b6d66df9647d06e3b504a84e16bbf810fd94973a02521f2eb98375'
+    return (digest(old) == '6b30c335b3a1705c141cc870d7c3fec6120bcc5233c6a67e17a1d285b2456409'
             and digest(inventory['history']) == '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab'
             and digest(inventory['uncited_replacements']) == '79182cbc8f9fce593d5930c5111c08e1009959a6fd268d670be904043e1c585b')
 
@@ -224,7 +224,7 @@ class Issue207InventoryTests(unittest.TestCase):
 
     def test_targeted_not_pagewide_review_and_counts(self):
         p = self.inventory['page_passes'][PAGE]
-        self.assertEqual(p['checked_on'], '2026-12-30')
+        self.assertEqual(p['checked_on'], '2026-12-31')
         self.assertEqual(p['source_entries'], 25)
         self.assertEqual(p['unique_fetch_destinations'], 28)
         followup = self.inventory['issue207_targeted_followup']
