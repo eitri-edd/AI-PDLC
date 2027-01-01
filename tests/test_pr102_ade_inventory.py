@@ -570,8 +570,10 @@ class ADEInventoryTests(unittest.TestCase):
         # only). Advanced again by the daily reference check on
         # 25 December 2026 (page-wide checked_on advance only). Advanced
         # again by the daily reference check on 27 December 2026 and the
-        # open-issue backlog evidence refresh.
-        self.assertEqual(actual, 'ef2bc2022083774d13845bcca77d5b3936b9acdf4777ace9734b5fb5184bef1d')
+        # open-issue backlog evidence refresh. Advanced again on
+        # 1 January 2027 by the Tech Radar status-review fixes: refreshed
+        # claim scopes and checked dates on inherited radar sources.
+        self.assertEqual(actual, '3537d30a3a5046efabe084c438db476326a72304c577a1724183b684cd2f0cdc')
 
     def test_misidentified_issue101_review_scopes_match_source_entries(self):
         for url, source_id in [('https://x.com/aparnadhinak/status/2109040646627721384', 'source-41'), ('https://claude.com/resources/articles/auto-mode-default-in-claude-code', 'source-42')]:

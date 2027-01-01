@@ -72,6 +72,53 @@ BACKLOG_2026_12_27_URLS = {
     'https://prtimes.com/main/html/rd/p/000000142.000077879.html',
 }
 
+RADAR_2027_01_01_URLS = {
+    'https://github.com/ag2ai/ag2/security/advisories/GHSA-jffg-pp8h-952r',
+    'https://github.com/langfuse/langfuse/security/advisories/GHSA-5mpv-cwg9-33cp',
+    'https://www.getreadyforagents.com/agentfailures',
+    'https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5-4.html',
+    'https://huggingface.co/zai-org/GLM-5.4/blob/main/LICENSE',
+    'https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html',
+    'https://huggingface.co/moonshotai/Kimi-K3/blob/main/LICENSE',
+    'https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/LICENSE',
+    'https://www.notebookcheck.net/Anthropic-mandates-30-day-data-retention-on-Claude-Opus-5-6-even-for-ZDR-customers.1486906.0.html',
+    'https://openai.com/index/introducing-gpt-6-2-cyber/',
+    'https://axorail.com/tools/mem0/',
+    'https://beyondthe.news/dossiers/stripe-reportedly-agrees-to-buy-openrouter',
+    'https://servernewshub.com/aws-aurora-postgresql-18-7-17-12-december-2026/',
+    'https://aitooltier.com/tools/langgraph',
+    'https://docs.factory.com/changelog/release-notes',
+    'https://grok.com/product/changelog',
+    'https://github.com/github/copilot-cli/releases/tag/v1.0.129',
+    'https://plugins.jetbrains.com/plugin/26104-junie-the-ai-coding-agent-by-jetbrains/versions/stable/1033617',
+    'https://github.com/ollama/ollama/releases',
+    'https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-pq-tls-checks/',
+    'https://github.com/argoproj/argo-rollouts/issues/5330',
+    'https://github.com/microsoft/apm/releases',
+    'https://plugolis.com/servers/context7/',
+    'https://packagetrack.dev/npm/ai',
+    'https://github.com/addyosmani/agent-skills/commit/abeb209c43eb9fff62ab078d48c16d8d11d6257c',
+    'https://github.com/garrytan/gstack/commit/1ec93813b05036cc3e3d9121818985d8acf0cbfd',
+    'https://raw.githubusercontent.com/kirodotdev/KiroCrew/master/CHANGELOG.md',
+    'https://grok.com/product/bot/changelog',
+    'https://help.cue.im/en/articles/18457300-how-can-i-sign-up-or-sign-in-to-cue',
+    'https://tesseract.dev/reports/coding-agents/openclaw/',
+    'https://tesseract.dev/reports/coding-agents/hermes-agent/',
+    'https://github.com/leinardi/ai-code-review/issues/55',
+    'https://tesseract.dev/reports/coding-agents/antigravity-cli/',
+    'https://opencode.ai/changelog',
+    'https://axorail.com/tools/graphiti/',
+    'https://techcommunity.microsoft.com/blog/agent-365-blog/how-microsoft-agent-365-brings-third-party-agents-into-view/4582058',
+    'https://help.openai.com/en/articles/20001641-pricing-and-billing-for-dots-in-chatgpt-enterprise',
+    'https://newreleases.io/project/github/traycerai/traycer/release/host-v2.0.0',
+    'https://verificationtools.app/tools/stryker-js',
+    'https://github.com/QwenLM/qwen-code/releases/tag/v0.36.0',
+    'https://e2b.dev/product-updates',
+    'https://github.com/gvisor/gvisor/releases/tag/release-20261231.0',
+    'https://github.com/Fission-AI/OpenSpec/releases/tag/v2.5.0',
+}
+
+
 def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
@@ -83,7 +130,7 @@ def inherited_records_valid(inventory):
     for record in inventory['references']:
         if record['url'] == 'https://arxiv.org/abs/2612.22175v2':  # Added for issue 286.
             continue
-        if record['url'] in SOURCES.values() or record['url'] in DRIFT_2026_12_16_URLS or record['url'] in BACKLOG_2026_12_27_URLS or record['url'] in {'https://ae.studio/research/notes/agent-secrets', 'https://www.anthropic.com/research/agents-judgment-calls', 'https://aistudio.google.com/docs/models/gemini-decision-1', 'https://arxiv.org/abs/2612.13254v1'} or set(record['files']) == {'knowledge-factory.html'}:
+        if record['url'] in SOURCES.values() or record['url'] in DRIFT_2026_12_16_URLS or record['url'] in BACKLOG_2026_12_27_URLS or record['url'] in RADAR_2027_01_01_URLS or record['url'] in {'https://ae.studio/research/notes/agent-secrets', 'https://www.anthropic.com/research/agents-judgment-calls', 'https://aistudio.google.com/docs/models/gemini-decision-1', 'https://arxiv.org/abs/2612.13254v1'} or set(record['files']) == {'knowledge-factory.html'}:
             continue
         record = copy.deepcopy(record)
         record['files'] = [f for f in record['files'] if f != 'knowledge-factory.html']
@@ -194,9 +241,17 @@ def inherited_records_valid(inventory):
     # move entered uncited_replacements; shared Unkey/Agent Framework,
     # Todoist, Gemini, ContextForge and related evidence records were
     # refreshed for the remaining findings.
-    return (digest(old) == '6b30c335b3a1705c141cc870d7c3fec6120bcc5233c6a67e17a1d285b2456409'
+    # Re-pinned again on 1 January 2027 for the Tech Radar status-review
+    # fixes: no status-label changes, Conditions-flag fixes, 44
+    # version/text mismatch fixes and 29 December 2026-1 January 2027
+    # refreshes; thirty-nine new source records (377-415) joined the
+    # inventory (excluded above), four superseded pinned citations
+    # moved to uncited_replacements with replacement records updated
+    # in place, and the refreshed claim scopes were recorded; history
+    # is unchanged.
+    return (digest(old) == '300c19b71bb3999276b8f8dc73c5506f0494c7405c5d3e96b4d30914a5c721b0'
             and digest(inventory['history']) == '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab'
-            and digest(inventory['uncited_replacements']) == '79182cbc8f9fce593d5930c5111c08e1009959a6fd268d670be904043e1c585b')
+            and digest(inventory['uncited_replacements']) == '92c1f98e9a507363dd37ad03e0033c3f90a62fea331ba30731bd93935346e9bb')
 
 
 class Issue207InventoryTests(unittest.TestCase):
