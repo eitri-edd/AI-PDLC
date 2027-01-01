@@ -79,6 +79,11 @@ CATEGORIES = {
 # Envoy and LangGraph gain it), 44 version/text mismatch fixes and
 # 29 December 2026-1 January 2027 refreshes. No product rows were
 # added or removed; sources 377-415 were added to the Sources list.
+# Observability and skill-packs moved again on 1 January 2027 for the
+# follow-up pass: the Arize Phoenix security floor (23.1.0 or later,
+# CVE-2026-157865 mitigation, evals/client SDK floors) and the Vercel
+# Labs skills CLI LeaderboardCoup condition rewrite. No product rows
+# were added or removed; sources 416-420 were added to the Sources list.
 TABLE_DIGESTS = {
     # Moved when the Hermes Agent release date was corrected 23 Nov to
     # 24 Nov 2026 (issue #179, 27 November 2026). Moved again when the
@@ -117,7 +122,9 @@ TABLE_DIGESTS = {
     'harness-frameworks': '4c4d649a59ca8a426d032cdc233db64b1597bb2a2dc4f5eaa720059b6f1795ce',
     # Added for issue #239 (6 December 2026): split out of Harness and agent
     # frameworks with Langfuse, Arize Phoenix and C6 Grafana agento11y.
-    'observability': '1505dc8744180cb51c75f7a653d0ae2458b08c891519fea04106629392be9476',
+    # Moved again for the 1 January 2027 follow-up (Arize Phoenix security
+    # floor and CVE-2026-157865 mitigation).
+    'observability': '4871a42acec32e5d0599994c534be01467f087356e170ecc6bd7d7ed0ae607ce',
     # Moved when eight ADE products were added (Orca, T3 Code, Paradev, Paseo,
     # Orchestrator, Traycer, OpenChamber, Kepler) on 25 November 2026.
     # Moved again when the Orca, Paradev, Paseo, OpenChamber and Kepler
@@ -159,7 +166,9 @@ TABLE_DIGESTS = {
     # v0.39.2 (issue-radar-refresh, 1 December 2026).
     # Moved again for issue #239 (R2 Skills over MCP sourcing condition, C12 NVIDIA
     # SkillEvaluator, C13 Vercel Labs skills CLI, 6 Dec 2026).
-    'skill-packs': '7a754d4e0c9e122341f6aa57c003686dfaa55066c27ebc91c8d355f1fdc39047',
+    # Moved again for the 1 January 2027 follow-up (Vercel Labs skills CLI
+    # LeaderboardCoup condition rewrite).
+    'skill-packs': '7e9b8eb80423f5ce0fe9b0922327685d850425e0f08b108dee21ad70bb7621c4',
 }
 
 

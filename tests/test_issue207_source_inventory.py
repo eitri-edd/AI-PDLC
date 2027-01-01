@@ -118,6 +118,14 @@ RADAR_2027_01_01_URLS = {
     'https://github.com/Fission-AI/OpenSpec/releases/tag/v2.5.0',
 }
 
+RADAR_2027_01_01_FOLLOWUP_URLS = {
+    'https://github.com/Arize-ai/phoenix/security/advisories/GHSA-4fr3-cj6w-hcw9',
+    'https://www.cve.org/CVERecord?id=CVE-2026-157865',
+    'https://github.com/Arize-ai/phoenix/security/advisories/GHSA-v23v-388x-r946',
+    'https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/',
+    'https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh',
+}
+
 
 def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
@@ -130,7 +138,7 @@ def inherited_records_valid(inventory):
     for record in inventory['references']:
         if record['url'] == 'https://arxiv.org/abs/2612.22175v2':  # Added for issue 286.
             continue
-        if record['url'] in SOURCES.values() or record['url'] in DRIFT_2026_12_16_URLS or record['url'] in BACKLOG_2026_12_27_URLS or record['url'] in RADAR_2027_01_01_URLS or record['url'] in {'https://ae.studio/research/notes/agent-secrets', 'https://www.anthropic.com/research/agents-judgment-calls', 'https://aistudio.google.com/docs/models/gemini-decision-1', 'https://arxiv.org/abs/2612.13254v1'} or set(record['files']) == {'knowledge-factory.html'}:
+        if record['url'] in SOURCES.values() or record['url'] in DRIFT_2026_12_16_URLS or record['url'] in BACKLOG_2026_12_27_URLS or record['url'] in RADAR_2027_01_01_URLS or record['url'] in RADAR_2027_01_01_FOLLOWUP_URLS or record['url'] in {'https://ae.studio/research/notes/agent-secrets', 'https://www.anthropic.com/research/agents-judgment-calls', 'https://aistudio.google.com/docs/models/gemini-decision-1', 'https://arxiv.org/abs/2612.13254v1'} or set(record['files']) == {'knowledge-factory.html'}:
             continue
         record = copy.deepcopy(record)
         record['files'] = [f for f in record['files'] if f != 'knowledge-factory.html']

@@ -133,6 +133,10 @@ class FollowupInventoryTests(unittest.TestCase):
         # Tech Radar status-review fixes, 1 January 2027.
         from test_issue207_source_inventory import RADAR_2027_01_01_URLS
         later_urls |= RADAR_2027_01_01_URLS
+        # Tech Radar follow-up fixes, 1 January 2027 (Phoenix floor,
+        # LeaderboardCoup condition rewrite).
+        from test_issue207_source_inventory import RADAR_2027_01_01_FOLLOWUP_URLS
+        later_urls |= RADAR_2027_01_01_FOLLOWUP_URLS
         prior = []
         for record in inv['references']:
             if record['url'] in NEW_URLS or record['url'] in later_urls:
