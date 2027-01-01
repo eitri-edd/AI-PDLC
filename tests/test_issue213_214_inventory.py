@@ -130,6 +130,13 @@ class FollowupInventoryTests(unittest.TestCase):
             'https://github.com/vllm-project/vllm/releases/tag/v0.36.0',
             'https://prtimes.com/main/html/rd/p/000000142.000077879.html',
         }
+        # Tech Radar status-review fixes, 1 January 2027.
+        from test_issue207_source_inventory import RADAR_2027_01_01_URLS
+        later_urls |= RADAR_2027_01_01_URLS
+        # Tech Radar follow-up fixes, 1 January 2027 (Phoenix floor,
+        # LeaderboardCoup condition rewrite).
+        from test_issue207_source_inventory import RADAR_2027_01_01_FOLLOWUP_URLS
+        later_urls |= RADAR_2027_01_01_FOLLOWUP_URLS
         prior = []
         for record in inv['references']:
             if record['url'] in NEW_URLS or record['url'] in later_urls:
@@ -210,7 +217,13 @@ class FollowupInventoryTests(unittest.TestCase):
         # only). Re-pinned again by the daily reference check on
         # 27 December 2026 (page-wide checked_on advance only), including
         # the open-issue backlog pass with new/replacement URLs excluded.
-        self.assertEqual(digest(prior), '5cf7dc526ded8ffcdc8869033a1efbc0efba6299020e204b09c03e260b345fbd')
+        # Re-pinned again on 1 January 2027 for the Tech Radar
+        # status-review fixes (Conditions-flag fixes, 44 version/text
+        # mismatch fixes and 29 December 2026-1 January 2027 refreshes;
+        # thirty-nine new source records 377-415, four superseded
+        # pinned-citation replacements and refreshed claim scopes;
+        # history unchanged).
+        self.assertEqual(digest(prior), 'fbc1c4c4c1fcb0764a52f54f88f0c53d608693f5e2e87ae86a05e99627c1e47f')
         self.assertEqual(digest(inv['history']), '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab')
         p = inv['page_passes'][PAGE]
         self.assertEqual(p['checked_on'], '2026-12-31')
