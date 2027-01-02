@@ -488,7 +488,7 @@ class ADEInventoryTests(unittest.TestCase):
         # 25 December 2026 (page-wide checked_on advance only). Advanced
         # again by the daily reference check on 27 December 2026 and by
         # the open-issue backlog pass (new/replacement URLs excluded above).
-        self.assertEqual(digest, '70327428237457aeb7409cf5a104f14086afc7bc1ca0c2fcb997ad3a812844b4')
+        self.assertEqual(digest, '2742382aa9b12c02a8a0bbdead5c087b3ebee643dc929936b44cf9bea4e7b2cf')
         # Compare inherited retrieval metadata and source mappings to a digest
         # of the PR's original inventory. New page mappings are excluded only
         # from the one inherited URL to which this follow-up adds entries.
@@ -573,7 +573,7 @@ class ADEInventoryTests(unittest.TestCase):
         # open-issue backlog evidence refresh. Advanced again on
         # 1 January 2027 by the Tech Radar status-review fixes: refreshed
         # claim scopes and checked dates on inherited radar sources.
-        self.assertEqual(actual, '3537d30a3a5046efabe084c438db476326a72304c577a1724183b684cd2f0cdc')
+        self.assertEqual(actual, 'f3d479b8cadf2409bf97338b708f6ce2855077717a6b7f218efad3d3f6bdc124')
 
     def test_misidentified_issue101_review_scopes_match_source_entries(self):
         for url, source_id in [('https://x.com/aparnadhinak/status/2109040646627721384', 'source-41'), ('https://claude.com/resources/articles/auto-mode-default-in-claude-code', 'source-42')]:

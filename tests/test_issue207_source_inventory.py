@@ -257,7 +257,7 @@ def inherited_records_valid(inventory):
     # moved to uncited_replacements with replacement records updated
     # in place, and the refreshed claim scopes were recorded; history
     # is unchanged.
-    return (digest(old) == '300c19b71bb3999276b8f8dc73c5506f0494c7405c5d3e96b4d30914a5c721b0'
+    return (digest(old) == 'aa089515ecaabea6e39dfbb652b785ec802de5e7c191455c1cbc124cadbb2f63'
             and digest(inventory['history']) == '47f30277f2f44e8666a9853d886295e34289ec89064d532a3a918e8bcf58a9ab'
             and digest(inventory['uncited_replacements']) == '92c1f98e9a507363dd37ad03e0033c3f90a62fea331ba30731bd93935346e9bb')
 
@@ -287,7 +287,7 @@ class Issue207InventoryTests(unittest.TestCase):
 
     def test_targeted_not_pagewide_review_and_counts(self):
         p = self.inventory['page_passes'][PAGE]
-        self.assertEqual(p['checked_on'], '2026-12-31')
+        self.assertEqual(p['checked_on'], '2027-01-02')
         self.assertEqual(p['source_entries'], 25)
         self.assertEqual(p['unique_fetch_destinations'], 28)
         followup = self.inventory['issue207_targeted_followup']
